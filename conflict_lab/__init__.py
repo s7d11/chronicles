@@ -17,7 +17,7 @@ class OsintAgentSpec:
     name: str
     role: str
     model_id: str
-    provider: str  # nvidia | openrouter_free | vertex | deterministic
+    provider: str  # nvidia | openrouter_free | deterministic
     fallback_model_id: str = ""
     fallback_provider: str = ""
 
@@ -34,12 +34,10 @@ COORDINATOR_SPEC = OsintAgentSpec(
 
 CRITIC_SPEC = OsintAgentSpec(
     agent_id="a9-adjudicator",
-    name="Gemini 3.1 Flash-Lite Critic",
+    name="NVIDIA Super-VL 120B Critic",
     role="Batched Corroboration & Mathematical Audit Critic",
-    model_id=os.environ.get("VOL2_CRITIC_MODEL", "gemini-3.1-flash-lite"),
-    provider="vertex",
-    fallback_model_id="nvidia/nemotron-3.5-lightning-30b-a3b",
-    fallback_provider="nvidia",
+    model_id=os.environ.get("VOL2_CRITIC_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
+    provider="nvidia",
 )
 
 AGENT_CAST: Tuple[OsintAgentSpec, ...] = (

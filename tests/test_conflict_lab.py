@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from conflict_lab import AGENT_CAST
+from conflict_lab import AGENT_CAST, CRITIC_SPEC
 from conflict_lab.firestore_sync import (
     clamp_cluster_doc,
     clamp_exchange_doc,
@@ -48,11 +48,13 @@ from conflict_lab.schema import AgentExchangeRecord, ObservatoryMeta, RawOsintRe
 
 
 def test_model_isolation_and_openrouter_free_guardrail():
+    assert CRITIC_SPEC.model_id == "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    assert CRITIC_SPEC.provider == "nvidia"
     for s in AGENT_CAST:
-        # Strict Edition 4 isolation guarantees
+        # Strict Edition 4 & Gemini-free isolation guarantees
         assert "nemotron-3-ultra-550b" not in s.model_id
-        assert "gemini-3.5-flash" not in s.model_id
-        assert s.provider in {"nvidia", "openrouter_free", "vertex", "deterministic"}
+        assert "gemini" not in s.model_id.lower()
+        assert s.provider in {"nvidia", "openrouter_free", "deterministic"}
         if s.provider == "openrouter_free":
             assert s.model_id in ALLOWED_OPENROUTER_FREE_MODELS
             assert_openrouter_free_model(s.model_id)

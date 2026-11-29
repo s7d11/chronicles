@@ -134,7 +134,7 @@ Structured, multi-perspective, admin-2 (*cercle*)-level conflict pattern dataset
 All records are aggregated at Admin-2 (*cercle*) or public open-source locality precision from public humanitarian, multilateral, press, and official (`fama.mil.ml` DIRPA) reports—strictly for academic mathematical modeling and early-warning research. Zero personally identifiable information (PII) or non-public targeting data is stored.
 
 ## Credits
-**The Sebeni Chronicle** · Antigravity Team · NVIDIA Build · OpenRouter Free Models · Vertex AI · `Gemini 4 Neon-High-Orchestrator`.
+**The Sebeni Chronicle** · Antigravity Team · NVIDIA Build (incl. Super-VL 120B Critic) · OpenRouter Free Models · Vercel Serverless API · `Gemini 4 Neon-High-Orchestrator`.
 """
 
 

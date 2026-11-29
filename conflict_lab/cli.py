@@ -117,7 +117,7 @@ async def run_sweep_pipeline(
             print("[vol2] Deduplicating (±2d, 15km) & georesolving across 38 Malian cercles...", flush=True)
             incidents = deduplicate_and_georesolve(records)
             if use_llm and incidents:
-                print("[vol2] Adjudicating recent events with Gemini 3.1 Flash-Lite + OpenRouter Free...", flush=True)
+                print("[vol2] Adjudicating recent events with NVIDIA Super-VL 120B + OpenRouter Free...", flush=True)
                 incidents = await adjudicate_recent_incidents_batched(client, incidents, batch_size=20, max_to_audit=40)
 
         print(f"[vol2] Verified incidents: {len(incidents)}. Clustering corridors & proving hypotheses...", flush=True)

@@ -1,4 +1,4 @@
-"""Isolated LLM providers for Volume II: NVIDIA Build, OpenRouter (:free ONLY), and Vertex gemini-3.1-flash-lite."""
+"""Isolated LLM providers for Volume II: NVIDIA Build (incl. 120B Critic) and OpenRouter (:free ONLY)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,6 @@ import asyncio
 import json
 import os
 import re
-import subprocess
 import time
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -26,11 +25,6 @@ def strip_thinking(raw_text: str) -> str:
 
 NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
-VERTEX_DEFAULT_PROJECT = "mlgramv1"
-
-_VERTEX_TOKEN: Optional[str] = None
-_VERTEX_TOKEN_TS: float = 0.0
-_VERTEX_LOCK: Optional[asyncio.Lock] = None
 
 
 def extract_json_object(raw_text: str) -> Optional[Dict[str, Any]]:
@@ -185,120 +179,6 @@ async def call_openrouter_free(
     return "", 0.0, last_err or "OpenRouter unknown failure"
 
 
-async def _get_vertex_access_token(client: httpx.AsyncClient, *, force_refresh: bool = False) -> str:
-    global _VERTEX_TOKEN, _VERTEX_TOKEN_TS, _VERTEX_LOCK
-    if _VERTEX_LOCK is None:
-        _VERTEX_LOCK = asyncio.Lock()
-    async with _VERTEX_LOCK:
-        now = time.time()
-        if _VERTEX_TOKEN and not force_refresh and (now - _VERTEX_TOKEN_TS) < 2400:
-            return _VERTEX_TOKEN
-        try:
-            resp = await client.get(
-                "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token",
-                headers={"Metadata-Flavor": "Google"},
-                timeout=3.0,
-            )
-            if resp.status_code == 200:
-                tok = str(resp.json().get("access_token") or "").strip()
-                if tok:
-                    _VERTEX_TOKEN = tok
-                    _VERTEX_TOKEN_TS = now
-                    return tok
-        except Exception:
-            pass
-        try:
-            import google.auth
-            import google.auth.transport.requests
-
-            creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
-            creds.refresh(google.auth.transport.requests.Request())
-            if creds.token:
-                _VERTEX_TOKEN = str(creds.token)
-                _VERTEX_TOKEN_TS = now
-                return _VERTEX_TOKEN
-        except Exception:
-            pass
-        clean_env = {k: v for k, v in os.environ.items() if k != "GOOGLE_APPLICATION_CREDENTIALS"}
-        clean_env["PATH"] = f"{os.path.expanduser('~')}/google-cloud-sdk/bin:{clean_env.get('PATH', '')}"
-        tok = await asyncio.to_thread(
-            lambda: subprocess.check_output(["gcloud", "auth", "print-access-token"], env=clean_env, text=True).strip()
-        )
-        _VERTEX_TOKEN = tok
-        _VERTEX_TOKEN_TS = now
-        return tok
-
-
-async def call_gemini_flash_lite(
-    client: httpx.AsyncClient,
-    messages: List[Dict[str, str]],
-    *,
-    model_id: Optional[str] = None,
-    project_id: Optional[str] = None,
-    max_tokens: int = 8192,
-    temperature: float = 0.1,
-) -> Tuple[str, float, Optional[str]]:
-    """Call ultra-low-cost Vertex AI `gemini-3.1-flash-lite` with automatic 401 token refresh."""
-    global _VERTEX_TOKEN, _VERTEX_TOKEN_TS
-    resolved = (model_id or os.environ.get("VOL2_CRITIC_MODEL") or "gemini-3.1-flash-lite").strip()
-    proj = project_id or os.environ.get("GCP_VERTEX_PROJECT") or VERTEX_DEFAULT_PROJECT
-    system_texts = [m["content"] for m in messages if m.get("role") == "system"]
-    contents = [
-        {"role": "model" if m.get("role") == "assistant" else "user", "parts": [{"text": m["content"]}]}
-        for m in messages
-        if m.get("role") != "system"
-    ]
-    payload: Dict[str, Any] = {
-        "contents": contents,
-        "generationConfig": {"maxOutputTokens": max_tokens, "temperature": temperature},
-    }
-    if system_texts:
-        payload["systemInstruction"] = {"parts": [{"text": "\n\n".join(system_texts)}]}
-
-    timeout = httpx.Timeout(connect=20.0, read=90.0, write=30.0, pool=20.0)
-    last_err: Optional[str] = None
-    for attempt in range(3):
-        t0 = time.perf_counter()
-        try:
-            tok = await _get_vertex_access_token(client, force_refresh=(attempt > 0))
-            url = (
-                f"https://aiplatform.googleapis.com/v1/projects/{proj}/locations/global"
-                f"/publishers/google/models/{resolved}:generateContent"
-            )
-            resp = await client.post(
-                url,
-                headers={
-                    "Authorization": f"Bearer {tok}",
-                    "x-goog-user-project": proj,
-                    "Content-Type": "application/json",
-                },
-                json=payload,
-                timeout=timeout,
-            )
-            elapsed = time.perf_counter() - t0
-            if resp.status_code == 200:
-                cands = resp.json().get("candidates") or []
-                parts = (cands[0].get("content") or {}).get("parts") or [] if cands else []
-                texts = [str(p["text"]) for p in parts if not p.get("thought") and isinstance(p.get("text"), str)]
-                if not texts:
-                    texts = [str(p["text"]) for p in parts if isinstance(p.get("text"), str)]
-                return "\n".join(texts).strip(), elapsed, None
-            if resp.status_code == 401:
-                _VERTEX_TOKEN = None
-                _VERTEX_TOKEN_TS = 0.0
-                last_err = f"Vertex 401 refreshing token"
-                continue
-            if resp.status_code in {429, 500, 502, 503, 504}:
-                last_err = f"Vertex HTTP {resp.status_code}: {resp.text[:160]}"
-                await asyncio.sleep(min(10.0, 2.0 ** attempt))
-                continue
-            return "", elapsed, f"Vertex HTTP {resp.status_code}: {resp.text[:200]}"
-        except Exception as exc:
-            last_err = f"Vertex {type(exc).__name__}: {str(exc)[:140]}"
-            await asyncio.sleep(min(10.0, 2.0 ** attempt))
-    return "", 0.0, last_err or "Vertex unknown error"
-
-
 async def invoke_vol2_agent(
     client: httpx.AsyncClient,
     spec: Any,
@@ -307,12 +187,10 @@ async def invoke_vol2_agent(
     max_tokens: int = 2048,
     temperature: float = 0.15,
 ) -> Tuple[str, float, Optional[str]]:
-    """Dispatch to NVIDIA, OpenRouter :free, or Vertex Flash-Lite with automatic fallback."""
+    """Dispatch to NVIDIA Build or OpenRouter :free with automatic fallback."""
     async def _call(prov: str, mid: str) -> Tuple[str, float, Optional[str]]:
         if prov == "openrouter_free":
             return await call_openrouter_free(client, mid, messages, max_tokens=max_tokens, temperature=temperature)
-        if prov == "vertex":
-            return await call_gemini_flash_lite(client, messages, model_id=mid, max_tokens=max_tokens, temperature=temperature)
         return await call_nvidia_model(client, mid, messages, max_tokens=max_tokens, temperature=temperature)
 
     raw, lat, err = await _call(spec.provider, spec.model_id)

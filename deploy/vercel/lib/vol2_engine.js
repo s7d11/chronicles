@@ -7,27 +7,32 @@ import {
 } from "./chronicle.js";
 
 const ROLES = ["Explorer", "Theorist", "Explorer", "Arbiter"];
+const NVIDIA_120B_MODEL = process.env.VOL2_CRITIC_MODEL || "nvidia/nemotron-3.5-super-vl-120b-a12b";
 
 const AGENT_DIRECTORY = {
   Explorer: {
-    agent_id: "explorer_hawkes",
-    agent_name: "Hawkes-Explorer",
-    nvidia_model: "qwen/qwen2.5-72b-instruct",
-    or_model: "meta-llama/llama-3.3-70b-instruct:free",
+    agent_id: "explorer_120b",
+    agent_name: "NVIDIA-120B-Explorer",
+    nvidia_model: NVIDIA_120B_MODEL,
   },
   Theorist: {
-    agent_id: "theorist_kl_markov",
-    agent_name: "Entropy-Theorist",
-    nvidia_model: "deepseek-ai/deepseek-r1-distill-qwen-32b",
-    or_model: "qwen/qwen-2.5-72b-instruct:free",
+    agent_id: "theorist_120b",
+    agent_name: "NVIDIA-120B-Theorist",
+    nvidia_model: NVIDIA_120B_MODEL,
   },
   Arbiter: {
-    agent_id: "arbiter_fdr",
-    agent_name: "BH-FDR-Arbiter",
-    nvidia_model: "meta/llama-3.3-70b-instruct",
-    or_model: "google/gemma-3-27b-it:free",
+    agent_id: "a9-adjudicator",
+    agent_name: "NVIDIA-Super-VL-120B-Critic",
+    nvidia_model: NVIDIA_120B_MODEL,
   },
 };
+
+function stripThinking(raw) {
+  let txt = String(raw || "").replace(/<think>[\s\S]*?<\/think>/gi, "");
+  const openIdx = txt.toLowerCase().indexOf("<think>");
+  if (openIdx !== -1) txt = txt.slice(0, openIdx);
+  return txt.trim();
+}
 
 export async function loadVol2State({ bypassCache = false } = {}) {
   const [metaHf, exchangesHf, hypHf, proofsHf, predHf, clustersHf, fsMeta, fsEx] =
@@ -57,75 +62,41 @@ export async function loadVol2State({ bypassCache = false } = {}) {
   };
 }
 
-async function callReasoningModel(systemPrompt, userPrompt, spec) {
+async function callNvidia120b(systemPrompt, userPrompt, modelId) {
   const nvidiaKey = (process.env.NVIDIA_KEY || "").trim();
-  const orKey = (process.env.OPENROUTER || process.env.OPENROUTER_API_KEY || "").trim();
+  if (!nvidiaKey) return null;
 
-  if (nvidiaKey) {
-    const ac = new AbortController();
-    const tid = setTimeout(() => ac.abort(), 14_000);
-    try {
-      const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${nvidiaKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: spec.nvidia_model,
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt },
-          ],
-          temperature: 0.25,
-          max_tokens: 280,
-        }),
-        signal: ac.signal,
-      });
-      if (r.ok) {
-        const j = await r.json();
-        const text = j?.choices?.[0]?.message?.content?.trim();
-        if (text) return { text, model_id: spec.nvidia_model };
-      }
-    } catch (_) {
-    } finally {
-      clearTimeout(tid);
-    }
+  const ac = new AbortController();
+  const tid = setTimeout(() => ac.abort(), 24_000);
+  try {
+    const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${nvidiaKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: modelId,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+        temperature: 0.2,
+        max_tokens: 950,
+      }),
+      signal: ac.signal,
+    });
+    if (!r.ok) return null;
+    const j = await r.json();
+    const msg = j?.choices?.[0]?.message || {};
+    const cleaned = stripThinking(msg.content || msg.reasoning_content || "");
+    if (!cleaned) return null;
+    return { text: cleaned.slice(0, 560), model_id: modelId };
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(tid);
   }
-
-  if (orKey) {
-    const ac = new AbortController();
-    const tid = setTimeout(() => ac.abort(), 14_000);
-    try {
-      const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${orKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: spec.or_model,
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt },
-          ],
-          temperature: 0.25,
-          max_tokens: 280,
-        }),
-        signal: ac.signal,
-      });
-      if (r.ok) {
-        const j = await r.json();
-        const text = j?.choices?.[0]?.message?.content?.trim();
-        if (text) return { text, model_id: spec.or_model };
-      }
-    } catch (_) {
-    } finally {
-      clearTimeout(tid);
-    }
-  }
-
-  return null;
 }
 
 export async function advanceVol2ExchangeStep({ focusCercle = "", persistHf = true } = {}) {
@@ -170,18 +141,18 @@ export async function advanceVol2ExchangeStep({ focusCercle = "", persistHf = tr
   };
 
   const sysPrompt =
-    "You are a quantitative conflict statistician for The Sebeni Chronicle Vol. II. " +
-    "Cite the exact observed numbers provided (never invent data). Keep response to 2 concise analytical sentences.";
+    "You are the NVIDIA Super-VL 120B statistical critic for The Sebeni Chronicle Vol. II. " +
+    "Cite ONLY exact observed numbers below. Reply in 2 concise plain sentences with no preamble.";
   const userPrompt =
     `Role: ${roleBadge} (${spec.agent_name}). ` +
-    `Prior turn (${lastTurn?.role_badge || "None"}): ${String(lastTurn?.message || "Initial sector check").slice(0, 220)}. ` +
-    `Observed sector telemetry for ${metricsSummary.cercle_name}: ` +
+    `Prior turn (${lastTurn?.role_badge || "None"}): ${String(lastTurn?.message || "Initial sector check").slice(0, 200)}. ` +
+    `Telemetry for ${metricsSummary.cercle_name}: ` +
     `events=${metricsSummary.events}, branching_n=${metricsSummary.hawkes_alpha_beta}, ` +
     `KL_actor=${metricsSummary.kl_actor_nats} nats, KL_tactic=${metricsSummary.kl_tactic_nats} nats, ` +
     `TE_inflow=${metricsSummary.te_inflow_bits} bits, 7d_hazard=${metricsSummary.risk_7d_prob}. ` +
     `Target hypothesis: ${metricsSummary.target_hyp}.`;
 
-  const llm = await callReasoningModel(sysPrompt, userPrompt, spec);
+  const llm = await callNvidia120b(sysPrompt, userPrompt, spec.nvidia_model);
   const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
   const verdictAfter =
     roleBadge === "Arbiter"

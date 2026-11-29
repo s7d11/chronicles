@@ -87,7 +87,7 @@
           <div class="spec-item">
             <div class="lbl">Strict Walk-Forward Score</div>
             <div class="val">AUROC ${v2.global_auroc ?? "-"} (Brier ${v2.global_brier ?? "-"})</div>
-            <div class="sub">${v2.walk_forward_folds || 0} causal folds &bull; NVIDIA + OpenRouter Free + Gemini 3.1 Flash-Lite</div>
+            <div class="sub">${v2.walk_forward_folds || 0} causal folds &bull; NVIDIA Build (120B Critic) + OpenRouter Free</div>
           </div>
         `;
       } catch (err) {

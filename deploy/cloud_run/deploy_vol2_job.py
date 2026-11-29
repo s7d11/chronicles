@@ -1,8 +1,7 @@
 """Deployer for Volume II Mali OSINT & Mathematical Proof Cloud Run Job (`sebeni-vol2-job`).
 
 Runs isolated from Edition No. 4 (`ADOPTION_KEY` & `nemotron-3-ultra-550b` excluded),
-using NVIDIA Build dedicated models, OpenRouter `:free` models, and Vertex
-`gemini-3.1-flash-lite` on an optional Cloud Scheduler cadence (`0 */2 * * *`).
+using NVIDIA Build dedicated models (including `nvidia/nemotron-3.5-super-vl-120b-a12b` Critic) and OpenRouter `:free` models.
 """
 
 from __future__ import annotations
@@ -76,11 +75,10 @@ def deploy_vol2_job(
             "VOL2_CHECKPOINT_EVERY": "10",
             "HF_KEY": hf_tok,
             "NVIDIA_KEY": nvidia_key,
-            "GCP_VERTEX_PROJECT": project,
             "VOL2_FIRESTORE_PROJECT": project,
             "VOL2_FIRESTORE_DB": firestore_db,
             "VOL2_STATE_REPO": "s7d11/chronicles-vol2-mali",
-            "VOL2_CRITIC_MODEL": "gemini-3.1-flash-lite",
+            "VOL2_CRITIC_MODEL": "nvidia/nemotron-3.5-super-vl-120b-a12b",
             "VOL2_MAX_UCDP_ROWS": str(int(max_ucdp_rows)),
         }
         if openrouter_key:

@@ -822,7 +822,7 @@ async def synthesize_llm_hypothesis_notes(
     max_to_enrich: int = 8,
     use_llm: bool = True,
 ) -> List[HypothesisProof]:
-    """Batch-enrich top statistical proofs with causal mechanism context via Step-5 & Gemini Flash-Lite."""
+    """Batch-enrich top statistical proofs with causal mechanism context via Step-5 & NVIDIA Super-VL 120B."""
     if not use_llm or not hypotheses:
         return hypotheses
 

@@ -181,7 +181,7 @@ async def adjudicate_recent_incidents_batched(
     batch_size: int = 20,
     max_to_audit: int = 40,
 ) -> List[VerifiedIncident]:
-    """Agent 9 (Gemini 3.1 Flash-Lite): Audit recent OSINT-extracted incidents in batches of 15-25."""
+    """Agent 9 (NVIDIA Super-VL 120B): Audit recent OSINT-extracted incidents in batches of 15-25."""
     spec = {sp.agent_id: sp for sp in AGENT_CAST}["a9-adjudicator"]
     candidates = [inc for inc in incidents if "independent_event_db" not in inc.perspectives][:max_to_audit]
     if not candidates:
@@ -197,7 +197,7 @@ async def adjudicate_recent_incidents_batched(
             for i, inc in enumerate(chunk)
         ]
         prompt = (
-            "You are Agent 9 (Gemini 3.1 Flash-Lite OSINT Critic). Review this batch of extracted Mali incidents.\n"
+            "You are Agent 9 (NVIDIA Super-VL 120B OSINT Critic). Review this batch of extracted Mali incidents.\n"
             "Mark verdict='REJECT' ONLY if clearly non-Mali, duplicate commentary, or generic non-event press noise.\n"
             "Keep official FAMa DIRPA & corroborated media reports (`ACCEPT`), noting any claim vs external corroboration nuance.\n\n"
             + "\n".join(lines)
