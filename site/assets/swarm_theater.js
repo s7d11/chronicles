@@ -520,7 +520,7 @@ class SwarmTheater {
   async _onConnectLiveClick() {
     if (!this.liveOrigin || !this.$connectLive) return;
     this.$connectLive.disabled = true;
-    this.$connectLive.textContent = "Waking Cloud Run...";
+    this.$connectLive.textContent = "Connecting Vercel API...";
     const ok = await this._tryLiveBase(this.liveOrigin, 15000);
     if (!ok) {
       this.$connectLive.disabled = false;

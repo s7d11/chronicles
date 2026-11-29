@@ -134,7 +134,7 @@
         try {
           ed3 = await fetchJson("data/edition3.json");
         } catch (_staticErr) {
-          ed3 = await fetchJson("https://sebeni-swarm-live-6orlk3ix5a-uk.a.run.app/api/ed3/edition3.json");
+          ed3 = await fetchJson("https://chronicles-api.vercel.app/api/ed3/edition3.json");
         }
         const g = ed3.global_metrics || {};
         const lb3 = ed3.model_leaderboard || [];

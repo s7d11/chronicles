@@ -1,13 +1,26 @@
-// Optional Vercel Cron Webhook -> triggers Google Cloud Run Job `sebeni-vol2-job`
-// Requires VERCEL_CRON_SECRET and GCP_SERVICE_ACCOUNT_KEY (or WIF) if triggering GCP REST API.
+import { checkBearerAuth, sendJson, setCorsHeaders } from "../lib/chronicle.js";
+import { advanceVol2ExchangeStep } from "../lib/vol2_engine.js";
+
 export default async function handler(req, res) {
-  const auth = req.headers.authorization || "";
-  if (process.env.CRON_SECRET && auth !== `Bearer ${process.env.CRON_SECRET}`) {
-    return res.status(401).json({ error: "Unauthorized" });
+  if (req.method === "OPTIONS") {
+    setCorsHeaders(res);
+    res.status(204).end();
+    return;
   }
-  return res.status(200).json({
-    ok: true,
-    note: "Static Chronicle + Firestore `chronicles-live` active. Cloud Scheduler `sebeni-vol2-job-sched` invokes sweeps directly.",
-    timestamp: new Date().toISOString(),
-  });
+
+  const auth = checkBearerAuth(req);
+  if (!auth.ok) {
+    return sendJson(res, { error: auth.error }, auth.status);
+  }
+
+  try {
+    const result = await advanceVol2ExchangeStep({ persistHf: true });
+    return sendJson(res, {
+      ...result,
+      cron: true,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
+    return sendJson(res, { ok: false, error: err?.message || String(err) }, 500);
+  }
 }

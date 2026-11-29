@@ -1415,8 +1415,8 @@ class LivingVillageWorld {
     if (!this.liveOrigin) return;
     this.followLive = true;
     this.$liveBtn.classList.add("active-btn");
-    this.$liveBtn.textContent = "Live Cloud Run SSE Connected";
-    this.$modeStatus.textContent = `Connected to Live Cloud Run (${this.selectedLang.toUpperCase()}) · Waiting for Turn 1...`;
+    this.$liveBtn.textContent = "Vercel Live SSE Connected";
+    this.$modeStatus.textContent = `Connected to Vercel API (${this.selectedLang.toUpperCase()}) · Waiting for events...`;
     this.liveEvents = [];
     this.liveExchanges = [];
     this.liveDecisions = [];

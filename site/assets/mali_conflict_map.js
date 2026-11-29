@@ -219,6 +219,7 @@
 
   async function mountVol2Observatory(rootEl) {
     const prefix = rootEl.dataset.prefix || "../../data";
+    const liveOrigin = (rootEl.getAttribute("data-live-origin") || "").replace(/\/$/, "");
     const state = {
       meta: null,
       incidents: [],
@@ -268,7 +269,7 @@
               <option value="sahel_press">GDELT Sahel Press</option>
               <option value="public_x_post">Public X OSINT</option>
             </select>
-            <button class="vol2-btn vol2-btn-live" id="vol2LiveBtn">Connect Firestore Live</button>
+            <button class="vol2-btn vol2-btn-live" id="vol2LiveBtn">Connect Vercel Live</button>
           </div>
         </div>
 
@@ -422,7 +423,9 @@
         kpis[3].querySelector(".k-val").textContent = `${m.global_brier != null ? m.global_brier.toFixed(3) : "—"} / ${m.global_bss != null ? m.global_bss.toFixed(2) : "—"}`;
         kpis[3].querySelector(".k-sub").textContent = "Walk-forward 7d hazard";
       }
-      rootEl.querySelector("#vol2ModeLbl").textContent = state.liveConnected ? "Firestore Live" : "Static Replay";
+      rootEl.querySelector("#vol2ModeLbl").textContent = state.liveConnected
+        ? (liveOrigin ? "Vercel API Live" : "Firestore Live")
+        : "Static Replay";
       rootEl.querySelector("#vol2UpdatedLbl").textContent = (m.updated_at || "Snapshot").replace("T", " ").slice(0, 19);
       rootEl.querySelector("#vol2CutoffDisplay").textContent = `${state.cutoffIso} (${state.cutoffIdx}%)`;
     }
@@ -927,7 +930,7 @@
       const openHyps = state.hypotheses.filter((h) => h.origin === "agent_open");
       const isSweepRunning = Boolean(state.meta && state.meta.running);
       const statusPill = state.liveConnected
-        ? `<span class="vol2-verdict ${isSweepRunning ? "FALSIFIED" : "PROVEN"}">${isSweepRunning ? "ONGOING LIVE STREAM" : "FIRESTORE LIVE SYNCED"}</span>`
+        ? `<span class="vol2-verdict ${isSweepRunning ? "FALSIFIED" : "PROVEN"}">${isSweepRunning ? "ONGOING LIVE STREAM" : (liveOrigin ? "VERCEL API SYNCED" : "FIRESTORE LIVE SYNCED")}</span>`
         : `<span class="vol2-verdict INCONCLUSIVE">STATIC SNAPSHOT</span>`;
 
       const lastTurn = shownTurns.length ? shownTurns[shownTurns.length - 1] : null;
@@ -994,7 +997,7 @@
             <label style="font-size:0.8125rem;display:flex;align-items:center;gap:4px;cursor:pointer">
               <input type="checkbox" id="vol2FollowFocusChk" ${state.followLiveCercle ? "checked" : ""} /> Auto-focus cercle
             </label>
-            ${!state.liveConnected ? `<button class="vol2-btn vol2-btn-live" id="vol2ExLiveBtn">Connect Firestore Live</button>` : `<button class="vol2-btn" id="vol2ExRefreshBtn">Pull Latest Turns</button>`}
+            ${!state.liveConnected ? `<button class="vol2-btn vol2-btn-live" id="vol2ExLiveBtn">Connect Vercel Live</button>` : `<button class="vol2-btn" id="vol2ExRefreshBtn">Pull Latest Turns</button>`}
             <button class="vol2-btn" id="vol2ExReplayBtn">${state.replayTimer ? "Pause Replay" : "Animate Replay"}</button>
           </div>
         </div>
@@ -1081,15 +1084,24 @@
         }
         state.liveConnected = false;
         btn.classList.remove("connected");
-        btn.textContent = "Connect Firestore Live";
+        btn.textContent = liveOrigin ? "Connect Vercel Live" : "Connect Firestore Live";
         renderKpis();
         renderWorkbench();
         renderExchangeDock();
         return;
       }
 
-      btn.textContent = "Connecting…";
+      btn.textContent = "Connecting...";
       const fetchLiveExchangeRest = async () => {
+        if (liveOrigin) {
+          try {
+            const rv = await fetch(`${liveOrigin}/api/vol2/exchanges?fresh=1`, { cache: "no-store" });
+            if (rv.ok) {
+              state.exchangeRecord = await rv.json();
+              return;
+            }
+          } catch (_) {}
+        }
         try {
           const r = await fetch(`${FS_REST_BASE}/vol2_exchanges/latest`, { cache: "no-store" });
           if (r.ok) {
@@ -1108,6 +1120,15 @@
       };
 
       const fetchMetaRest = async () => {
+        if (liveOrigin) {
+          try {
+            const rv = await fetch(`${liveOrigin}/api/vol2/meta?fresh=1`, { cache: "no-store" });
+            if (rv.ok) {
+              state.meta = await rv.json();
+              return;
+            }
+          } catch (_) {}
+        }
         try {
           const r = await fetch(`${FS_REST_BASE}/vol2_meta/overview`, { cache: "no-store" });
           if (r.ok) {
@@ -1116,6 +1137,54 @@
           }
         } catch (_) {}
       };
+
+      if (liveOrigin) {
+        try {
+          const rb = await fetch(`${liveOrigin}/api/vol2/bundle`, { cache: "no-store" });
+          if (rb.ok) {
+            const bundle = await rb.json();
+            if (bundle.meta) state.meta = bundle.meta;
+            if (Array.isArray(bundle.incidents) && bundle.incidents.length) state.incidents = bundle.incidents;
+            if (Array.isArray(bundle.clusters) && bundle.clusters.length) state.clusters = bundle.clusters;
+            if (Array.isArray(bundle.hypotheses) && bundle.hypotheses.length) state.hypotheses = bundle.hypotheses;
+            if (Array.isArray(bundle.proofs) && bundle.proofs.length) state.proofs = bundle.proofs;
+            if (Array.isArray(bundle.predictions) && bundle.predictions.length) state.predictions = bundle.predictions;
+            if (bundle.exchanges) state.exchangeRecord = bundle.exchanges;
+            state.liveRefreshFn = async () => {
+              await Promise.all([fetchMetaRest(), fetchLiveExchangeRest()]);
+              recomputeDatesAndSelection();
+              renderKpis();
+              renderMap();
+              renderWorkbench();
+              renderExchangeDock();
+            };
+            state.liveConnected = true;
+            btn.classList.add("connected");
+            btn.textContent = "Vercel API Live (Disconnect)";
+            state.livePollingTimer = setInterval(async () => {
+              if (!state.liveConnected || document.visibilityState === "hidden") return;
+              await Promise.all([fetchMetaRest(), fetchLiveExchangeRest()]);
+              renderKpis();
+              renderExchangeDock();
+            }, 15000);
+            state.liveAgeTimer = setInterval(() => {
+              if (document.visibilityState === "hidden") return;
+              const updIso = (state.exchangeRecord && state.exchangeRecord.updated_at) || (state.meta && state.meta.updated_at) || "";
+              const el1 = rootEl.querySelector("#vol2AgoClock");
+              const el2 = rootEl.querySelector("#vol2LiveAgoTicker");
+              const txt = formatAgo(updIso);
+              if (el1) el1.textContent = txt;
+              if (el2) el2.textContent = `Last turn: ${txt}`;
+            }, 1000);
+            recomputeDatesAndSelection();
+            renderKpis();
+            renderMap();
+            renderWorkbench();
+            renderExchangeDock();
+            return;
+          }
+        } catch (_) {}
+      }
 
       try {
         const [appMod, fsMod] = await Promise.all([

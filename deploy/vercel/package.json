@@ -1,0 +1,7 @@
+{
+  "name": "chronicles-vercel-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Primary Vercel Serverless API backend for The Sebeni Chronicle (Volumes I & II)"
+}
