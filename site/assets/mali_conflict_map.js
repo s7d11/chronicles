@@ -239,6 +239,7 @@
       simAlpha0: 1.0,
       simBeta0: 12.0,
       liveConnected: false,
+      isTicking: false,
       livePollingTimer: null,
       liveAgeTimer: null,
       lastRenderedTurnMax: 0,
@@ -940,9 +941,9 @@
       const updIso = (state.exchangeRecord && state.exchangeRecord.updated_at) || (state.meta && state.meta.updated_at) || "";
 
       const activeBanner =
-        state.liveConnected && isSweepRunning
+        state.liveConnected && (isSweepRunning || Boolean(liveOrigin))
           ? `<div class="vol2-live-thinking">
-              <div><span class="vol2-pulse-dot"></span><strong>Live Reasoning Active:</strong> awaiting next <code>${esc(nextRole)}</code> turn (#${maxTurnSeen + 1}) &bull; <em>${esc((state.exchangeRecord && state.exchangeRecord.topic) || "Mali ongoing cycle")}</em></div>
+              <div><span class="vol2-pulse-dot"></span><strong>${state.isTicking ? "NVIDIA 120B Reasoning Now:" : "Live Agent Cadence Active:"}</strong> ${state.isTicking ? `executing <code>${esc(nextRole)}</code> turn (#${maxTurnSeen + 1}) via <code>nvidia/nemotron-3.5-super-vl-120b-a12b</code>` : `awaiting next <code>${esc(nextRole)}</code> turn (#${maxTurnSeen + 1})`} &middot; <em>${esc((state.exchangeRecord && state.exchangeRecord.topic) || "Mali ongoing cycle")}</em></div>
               <span id="vol2LiveAgoTicker">Last turn: ${esc(formatAgo(updIso))}</span>
             </div>`
           : "";
@@ -998,6 +999,7 @@
               <input type="checkbox" id="vol2FollowFocusChk" ${state.followLiveCercle ? "checked" : ""} /> Auto-focus cercle
             </label>
             ${!state.liveConnected ? `<button class="vol2-btn vol2-btn-live" id="vol2ExLiveBtn">Connect Vercel Live</button>` : `<button class="vol2-btn" id="vol2ExRefreshBtn">Pull Latest Turns</button>`}
+            ${liveOrigin ? `<button class="vol2-btn vol2-btn-live" id="vol2ExTickBtn" ${state.isTicking ? "disabled" : ""}>${state.isTicking ? "Running 120B..." : "Run Next 120B Turn"}</button>` : ""}
             <button class="vol2-btn" id="vol2ExReplayBtn">${state.replayTimer ? "Pause Replay" : "Animate Replay"}</button>
           </div>
         </div>
@@ -1032,6 +1034,39 @@
       if (exRefBtn) {
         exRefBtn.addEventListener("click", () => {
           if (state.liveRefreshFn) state.liveRefreshFn();
+        });
+      }
+      const exTickBtn = dock.querySelector("#vol2ExTickBtn");
+      if (exTickBtn && liveOrigin) {
+        exTickBtn.addEventListener("click", async () => {
+          if (state.isTicking) return;
+          state.isTicking = true;
+          renderExchangeDock();
+          try {
+            const r = await fetch(`${liveOrigin}/api/vol2/tick`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ cercle: state.selectedCercleId || "" }),
+            });
+            if (r.ok) {
+              const res = await r.json();
+              if (res && res.turn && state.exchangeRecord && Array.isArray(state.exchangeRecord.turns)) {
+                const exists = state.exchangeRecord.turns.some((t) => Number(t.turn_index) === Number(res.turn.turn_index));
+                if (!exists) {
+                  state.exchangeRecord.turns.push(res.turn);
+                  state.exchangeRecord.updated_at = res.turn.timestamp || state.exchangeRecord.updated_at;
+                }
+              }
+            }
+            if (state.liveRefreshFn) {
+              await state.liveRefreshFn();
+            }
+          } catch (_) {
+          } finally {
+            state.isTicking = false;
+            renderKpis();
+            renderExchangeDock();
+          }
         });
       }
       const exRepBtn = dock.querySelector("#vol2ExReplayBtn");

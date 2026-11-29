@@ -1,0 +1,17 @@
+name: Vol. II Continuous NVIDIA 120B Exchange Tick
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  vol2-tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel Vol. II NVIDIA 120B Exchange Turn
+        run: |
+          curl --fail --silent --show-error --max-time 50 \
+            -X POST "https://chronicles-api.vercel.app/api/vol2/tick" \
+            -H "Content-Type: application/json" \
+            -d "{}"

@@ -99,7 +99,11 @@ async function callNvidia120b(systemPrompt, userPrompt, modelId) {
   }
 }
 
-export async function advanceVol2ExchangeStep({ focusCercle = "", persistHf = true } = {}) {
+export async function advanceVol2ExchangeStep({
+  focusCercle = "",
+  persistHf = true,
+  minCooldownSec = 0,
+} = {}) {
   const [meta, exchangesHf, hypHf, proofs, predictions, historyRows] = await Promise.all([
     fetchHfJson(HF_REPOS.vol2, "json/vol2_meta.json", { bypassCache: true }),
     fetchHfJson(HF_REPOS.vol2, "json/vol2_exchanges.json", { bypassCache: true }),
@@ -111,6 +115,22 @@ export async function advanceVol2ExchangeStep({ focusCercle = "", persistHf = tr
 
   const turns = historyRows.length ? historyRows : (exchangesHf.turns || []);
   const lastTurn = turns.length ? turns[turns.length - 1] : null;
+  if (minCooldownSec > 0 && lastTurn?.timestamp) {
+    const lastMs = Date.parse(lastTurn.timestamp);
+    if (Number.isFinite(lastMs)) {
+      const elapsedSec = (Date.now() - lastMs) / 1000;
+      if (elapsedSec < minCooldownSec) {
+        return {
+          ok: true,
+          cooldown: true,
+          retry_after_sec: Math.ceil(minCooldownSec - elapsedSec),
+          backend: "vercel",
+          turn: lastTurn,
+          total_turns: turns.length,
+        };
+      }
+    }
+  }
   const nextTurnIndex = Number(lastTurn?.turn_index || 0) + 1;
   const roleBadge = ROLES[(nextTurnIndex - 1) % ROLES.length];
   const spec = AGENT_DIRECTORY[roleBadge];
@@ -191,6 +211,7 @@ export async function advanceVol2ExchangeStep({ focusCercle = "", persistHf = tr
 
   const nextMeta = {
     ...meta,
+    running: true,
     updated_at: nowIso,
     agent_exchanges: nextTurns.slice(-24),
   };

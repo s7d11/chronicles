@@ -59,6 +59,7 @@ export default async function handler(req, res) {
           "/api/vol2/meta",
           "/api/vol2/exchanges",
           "/api/vol2/bundle",
+          "/api/vol2/tick",
           "/api/vol2/step",
         ],
       });
@@ -299,6 +300,19 @@ export default async function handler(req, res) {
         clusters: s.clusters,
         incidents,
       });
+    }
+    if (pathname === "/api/vol2/tick") {
+      if (req.method !== "POST" && req.method !== "GET") {
+        return sendJson(res, { error: "Method not allowed" }, 405);
+      }
+      const body = req.method === "POST" ? await readJsonBody(req).catch(() => ({})) : {};
+      const focusCercle = String(body.cercle || qs.get("cercle") || "").trim();
+      const result = await advanceVol2ExchangeStep({
+        focusCercle,
+        persistHf: true,
+        minCooldownSec: 30,
+      });
+      return sendJson(res, result);
     }
     if (pathname === "/api/vol2/step") {
       if (req.method !== "POST" && req.method !== "GET") {
