@@ -18,6 +18,14 @@ import {
   loadVol2Ed2State,
   synthesizeComprehensiveReport,
 } from "../lib/vol2_ed2_engine.js";
+import {
+  ED6_LANGS,
+  advanceVol1Ed6Step,
+  assertSupportedEd6Lang,
+  loadEd6Events,
+  loadEd6LangState,
+  loadEd6State,
+} from "../lib/ed6_engine.js";
 
 function cleanPath(req) {
   const url = new URL(req.url, "https://vercel.local");
@@ -73,6 +81,11 @@ export default async function handler(req, res) {
           "/api/vol2-ed2/stream",
           "/api/vol2-ed2/tick",
           "/api/vol2-ed2/step",
+          "/api/vol1-ed6/state",
+          "/api/vol1-ed6/lang?lang=bam",
+          "/api/vol1-ed6/stream?lang=bam",
+          "/api/vol1-ed6/tick",
+          "/api/vol1-ed6/step",
         ],
       });
     }
@@ -412,6 +425,75 @@ export default async function handler(req, res) {
         resetRun,
         persistHf: true,
         minCooldownSec: isPrivilegedStep ? 0 : 15,
+      });
+      return sendJson(res, result);
+    }
+
+    // =========================================================================
+    // Volume I · Edition No. 6 Routes (Bible-Pairs Forward Grounding & Rules)
+    // =========================================================================
+    if (pathname === "/api/vol1-ed6/state") {
+      const state = await loadEd6State({ bypassCache });
+      return sendJson(res, state);
+    }
+
+    if (pathname === "/api/vol1-ed6/lang") {
+      const rawLang = (qs.get("lang") || ED6_LANGS[0]).trim().toLowerCase();
+      let langCode;
+      try {
+        langCode = assertSupportedEd6Lang(rawLang);
+      } catch (err) {
+        return sendJson(res, { error: err.message }, 404);
+      }
+      const langState = await loadEd6LangState(langCode, { bypassCache });
+      return sendJson(res, langState);
+    }
+
+    if (pathname === "/api/vol1-ed6/stream") {
+      const rawLang = (qs.get("lang") || "").trim().toLowerCase();
+      let langFilter = "";
+      if (rawLang) {
+        try {
+          langFilter = assertSupportedEd6Lang(rawLang);
+        } catch (err) {
+          return sendJson(res, { error: err.message }, 404);
+        }
+      }
+      const allEvents = await loadEd6Events({ lang: langFilter, bypassCache });
+      const sinceParam = qs.get("since");
+      const sinceSeq = sinceParam !== null && sinceParam !== "" ? Number(sinceParam) : 0;
+      const events =
+        Number.isFinite(sinceSeq) && sinceSeq > 0
+          ? allEvents.filter((ev) => Number(ev?.seq || 0) > sinceSeq)
+          : allEvents;
+      return sendSseEvents(res, events, { doneEvent: "ed6_checkpoint" });
+    }
+
+    if (pathname === "/api/vol1-ed6/tick" || pathname === "/api/vol1-ed6/step") {
+      if (req.method !== "POST") {
+        return sendJson(res, { error: "Method not allowed; use POST" }, 405);
+      }
+      const isPrivilegedStep = pathname === "/api/vol1-ed6/step";
+      if (isPrivilegedStep) {
+        const auth = checkBearerAuth(req);
+        if (!auth.ok) return sendJson(res, { error: auth.error }, auth.status);
+      }
+      const body = await readJsonBody(req).catch(() => ({}));
+      const rawLang = String(body.lang || qs.get("lang") || ED6_LANGS[0]).trim().toLowerCase();
+      let langCode;
+      try {
+        langCode = assertSupportedEd6Lang(rawLang);
+      } catch (err) {
+        return sendJson(res, { error: err.message }, 404);
+      }
+      const requestedStep = body.step || qs.get("step") || null;
+      const resetFlag = Boolean(body.reset);
+      const result = await advanceVol1Ed6Step({
+        lang: langCode,
+        step: requestedStep ? String(requestedStep).trim() : null,
+        reset: resetFlag,
+        persistHf: true,
+        minCooldownSec: isPrivilegedStep ? 0 : 10,
       });
       return sendJson(res, result);
     }

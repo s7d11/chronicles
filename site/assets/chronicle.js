@@ -48,14 +48,21 @@
     return `${root}/${clean}`;
   }
 
-  async function fetchJson(url) {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status + " loading " + url);
-    return res.json();
+  async function fetchJson(url, timeoutMs = 10000) {
+    const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const tid = ac ? setTimeout(() => ac.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(url, { cache: "no-store", signal: ac ? ac.signal : undefined });
+      if (!res.ok) throw new Error("HTTP " + res.status + " loading " + url);
+      return res.json();
+    } finally {
+      if (tid) clearTimeout(tid);
+    }
   }
 
   async function hydrateFrontPage() {
     const kpiBox = document.getElementById("liveFactbox");
+    const ed6Box = document.getElementById("liveEd6Factbox");
     const vol2Ed2Box = document.getElementById("liveVol2Ed2Factbox");
     const ed5Box = document.getElementById("liveEd5Factbox");
     const vol2Box = document.getElementById("liveVol2Factbox");
@@ -68,6 +75,61 @@
     const archiveBody = document.getElementById("editionsArchiveBody");
     const metaEl = document.getElementById("liveRunMeta");
     const ribbonParts = [];
+
+    if (ed6Box) {
+      let ed6 = null;
+      let ed6Source = "Vercel Live";
+      try {
+        ed6 = await fetchJson(resolveSiteUrl("data/edition6.json"), 3500);
+        ed6Source = "Static Snapshot";
+      } catch (_staticErr) {
+        try {
+          ed6 = await fetchJson("https://chronicles-api.vercel.app/api/vol1-ed6/state", 4500);
+        } catch (_liveErr) {
+          ed6 = null;
+        }
+      }
+      if (ed6 && ed6.languages) {
+        const order = Array.isArray(ed6.languages_order) ? ed6.languages_order : Object.keys(ed6.languages);
+        const langObjs = order.map((k) => ed6.languages[k]).filter(Boolean);
+        const completed = langObjs.filter((x) => x.status === "completed").length;
+        const deltas = langObjs
+          .map((x) => x.deltas && (x.deltas.smoothed_bleu_4 ?? x.deltas.bleu_4))
+          .filter((v) => v !== undefined && v !== null && !Number.isNaN(Number(v)))
+          .map(Number);
+        const meanDelta = deltas.length ? deltas.reduce((a, b) => a + b, 0) / deltas.length : null;
+        const deltaStr = meanDelta !== null ? `${meanDelta >= 0 ? "+" : ""}${meanDelta.toFixed(2)} sBLEU` : "Awaiting runs";
+        ribbonParts.push(
+          `VOL. I NO. 6: ${completed}/${order.length || 9} GROUNDED LANGUAGES (${deltaStr})`
+        );
+        ed6Box.innerHTML = `
+          <div class="spec-item">
+            <div class="lbl">9-Language Forward Grounding (${esc(ed6Source)})</div>
+            <div class="val">${completed} / ${order.length || 9} Completed</div>
+            <div class="sub">Mean &Delta;sBLEU: <strong>${esc(deltaStr)}</strong> &bull; 36 train_ref + 10 held-out/lang</div>
+          </div>
+          <div class="spec-item">
+            <div class="lbl">Two-Agent Induction &amp; HF Rules</div>
+            <div class="val">Adaption Labs &times; NVIDIA Build</div>
+            <div class="sub">Zero Vertex/Gemini &bull; <a href="editions/vol-01-no-06/grounding.html">Open Live Grounding Lab &rarr;</a></div>
+          </div>
+        `;
+      } else {
+        ribbonParts.push("VOL. I NO. 6: 9 LANGUAGES STAGED (VERCEL LIVE GROUNDING READY)");
+        ed6Box.innerHTML = `
+          <div class="spec-item">
+            <div class="lbl">9-Language Forward Grounding</div>
+            <div class="val">9 / 9 Languages Staged</div>
+            <div class="sub"><code>bam bmq dts ffm kao mwk myk spp taq</code> &bull; 36 train + 10 held-out</div>
+          </div>
+          <div class="spec-item">
+            <div class="lbl">Live Workbench &amp; HF Repo</div>
+            <div class="val">Adaption Labs &times; NVIDIA Build</div>
+            <div class="sub"><a href="editions/vol-01-no-06/grounding.html">Launch Live Grounding Lab &rarr;</a></div>
+          </div>
+        `;
+      }
+    }
 
     if (vol2Ed2Box) {
       try {

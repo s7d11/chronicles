@@ -13,6 +13,7 @@ export const HF_REPOS = {
   ed4: process.env.ED4_STATE_REPO || "s7d11/chronicles-edition4-state",
   vol2: process.env.VOL2_STATE_REPO || "s7d11/chronicles-vol2-mali",
   vol2Ed2: process.env.VOL2_ED2_STATE_REPO || "s7d11/chronicles-vol2-ed2",
+  vol1Ed6: process.env.VOL1_ED6_STATE_REPO || "s7d11/chronicles-vol1-ed6-rules",
 };
 
 export const FS_PROJECT = process.env.GCP_FIRESTORE_PROJECT || "mlgramv1";

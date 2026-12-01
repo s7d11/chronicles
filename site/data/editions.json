@@ -1,5 +1,53 @@
 [
   {
+    "id": "vol-01-no-06",
+    "short_title": "Edition No. 6",
+    "issue_num": 8,
+    "is_edition": true,
+    "parent_edition": null,
+    "vol_issue": "VOL. I · NO. 6",
+    "date": "2026-12-01",
+    "title": "Edition No. 6: Forward Linguistic Grounding on YazoPi/bible-pairs Across 9 Malian Languages",
+    "summary": "Live two-agent Forward Grounding (fra_v1 + eng_v1 -> target) across all 9 overlapping Malian sebeni x YazoPi/bible-pairs languages (bam, bmq, dts, ffm, kao, mwk, myk, spp, taq) on Vercel: Adaption Labs (Agent 1) + NVIDIA Build (Agent 2) induce, critique, and sign off on explicit translation rulebooks (strictly zero Vertex/Gemini), evaluated on 10 held-out verses via BLEU-4, Smoothed BLEU, BLEU-1, chrF, chrF++, and TER into s7d11/chronicles-vol1-ed6-rules.",
+    "url": "editions/vol-01-no-06/index.html",
+    "kind": "Lead Edition",
+    "tagCls": "sebeni",
+    "builds_on": [
+      {
+        "id": "vol-01-no-05",
+        "note": "Extends Edition No. 5's MALI13 orthography, NFC/NFD diacritic accounting, and byte-level tokenization findings into cross-lingual rule induction."
+      },
+      {
+        "id": "vol-01-no-04",
+        "note": "Transfers Edition No. 4's multi-agent DNAFLA orthography & Council sign-off rigor to zero-leakage translation rulebook synthesis."
+      },
+      {
+        "id": "vol-01-no-01",
+        "note": "Builds on Edition No. 1's MALI13 anti-leakage discipline and strict evaluation hygiene across Malian national languages."
+      }
+    ]
+  },
+  {
+    "id": "ed6-grounding",
+    "short_title": "Grounding Lab",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-01-no-06",
+    "vol_issue": "GROUNDING LAB",
+    "date": "2026-12-01",
+    "title": "Edition No. 6 Live Forward-Grounding Workbench & Two-Agent Rulebook Arena",
+    "summary": "Fullscreen real-time workbench connected directly to chronicles-api.vercel.app/api/vol1-ed6/* streaming baseline verses (1..10), two-agent rulebook dialogue & diffs, mutual READY FOR ASSESSMENT sign-off, post-rule translations, multi-metric BLEU/chrF++/TER scorecards, and Hugging Face dataset receipts.",
+    "url": "editions/vol-01-no-06/grounding.html",
+    "kind": "Live Workbench",
+    "tagCls": "api",
+    "builds_on": [
+      {
+        "id": "vol-01-no-06",
+        "note": "Fullscreen live real-time SSE/stepper workbench and rulebook diff inspector companion for Vol. I · Edition No. 6."
+      }
+    ]
+  },
+  {
     "id": "vol-02-no-02",
     "short_title": "Vol. II · No. 2",
     "issue_num": 7,
@@ -10,7 +58,7 @@
     "title": "Vol. II, No. 2: Mali AI Social Impact Village — 10-Agent Multi-Provider Deliberation on Vercel",
     "summary": "Ten articulated Sahelian village agents across 7 hubs (NVIDIA Build, Adaption Labs incl. gemma-4-31b-it, and OpenRouter :free — strictly zero Vertex/Gemini) deliberating the social impact of AI in Mali across 10 live Vercel episodes, 5 scorecard axes, and a downloadable comprehensive report.",
     "url": "editions/vol-02-no-02/index.html",
-    "kind": "Lead Edition",
+    "kind": "Vol. II Lead",
     "tagCls": "api",
     "builds_on": [
       {
