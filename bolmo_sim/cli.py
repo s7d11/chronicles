@@ -200,17 +200,22 @@ def _select_curated_alignments(
     *,
     runtime_dir: Optional[Path] = None,
 ) -> List[Dict[str, Any]]:
-    """Select curated representative sentences across diverse MALI13 + bbo scripts & phenomena."""
+    """Select curated representative sentences across all 14 MALI13 + bbo codes."""
     targets = [
-        ("taq", "Tamasheq dot-below/ɣ diacritic burst"),
+        ("bam", "Bambara agglutinative morphology + postposition"),
+        ("bmq", "Bomu (Bore) Volta-Congo nasal & tone orthography"),
+        ("boz", "Tiéyaxo Bozo high UTF-8 expansion"),
         ("dtm", "Tomo Kan Dogon tone+nasalized vowel cluster"),
         ("ful", "Maasina Fulfulde implosive hooks (ɓ/ɗ/ƴ)"),
-        ("bam", "Bambara agglutinative morphology + postposition"),
-        ("seq", "Supyire Senufo palatal/velar nasals (ɲ/ŋ)"),
-        ("boz", "Tiéyaxo Bozo high UTF-8 expansion"),
-        ("myk", "Mamara Senufo tone+vowel harmony"),
-        ("bbo", "Northern Bobo Madaré (OOD control, ɩ/ʋ/ɛ/ɔ)"),
         ("hsy", "Hassaniya Arabic Latin-transliteration (ə/ɣ/ṣ)"),
+        ("mku", "Konyanka Maninka tonal & vowel length orthography"),
+        ("mlq", "Western Maninkakan Latin orthography & suffixation"),
+        ("myk", "Mamara Senufo tone+vowel harmony"),
+        ("seq", "Supyire Senufo palatal/velar nasals (ɲ/ŋ)"),
+        ("ses", "Koyraboro Senni Songhay multi-clause syntax"),
+        ("snk", "Soninke geminate & nasal coda compounding"),
+        ("taq", "Tamasheq dot-below/ɣ diacritic burst"),
+        ("bbo", "Northern Bobo Madaré (OOD control, ɩ/ʋ/ɛ/ɔ)"),
     ]
     alignments: List[Dict[str, Any]] = []
     for lang, note in targets:

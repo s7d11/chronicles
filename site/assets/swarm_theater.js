@@ -533,7 +533,7 @@ class SwarmTheater {
     const isSameLiveOrigin = Boolean(this.liveOrigin && window.location.origin.startsWith(this.liveOrigin));
     const isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
     const candidates = [];
-    if (isSameLiveOrigin || isLocalHost) {
+    if (isSameLiveOrigin) {
       candidates.push({ base: "", timeout: 3000 });
     }
     if (wantLive && this.liveOrigin && !isSameLiveOrigin) {

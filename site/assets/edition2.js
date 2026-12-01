@@ -68,14 +68,14 @@
     const isSameLiveOrigin = Boolean(liveOrigin && window.location.origin.startsWith(liveOrigin));
     const isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
     const candidates = [];
-    if (isSameLiveOrigin || isLocalHost) {
+    if (isSameLiveOrigin) {
       candidates.push("/api/edition2.json");
     }
     if (wantLive && liveOrigin && !isSameLiveOrigin) {
       candidates.push(`${liveOrigin}/api/edition2.json`);
     }
     candidates.push("../../data/edition2.json");
-    if (!wantLive && liveOrigin && !isSameLiveOrigin) {
+    if (!wantLive && liveOrigin && !isSameLiveOrigin && !isLocalHost) {
       candidates.push(`${liveOrigin}/api/edition2.json`);
     }
 

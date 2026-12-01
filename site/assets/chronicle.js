@@ -71,7 +71,7 @@
 
     if (vol2Ed2Box) {
       try {
-        const v2e2 = await fetchJson("data/vol2_ed2.json");
+        const v2e2 = await fetchJson(resolveSiteUrl("data/vol2_ed2.json"));
         const ep = Number(v2e2.episode ?? 0);
         const totalEp = Number(v2e2.total_episodes ?? 10);
         const hubsCount = (v2e2.hubs || []).length || 7;
@@ -117,7 +117,7 @@
 
     if (ed5Box) {
       try {
-        const ed5 = await fetchJson("data/edition5.json");
+        const ed5 = await fetchJson(resolveSiteUrl("data/edition5.json"));
         const totals = ed5.corpus_totals || {};
         const d300 = totals.dataset_300 || {};
         const raw = totals.raw_corpora || {};

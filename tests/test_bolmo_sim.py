@@ -170,3 +170,14 @@ def test_cached_tokenizers_and_mini_shard_aggregate(tmp_path: Path):
     assert len(payload["models"]) == 5
     assert set(payload["languages"].keys()) == {"bam", "taq", "bbo", "hsy"}
     assert len(DATASET_LANGS) == 14
+
+
+def test_published_edition5_json_has_all_14_alignments():
+    ed5_path = Path(__file__).resolve().parent.parent / "site" / "data" / "edition5.json"
+    if not ed5_path.is_file():
+        return
+    data = json.loads(ed5_path.read_text(encoding="utf-8"))
+    langs_present = set((data.get("languages") or {}).keys())
+    align_langs = {a.get("lang") for a in (data.get("alignments") or []) if a.get("lang")}
+    assert langs_present == set(DATASET_LANGS)
+    assert align_langs == set(DATASET_LANGS)

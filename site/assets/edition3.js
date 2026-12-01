@@ -374,7 +374,7 @@
       const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 
       const candidates = [];
-      if (isSameLive || isLocal) candidates.push({ base: "", timeout: 3000 });
+      if (isSameLive) candidates.push({ base: "", timeout: 3000 });
       if (wantLive && this.liveOrigin && !isSameLive) candidates.push({ base: this.liveOrigin, timeout: 15000 });
 
       for (const c of candidates) {
