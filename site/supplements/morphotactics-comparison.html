@@ -4,6 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MULTI13 Morphotactics, Typology &amp; Lexicon Supplement | The Sebeni Chronicle</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192x192.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
@@ -112,6 +116,34 @@
       font-style: italic;
       font-size: 1rem;
       color: var(--ink-muted);
+    }
+    .masthead-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      max-width: 100%;
+    }
+    .masthead-crest-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 0;
+    }
+    .masthead-crest {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      display: block;
+      border-radius: 50%;
+      background: #f5f1e6;
+      border: 1px solid var(--rule-hair);
+      padding: 3px;
+    }
+    @media (max-width: 600px) {
+      .masthead-brand { gap: 10px; }
+      .masthead-crest { width: 46px; height: 46px; }
     }
 
     /* Jump Nav Strip */

@@ -660,9 +660,58 @@
     }
   }
 
+  function initBrandIdentity() {
+    const crestUrl = resolveSiteUrl("assets/chronicles_crest.png");
+    const homeUrl = resolveSiteUrl("index.html");
+    const masthead = document.querySelector(".masthead");
+    if (masthead) {
+      const h1 = masthead.querySelector("h1");
+      if (h1 && !masthead.querySelector(".masthead-crest")) {
+        const wrap = document.createElement("div");
+        wrap.className = "masthead-brand";
+        const link = document.createElement("a");
+        link.className = "masthead-crest-link";
+        link.href = homeUrl;
+        link.setAttribute("aria-label", "The Sebeni Chronicle Home");
+        const img = document.createElement("img");
+        img.className = "masthead-crest";
+        img.src = crestUrl;
+        img.alt = "The Sebeni Chronicle crest";
+        img.width = 58;
+        img.height = 58;
+        link.appendChild(img);
+        h1.parentNode.insertBefore(wrap, h1);
+        wrap.appendChild(link);
+        wrap.appendChild(h1);
+      }
+    } else {
+      const folio = document.querySelector(".folio-bar");
+      const firstChild = folio && folio.firstElementChild;
+      if (folio && firstChild && !folio.querySelector(".folio-crest")) {
+        const wrap = document.createElement("span");
+        wrap.className = "folio-brand-wrap";
+        const link = document.createElement("a");
+        link.className = "folio-crest-link";
+        link.href = homeUrl;
+        link.title = "The Sebeni Chronicle Home";
+        const img = document.createElement("img");
+        img.className = "folio-crest";
+        img.src = crestUrl;
+        img.alt = "SC";
+        img.width = 24;
+        img.height = 24;
+        link.appendChild(img);
+        firstChild.parentNode.insertBefore(wrap, firstChild);
+        wrap.appendChild(link);
+        wrap.appendChild(firstChild);
+      }
+    }
+  }
+
   window.Chronicle = { esc, fetchJson, resolveSiteUrl };
   document.addEventListener("DOMContentLoaded", () => {
     initThemeToggle();
+    initBrandIdentity();
     hydrateCrossEditionNav();
     hydrateFrontPage();
   });
