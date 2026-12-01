@@ -6,6 +6,7 @@ import hashlib
 import json
 import random
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
@@ -26,7 +27,7 @@ from bench.schema import (
 )
 
 DEFAULT_OUT_DIR = Path(__file__).resolve().parent / "data" / "dev-mini"
-DIACRITIC_CHARS = set("ɛɔɲŋɓɗƴăəɣḍḥṭẓʼƐƆƝŊƁƊƳĂƏƔḌḤṬẒàáâèéêìíîòóôùúû")
+DIACRITIC_CHARS = set("ɛɔɲŋɓɗƴăəɣḍḥṭẓṣʼƐƆƝŊƁƊƳĂƏƔḌḤṬẒṢⁿꜜàáâèéêìíîòóôùúû")
 CONFUSABLE_PEERS: Dict[str, Tuple[str, ...]] = {
     "bam": ("mku", "kao"),
     "mku": ("bam", "kao"),
@@ -183,7 +184,7 @@ def _word_tokens(text: str) -> List[str]:
 
 
 def _has_diacritic(word: str) -> bool:
-    return any(ch in DIACRITIC_CHARS for ch in word)
+    return any(ch in DIACRITIC_CHARS or unicodedata.combining(ch) != 0 for ch in word)
 
 
 def _write_jsonl(path: Path, rows: Sequence[Any]) -> None:

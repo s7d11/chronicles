@@ -5,12 +5,15 @@ from __future__ import annotations
 import asyncio
 import json
 import random
+import re
 from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
 
 from conflict_lab import AGENT_CAST, CRITIC_SPEC
+import conflict_lab.georesolve_dedup as georesolve_dedup
+import conflict_lab.sources as sources
 from conflict_lab.firestore_sync import (
     clamp_cluster_doc,
     clamp_exchange_doc,
@@ -18,7 +21,7 @@ from conflict_lab.firestore_sync import (
     clamp_incident_doc,
 )
 from conflict_lab.gazetteer import normalize_actor_name, resolve_mali_location
-from conflict_lab.georesolve_dedup import deduplicate_and_georesolve
+from conflict_lab.georesolve_dedup import adjudicate_recent_incidents_batched, deduplicate_and_georesolve
 from conflict_lab.hf_sync import export_static_site_bundle
 from conflict_lab.hypothesis_proofs import (
     benjamini_hochberg,
@@ -470,3 +473,132 @@ def test_continuous_rolling_exchange_turns():
     )
     assert [t.turn_index for t in ex2.turns] == [1, 2, 3, 4, 5, 6, 7, 8]
     assert "Cycle #2" in ex2.topic
+
+
+def test_placeholder_rejection_in_sources_and_adjudication(monkeypatch: pytest.MonkeyPatch):
+    async def _fake_extract_invoke(client, spec, messages, *, max_tokens=2048, temperature=0.15):
+        payload = {
+            "incidents": [
+                {
+                    "idx": 0,
+                    "event_date": "YYYY-MM-DD",
+                    "locality": "...",
+                    "admin2": "...",
+                    "admin1": "...",
+                    "actor_raw": "...",
+                    "tactic": "ambush",
+                    "fatalities": 0,
+                    "summary": "...",
+                },
+                {
+                    "idx": 99,
+                    "event_date": "YYYY-MM-DD",
+                    "locality": "...",
+                    "admin2": "",
+                    "admin1": "",
+                    "actor_raw": "...",
+                    "tactic": "ambush",
+                    "fatalities": 0,
+                    "summary": "...",
+                },
+            ]
+        }
+        return json.dumps(payload), 0.01, None
+
+    monkeypatch.setattr(sources, "invoke_vol2_agent", _fake_extract_invoke)
+    items = [
+        {
+            "date": "2026-11-20",
+            "url": "https://example.com/mali-report",
+            "title": "Ambush reported near Bandiagara",
+            "text": "Armed clash reported near Bandiagara on 2026-11-20.",
+        }
+    ]
+    extracted = asyncio.run(
+        sources._llm_extract_events(
+            None,  # type: ignore[arg-type]
+            AGENT_CAST[4],
+            source_name="gdelt_doc2",
+            perspective="sahel_press",
+            items=items,
+        )
+    )
+    assert len(extracted) == 1
+    rec = extracted[0]
+    assert rec.event_date == "2026-11-20"
+    assert rec.raw_location == "Ambush reported near Bandiagara"
+    assert rec.actor_raw == "Unattributed Armed Group"
+    assert rec.summary == "Ambush reported near Bandiagara"
+
+    # Direct deduplication also rejects prompt placeholders in RawOsintRecord fields.
+    dirty = RawOsintRecord(
+        record_id="dirty_1",
+        source_name="gdelt_doc2",
+        source_perspective="sahel_press",
+        published_date="2026-11-21",
+        event_date="YYYY-MM-DD",
+        title="Incident near Gao",
+        summary="...",
+        raw_location="...",
+        actor_raw="...",
+        tactic_hint="ambush",
+    )
+    verified = deduplicate_and_georesolve([dirty])
+    assert len(verified) == 1
+    assert re.match(r"^\d{4}-\d{2}-\d{2}$", verified[0].date_start)
+    assert verified[0].date_start == "2026-11-21"
+    assert verified[0].locality != "..."
+    assert verified[0].actor_primary == "Unattributed Armed Group"
+    assert verified[0].summary != "..."
+
+    async def _fake_audit_invoke(client, spec, messages, *, max_tokens=2048, temperature=0.15):
+        return json.dumps({"audits": [{"idx": 0, "verdict": "ACCEPT", "note": "short rationale"}]}), 0.01, None
+
+    monkeypatch.setattr(georesolve_dedup, "invoke_vol2_agent", _fake_audit_invoke)
+    audited = asyncio.run(adjudicate_recent_incidents_batched(None, verified))  # type: ignore[arg-type]
+    assert len(audited) == 1
+    assert audited[0].adjudicator_note == ""
+
+
+def test_vol2_static_json_bundle_clean_of_placeholders_and_gemini():
+    data_dir = Path(__file__).resolve().parents[1] / "site" / "data"
+    expected_files = (
+        "vol2_meta.json",
+        "vol2_incidents.json",
+        "vol2_clusters.json",
+        "vol2_hypotheses.json",
+        "vol2_proofs.json",
+        "vol2_predictions.json",
+        "vol2_exchanges.json",
+    )
+    for fname in expected_files:
+        fpath = data_dir / fname
+        assert fpath.is_file(), f"Missing {fpath}"
+        raw = fpath.read_text(encoding="utf-8")
+        assert "YYYY-MM-DD" not in raw, f"{fname} contains YYYY-MM-DD"
+        assert "gemini" not in raw.lower(), f"{fname} contains gemini reference"
+        assert "short rationale" not in raw.lower(), f"{fname} contains placeholder rationale"
+
+    meta = json.loads((data_dir / "vol2_meta.json").read_text(encoding="utf-8"))
+    assert "..." not in meta.get("actor_counts", {})
+    adj = next(a for a in meta["active_agents"] if a["agent_id"] == "a9-adjudicator")
+    assert adj["provider"] == "nvidia"
+    assert adj["model"] == "nvidia/nemotron-3.5-super-vl-120b-a12b"
+
+    incidents = json.loads((data_dir / "vol2_incidents.json").read_text(encoding="utf-8"))
+    assert len(incidents) >= 1
+    for inc in incidents:
+        assert re.match(r"^\d{4}-\d{2}-\d{2}$", inc["date_start"])
+        assert re.match(r"^\d{4}-\d{2}-\d{2}$", inc["date_end"])
+        assert inc["locality"] != "..."
+        assert inc["actor_primary"] != "..."
+        assert inc["summary"] != "..."
+        assert inc["adjudicator_note"].lower() != "short rationale"
+
+
+def test_mali_conflict_map_enforces_static_first_and_date_guard():
+    js_path = Path(__file__).resolve().parents[1] / "site" / "assets" / "mali_conflict_map.js"
+    js_text = js_path.read_text(encoding="utf-8")
+    assert "|| isHttp" not in js_text
+    assert 'params.get("static") !== "1" && params.get("live") === "1"' in js_text
+    assert r"/^\d{4}-\d{2}-\d{2}$/" in js_text

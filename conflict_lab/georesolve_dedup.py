@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import datetime
+import re
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Sequence
 
 import httpx
@@ -17,6 +18,42 @@ from conflict_lab.gazetteer import (
 )
 from conflict_lab.providers import extract_json_object, invoke_vol2_agent
 from conflict_lab.schema import RawOsintRecord, VerifiedIncident
+
+
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_PLACEHOLDER_LITERALS = frozenset({"yyyy-mm-dd", "...", "short rationale"})
+
+
+def is_placeholder_value(value: Any) -> bool:
+    """Return True if value is empty, punctuation-only, or a literal prompt template placeholder."""
+    s = str(value or "").strip()
+    if not s:
+        return True
+    if s.lower() in _PLACEHOLDER_LITERALS:
+        return True
+    return not any(ch.isalnum() for ch in s)
+
+
+def clean_text_field(value: Any, fallback: Any = "") -> str:
+    """Return the first non-placeholder stripped string from value or fallback."""
+    for candidate in (value, fallback):
+        s = str(candidate or "").strip()
+        if s and not is_placeholder_value(s):
+            return s
+    return ""
+
+
+def sanitize_iso_date(value: Any, fallback: Any = "") -> str:
+    """Return a validated YYYY-MM-DD date string, rejecting placeholders and invalid dates."""
+    for candidate in (value, fallback):
+        s = str(candidate or "").strip()[:10]
+        if s and not is_placeholder_value(s) and _ISO_DATE_RE.match(s):
+            try:
+                datetime.strptime(s, "%Y-%m-%d")
+                return s
+            except ValueError:
+                continue
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
 def _parse_date_days(date_str: str) -> int:
@@ -60,18 +97,26 @@ def deduplicate_and_georesolve(records: Sequence[RawOsintRecord]) -> List[Verifi
     clusters: List[Dict[str, Any]] = []
 
     for rec in ordered:
+        ev_date = sanitize_iso_date(rec.event_date, rec.published_date)
+        raw_loc = clean_text_field(rec.raw_location)
+        admin1_hint = clean_text_field(rec.admin1_hint)
+        admin2_hint = clean_text_field(rec.admin2_hint)
+        raw_actor = clean_text_field(rec.actor_raw)
+        summary = clean_text_field(rec.summary, rec.title)
+
         cercle, precision = resolve_mali_location(
-            raw_location=rec.raw_location,
-            admin1_hint=rec.admin1_hint,
-            admin2_hint=rec.admin2_hint,
+            raw_location=raw_loc,
+            admin1_hint=admin1_hint,
+            admin2_hint=admin2_hint,
             lat=rec.lat,
             lon=rec.lon,
         )
         lat = float(rec.lat) if (rec.lat is not None and precision == "exact_locality") else cercle.lat
         lon = float(rec.lon) if (rec.lon is not None and precision == "exact_locality") else cercle.lon
-        d_ord = _parse_date_days(rec.event_date)
-        actor = normalize_actor_name(rec.actor_raw)
-        tactic = rec.tactic_hint if rec.tactic_hint != "other" else normalize_tactic_name(f"{rec.title} {rec.summary}")
+        d_ord = _parse_date_days(ev_date)
+        actor = normalize_actor_name(raw_actor)
+        headline = clean_text_field(rec.title, summary) or f"Security incident in {cercle.name}"
+        tactic = rec.tactic_hint if rec.tactic_hint != "other" else normalize_tactic_name(f"{headline} {summary}")
 
         matched: Optional[Dict[str, Any]] = None
         for b in reversed(clusters):
@@ -90,14 +135,14 @@ def deduplicate_and_georesolve(records: Sequence[RawOsintRecord]) -> List[Verifi
         if matched is None:
             clusters.append(
                 {
-                    "date_start": rec.event_date[:10],
-                    "date_end": rec.event_date[:10],
+                    "date_start": ev_date,
+                    "date_end": ev_date,
                     "date_ord": d_ord,
                     "precision_level": precision,
                     "admin1": cercle.admin1,
                     "admin2": cercle.name,
                     "cercle_id": cercle.cercle_id,
-                    "locality": rec.raw_location or cercle.name,
+                    "locality": raw_loc or cercle.name,
                     "lat": lat,
                     "lon": lon,
                     "actor_primary": actor,
@@ -106,21 +151,21 @@ def deduplicate_and_georesolve(records: Sequence[RawOsintRecord]) -> List[Verifi
                     "sources": [rec.source_url or rec.source_name],
                     "source_names": {rec.source_name},
                     "perspectives": [rec.source_perspective],
-                    "headline": rec.title,
-                    "summary": rec.summary,
+                    "headline": headline,
+                    "summary": summary,
                     "adjudicator_note": "",
                 }
             )
         else:
-            if rec.event_date[:10] < matched["date_start"]:
-                matched["date_start"] = rec.event_date[:10]
-            if rec.event_date[:10] > matched["date_end"]:
-                matched["date_end"] = rec.event_date[:10]
+            if ev_date < matched["date_start"]:
+                matched["date_start"] = ev_date
+            if ev_date > matched["date_end"]:
+                matched["date_end"] = ev_date
             if precision == "exact_locality" and matched["precision_level"] != "exact_locality":
                 matched["lat"] = lat
                 matched["lon"] = lon
                 matched["precision_level"] = precision
-                matched["locality"] = rec.raw_location or matched["locality"]
+                matched["locality"] = raw_loc or matched["locality"]
             if matched["actor_primary"] == "Unattributed Armed Group" and actor != "Unattributed Armed Group":
                 matched["actor_primary"] = actor
             if matched["tactic"] == "other" and tactic != "other":
@@ -225,7 +270,9 @@ async def adjudicate_recent_incidents_batched(
                     if str(a.get("verdict") or "").upper() == "REJECT":
                         drop_ids.add(inc.incident_id)
                     elif a.get("note"):
-                        notes[inc.incident_id] = str(a["note"])[:220]
+                        clean_note = clean_text_field(a.get("note"))
+                        if clean_note:
+                            notes[inc.incident_id] = clean_note[:220]
 
     kept: List[VerifiedIncident] = []
     for inc in incidents:

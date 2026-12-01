@@ -56,6 +56,7 @@
 
   async function hydrateFrontPage() {
     const kpiBox = document.getElementById("liveFactbox");
+    const ed5Box = document.getElementById("liveEd5Factbox");
     const vol2Box = document.getElementById("liveVol2Factbox");
     const ed4Box = document.getElementById("liveEd4Factbox");
     const ed3Box = document.getElementById("liveEd3Factbox");
@@ -66,6 +67,41 @@
     const archiveBody = document.getElementById("editionsArchiveBody");
     const metaEl = document.getElementById("liveRunMeta");
     const ribbonParts = [];
+
+    if (ed5Box) {
+      try {
+        const ed5 = await fetchJson("data/edition5.json");
+        const totals = ed5.corpus_totals || {};
+        const d300 = totals.dataset_300 || {};
+        const raw = totals.raw_corpora || {};
+        const vm = (ed5.verdict_matrix && ed5.verdict_matrix.counts) || {};
+        const trie = ed5.trie_utilization || {};
+        const dolma = trie.dolma2 || {};
+        const gemma = trie.gemma_4 || {};
+        ribbonParts.push(
+          `EDITION NO. 5: ${d300.langs_count || 14}/14 CODES (${Number(d300.total_rows || 4200).toLocaleString()} SENTENCES) · GO ${vm.Go ?? 0} / COND ${vm.Conditional ?? 0} / NO-GO ${vm["No-Go"] ?? 0}`
+        );
+        ed5Box.innerHTML = `
+          <div class="spec-item">
+            <div class="lbl">14-Code Byte &amp; Morpheme Corpus</div>
+            <div class="val">${d300.langs_count || 14}/14 Codes &bull; ${Number(d300.total_rows || 4200).toLocaleString()} Rows</div>
+            <div class="sub">${Number(d300.bytes_per_word || 0).toFixed(2)} B/word (${Number(d300.bytes_per_char || 0).toFixed(3)} B/char) &bull; ${Number(raw.total_lines || 0).toLocaleString()} raw lines</div>
+          </div>
+          <div class="spec-item">
+            <div class="lbl">Reversed-Trie Active Vocab</div>
+            <div class="val">Dolma2 ${Number(dolma.active_vocab_utilization_pct || 0).toFixed(1)}% &bull; Gemma-4 ${Number(gemma.active_vocab_utilization_pct || 0).toFixed(1)}%</div>
+            <div class="sub">${Number(dolma.dead_weight_pct || 0).toFixed(1)}% Dolma2 dead rows &bull; 520-class byte LM head</div>
+          </div>
+          <div class="spec-item">
+            <div class="lbl">Bolmo Empirical Verdict Matrix</div>
+            <div class="val">Go ${vm.Go ?? 0} &bull; Conditional ${vm.Conditional ?? 0} &bull; No-Go ${vm["No-Go"] ?? 0}</div>
+            <div class="sub">5 locked models (Bolmo-1B, Gemma-4, GLM-5.3, Qwen3.8, Nemotron-3)</div>
+          </div>
+        `;
+      } catch (err) {
+        ed5Box.innerHTML = `<div class="spec-item"><div class="lbl">Edition No. 5 Telemetry</div><div class="sub">Awaiting edition5.json (${esc(err.message)})</div></div>`;
+      }
+    }
 
     if (vol2Box) {
       try {

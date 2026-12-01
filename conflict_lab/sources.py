@@ -16,6 +16,7 @@ import httpx
 
 from conflict_lab import AGENT_CAST, OsintAgentSpec
 from conflict_lab.gazetteer import normalize_actor_name, normalize_tactic_name
+from conflict_lab.georesolve_dedup import clean_text_field, sanitize_iso_date
 from conflict_lab.providers import extract_json_object, invoke_vol2_agent
 from conflict_lab.schema import RawOsintRecord
 
@@ -191,30 +192,34 @@ async def _llm_extract_events(
         except (TypeError, ValueError):
             idx = -1
         src_item = items[idx] if 0 <= idx < len(items) else {}
-        ev_date = str(r.get("event_date") or src_item.get("date") or _today_iso())[:10]
-        if len(ev_date) < 10:
-            ev_date = _today_iso()
-        loc = str(r.get("locality") or src_item.get("title") or "Mali").strip()
-        actor = str(r.get("actor_raw") or "").strip()
-        summary = str(r.get("summary") or src_item.get("title") or "").strip()
+        ev_date = sanitize_iso_date(r.get("event_date"), src_item.get("date"))
+        pub_date = sanitize_iso_date(src_item.get("date"), ev_date)
+        loc = clean_text_field(r.get("locality"), src_item.get("title")) or "Mali"
+        actor = clean_text_field(r.get("actor_raw"))
+        summary = clean_text_field(r.get("summary"), src_item.get("title"))
+        admin1 = clean_text_field(r.get("admin1"))
+        admin2 = clean_text_field(r.get("admin2"))
+        if not src_item and not summary and loc == "Mali" and not actor:
+            continue
         try:
             fat = max(0, int(r.get("fatalities") or 0))
         except (TypeError, ValueError):
             fat = 0
         url = str(src_item.get("url") or "")
+        title = clean_text_field(src_item.get("title"), summary) or f"Mali security report ({loc})"
         out.append(
             RawOsintRecord(
                 record_id=_make_id(source_name, ev_date, loc, actor, url),
                 source_name=source_name,
                 source_perspective=perspective,  # type: ignore[arg-type]
                 source_url=url,
-                published_date=str(src_item.get("date") or ev_date)[:10],
+                published_date=pub_date,
                 event_date=ev_date,
-                title=str(src_item.get("title") or summary)[:180],
+                title=title[:180],
                 summary=summary[:320],
                 raw_location=loc,
-                admin1_hint=str(r.get("admin1") or ""),
-                admin2_hint=str(r.get("admin2") or ""),
+                admin1_hint=admin1,
+                admin2_hint=admin2,
                 actor_raw=normalize_actor_name(actor) if actor else "Unattributed Armed Group",
                 tactic_hint=normalize_tactic_name(f"{r.get('tactic', '')} {summary}"),
                 fatalities_reported=fat,

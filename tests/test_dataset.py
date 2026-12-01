@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from bench import LANGS
-from bench.dataset import DEFAULT_OUT_DIR, audit_zero_overlap, load_split, verify_manifest
+from bench.dataset import DEFAULT_OUT_DIR, DIACRITIC_CHARS, _has_diacritic, audit_zero_overlap, load_split, verify_manifest
 
 
 def test_dev_mini_manifest_and_counts():
@@ -54,3 +54,19 @@ def test_cloze_choices_distinct():
         assert r.answer in {"A", "B", "C", "D"}
         assert r.choices[r.answer] == r.target
         assert len({v.lower() for v in r.choices.values()}) == 4
+
+
+def test_has_diacritic_nfc_nfd_and_extended_chars():
+    # NFD decomposed combining marks (e.g. bam-eff-0005 "bèè")
+    assert _has_diacritic("be\u0300e\u0300")
+    assert _has_diacritic("stre\u0301ptomycine")
+    # Extended characters flagged in Edition 5 hygiene audit: ṣ/Ṣ, ⁿ, ꜜ
+    assert {"ṣ", "Ṣ", "ⁿ", "ꜜ"}.issubset(DIACRITIC_CHARS)
+    assert _has_diacritic("VAṢL")
+    assert _has_diacritic("ṣa")
+    assert _has_diacritic("baⁿ")
+    assert _has_diacritic("ꜜkɛ")
+    # Pure ASCII must return False
+    assert not _has_diacritic("mali")
+    assert not _has_diacritic("hello123")
+

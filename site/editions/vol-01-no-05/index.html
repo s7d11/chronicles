@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="newsprint">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edition No. 5 | The Sebeni Chronicle (Bolmo Byte-Level vs. Subword Embedding Efficiency)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../../assets/chronicle.css" />
+  <link rel="stylesheet" href="../../assets/ed5_observatory.css" />
+</head>
+<body data-root="../.." data-page-id="vol-01-no-05">
+  <div class="live-ribbon">
+    <span class="dot"></span>
+    <span id="ed5MetaBanner">THE SEBENI CHRONICLE &bull; VOL. I, NO. 5 &bull; BOLMO BYTE-LEVEL VS. SUBWORD EMBEDDING EFFICIENCY ACROSS 14 CODES</span>
+  </div>
+
+  <div class="sheet">
+    <div class="folio-bar">
+      <span>VOL. I &bull; NO. 5 &bull; NOVEMBER 30, 2026 &bull; EDITION FIVE</span>
+      <span>ANTIGRAVITY TEAM &bull; ZERO-INFERENCE BYTE SIMULATION &times; MALI13 + BBO OOD &bull; S7D11</span>
+      <div class="folio-controls">
+        <button id="themeToggle" type="button">Evening Edition</button>
+        <button type="button" onclick="window.print()">Print Edition</button>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="kicker">Vol. I, No. 5 &bull; Byte-Level Tokenization, Embedding Budgets &amp; Morphotactic Alignment</div>
+      <h1><a href="../../index.html">The Sebeni Chronicle</a></h1>
+      <p class="subtitle">Evaluating AllenAI Bolmo&rsquo;s <code>520</code>-ID Byte+Boundary Codec, Reversed-Byte-Trie Utilization &amp; Stage-2 Patch Coarsening Against Subword Tokenizers on <code>MALI13</code> &amp; <code>bbo</code></p>
+    </header>
+
+    <nav class="ed-nav" data-chronicle-nav="1">
+      <a href="../../index.html">Front Page</a>
+      <a href="index.html" class="active">Edition No. 5 <span class="nav-badge">New</span></a>
+      <a href="observatory.html">Byte Observatory</a>
+      <a href="../vol-02-no-01/index.html">Vol. II &middot; No. 1</a>
+      <a href="../vol-01-no-04/index.html">Edition No. 4</a>
+      <a href="../vol-01-no-03/index.html">Edition No. 3</a>
+      <a href="../../leaderboard.html">MALI13 Leaderboard</a>
+    </nav>
+
+    <article class="article-body" style="max-width:1180px">
+      <div class="section-kicker">Feature Dispatch &bull; Edition No. 5 &bull; Embedding Efficiency &amp; Byte-Level Tokenization</div>
+      <h2 class="lead-headline">When Subword Tokenizers Collapse to 2.1&ndash;2.4 Bytes per Token: Auditing Bolmo&rsquo;s Byte-Level Architecture Across Mali&rsquo;s Thirteen Languages</h2>
+      <p class="deck">A zero-GPU, pure-tokenizer analytical and empirical simulation across all 13 <code>MALI13</code> languages and <code>bbo</code> out-of-distribution control: testing <code>vocab_size = 520</code> byte+boundary encoding, reversed-byte-trie dead-row waste, Stage-1 vs. Stage-2 coarsened patches (<code>4.4&ndash;6.6+ B/patch</code>), and NFC/NFD diacritic stress against <code>DabaX(strict_parse=True)</code>.</p>
+      <div class="byline">Sebeni Tokenization &amp; Morphology Desk &bull; Generated with Gemini 4 Neon-High-Orchestrator (Antigravity Team) &bull; <a href="observatory.html">Launch Fullscreen Byte Observatory &rarr;</a></div>
+
+      <div class="news-cols-2">
+        <p class="dropcap">Editions <a href="../vol-01-no-01/index.html">No. 1</a> through <a href="../vol-01-no-04/index.html">No. 4</a> exposed a striking bottleneck in multilingual small language models on <code>MALI13</code>: subword tokenizers carrying <code>100k&ndash;262k</code> vocabulary matrices (<strong>Gemma-4</strong>, <strong>GLM-5.3-Flash</strong>, <strong>Qwen3.8-27B</strong>, <strong>Nemotron-3-Ultra-550B</strong>) already shatter Malian prose down to <strong>2.06&ndash;2.44 bytes per token</strong> (<code>2.37&ndash;2.65</code> tokens per word fertility, rising to <code>4.46&ndash;4.74 tok/word</code> on Tamasheq <code>taq</code>), while paying <strong>155M&ndash;1.41B</strong> embedding/LM-head parameters and emitting <code>\ufffd</code> byte-fallback pairs on characters like <code>&#611;, &#595;, &#413;, &#331;, &#601;</code>. Meanwhile, local <code>Sebeni-Gemma-4-E2B</code> keeps a <strong>4.7 GB</strong> CPU <code>embed_tokens_per_layer</code> table just to index <code>262,144</code> SentencePiece entries.</p>
+        <p>In <strong>Edition No. 5</strong>, we evaluate <strong><code>allenai/Bolmo-1B</code></strong> (<code>vocab_size = 520</code> paired with <code>allenai/dolma2-tokenizer</code>) against those four locked <code>MALI13</code> baselines strictly analytically and via pure-CPU tokenizer logic&mdash;with <strong>zero neural weight forward passes</strong> and <strong>zero automatic remote API calls</strong>. Using Bolmo&rsquo;s exact <code>520</code>-ID layout (<code>0..3</code> specials, <code>4..259</code> continuation bytes, <code>260..263</code> boundary specials, <code>264..519</code> boundary-end bytes), a reversed UTF-8 byte trie, and four patching regimes (Subword, Stage-1 <code>B_subword</code>, Stage-2 <code>B_merged</code>, and <code>DabaX</code> morpheme oracle <code>B_morph</code>), we pinpoint exactly where byte-level modeling earns a <strong>Go</strong>, <strong>Conditional</strong>, or <strong>No-Go</strong> verdict across 14 language codes.</p>
+      </div>
+
+      <div class="invariants-note" style="margin:12px 0 18px">
+        <strong>Harness Hygiene &amp; Corpus Scope (Edition No. 5 Fixes):</strong>
+        <ul>
+          <li><strong>Noise-Free Primary Corpus + Audited <code>dev-mini</code>:</strong> Evaluates raw MALI13 corpora and <code>dataset_300_samples.jsonl</code> (4,200 rows across 14 codes) alongside <code>bench/data/dev-mini/lm_efficiency.jsonl</code>, explicitly flagging contaminated English/French/IPA/Pinyin rows in <code>mey</code>, <code>snk</code>, and <code>bam</code>.</li>
+          <li><strong>Unicode NFD &amp; Extended Diacritic Accounting:</strong> Fixes <code>bench/dataset.py</code>&rsquo;s NFC-only <code>DIACRITIC_CHARS</code> omission by counting combining marks (<code>\u0300-\u036f</code> via <code>unicodedata.combining</code>), <code>&#7779;/&#7778;</code>, <code>&#8319;</code>, and <code>&#42780;</code>, and unifies <code>max_unique=800</code> in <code>bench/runner.py</code>.</li>
+        </ul>
+      </div>
+
+      <h3>1. Interactive Byte-vs-Subword Observatory</h3>
+      <p>Inspect byte/subword/morpheme alignments, slide target patch compression from <code>2.2</code> to <code>7.0 B/patch</code>, and stress-test NFC vs. NFD diacritics below (or open the <a href="observatory.html">fullscreen Byte Observatory</a>). All telemetry loads strictly from static local JSON.</p>
+
+      <div id="ed5ObservatoryMount" data-fullscreen="0" data-prefix="../../data"></div>
+
+      <h3>2. Analytical Embedding &amp; LM-Head Budget Ledger</h3>
+      <p style="font-size:0.86rem;color:var(--ink-muted)">Closed-form parameter and memory accounting (<code>bf16</code> 2 B / <code>fp32</code> 4 B) comparing untied/tied subword tables against Bolmo Pure-Byte (<code>1040&middot;d</code>), Bolmo Default Expanded (<code>(1040+V_sub)&middot;d</code>), and Bolmo N-Gram Hash (<code>(520+6&middot;B_hash)&middot;d_hash + 520&middot;d</code>).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Architecture / Regime</th>
+              <th>Scale &amp; <code>d_model</code></th>
+              <th class="num"><code>V_in</code> / <code>V_head</code></th>
+              <th class="num">Input Params</th>
+              <th class="num">LM-Head Params</th>
+              <th class="num">Total (bf16 MB)</th>
+              <th class="num">Total (fp32 MB)</th>
+              <th class="num">Head Savings</th>
+            </tr>
+          </thead>
+          <tbody id="ed5BudgetTableBody">
+            <tr><td colspan="8">Loading analytical embedding &amp; LM-head budgets from <code>edition5.json</code>...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. Reversed-Byte-Trie Active Vocabulary Utilization</h3>
+      <p style="font-size:0.86rem;color:var(--ink-muted)">Measuring how many rows of the locked subword vocabularies (<code>allenai/dolma2-tokenizer</code>, <code>Gemma-4</code>, <code>GLM-5.3-Flash</code>, <code>Qwen3.8-27B</code>, <code>Nemotron-3-Ultra-550B</code>) ever match a suffix in Malian UTF-8 byte streams when walked backward via Bolmo&rsquo;s reversed byte trie.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tokenizer Snapshot</th>
+              <th class="num"><code>V_sub</code></th>
+              <th class="num">Matched Unique IDs</th>
+              <th class="num">Active Utilization</th>
+              <th class="num">Dead-Weight Rows</th>
+              <th class="num">1-Byte Fallback Rate</th>
+              <th class="num">Mean Suffix Len (B)</th>
+            </tr>
+          </thead>
+          <tbody id="ed5TrieTableBody">
+            <tr><td colspan="7">Loading reversed-byte-trie utilization from <code>edition5.json</code>...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4. 14-Language Empirical Verdict Matrix (<code>MALI13</code> + <code>bbo</code> OOD)</h3>
+      <p style="font-size:0.86rem;color:var(--ink-muted)">Click any language row to focus that language in the interactive Alignment Microscope and NFC/NFD Diacritic Inspector above.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code &amp; Language</th>
+              <th>Regime</th>
+              <th class="num">Bytes/Char</th>
+              <th class="num">Bytes/Word</th>
+              <th class="num">Subword Fert</th>
+              <th class="num">Stage-2 B/Patch</th>
+              <th class="num">DabaX Bound F1</th>
+              <th class="num">Shatter %</th>
+              <th class="num">Diac Pen.</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="ed5VerdictTableBody">
+            <tr><td colspan="10">Loading 14-language empirical verdict matrix from <code>edition5.json</code>...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="factbox" style="margin-top:18px" aria-label="Acknowledgments and Generation Credits">
+        <h3>Acknowledgments &amp; Generation Credits</h3>
+        <div class="cols-3" style="margin-top:10px">
+          <div class="flow-card note">
+            <strong>Antigravity Team &amp; Generation Model</strong><br/>
+            Workspace and multi-agent orchestration provided via <a href="https://antigravity.google/use-cases/science/" target="_blank" rel="noopener">Antigravity for Science</a> (Antigravity Team; Google Cloud compute credits were not provided). Dispatch, observatory, and simulator generated with <strong><code>Gemini 4 Neon-High-Orchestrator</code></strong>.
+          </div>
+          <div class="flow-card good">
+            <strong>Adaption Labs</strong><br/>
+            Tokenizer &amp; MALI13 model families first benchmarked via <a href="https://docs.adaptionlabs.ai/" target="_blank" rel="noopener">Adaption Labs</a> (<code>Gemma-4</code>, <code>GLM-5.3-Flash</code>, <code>Qwen3.8-27B</code>) supply the empirical subword fertility and <code>dev-mini</code> baselines audited here.
+          </div>
+          <div class="flow-card">
+            <strong>NVIDIA Build &amp; AllenAI Bolmo Specs</strong><br/>
+            <a href="https://build.nvidia.com/" target="_blank" rel="noopener">NVIDIA Build</a> (Nemotron-3 family baselines) alongside <a href="https://allenai.org/blog/bolmo" target="_blank" rel="noopener">AllenAI Bolmo</a> (<code>arXiv:2512.15586</code>) byteification specs anchor the analytical comparison.
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <footer class="colophon">
+      THE SEBENI CHRONICLE &bull; EDITION NO. 5 &bull; GENERATED WITH GEMINI 4 NEON-HIGH-ORCHESTRATOR &bull; CREDITS: ANTIGRAVITY TEAM, ADAPTION LABS, NVIDIA BUILD &bull; ALL COMMITS BY S7D11
+    </footer>
+  </div>
+
+  <script src="../../assets/chronicle.js"></script>
+  <script src="../../assets/ed5_observatory.js"></script>
+</body>
+</html>

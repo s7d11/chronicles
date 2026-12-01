@@ -96,16 +96,21 @@
     return Math.exp(-0.5 * stat); // exact survival function for chi2(df=2)!
   }
 
-  function evaluateHawkesInteractive(datesIso, cutoffIso, betaDecay) {
-    const cutMs = Date.parse(cutoffIso || "2026-12-31");
-    const pre = (datesIso || [])
-      .map((d) => Date.parse(d))
-      .filter((ms) => Number.isFinite(ms) && ms <= cutMs)
-      .sort((a, b) => a - b);
+  const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-    const post = (datesIso || [])
+  function isValidIsoDate(val) {
+    if (typeof val !== "string" || !ISO_DATE_RE.test(val)) return false;
+    return Number.isFinite(Date.parse(val));
+  }
+
+  function evaluateHawkesInteractive(datesIso, cutoffIso, betaDecay) {
+    const cutMs = isValidIsoDate(cutoffIso) ? Date.parse(cutoffIso) : Date.parse("2026-12-31");
+    const validMs = (datesIso || [])
+      .filter((d) => isValidIsoDate(d))
       .map((d) => Date.parse(d))
-      .filter((ms) => Number.isFinite(ms) && ms > cutMs && ms <= cutMs + 7 * 86400000);
+      .filter((ms) => Number.isFinite(ms));
+    const pre = validMs.filter((ms) => ms <= cutMs).sort((a, b) => a - b);
+    const post = validMs.filter((ms) => ms > cutMs && ms <= cutMs + 7 * 86400000);
 
     const n = pre.length;
     if (n === 0) {
@@ -344,7 +349,13 @@
     }
 
     function recomputeDatesAndSelection() {
-      const ds = Array.from(new Set(state.incidents.map((i) => i.date_start).filter(Boolean))).sort();
+      const ds = Array.from(
+        new Set(
+          state.incidents
+            .map((i) => i.date_start)
+            .filter((d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)))
+        )
+      ).sort();
       state.allDates = ds;
       if (ds.length > 0) {
         const idx = Math.min(ds.length - 1, Math.max(0, Math.floor(((ds.length - 1) * state.cutoffIdx) / 100)));
@@ -1385,8 +1396,7 @@
     renderExchangeDock();
 
     const params = new URLSearchParams(window.location.search);
-    const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
-    if (params.get("static") !== "1" && (params.get("live") === "1" || isHttp)) {
+    if (params.get("static") !== "1" && params.get("live") === "1") {
       connectFirestoreLive();
     }
   }

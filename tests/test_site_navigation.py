@@ -113,6 +113,40 @@ def test_editions_manifest_graph_integrity() -> None:
     assert "vol-01-no-02" in rev["morphotactics-supplement"]
     assert "ed2-theater" in rev["vol-01-no-02"]
 
+    assert "vol-01-no-05" in by_id
+    assert "ed5-observatory" in by_id
+    ed5 = by_id["vol-01-no-05"]
+    assert ed5["is_edition"] is True
+    assert ed5["issue_num"] == 6
+    assert ed5["parent_edition"] is None
+    assert ed5["vol_issue"] == "VOL. I · NO. 5"
+    assert ed5["url"] == "editions/vol-01-no-05/index.html"
+    ed5_refs = {r["id"] for r in ed5.get("builds_on", [])}
+    assert {
+        "vol-01-no-01",
+        "mali13-leaderboard",
+        "vol-01-no-03",
+        "vol-01-no-04",
+        "morphotactics-supplement",
+    }.issubset(ed5_refs)
+
+    ed5_obs = by_id["ed5-observatory"]
+    assert ed5_obs["is_edition"] is False
+    assert ed5_obs["issue_num"] is None
+    assert ed5_obs["parent_edition"] == "vol-01-no-05"
+    assert ed5_obs["url"] == "editions/vol-01-no-05/observatory.html"
+    assert "vol-01-no-05" in rev["vol-01-no-01"]
+    assert "vol-01-no-05" in rev["vol-01-no-04"]
+    assert "ed5-observatory" in rev["vol-01-no-05"]
+
+    numbered = [item for item in manifest if item.get("is_edition") and isinstance(item.get("issue_num"), int)]
+    latest = max(numbered, key=lambda x: x["issue_num"])
+    assert latest["id"] == "vol-01-no-05"
+    front_html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
+    assert latest["url"] in front_html
+    assert latest["short_title"] in front_html or latest["vol_issue"] in front_html
+    assert "liveEd5Factbox" in front_html
+
 
 def test_all_html_pages_wire_cross_edition_nav() -> None:
     manifest = json.loads((SITE_DIR / "data" / "editions.json").read_text(encoding="utf-8"))

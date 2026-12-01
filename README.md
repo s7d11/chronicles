@@ -13,6 +13,8 @@
 | **Edition No. 2** · *Swarm Linguistics Lab* | [`vol-01-no-02/`](https://s7d11.github.io/chronicles/editions/vol-01-no-02/) | [Swarm Theater](https://s7d11.github.io/chronicles/editions/vol-01-no-02/theater.html) | [`s7d11/chronicles-edition2-state`](https://huggingface.co/datasets/s7d11/chronicles-edition2-state) |
 | **Edition No. 3** · *SebeniProofs Metric Stress Test* | [`vol-01-no-03/`](https://s7d11.github.io/chronicles/editions/vol-01-no-03/) | [Proof Observatory](https://s7d11.github.io/chronicles/editions/vol-01-no-03/observatory.html) | [`s7d11/chronicles-edition3-state`](https://huggingface.co/datasets/s7d11/chronicles-edition3-state) |
 | **Edition No. 4** · *Living Lexicon Village (50k)* | [`vol-01-no-04/`](https://s7d11.github.io/chronicles/editions/vol-01-no-04/) | [3D Sahelian World](https://s7d11.github.io/chronicles/editions/vol-01-no-04/world.html) | [`s7d11/chronicles-edition4-state`](https://huggingface.co/datasets/s7d11/chronicles-edition4-state) |
+| **Vol. II · No. 1** · *Mali OSINT & Live Proofs* | [`vol-02-no-01/`](https://s7d11.github.io/chronicles/editions/vol-02-no-01/) | [Live Mali Map](https://s7d11.github.io/chronicles/editions/vol-02-no-01/map.html) | [`s7d11/chronicles-vol2-mali`](https://huggingface.co/datasets/s7d11/chronicles-vol2-mali) |
+| **Edition No. 5** · *Bolmo Byte-Level vs. Subword Study* | [`vol-01-no-05/`](https://s7d11.github.io/chronicles/editions/vol-01-no-05/) | [Byte Observatory](https://s7d11.github.io/chronicles/editions/vol-01-no-05/observatory.html) | `site/data/edition5.json` |
 
 ## Local Preview
 
@@ -83,6 +85,22 @@ If you use *The Sebeni Chronicle* benchmarks, swarm dispatches, or `SebeniProofs
   year         = {2026},
   howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-01-no-04/}},
   note         = {Dataset: \url{https://huggingface.co/datasets/s7d11/chronicles-edition4-state}}
+}
+
+@misc{s7d11_sebeni_chronicle_vol2_no1_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle, Vol. II, No. 1: Multi-Perspective Mali Conflict OSINT & Live Mathematical Proof Observatory},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-02-no-01/}},
+  note         = {Interactive Map: \url{https://s7d11.github.io/chronicles/editions/vol-02-no-01/map.html}; Dataset: \url{https://huggingface.co/datasets/s7d11/chronicles-vol2-mali}}
+}
+
+@misc{s7d11_sebeni_chronicle_ed5_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle, Edition No. 5: Bolmo Byte-Level Tokenization vs. Subword & SentencePiece Embedding Efficiency Across MALI13},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-01-no-05/}},
+  note         = {Interactive Observatory: \url{https://s7d11.github.io/chronicles/editions/vol-01-no-05/observatory.html}}
 }
 ```
 

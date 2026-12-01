@@ -1,32 +1,5 @@
 [
   {
-    "incident_id": "inc_4a085827be7145",
-    "date_start": "YYYY-MM-DD",
-    "date_end": "YYYY-MM-DD",
-    "precision_level": "region_centroid",
-    "admin1": "Mopti",
-    "admin2": "Mopti",
-    "cercle_id": "mopti",
-    "locality": "...",
-    "lat": 14.4843,
-    "lon": -4.183,
-    "actor_primary": "...",
-    "actor_secondary": "",
-    "tactic": "ambush",
-    "fatalities_best": 0,
-    "source_count": 1,
-    "sources": [
-      "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNVAtdUVORW94OTdUMFpDWGhYT0FjWWI4ZW5ZX0hNTTZwQWZjcjQ5WDVldHJialRVNURzWDhTNWJpUjBxbkF0cGZZQmtiTk15YThPY1BtTXcwQkt6bGE0UndmNE1WeHR1U0dwWUkyOVQ0QTRVOE5YZkE5VGNhaTVQYjJ2d1dQNmV3RmR5MlVvQk1ORDdaZGdaQWdWUlBPVnN3SjZXXzVhNm43Nm5zQ1RCU2RzN25RaExYLTRBZzlUd0p4NlRJQnczdG5nMGo3TlRs?oc=5"
-    ],
-    "perspectives": [
-      "sahel_press"
-    ],
-    "corroboration_tier": "single_source",
-    "headline": "Mali: Alger dénonce l'«alliance» des indépendantistes du FLA avec les «terroristes» du Jnim - RFI",
-    "summary": "...",
-    "adjudicator_note": "short rationale"
-  },
-  {
     "incident_id": "inc_ea396cc9397050",
     "date_start": "2026-11-25",
     "date_end": "2026-11-27",

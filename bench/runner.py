@@ -138,8 +138,8 @@ async def run_efficiency(
                 freq[w] += 1
         return order, freq
 
-    u_ascii, f_ascii = _dedup_weighted(ascii_words, max_unique=200 if spec.provider == "vertex" else 800)
-    u_diac, f_diac = _dedup_weighted(diac_words, max_unique=200 if spec.provider == "vertex" else 800)
+    u_ascii, f_ascii = _dedup_weighted(ascii_words, max_unique=800)
+    u_diac, f_diac = _dedup_weighted(diac_words, max_unique=800)
 
     ascii_counts, _ = await adapter.count_tokens_batch(u_ascii) if u_ascii else ([], tok_mode)
     diac_counts, _ = await adapter.count_tokens_batch(u_diac) if u_diac else ([], tok_mode)

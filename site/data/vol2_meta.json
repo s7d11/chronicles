@@ -2,7 +2,7 @@
   "sweep_id": "vol2_20261127_185603Z",
   "updated_at": "2026-11-27T18:56:03Z",
   "total_raw_records": 1221,
-  "total_verified_incidents": 1055,
+  "total_verified_incidents": 1054,
   "total_clusters": 18,
   "total_hypotheses": 198,
   "proven_or_supported_count": 70,
@@ -19,7 +19,6 @@
     "public_x_osint": 9
   },
   "perspective_counts": {
-    "sahel_press": 1,
     "public_x_post": 2,
     "multilateral_un": 8,
     "official_fama_dirpa": 1,
@@ -31,14 +30,13 @@
     "ISGS / Islamic State Sahel": 171,
     "Local Militias / Self-Defense": 18,
     "Unattributed Armed Group": 7,
-    "...": 1,
     "CSP-PSD / Azawad Groups": 1
   },
   "tactic_counts": {
     "other": 557,
     "raid_assault": 427,
     "indirect_fire": 36,
-    "ambush": 13,
+    "ambush": 12,
     "airstrike_clash": 13,
     "ied_mine": 4,
     "kidnapping_intimidation": 3,
@@ -497,9 +495,9 @@
     },
     {
       "agent_id": "a9-adjudicator",
-      "name": "Gemini 3.1 Flash-Lite Critic",
-      "provider": "vertex",
-      "model": "gemini-3.1-flash-lite",
+      "name": "NVIDIA Super-VL 120B Critic",
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
       "role": "Batched Corroboration & Mathematical Audit Critic"
     }
   ],
@@ -512,9 +510,9 @@
       "model_id": "mistralai/mistral-large-4-1t-a52b",
       "role_badge": "Explorer",
       "target_hyp_id": "open_mali__liptako_vs_central_kl",
-      "message": "Empirical sweep over 1055 verified incidents (excluding 10 region_centroid records from cercle KL/TE): Actor KL peaks at menaka (D_KL=1.48393, q=0.00092857), ansongo (D_KL=0.96266, q=0.00092857), kidal (D_KL=0.53641, q=0.00092857); Tactic KL led by abeibara (D_KL=0.24538, indirect_fire), gourma-rharous (D_KL=0.18408, indirect_fire); Regime JSD=0.08783 nats; Pareto tail alpha=1.9779 (Vuong Z=-4.0825). Proposing 3 cross-theater open hypotheses for estimator scrutiny.",
+      "message": "Empirical sweep over 1054 verified incidents (excluding 10 region_centroid records from cercle KL/TE): Actor KL peaks at menaka (D_KL=1.48393, q=0.00092857), ansongo (D_KL=0.96266, q=0.00092857), kidal (D_KL=0.53641, q=0.00092857); Tactic KL led by abeibara (D_KL=0.24538, indirect_fire), gourma-rharous (D_KL=0.18408, indirect_fire); Regime JSD=0.08783 nats; Pareto tail alpha=1.9779 (Vuong Z=-4.0825). Proposing 3 cross-theater open hypotheses for estimator scrutiny.",
       "math_refs": {
-        "n_incidents": 1055,
+        "n_incidents": 1054,
         "filtered_centroid": 10,
         "top_actor_kl": 1.48393,
         "regime_jsd_nats": 0.08783
@@ -557,8 +555,8 @@
       "turn_index": 4,
       "timestamp": "2026-11-27T18:58:32Z",
       "agent_id": "a9-adjudicator",
-      "agent_name": "Gemini 3.1 Flash-Lite Critic",
-      "model_id": "gemini-3.1-flash-lite",
+      "agent_name": "NVIDIA Super-VL 120B Critic",
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
       "role_badge": "Arbiter",
       "target_hyp_id": "open_mali__liptako_vs_central_kl",
       "message": "Final adjudication under alpha=0.05 (BH-FDR & exact permutation nulls): open_mali__liptako_vs_central_kl -> PROVEN (stat=3.48759, q=0.0005); open_mali__northern_standoff_shift -> SUPPORTED (stat=7.7493, q=0.022489); open_mali__asymmetric_corridor_spillover -> SUPPORTED (stat=0.052802, q=0.027)",

@@ -11878,7 +11878,7 @@
     "origin": "agent_open",
     "proposed_by": "Bamako Watch Coordinator (mistralai/mistral-large-4-1t-a52b)",
     "challenged_by": "Cluster Hypothesis & Proof Analyst (stepfun-ai/step-5-preview)",
-    "adjudicated_by": "Gemini 3.1 Flash-Lite Critic (gemini-3.1-flash-lite)",
+    "adjudicated_by": "NVIDIA Super-VL 120B Critic (nvidia/nemotron-3.5-super-vl-120b-a12b)",
     "analyst_narrative": "Liptako-Gourma actor mix diverges sharply from Central Mali (D_KL^EB=3.48759 nats, G=478.8106).",
     "updated_at": "2026-11-27T18:58:32Z"
   },
@@ -11939,7 +11939,7 @@
     "origin": "agent_open",
     "proposed_by": "Bamako Watch Coordinator (mistralai/mistral-large-4-1t-a52b)",
     "challenged_by": "Cluster Hypothesis & Proof Analyst (stepfun-ai/step-5-preview)",
-    "adjudicated_by": "Gemini 3.1 Flash-Lite Critic (gemini-3.1-flash-lite)",
+    "adjudicated_by": "NVIDIA Super-VL 120B Critic (nvidia/nemotron-3.5-super-vl-120b-a12b)",
     "analyst_narrative": "Northern standoff tactics shifted from 0.0% pre-2023-06 to 15.5% post-2023-06.",
     "updated_at": "2026-11-27T18:58:32Z"
   },
@@ -11976,7 +11976,7 @@
     "origin": "agent_open",
     "proposed_by": "Bamako Watch Coordinator (mistralai/mistral-large-4-1t-a52b)",
     "challenged_by": "Cluster Hypothesis & Proof Analyst (stepfun-ai/step-5-preview)",
-    "adjudicated_by": "Gemini 3.1 Flash-Lite Critic (gemini-3.1-flash-lite)",
+    "adjudicated_by": "NVIDIA Super-VL 120B Critic (nvidia/nemotron-3.5-super-vl-120b-a12b)",
     "analyst_narrative": "Year-stratified null isolates genuine 1-week spillover into Tombouctou (TE_MM=0.052802b, q_BH=0.027) while rejecting tri-border lag.",
     "updated_at": "2026-11-27T18:58:32Z"
   }

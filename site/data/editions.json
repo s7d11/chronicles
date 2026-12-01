@@ -1,5 +1,61 @@
 [
   {
+    "id": "vol-01-no-05",
+    "short_title": "Edition No. 5",
+    "issue_num": 6,
+    "is_edition": true,
+    "parent_edition": null,
+    "vol_issue": "VOL. I · NO. 5",
+    "date": "2026-11-30",
+    "title": "Edition No. 5: Bolmo Byte-Level Tokenization vs. Subword Embedding Efficiency Across MALI13",
+    "summary": "Zero-inference analytical and pure-tokenizer audit comparing AllenAI Bolmo's 520-ID byte+boundary codec, reversed-byte-trie utilization, and Stage-1/Stage-2 patch coarsening against SentencePiece/BPE tokenizers across all 13 MALI13 languages and bbo OOD.",
+    "url": "editions/vol-01-no-05/index.html",
+    "kind": "Lead Edition",
+    "tagCls": "sebeni",
+    "builds_on": [
+      {
+        "id": "vol-01-no-01",
+        "note": "Audits Edition No. 1's MALI13 subword fertility, diacritic penalty, and tokenizer-invariant BPB baselines against byte-level patching."
+      },
+      {
+        "id": "mali13-leaderboard",
+        "note": "Cross-examines MALI13 standings across the 5 locked Edition No. 5 models: Bolmo-1B (dolma2), Gemma-4, GLM-5.3-Flash, Qwen3.8-27B, and Nemotron-3-Ultra-550B."
+      },
+      {
+        "id": "vol-01-no-03",
+        "note": "Evaluates byte/patch boundary alignment against strict DabaX morpheme spans across all 14 language codes (13 MALI13 + bbo OOD)."
+      },
+      {
+        "id": "vol-01-no-04",
+        "note": "Extends Edition No. 4's DNAFLA orthography normalization and homoglyph hygiene into NFC-vs-NFD byte expansion diagnostics."
+      },
+      {
+        "id": "morphotactics-supplement",
+        "note": "Uses the 13 rebuilt MULTI13 .gram/.dict baselines to quantify morpheme-to-patch ratios and agglutinative boundary precision."
+      }
+    ]
+  },
+  {
+    "id": "ed5-observatory",
+    "short_title": "Byte Observatory",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-01-no-05",
+    "vol_issue": "BYTE OBSERVATORY",
+    "date": "2026-11-30",
+    "title": "Edition No. 5 Interactive Byte-vs-Subword Alignment & Embedding Observatory",
+    "summary": "Light Newsprint workbench featuring a Byte-vs-SentencePiece-vs-Morpheme Alignment Microscope, interactive Embedding Footprint & Effective-Context slider (2.2 to 7.0 B/patch), 14-language Empirical Verdict Matrix, and NFC/NFD diacritic stress inspector.",
+    "url": "editions/vol-01-no-05/observatory.html",
+    "kind": "Byte Observatory",
+    "tagCls": "sebeni",
+    "builds_on": [
+      {
+        "id": "vol-01-no-05",
+        "note": "Fullscreen interactive byte-vs-subword alignment microscope and embedding budget workbench companion for Edition No. 5."
+      }
+    ]
+  },
+  {
     "id": "vol-02-no-01",
     "short_title": "Vol. II · No. 1",
     "issue_num": 5,
@@ -50,7 +106,7 @@
     "title": "Edition No. 4: The Living Lexicon Village — Scaling MALI13 Dictionaries Toward 50,000 Standardized Entries",
     "summary": "Cloud-executed Three.js Sudano-Sahelian village orchestrated by Mande (nemotron-3-ultra-550b-a55b) with all 9 Adaption Labs models (5+ villagers & 4-Chair Field Linguist Council) and Primary Critic Gemini 3.5 Flash enforcing 5-gate DNAFLA & DabaX standardization.",
     "url": "editions/vol-01-no-04/index.html",
-    "kind": "Lead Edition",
+    "kind": "Archive Edition",
     "tagCls": "api",
     "builds_on": [
       {

@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ./hooks/pre_commit_gate.py",
+            "command": "bash -c 'cd \"$(git rev-parse --show-toplevel)\" && python3 scripts/check_chronicle.py >&2'",
             "timeout": 20
           }
         ]
