@@ -46,7 +46,7 @@
       <div class="section-kicker">Feature Dispatch &bull; Edition No. 5 &bull; Embedding Efficiency &amp; Byte-Level Tokenization</div>
       <h2 class="lead-headline">When Subword Tokenizers Collapse to 2.1&ndash;2.4 Bytes per Token: Auditing Bolmo&rsquo;s Byte-Level Architecture Across Mali&rsquo;s Thirteen Languages</h2>
       <p class="deck">A zero-GPU, pure-tokenizer analytical and empirical simulation across all 13 <code>MALI13</code> languages and <code>bbo</code> out-of-distribution control: testing <code>vocab_size = 520</code> byte+boundary encoding, reversed-byte-trie dead-row waste, Stage-1 vs. Stage-2 coarsened patches (<code>4.4&ndash;6.6+ B/patch</code>), and NFC/NFD diacritic stress against <code>DabaX(strict_parse=True)</code>.</p>
-      <div class="byline">Sebeni Tokenization &amp; Morphology Desk &bull; Generated with Gemini 4 Neon-High-Orchestrator (Antigravity Team) &bull; <a href="observatory.html">Launch Fullscreen Byte Observatory &rarr;</a></div>
+      <div class="byline">Sebeni Tokenization &amp; Morphology Desk &bull; Generated with Gemini 4 Hydrogen (High) (Antigravity Team) &bull; <a href="observatory.html">Launch Fullscreen Byte Observatory &rarr;</a></div>
 
       <div class="news-cols-2">
         <p class="dropcap">Editions <a href="../vol-01-no-01/index.html">No. 1</a> through <a href="../vol-01-no-04/index.html">No. 4</a> exposed a striking bottleneck in multilingual small language models on <code>MALI13</code>: subword tokenizers carrying <code>100k&ndash;262k</code> vocabulary matrices (<strong>Gemma-4</strong>, <strong>GLM-5.3-Flash</strong>, <strong>Qwen3.8-27B</strong>, <strong>Nemotron-3-Ultra-550B</strong>) already shatter Malian prose down to <strong>2.06&ndash;2.44 bytes per token</strong> (<code>2.37&ndash;2.65</code> tokens per word fertility, rising to <code>4.46&ndash;4.74 tok/word</code> on Tamasheq <code>taq</code>), while paying <strong>155M&ndash;1.41B</strong> embedding/LM-head parameters and emitting <code>\ufffd</code> byte-fallback pairs on characters like <code>&#611;, &#595;, &#413;, &#331;, &#601;</code>. Meanwhile, local <code>Sebeni-Gemma-4-E2B</code> keeps a <strong>4.7 GB</strong> CPU <code>embed_tokens_per_layer</code> table just to index <code>262,144</code> SentencePiece entries.</p>
@@ -138,7 +138,7 @@
         <div class="cols-3" style="margin-top:10px">
           <div class="flow-card note">
             <strong>Antigravity Team &amp; Generation Model</strong><br/>
-            Workspace and multi-agent orchestration provided via <a href="https://antigravity.google/use-cases/science/" target="_blank" rel="noopener">Antigravity for Science</a> (Antigravity Team; Google Cloud compute credits were not provided). Dispatch, observatory, and simulator generated with <strong><code>Gemini 4 Neon-High-Orchestrator</code></strong>.
+            Workspace and multi-agent orchestration provided via <a href="https://antigravity.google/use-cases/science/" target="_blank" rel="noopener">Antigravity for Science</a> (Antigravity Team; Google Cloud compute credits were not provided). Dispatch, observatory, and simulator generated with <strong><code>Gemini 4 Hydrogen (High)</code></strong>.
           </div>
           <div class="flow-card good">
             <strong>Adaption Labs</strong><br/>
@@ -153,7 +153,7 @@
     </article>
 
     <footer class="colophon">
-      THE SEBENI CHRONICLE &bull; EDITION NO. 5 &bull; GENERATED WITH GEMINI 4 NEON-HIGH-ORCHESTRATOR &bull; CREDITS: ANTIGRAVITY TEAM, ADAPTION LABS, NVIDIA BUILD &bull; ALL COMMITS BY S7D11
+      THE SEBENI CHRONICLE &bull; EDITION NO. 5 &bull; GENERATED WITH GEMINI 4 HYDROGEN (HIGH) &bull; CREDITS: ANTIGRAVITY TEAM, ADAPTION LABS, NVIDIA BUILD &bull; ALL COMMITS BY S7D11
     </footer>
   </div>
 

@@ -15,6 +15,7 @@
 | **Edition No. 4** · *Living Lexicon Village (50k)* | [`vol-01-no-04/`](https://s7d11.github.io/chronicles/editions/vol-01-no-04/) | [3D Sahelian World](https://s7d11.github.io/chronicles/editions/vol-01-no-04/world.html) | [`s7d11/chronicles-edition4-state`](https://huggingface.co/datasets/s7d11/chronicles-edition4-state) |
 | **Vol. II · No. 1** · *Mali OSINT & Live Proofs* | [`vol-02-no-01/`](https://s7d11.github.io/chronicles/editions/vol-02-no-01/) | [Live Mali Map](https://s7d11.github.io/chronicles/editions/vol-02-no-01/map.html) | [`s7d11/chronicles-vol2-mali`](https://huggingface.co/datasets/s7d11/chronicles-vol2-mali) |
 | **Edition No. 5** · *Bolmo Byte-Level vs. Subword Study* | [`vol-01-no-05/`](https://s7d11.github.io/chronicles/editions/vol-01-no-05/) | [Byte Observatory](https://s7d11.github.io/chronicles/editions/vol-01-no-05/observatory.html) | `site/data/edition5.json` |
+| **Vol. II · No. 2** · *Mali AI Social Impact Village* | [`vol-02-no-02/`](https://s7d11.github.io/chronicles/editions/vol-02-no-02/) | [3D Mali AI Village](https://s7d11.github.io/chronicles/editions/vol-02-no-02/village.html) · [Post-Run Report](reports/vol2_ed2_mali_ai_impact_report.md) | [`s7d11/chronicles-vol2-ed2`](https://huggingface.co/datasets/s7d11/chronicles-vol2-ed2) |
 
 ## Local Preview
 
@@ -102,11 +103,19 @@ If you use *The Sebeni Chronicle* benchmarks, swarm dispatches, or `SebeniProofs
   howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-01-no-05/}},
   note         = {Interactive Observatory: \url{https://s7d11.github.io/chronicles/editions/vol-01-no-05/observatory.html}}
 }
+
+@misc{s7d11_sebeni_chronicle_vol2_no2_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle, Vol. II, No. 2: Mali AI Social Impact Village — 10-Agent Multi-Provider Deliberation on Vercel},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-02-no-02/}},
+  note         = {3D Village: \url{https://s7d11.github.io/chronicles/editions/vol-02-no-02/village.html}; Dataset: \url{https://huggingface.co/datasets/s7d11/chronicles-vol2-ed2}}
+}
 ```
 
 ## Acknowledgments & Generation
 
-- **Generation Model:** The Sebeni Chronicle code, benchmarks, and broadsheet prose were generated and verified with **`Gemini 4 Neon-High-Orchestrator`** inside Antigravity.
+- **Generation Models:** Recent editions (**Vol. II · No. 2**, **Vol. I · No. 5**) were generated and verified with **`Gemini 4 Hydrogen (High)`** inside Antigravity (earlier **Vol. I · No. 1–4** and **Vol. II · No. 1** with **`Gemini 4 Neon-High-Orchestrator`**).
 - **Antigravity Team** ([Google Antigravity for Science](https://antigravity.google/use-cases/science/))
 - **Adaption Labs** ([docs.adaptionlabs.ai](https://docs.adaptionlabs.ai/))
 - **NVIDIA Build** ([build.nvidia.com](https://build.nvidia.com/))

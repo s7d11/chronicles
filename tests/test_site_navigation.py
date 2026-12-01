@@ -139,12 +139,35 @@ def test_editions_manifest_graph_integrity() -> None:
     assert "vol-01-no-05" in rev["vol-01-no-04"]
     assert "ed5-observatory" in rev["vol-01-no-05"]
 
+    assert "vol-02-no-02" in by_id
+    assert "vol2-ed2-village" in by_id
+    vol2_ed2 = by_id["vol-02-no-02"]
+    assert vol2_ed2["is_edition"] is True
+    assert vol2_ed2["issue_num"] == 7
+    assert vol2_ed2["parent_edition"] is None
+    assert vol2_ed2["vol_issue"] == "VOL. II · NO. 2"
+    assert vol2_ed2["short_title"] == "Vol. II · No. 2"
+    assert vol2_ed2["url"] == "editions/vol-02-no-02/index.html"
+    vol2_ed2_refs = {r["id"] for r in vol2_ed2.get("builds_on", [])}
+    assert {"vol-02-no-01", "vol-01-no-04", "vol-01-no-05"}.issubset(vol2_ed2_refs)
+
+    vol2_village = by_id["vol2-ed2-village"]
+    assert vol2_village["is_edition"] is False
+    assert vol2_village["issue_num"] is None
+    assert vol2_village["parent_edition"] == "vol-02-no-02"
+    assert vol2_village["url"] == "editions/vol-02-no-02/village.html"
+    assert "vol-02-no-02" in rev["vol-02-no-01"]
+    assert "vol-02-no-02" in rev["vol-01-no-04"]
+    assert "vol-02-no-02" in rev["vol-01-no-05"]
+    assert "vol2-ed2-village" in rev["vol-02-no-02"]
+
     numbered = [item for item in manifest if item.get("is_edition") and isinstance(item.get("issue_num"), int)]
     latest = max(numbered, key=lambda x: x["issue_num"])
-    assert latest["id"] == "vol-01-no-05"
+    assert latest["id"] == "vol-02-no-02"
     front_html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
     assert latest["url"] in front_html
     assert latest["short_title"] in front_html or latest["vol_issue"] in front_html
+    assert "liveVol2Ed2Factbox" in front_html
     assert "liveEd5Factbox" in front_html
 
 

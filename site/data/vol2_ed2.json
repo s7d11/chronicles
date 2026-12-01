@@ -1,0 +1,1900 @@
+{
+  "edition_id": "vol-02-no-02",
+  "vol_issue": "VOL. II · NO. 2",
+  "title": "The Sahelian AI Palaver: 10-Agent Deliberation on the Social Impact of AI in Mali",
+  "topic": "Social Impact of Artificial Intelligence in Societies Like Mali",
+  "orchestrator_model": "Gemini 4 Hydrogen (High)",
+  "state_repo": "s7d11/chronicles-vol2-ed2",
+  "status": "completed",
+  "episode": 10,
+  "total_episodes": 10,
+  "completed": true,
+  "updated_at": "2026-12-01T11:38:04Z",
+  "run_id": "vol2-ed2-20261201T113109Z",
+  "hubs": [
+    {
+      "id": "bamako_palaver",
+      "label": "Bamako Palaver Baobab",
+      "x": 0,
+      "z": 0,
+      "focus": "civic_deliberation"
+    },
+    {
+      "id": "griot_archive",
+      "label": "Griot Oral Archive",
+      "x": -9.5,
+      "z": -4.5,
+      "focus": "cultural_memory"
+    },
+    {
+      "id": "market_sugu",
+      "label": "Sugu Market & Mobile Money",
+      "x": 9.5,
+      "z": 3.5,
+      "focus": "livelihoods"
+    },
+    {
+      "id": "millet_pastoral",
+      "label": "Millet & Pastoral Commons",
+      "x": -10.5,
+      "z": 6.5,
+      "focus": "climate_resilience"
+    },
+    {
+      "id": "radio_school",
+      "label": "Community Radio & School",
+      "x": 0.5,
+      "z": 10.5,
+      "focus": "offline_literacy"
+    },
+    {
+      "id": "compute_forge",
+      "label": "Solar Compute Forge",
+      "x": 10,
+      "z": -6.5,
+      "focus": "sovereign_infra"
+    },
+    {
+      "id": "toguna_ethics",
+      "label": "Toguna Ethics & Data Council",
+      "x": -1,
+      "z": -9.5,
+      "focus": "governance"
+    }
+  ],
+  "agents": [
+    {
+      "id": "v0-coordinator",
+      "short_id": "v0",
+      "name": "Amadou",
+      "role": "Coordinator & Village Chair",
+      "role_key": "coordinator",
+      "provider": "nvidia",
+      "model_id": "mistralai/mistral-large-4-1t-a52b",
+      "home_hub": "bamako_palaver",
+      "color": "#9a5b13",
+      "voice": "Bambara / French",
+      "current_hub": "toguna_ethics",
+      "x": 0.75,
+      "z": -9.5,
+      "turns_spoken": 6,
+      "last_stance": "CHALLENGE",
+      "last_utterance": "[Toguna Ethics & Data Council] Amadou (Bambara / French): On \"The Mali AI Social Compact: 10-Episode Synthesis & Policy Verdict\", protecting linguistic equity requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling."
+    },
+    {
+      "id": "v1-griot-custodian",
+      "short_id": "v1",
+      "name": "Kadiatou",
+      "role": "Griot & Oral Archive Custodian",
+      "role_key": "griot",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "home_hub": "griot_archive",
+      "color": "#7a2e22",
+      "voice": "Bambara / Soninke",
+      "current_hub": "griot_archive",
+      "x": -8.9,
+      "z": -4.5,
+      "turns_spoken": 2,
+      "last_stance": "PROPOSE",
+      "last_utterance": "[Community Radio & School] Kadiatou (Bambara / Soninke): On \"Voice-First FM Radio AI & Non-Literate Pedagogy\", protecting offline accessibility requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling."
+    },
+    {
+      "id": "v2-linguist-access",
+      "short_id": "v2",
+      "name": "Oumar",
+      "role": "MALI13 Linguist & Accessibility Advocate",
+      "role_key": "linguist",
+      "provider": "adaption",
+      "model_id": "gemma-4-31b-it",
+      "home_hub": "radio_school",
+      "color": "#1f6f5c",
+      "voice": "Bambara / Fulfulde / Songhay",
+      "current_hub": "toguna_ethics",
+      "x": -1.87,
+      "z": -7.98,
+      "turns_spoken": 3,
+      "last_stance": "GROUND",
+      "last_utterance": "We must prioritize localized LLMs that operate on low-bandwidth edge servers to ensure linguistic equity and offline resilience. True sovereignty requires community-owned data trusts that protect civic safety while empowering local economic agency."
+    },
+    {
+      "id": "v3-market-trader",
+      "short_id": "v3",
+      "name": "Aminata",
+      "role": "Sugu Market Trader & Mobile Money Agent",
+      "role_key": "trader",
+      "provider": "openrouter_free",
+      "model_id": "baidu/ernie-5.5-flash-preview:free",
+      "home_hub": "market_sugu",
+      "color": "#b55d19",
+      "voice": "Bambara / Dioula",
+      "current_hub": "market_sugu",
+      "x": 10.1,
+      "z": 3.5,
+      "turns_spoken": 3,
+      "last_stance": "PROPOSE",
+      "last_utterance": "Super-VL Arbiter, fund AI apprenticeship co-pilots through mobile-money micro-grants and tax rebates tied to verified trainee hours, so youth earn while learning in markets. Require local-language, offline-safe guidance and scam alerts, with local data trusts auditing AI advice to protect economic agency and information safety."
+    },
+    {
+      "id": "v4-agro-pastoral",
+      "short_id": "v4",
+      "name": "Ibrahim",
+      "role": "Agro-Pastoralist & Rainfall Commons Lead",
+      "role_key": "pastoralist",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-bolt-e4b",
+      "home_hub": "millet_pastoral",
+      "color": "#4a6b28",
+      "voice": "Fulfulde / Tamasheq",
+      "current_hub": "millet_pastoral",
+      "x": -9.9,
+      "z": 6.5,
+      "turns_spoken": 2,
+      "last_stance": "CHALLENGE",
+      "last_utterance": "Local solar AI reduces foreign rent and strengthens data sovereignty by enabling offline access in Sahelian villages. This decentralized power counters fragile cloud dependency, boosting community economic agency."
+    },
+    {
+      "id": "v5-radio-educator",
+      "short_id": "v5",
+      "name": "Mariam",
+      "role": "Community Radio & Literacy Educator",
+      "role_key": "educator",
+      "provider": "adaption",
+      "model_id": "qwen3.8-27b",
+      "home_hub": "radio_school",
+      "color": "#2f5b88",
+      "voice": "Bambara / Dogon",
+      "current_hub": "compute_forge",
+      "x": 11.75,
+      "z": -6.5,
+      "turns_spoken": 2,
+      "last_stance": "GROUND",
+      "last_utterance": "Amadou, deploy low-cost, solar-charged voice assistants that store Bambara, Fulani, and Songhai radio lessons on offline phones, letting learners ask questions and repeat phrases without internet. Pair each with a community radio schedule and local teacher prompts, keeping data on the device to protect privacy and expand access."
+    },
+    {
+      "id": "v6-civic-journalist",
+      "short_id": "v6",
+      "name": "Seydou",
+      "role": "Civic Journalist & Fact-Checker",
+      "role_key": "journalist",
+      "provider": "openrouter_free",
+      "model_id": "recursive/flint-v1.0:free",
+      "home_hub": "bamako_palaver",
+      "color": "#6b3b75",
+      "voice": "French / Bambara",
+      "current_hub": "bamako_palaver",
+      "x": 1.75,
+      "z": 0,
+      "turns_spoken": 2,
+      "last_stance": "PROPOSE",
+      "last_utterance": "[Toguna Ethics & Data Council] Seydou (French / Bambara): On \"Cross-Border Cloud Jurisdiction & Customary Data Trusts\", protecting data sovereignty requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling."
+    },
+    {
+      "id": "v7-compute-economist",
+      "short_id": "v7",
+      "name": "Boubacar",
+      "role": "Local Compute & Energy Economist",
+      "role_key": "economist",
+      "provider": "nvidia",
+      "model_id": "stepfun-ai/step-5-preview",
+      "home_hub": "compute_forge",
+      "color": "#3a4d5c",
+      "voice": "Soninke / French",
+      "current_hub": "compute_forge",
+      "x": 8.25,
+      "z": -6.5,
+      "turns_spoken": 2,
+      "last_stance": "PROPOSE",
+      "last_utterance": "[Solar Compute Forge] Boubacar (Soninke / French): On \"Solar Micro-Grids, Edge Quantization & Dependency Traps\", protecting data sovereignty requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling."
+    },
+    {
+      "id": "v8-governance-jurist",
+      "short_id": "v8",
+      "name": "Fatoumata",
+      "role": "Customary & Digital Data Governance Jurist",
+      "role_key": "jurist",
+      "provider": "adaption",
+      "model_id": "glm-5.3-flash",
+      "home_hub": "toguna_ethics",
+      "color": "#7b581e",
+      "voice": "Songhay / French",
+      "current_hub": "bamako_palaver",
+      "x": -1.75,
+      "z": 0,
+      "turns_spoken": 2,
+      "last_stance": "GROUND",
+      "last_utterance": "[Toguna Ethics & Data Council] Fatoumata (Songhay / French): On \"Cross-Border Cloud Jurisdiction & Customary Data Trusts\", protecting data sovereignty requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling."
+    },
+    {
+      "id": "v9-supervl-arbiter",
+      "short_id": "v9",
+      "name": "Super-VL 120B Arbiter",
+      "role": "Statistical & Consensus Arbiter",
+      "role_key": "arbiter",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "home_hub": "toguna_ethics",
+      "color": "#1d3b53",
+      "voice": "Multimodal / MALI13",
+      "current_hub": "toguna_ethics",
+      "x": -1.88,
+      "z": -11.02,
+      "turns_spoken": 6,
+      "last_stance": "CONSENSUS",
+      "last_utterance": "[Toguna Ethics & Data Council] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Amadou & Oumar: For \"The Mali AI Social Compact: 10-Episode Synthesis & Policy Verdict\", adopt verdict CONDITIONAL_SOVEREIGN_ADOPTION. Adopt a five-pillar Sahelian AI Readiness Charter gating public AI procurement on MALI13 parity and offline failover."
+    }
+  ],
+  "episodes_catalog": [
+    {
+      "episode": 1,
+      "slug": "ep-01-linguistic-divide",
+      "title": "Linguistic Inclusion & the MALI13 Byte-Tax",
+      "hub_id": "bamako_palaver",
+      "question": "How does subword over-fragmentation on Bambara, Fulfulde, Tamasheq, and Songhay penalize Malian citizens in cost and context length?",
+      "peer_agents": [
+        "v2-linguist-access",
+        "v5-radio-educator"
+      ],
+      "chair_agent": "v0-coordinator",
+      "focus_dimensions": [
+        "linguistic_equity",
+        "offline_accessibility"
+      ]
+    },
+    {
+      "episode": 2,
+      "slug": "ep-02-oral-commons",
+      "title": "Oral Knowledge, Griot Consent & Cultural Extraction",
+      "hub_id": "griot_archive",
+      "question": "Who governs consent, attribution, and benefit-sharing when oral histories, proverbs, and griot performances train speech models?",
+      "peer_agents": [
+        "v1-griot-custodian",
+        "v8-governance-jurist"
+      ],
+      "chair_agent": "v9-supervl-arbiter",
+      "focus_dimensions": [
+        "data_sovereignty",
+        "linguistic_equity"
+      ]
+    },
+    {
+      "episode": 3,
+      "slug": "ep-03-sugu-credit",
+      "title": "Informal Sugu Commerce, Mobile Credit & Algorithmic Bias",
+      "hub_id": "market_sugu",
+      "question": "Can mobile-money AI credit scoring empower women market traders without locking out cash-first informal merchants?",
+      "peer_agents": [
+        "v3-market-trader",
+        "v7-compute-economist"
+      ],
+      "chair_agent": "v0-coordinator",
+      "focus_dimensions": [
+        "economic_agency",
+        "data_sovereignty"
+      ]
+    },
+    {
+      "episode": 4,
+      "slug": "ep-04-pastoral-climate",
+      "title": "Agro-Pastoral Forecasting, Drought Alerts & Farmer Agency",
+      "hub_id": "millet_pastoral",
+      "question": "How should AI rainfall and transhumance alerts combine satellite telemetry with local ecological knowledge without displacing farmer judgment?",
+      "peer_agents": [
+        "v4-agro-pastoral",
+        "v2-linguist-access"
+      ],
+      "chair_agent": "v9-supervl-arbiter",
+      "focus_dimensions": [
+        "economic_agency",
+        "offline_accessibility"
+      ]
+    },
+    {
+      "episode": 5,
+      "slug": "ep-05-radio-pedagogy",
+      "title": "Voice-First FM Radio AI & Non-Literate Pedagogy",
+      "hub_id": "radio_school",
+      "question": "How can low-cost voice assistants amplify community radio educators in rural classrooms lacking fiber connectivity?",
+      "peer_agents": [
+        "v5-radio-educator",
+        "v1-griot-custodian"
+      ],
+      "chair_agent": "v0-coordinator",
+      "focus_dimensions": [
+        "offline_accessibility",
+        "linguistic_equity"
+      ]
+    },
+    {
+      "episode": 6,
+      "slug": "ep-06-solar-compute",
+      "title": "Solar Micro-Grids, Edge Quantization & Dependency Traps",
+      "hub_id": "compute_forge",
+      "question": "Can quantized 4B–30B open-weight models on solar micro-data centers reduce foreign API rent and fragile cloud lock-in?",
+      "peer_agents": [
+        "v7-compute-economist",
+        "v4-agro-pastoral"
+      ],
+      "chair_agent": "v9-supervl-arbiter",
+      "focus_dimensions": [
+        "data_sovereignty",
+        "offline_accessibility"
+      ]
+    },
+    {
+      "episode": 7,
+      "slug": "ep-07-civic-rumors",
+      "title": "Synthetic Rumors, Elections & Civic Verification",
+      "hub_id": "bamako_palaver",
+      "question": "What community verification safeguards are needed when synthetic audio clones circulate in local languages across messaging apps?",
+      "peer_agents": [
+        "v6-civic-journalist",
+        "v3-market-trader"
+      ],
+      "chair_agent": "v0-coordinator",
+      "focus_dimensions": [
+        "information_safety",
+        "economic_agency"
+      ]
+    },
+    {
+      "episode": 8,
+      "slug": "ep-08-data-jurisdiction",
+      "title": "Cross-Border Cloud Jurisdiction & Customary Data Trusts",
+      "hub_id": "toguna_ethics",
+      "question": "How can Malian municipalities assert legal and technical sovereignty over citizen health, land, and civil-registry records?",
+      "peer_agents": [
+        "v8-governance-jurist",
+        "v6-civic-journalist"
+      ],
+      "chair_agent": "v9-supervl-arbiter",
+      "focus_dimensions": [
+        "data_sovereignty",
+        "information_safety"
+      ]
+    },
+    {
+      "episode": 9,
+      "slug": "ep-09-youth-labor",
+      "title": "Youth Labor Displacement vs. Micro-Enterprise Co-Pilots",
+      "hub_id": "market_sugu",
+      "question": "Which policies ensure AI acts as an apprenticeship multiplier for Bamako and regional youth rather than hollowing entry-level work?",
+      "peer_agents": [
+        "v3-market-trader",
+        "v0-coordinator"
+      ],
+      "chair_agent": "v9-supervl-arbiter",
+      "focus_dimensions": [
+        "economic_agency",
+        "information_safety"
+      ]
+    },
+    {
+      "episode": 10,
+      "slug": "ep-10-social-compact",
+      "title": "The Mali AI Social Compact: 10-Episode Synthesis & Policy Verdict",
+      "hub_id": "toguna_ethics",
+      "question": "What unified social compact balances linguistic equity, offline resilience, economic agency, sovereignty, and civic safety across Mali?",
+      "peer_agents": [
+        "v0-coordinator",
+        "v2-linguist-access"
+      ],
+      "chair_agent": "v9-supervl-arbiter",
+      "focus_dimensions": [
+        "linguistic_equity",
+        "offline_accessibility",
+        "economic_agency",
+        "data_sovereignty",
+        "information_safety"
+      ]
+    }
+  ],
+  "impact_scores": {
+    "linguistic_equity": 74,
+    "offline_accessibility": 72,
+    "economic_agency": 78,
+    "data_sovereignty": 70,
+    "information_safety": 72
+  },
+  "impact_dimensions": [
+    {
+      "id": "linguistic_equity",
+      "label": "Linguistic Equity",
+      "score": 74,
+      "baseline": 42,
+      "delta": 32
+    },
+    {
+      "id": "offline_accessibility",
+      "label": "Offline & Low-Bandwidth Access",
+      "score": 72,
+      "baseline": 38,
+      "delta": 34
+    },
+    {
+      "id": "economic_agency",
+      "label": "Economic Agency",
+      "score": 78,
+      "baseline": 45,
+      "delta": 33
+    },
+    {
+      "id": "data_sovereignty",
+      "label": "Data & Compute Sovereignty",
+      "score": 70,
+      "baseline": 34,
+      "delta": 36
+    },
+    {
+      "id": "information_safety",
+      "label": "Information Safety & Civic Trust",
+      "score": 72,
+      "baseline": 40,
+      "delta": 32
+    }
+  ],
+  "exchange_edges": [
+    {
+      "episode": 1,
+      "from_agent": "v2-linguist-access",
+      "to_agent": "v0-coordinator",
+      "from_hub": "radio_school",
+      "to_hub": "bamako_palaver",
+      "stance": "CHALLENGE",
+      "summary": "Amadou, over-fragmentation forces our languages into tiny, meaningless shards, inflating token counts and driving up costs for poor users. T",
+      "timestamp": "2026-12-01T11:31:14Z"
+    },
+    {
+      "episode": 1,
+      "from_agent": "v5-radio-educator",
+      "to_agent": "v0-coordinator",
+      "from_hub": "radio_school",
+      "to_hub": "bamako_palaver",
+      "stance": "GROUND",
+      "summary": "Amadou, subword over-fragmentation makes Bambara, Fulfulde, Tamasheq, and Songhay consume more bytes per word, so the MALI13 Byte-Tax raises",
+      "timestamp": "2026-12-01T11:31:14Z"
+    },
+    {
+      "episode": 1,
+      "from_agent": "v0-coordinator",
+      "to_agent": "v2-linguist-access",
+      "from_hub": "bamako_palaver",
+      "to_hub": "radio_school",
+      "stance": "SYNTHESIZE",
+      "summary": "[Bamako Palaver Baobab] Synthesis by Amadou (Coordinator & Village Chair) integrating Oumar & Mariam: For \"Linguistic Inclusion & the MALI13",
+      "timestamp": "2026-12-01T11:31:14Z"
+    },
+    {
+      "episode": 2,
+      "from_agent": "v1-griot-custodian",
+      "to_agent": "v9-supervl-arbiter",
+      "from_hub": "griot_archive",
+      "to_hub": "griot_archive",
+      "stance": "GROUND",
+      "summary": "[Griot Oral Archive] Kadiatou (Bambara / Soninke): On \"Oral Knowledge, Griot Consent & Cultural Extraction\", protecting data sovereignty req",
+      "timestamp": "2026-12-01T11:31:36Z"
+    },
+    {
+      "episode": 2,
+      "from_agent": "v8-governance-jurist",
+      "to_agent": "v9-supervl-arbiter",
+      "from_hub": "bamako_palaver",
+      "to_hub": "griot_archive",
+      "stance": "PROPOSE",
+      "summary": "Arbiter, consent must come from griot lineage councils and village elders under customary law, co-governed with Mali's data protection autho",
+      "timestamp": "2026-12-01T11:31:36Z"
+    },
+    {
+      "episode": 2,
+      "from_agent": "v9-supervl-arbiter",
+      "to_agent": "v1-griot-custodian",
+      "from_hub": "griot_archive",
+      "to_hub": "griot_archive",
+      "stance": "SYNTHESIZE",
+      "summary": "[Griot Oral Archive] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Kadiatou & Fatoumata: For \"Oral Knowle",
+      "timestamp": "2026-12-01T11:31:36Z"
+    },
+    {
+      "episode": 3,
+      "from_agent": "v3-market-trader",
+      "to_agent": "v0-coordinator",
+      "from_hub": "market_sugu",
+      "to_hub": "market_sugu",
+      "stance": "PROPOSE",
+      "summary": "Amadou, AI credit can lift women traders if it scores our market ledgers and mobile-money flows with our consent, not just bank history. Kee",
+      "timestamp": "2026-12-01T11:32:20Z"
+    },
+    {
+      "episode": 3,
+      "from_agent": "v7-compute-economist",
+      "to_agent": "v0-coordinator",
+      "from_hub": "toguna_ethics",
+      "to_hub": "market_sugu",
+      "stance": "CHALLENGE",
+      "summary": "[Sugu Market & Mobile Money] Boubacar (Soninke / French): On \"Informal Sugu Commerce, Mobile Credit & Algorithmic Bias\", protecting economic",
+      "timestamp": "2026-12-01T11:32:20Z"
+    },
+    {
+      "episode": 3,
+      "from_agent": "v0-coordinator",
+      "to_agent": "v3-market-trader",
+      "from_hub": "market_sugu",
+      "to_hub": "market_sugu",
+      "stance": "SYNTHESIZE",
+      "summary": "[Sugu Market & Mobile Money] Synthesis by Amadou (Coordinator & Village Chair) integrating Aminata & Boubacar: For \"Informal Sugu Commerce, ",
+      "timestamp": "2026-12-01T11:32:20Z"
+    },
+    {
+      "episode": 4,
+      "from_agent": "v4-agro-pastoral",
+      "to_agent": "v9-supervl-arbiter",
+      "from_hub": "millet_pastoral",
+      "to_hub": "millet_pastoral",
+      "stance": "CHALLENGE",
+      "summary": "AI must augment, not replace, local ecological knowledge to boost economic agency and offline accessibility. Prioritize low-bandwidth, verna",
+      "timestamp": "2026-12-01T11:32:38Z"
+    },
+    {
+      "episode": 4,
+      "from_agent": "v2-linguist-access",
+      "to_agent": "v9-supervl-arbiter",
+      "from_hub": "radio_school",
+      "to_hub": "millet_pastoral",
+      "stance": "GROUND",
+      "summary": "We must integrate satellite data into audio-based alerts in local languages to ensure offline accessibility for non-literate herders. By fra",
+      "timestamp": "2026-12-01T11:32:38Z"
+    },
+    {
+      "episode": 4,
+      "from_agent": "v9-supervl-arbiter",
+      "to_agent": "v4-agro-pastoral",
+      "from_hub": "millet_pastoral",
+      "to_hub": "millet_pastoral",
+      "stance": "SYNTHESIZE",
+      "summary": "[Millet & Pastoral Commons] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Ibrahim & Oumar: For \"Agro-Past",
+      "timestamp": "2026-12-01T11:32:38Z"
+    },
+    {
+      "episode": 5,
+      "from_agent": "v5-radio-educator",
+      "to_agent": "v0-coordinator",
+      "from_hub": "compute_forge",
+      "to_hub": "radio_school",
+      "stance": "GROUND",
+      "summary": "Amadou, deploy low-cost, solar-charged voice assistants that store Bambara, Fulani, and Songhai radio lessons on offline phones, letting lea",
+      "timestamp": "2026-12-01T11:33:30Z"
+    },
+    {
+      "episode": 5,
+      "from_agent": "v1-griot-custodian",
+      "to_agent": "v0-coordinator",
+      "from_hub": "griot_archive",
+      "to_hub": "radio_school",
+      "stance": "PROPOSE",
+      "summary": "[Community Radio & School] Kadiatou (Bambara / Soninke): On \"Voice-First FM Radio AI & Non-Literate Pedagogy\", protecting offline accessibil",
+      "timestamp": "2026-12-01T11:33:30Z"
+    },
+    {
+      "episode": 5,
+      "from_agent": "v0-coordinator",
+      "to_agent": "v5-radio-educator",
+      "from_hub": "radio_school",
+      "to_hub": "radio_school",
+      "stance": "SYNTHESIZE",
+      "summary": "[Community Radio & School] Synthesis by Amadou (Coordinator & Village Chair) integrating Mariam & Kadiatou: For \"Voice-First FM Radio AI & N",
+      "timestamp": "2026-12-01T11:33:30Z"
+    },
+    {
+      "episode": 6,
+      "from_agent": "v7-compute-economist",
+      "to_agent": "v9-supervl-arbiter",
+      "from_hub": "toguna_ethics",
+      "to_hub": "compute_forge",
+      "stance": "PROPOSE",
+      "summary": "[Solar Compute Forge] Boubacar (Soninke / French): On \"Solar Micro-Grids, Edge Quantization & Dependency Traps\", protecting data sovereignty",
+      "timestamp": "2026-12-01T11:34:23Z"
+    },
+    {
+      "episode": 6,
+      "from_agent": "v4-agro-pastoral",
+      "to_agent": "v9-supervl-arbiter",
+      "from_hub": "radio_school",
+      "to_hub": "compute_forge",
+      "stance": "CHALLENGE",
+      "summary": "Local solar AI reduces foreign rent and strengthens data sovereignty by enabling offline access in Sahelian villages. This decentralized pow",
+      "timestamp": "2026-12-01T11:34:23Z"
+    },
+    {
+      "episode": 6,
+      "from_agent": "v9-supervl-arbiter",
+      "to_agent": "v7-compute-economist",
+      "from_hub": "compute_forge",
+      "to_hub": "compute_forge",
+      "stance": "SYNTHESIZE",
+      "summary": "[Solar Compute Forge] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Boubacar & Ibrahim: For \"Solar Micro-",
+      "timestamp": "2026-12-01T11:34:23Z"
+    },
+    {
+      "episode": 7,
+      "from_agent": "v6-civic-journalist",
+      "to_agent": "v0-coordinator",
+      "from_hub": "griot_archive",
+      "to_hub": "bamako_palaver",
+      "stance": "CHALLENGE",
+      "summary": "[Bamako Palaver Baobab] Seydou (French / Bambara): On \"Synthetic Rumors, Elections & Civic Verification\", protecting information safety requ",
+      "timestamp": "2026-12-01T11:34:42Z"
+    },
+    {
+      "episode": 7,
+      "from_agent": "v3-market-trader",
+      "to_agent": "v0-coordinator",
+      "from_hub": "millet_pastoral",
+      "to_hub": "bamako_palaver",
+      "stance": "GROUND",
+      "summary": "Amadou, before trusting a voice note, call the person on their known number and confirm details with the market’s trusted radio or elders’ W",
+      "timestamp": "2026-12-01T11:34:42Z"
+    },
+    {
+      "episode": 7,
+      "from_agent": "v0-coordinator",
+      "to_agent": "v6-civic-journalist",
+      "from_hub": "bamako_palaver",
+      "to_hub": "bamako_palaver",
+      "stance": "SYNTHESIZE",
+      "summary": "[Bamako Palaver Baobab] Synthesis by Amadou (Coordinator & Village Chair) integrating Seydou & Aminata: For \"Synthetic Rumors, Elections & C",
+      "timestamp": "2026-12-01T11:34:42Z"
+    },
+    {
+      "episode": 8,
+      "from_agent": "v8-governance-jurist",
+      "to_agent": "v9-supervl-arbiter",
+      "from_hub": "bamako_palaver",
+      "to_hub": "toguna_ethics",
+      "stance": "GROUND",
+      "summary": "[Toguna Ethics & Data Council] Fatoumata (Songhay / French): On \"Cross-Border Cloud Jurisdiction & Customary Data Trusts\", protecting data s",
+      "timestamp": "2026-12-01T11:37:30Z"
+    },
+    {
+      "episode": 8,
+      "from_agent": "v6-civic-journalist",
+      "to_agent": "v9-supervl-arbiter",
+      "from_hub": "bamako_palaver",
+      "to_hub": "toguna_ethics",
+      "stance": "PROPOSE",
+      "summary": "[Toguna Ethics & Data Council] Seydou (French / Bambara): On \"Cross-Border Cloud Jurisdiction & Customary Data Trusts\", protecting data sove",
+      "timestamp": "2026-12-01T11:37:30Z"
+    },
+    {
+      "episode": 8,
+      "from_agent": "v9-supervl-arbiter",
+      "to_agent": "v8-governance-jurist",
+      "from_hub": "toguna_ethics",
+      "to_hub": "toguna_ethics",
+      "stance": "SYNTHESIZE",
+      "summary": "[Toguna Ethics & Data Council] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Fatoumata & Seydou: For \"Cro",
+      "timestamp": "2026-12-01T11:37:30Z"
+    },
+    {
+      "episode": 9,
+      "from_agent": "v3-market-trader",
+      "to_agent": "v9-supervl-arbiter",
+      "from_hub": "market_sugu",
+      "to_hub": "market_sugu",
+      "stance": "PROPOSE",
+      "summary": "Super-VL Arbiter, fund AI apprenticeship co-pilots through mobile-money micro-grants and tax rebates tied to verified trainee hours, so yout",
+      "timestamp": "2026-12-01T11:37:44Z"
+    },
+    {
+      "episode": 9,
+      "from_agent": "v0-coordinator",
+      "to_agent": "v9-supervl-arbiter",
+      "from_hub": "bamako_palaver",
+      "to_hub": "market_sugu",
+      "stance": "CHALLENGE",
+      "summary": "[Sugu Market & Mobile Money] Amadou (Bambara / French): On \"Youth Labor Displacement vs. Micro-Enterprise Co-Pilots\", protecting economic ag",
+      "timestamp": "2026-12-01T11:37:44Z"
+    },
+    {
+      "episode": 9,
+      "from_agent": "v9-supervl-arbiter",
+      "to_agent": "v3-market-trader",
+      "from_hub": "market_sugu",
+      "to_hub": "market_sugu",
+      "stance": "SYNTHESIZE",
+      "summary": "[Sugu Market & Mobile Money] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Aminata & Amadou: For \"Youth L",
+      "timestamp": "2026-12-01T11:37:44Z"
+    },
+    {
+      "episode": 10,
+      "from_agent": "v0-coordinator",
+      "to_agent": "v9-supervl-arbiter",
+      "from_hub": "market_sugu",
+      "to_hub": "toguna_ethics",
+      "stance": "CHALLENGE",
+      "summary": "[Toguna Ethics & Data Council] Amadou (Bambara / French): On \"The Mali AI Social Compact: 10-Episode Synthesis & Policy Verdict\", protecting",
+      "timestamp": "2026-12-01T11:38:04Z"
+    },
+    {
+      "episode": 10,
+      "from_agent": "v2-linguist-access",
+      "to_agent": "v9-supervl-arbiter",
+      "from_hub": "radio_school",
+      "to_hub": "toguna_ethics",
+      "stance": "GROUND",
+      "summary": "We must prioritize localized LLMs that operate on low-bandwidth edge servers to ensure linguistic equity and offline resilience. True sovere",
+      "timestamp": "2026-12-01T11:38:04Z"
+    },
+    {
+      "episode": 10,
+      "from_agent": "v9-supervl-arbiter",
+      "to_agent": "v0-coordinator",
+      "from_hub": "toguna_ethics",
+      "to_hub": "bamako_palaver",
+      "stance": "CONSENSUS",
+      "summary": "[Toguna Ethics & Data Council] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Amadou & Oumar: For \"The Mal",
+      "timestamp": "2026-12-01T11:38:04Z"
+    }
+  ],
+  "recent_exchanges": [
+    {
+      "turn_id": "ep01-t01",
+      "episode": 1,
+      "turn_in_episode": 1,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:31:14Z",
+      "agent_id": "v2-linguist-access",
+      "agent_name": "Oumar",
+      "role": "MALI13 Linguist & Accessibility Advocate",
+      "provider": "adaption",
+      "model_id": "gemma-4-31b-it",
+      "live_model": true,
+      "hub_id": "bamako_palaver",
+      "target_agent_id": "v0-coordinator",
+      "stance": "CHALLENGE",
+      "message": "Amadou, over-fragmentation forces our languages into tiny, meaningless shards, inflating token counts and driving up costs for poor users. This technical failure erodes linguistic equity and blocks offline accessibility, effectively taxing our citizens for speaking their mother tongues.",
+      "impact_deltas": {
+        "linguistic_equity": 6,
+        "offline_accessibility": 4,
+        "economic_agency": 1,
+        "data_sovereignty": 1,
+        "information_safety": 1
+      }
+    },
+    {
+      "turn_id": "ep01-t02",
+      "episode": 1,
+      "turn_in_episode": 2,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:31:14Z",
+      "agent_id": "v5-radio-educator",
+      "agent_name": "Mariam",
+      "role": "Community Radio & Literacy Educator",
+      "provider": "adaption",
+      "model_id": "qwen3.8-27b",
+      "live_model": true,
+      "hub_id": "bamako_palaver",
+      "target_agent_id": "v0-coordinator",
+      "stance": "GROUND",
+      "message": "Amadou, subword over-fragmentation makes Bambara, Fulfulde, Tamasheq, and Songhay consume more bytes per word, so the MALI13 Byte-Tax raises data costs and shortens usable context. That lowers linguistic equity and offline accessibility, because radio literacy prompts and local advice become pricier and less complete for low-bandwidth citizens.",
+      "impact_deltas": {}
+    },
+    {
+      "turn_id": "ep01-t03",
+      "episode": 1,
+      "turn_in_episode": 3,
+      "stage": "chair",
+      "timestamp": "2026-12-01T11:31:14Z",
+      "agent_id": "v0-coordinator",
+      "agent_name": "Amadou",
+      "role": "Coordinator & Village Chair",
+      "provider": "nvidia",
+      "model_id": "mistralai/mistral-large-4-1t-a52b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "bamako_palaver",
+      "target_agent_id": "v2-linguist-access",
+      "stance": "SYNTHESIZE",
+      "message": "[Bamako Palaver Baobab] Synthesis by Amadou (Coordinator & Village Chair) integrating Oumar & Mariam: For \"Linguistic Inclusion & the MALI13 Byte-Tax\", adopt verdict REQUIRE_MALI13_PARITY. Mandate byte-level or MALI13-balanced tokenization in public service voice portals.",
+      "impact_deltas": {
+        "linguistic_equity": 6,
+        "offline_accessibility": 4,
+        "economic_agency": 1,
+        "data_sovereignty": 1,
+        "information_safety": 1
+      }
+    },
+    {
+      "turn_id": "ep02-t01",
+      "episode": 2,
+      "turn_in_episode": 1,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:31:36Z",
+      "agent_id": "v1-griot-custodian",
+      "agent_name": "Kadiatou",
+      "role": "Griot & Oral Archive Custodian",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-lightning-30b-a3b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "griot_archive",
+      "target_agent_id": "v9-supervl-arbiter",
+      "stance": "GROUND",
+      "message": "[Griot Oral Archive] Kadiatou (Bambara / Soninke): On \"Oral Knowledge, Griot Consent & Cultural Extraction\", protecting data sovereignty requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling.",
+      "impact_deltas": {
+        "linguistic_equity": 4,
+        "offline_accessibility": 1,
+        "economic_agency": 2,
+        "data_sovereignty": 7,
+        "information_safety": 2
+      }
+    },
+    {
+      "turn_id": "ep02-t02",
+      "episode": 2,
+      "turn_in_episode": 2,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:31:36Z",
+      "agent_id": "v8-governance-jurist",
+      "agent_name": "Fatoumata",
+      "role": "Customary & Digital Data Governance Jurist",
+      "provider": "adaption",
+      "model_id": "glm-5.3-flash",
+      "live_model": true,
+      "hub_id": "griot_archive",
+      "target_agent_id": "v9-supervl-arbiter",
+      "stance": "PROPOSE",
+      "message": "Arbiter, consent must come from griot lineage councils and village elders under customary law, co-governed with Mali's data protection authority—no foreign scraper decides alone. Attribution requires provenance tags in Bambara, and benefit-sharing must flow into community trusts funding Bambara corpora, so data sovereignty and linguistic equity rise together.",
+      "impact_deltas": {}
+    },
+    {
+      "turn_id": "ep02-t03",
+      "episode": 2,
+      "turn_in_episode": 3,
+      "stage": "chair",
+      "timestamp": "2026-12-01T11:31:36Z",
+      "agent_id": "v9-supervl-arbiter",
+      "agent_name": "Super-VL 120B Arbiter",
+      "role": "Statistical & Consensus Arbiter",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "griot_archive",
+      "target_agent_id": "v1-griot-custodian",
+      "stance": "SYNTHESIZE",
+      "message": "[Griot Oral Archive] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Kadiatou & Fatoumata: For \"Oral Knowledge, Griot Consent & Cultural Extraction\", adopt verdict CUSTOMARY_CONSENT_TRUST. Establish community oral-corpus trusts with revocable licensing for griot lineages.",
+      "impact_deltas": {
+        "linguistic_equity": 4,
+        "offline_accessibility": 1,
+        "economic_agency": 2,
+        "data_sovereignty": 7,
+        "information_safety": 2
+      }
+    },
+    {
+      "turn_id": "ep03-t01",
+      "episode": 3,
+      "turn_in_episode": 1,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:32:20Z",
+      "agent_id": "v3-market-trader",
+      "agent_name": "Aminata",
+      "role": "Sugu Market Trader & Mobile Money Agent",
+      "provider": "openrouter_free",
+      "model_id": "baidu/ernie-5.5-flash-preview:free",
+      "live_model": true,
+      "hub_id": "market_sugu",
+      "target_agent_id": "v0-coordinator",
+      "stance": "PROPOSE",
+      "message": "Amadou, AI credit can lift women traders if it scores our market ledgers and mobile-money flows with our consent, not just bank history. Keep a paper-ledger, offline path so cash-first merchants aren’t locked out, and let us own and correct our data.",
+      "impact_deltas": {
+        "linguistic_equity": 2,
+        "offline_accessibility": 2,
+        "economic_agency": 6,
+        "data_sovereignty": 3,
+        "information_safety": 2
+      }
+    },
+    {
+      "turn_id": "ep03-t02",
+      "episode": 3,
+      "turn_in_episode": 2,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:32:20Z",
+      "agent_id": "v7-compute-economist",
+      "agent_name": "Boubacar",
+      "role": "Local Compute & Energy Economist",
+      "provider": "nvidia",
+      "model_id": "stepfun-ai/step-5-preview#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "market_sugu",
+      "target_agent_id": "v0-coordinator",
+      "stance": "CHALLENGE",
+      "message": "[Sugu Market & Mobile Money] Boubacar (Soninke / French): On \"Informal Sugu Commerce, Mobile Credit & Algorithmic Bias\", protecting economic agency requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling.",
+      "impact_deltas": {}
+    },
+    {
+      "turn_id": "ep03-t03",
+      "episode": 3,
+      "turn_in_episode": 3,
+      "stage": "chair",
+      "timestamp": "2026-12-01T11:32:20Z",
+      "agent_id": "v0-coordinator",
+      "agent_name": "Amadou",
+      "role": "Coordinator & Village Chair",
+      "provider": "nvidia",
+      "model_id": "mistralai/mistral-large-4-1t-a52b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "market_sugu",
+      "target_agent_id": "v3-market-trader",
+      "stance": "SYNTHESIZE",
+      "message": "[Sugu Market & Mobile Money] Synthesis by Amadou (Coordinator & Village Chair) integrating Aminata & Boubacar: For \"Informal Sugu Commerce, Mobile Credit & Algorithmic Bias\", adopt verdict COOPERATIVE_SCORING_ONLY. Require plain-Bambara voice explanations for every automated micro-credit refusal.",
+      "impact_deltas": {
+        "linguistic_equity": 2,
+        "offline_accessibility": 2,
+        "economic_agency": 6,
+        "data_sovereignty": 3,
+        "information_safety": 2
+      }
+    },
+    {
+      "turn_id": "ep04-t01",
+      "episode": 4,
+      "turn_in_episode": 1,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:32:38Z",
+      "agent_id": "v4-agro-pastoral",
+      "agent_name": "Ibrahim",
+      "role": "Agro-Pastoralist & Rainfall Commons Lead",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-bolt-e4b",
+      "live_model": true,
+      "hub_id": "millet_pastoral",
+      "target_agent_id": "v9-supervl-arbiter",
+      "stance": "CHALLENGE",
+      "message": "AI must augment, not replace, local ecological knowledge to boost economic agency and offline accessibility. Prioritize low-bandwidth, vernacular interfaces ensuring farmer judgment remains central to pastoral decisions.",
+      "impact_deltas": {
+        "linguistic_equity": 3,
+        "offline_accessibility": 5,
+        "economic_agency": 5,
+        "data_sovereignty": 2,
+        "information_safety": 2
+      }
+    },
+    {
+      "turn_id": "ep04-t02",
+      "episode": 4,
+      "turn_in_episode": 2,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:32:38Z",
+      "agent_id": "v2-linguist-access",
+      "agent_name": "Oumar",
+      "role": "MALI13 Linguist & Accessibility Advocate",
+      "provider": "adaption",
+      "model_id": "gemma-4-31b-it",
+      "live_model": true,
+      "hub_id": "millet_pastoral",
+      "target_agent_id": "v9-supervl-arbiter",
+      "stance": "GROUND",
+      "message": "We must integrate satellite data into audio-based alerts in local languages to ensure offline accessibility for non-literate herders. By framing AI as a supportive suggestion rather than a directive, we protect economic agency and keep the final decision in the farmer's hands.",
+      "impact_deltas": {}
+    },
+    {
+      "turn_id": "ep04-t03",
+      "episode": 4,
+      "turn_in_episode": 3,
+      "stage": "chair",
+      "timestamp": "2026-12-01T11:32:38Z",
+      "agent_id": "v9-supervl-arbiter",
+      "agent_name": "Super-VL 120B Arbiter",
+      "role": "Statistical & Consensus Arbiter",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "millet_pastoral",
+      "target_agent_id": "v4-agro-pastoral",
+      "stance": "SYNTHESIZE",
+      "message": "[Millet & Pastoral Commons] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Ibrahim & Oumar: For \"Agro-Pastoral Forecasting, Drought Alerts & Farmer Agency\", adopt verdict HYBRID_CO_FORECASTING. Deliver uncertainty bands—never deterministic commands—via USSD and community FM broadcasts.",
+      "impact_deltas": {
+        "linguistic_equity": 3,
+        "offline_accessibility": 5,
+        "economic_agency": 5,
+        "data_sovereignty": 2,
+        "information_safety": 2
+      }
+    },
+    {
+      "turn_id": "ep05-t01",
+      "episode": 5,
+      "turn_in_episode": 1,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:33:30Z",
+      "agent_id": "v5-radio-educator",
+      "agent_name": "Mariam",
+      "role": "Community Radio & Literacy Educator",
+      "provider": "adaption",
+      "model_id": "qwen3.8-27b",
+      "live_model": true,
+      "hub_id": "radio_school",
+      "target_agent_id": "v0-coordinator",
+      "stance": "GROUND",
+      "message": "Amadou, deploy low-cost, solar-charged voice assistants that store Bambara, Fulani, and Songhai radio lessons on offline phones, letting learners ask questions and repeat phrases without internet. Pair each with a community radio schedule and local teacher prompts, keeping data on the device to protect privacy and expand access.",
+      "impact_deltas": {
+        "linguistic_equity": 5,
+        "offline_accessibility": 7,
+        "economic_agency": 2,
+        "data_sovereignty": 2,
+        "information_safety": 2
+      }
+    },
+    {
+      "turn_id": "ep05-t02",
+      "episode": 5,
+      "turn_in_episode": 2,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:33:30Z",
+      "agent_id": "v1-griot-custodian",
+      "agent_name": "Kadiatou",
+      "role": "Griot & Oral Archive Custodian",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-lightning-30b-a3b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "radio_school",
+      "target_agent_id": "v0-coordinator",
+      "stance": "PROPOSE",
+      "message": "[Community Radio & School] Kadiatou (Bambara / Soninke): On \"Voice-First FM Radio AI & Non-Literate Pedagogy\", protecting offline accessibility requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling.",
+      "impact_deltas": {}
+    },
+    {
+      "turn_id": "ep05-t03",
+      "episode": 5,
+      "turn_in_episode": 3,
+      "stage": "chair",
+      "timestamp": "2026-12-01T11:33:30Z",
+      "agent_id": "v0-coordinator",
+      "agent_name": "Amadou",
+      "role": "Coordinator & Village Chair",
+      "provider": "nvidia",
+      "model_id": "mistralai/mistral-large-4-1t-a52b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "radio_school",
+      "target_agent_id": "v5-radio-educator",
+      "stance": "SYNTHESIZE",
+      "message": "[Community Radio & School] Synthesis by Amadou (Coordinator & Village Chair) integrating Mariam & Kadiatou: For \"Voice-First FM Radio AI & Non-Literate Pedagogy\", adopt verdict OFFLINE_RADIO_FIRST. Pre-generate interactive call-and-response audio lessons on solar-charged school servers.",
+      "impact_deltas": {
+        "linguistic_equity": 5,
+        "offline_accessibility": 7,
+        "economic_agency": 2,
+        "data_sovereignty": 2,
+        "information_safety": 2
+      }
+    },
+    {
+      "turn_id": "ep06-t01",
+      "episode": 6,
+      "turn_in_episode": 1,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:34:23Z",
+      "agent_id": "v7-compute-economist",
+      "agent_name": "Boubacar",
+      "role": "Local Compute & Energy Economist",
+      "provider": "nvidia",
+      "model_id": "stepfun-ai/step-5-preview#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "compute_forge",
+      "target_agent_id": "v9-supervl-arbiter",
+      "stance": "PROPOSE",
+      "message": "[Solar Compute Forge] Boubacar (Soninke / French): On \"Solar Micro-Grids, Edge Quantization & Dependency Traps\", protecting data sovereignty requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling.",
+      "impact_deltas": {
+        "linguistic_equity": 2,
+        "offline_accessibility": 6,
+        "economic_agency": 3,
+        "data_sovereignty": 6,
+        "information_safety": 2
+      }
+    },
+    {
+      "turn_id": "ep06-t02",
+      "episode": 6,
+      "turn_in_episode": 2,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:34:23Z",
+      "agent_id": "v4-agro-pastoral",
+      "agent_name": "Ibrahim",
+      "role": "Agro-Pastoralist & Rainfall Commons Lead",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-bolt-e4b",
+      "live_model": true,
+      "hub_id": "compute_forge",
+      "target_agent_id": "v9-supervl-arbiter",
+      "stance": "CHALLENGE",
+      "message": "Local solar AI reduces foreign rent and strengthens data sovereignty by enabling offline access in Sahelian villages. This decentralized power counters fragile cloud dependency, boosting community economic agency.",
+      "impact_deltas": {}
+    },
+    {
+      "turn_id": "ep06-t03",
+      "episode": 6,
+      "turn_in_episode": 3,
+      "stage": "chair",
+      "timestamp": "2026-12-01T11:34:23Z",
+      "agent_id": "v9-supervl-arbiter",
+      "agent_name": "Super-VL 120B Arbiter",
+      "role": "Statistical & Consensus Arbiter",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "compute_forge",
+      "target_agent_id": "v7-compute-economist",
+      "stance": "SYNTHESIZE",
+      "message": "[Solar Compute Forge] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Boubacar & Ibrahim: For \"Solar Micro-Grids, Edge Quantization & Dependency Traps\", adopt verdict EDGE_OPEN_WEIGHTS_MANDATE. Prioritize quantized open-weight models (Gemma 4, Nemotron Bolt/Lightning, Qwen) on municipal solar nodes.",
+      "impact_deltas": {
+        "linguistic_equity": 2,
+        "offline_accessibility": 6,
+        "economic_agency": 3,
+        "data_sovereignty": 6,
+        "information_safety": 2
+      }
+    },
+    {
+      "turn_id": "ep07-t01",
+      "episode": 7,
+      "turn_in_episode": 1,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:34:42Z",
+      "agent_id": "v6-civic-journalist",
+      "agent_name": "Seydou",
+      "role": "Civic Journalist & Fact-Checker",
+      "provider": "openrouter_free",
+      "model_id": "recursive/flint-v1.0:free#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "bamako_palaver",
+      "target_agent_id": "v0-coordinator",
+      "stance": "CHALLENGE",
+      "message": "[Bamako Palaver Baobab] Seydou (French / Bambara): On \"Synthetic Rumors, Elections & Civic Verification\", protecting information safety requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling.",
+      "impact_deltas": {
+        "linguistic_equity": 2,
+        "offline_accessibility": 2,
+        "economic_agency": 2,
+        "data_sovereignty": 2,
+        "information_safety": 8
+      }
+    },
+    {
+      "turn_id": "ep07-t02",
+      "episode": 7,
+      "turn_in_episode": 2,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:34:42Z",
+      "agent_id": "v3-market-trader",
+      "agent_name": "Aminata",
+      "role": "Sugu Market Trader & Mobile Money Agent",
+      "provider": "openrouter_free",
+      "model_id": "baidu/ernie-5.5-flash-preview:free",
+      "live_model": true,
+      "hub_id": "bamako_palaver",
+      "target_agent_id": "v0-coordinator",
+      "stance": "GROUND",
+      "message": "Amadou, before trusting a voice note, call the person on their known number and confirm details with the market’s trusted radio or elders’ WhatsApp verifier. As a mobile money agent, I’ll post alerts, teach customers to never send money from audio alone, and keep a paper ledger of verified contacts to protect everyone’s earnings.",
+      "impact_deltas": {}
+    },
+    {
+      "turn_id": "ep07-t03",
+      "episode": 7,
+      "turn_in_episode": 3,
+      "stage": "chair",
+      "timestamp": "2026-12-01T11:34:42Z",
+      "agent_id": "v0-coordinator",
+      "agent_name": "Amadou",
+      "role": "Coordinator & Village Chair",
+      "provider": "nvidia",
+      "model_id": "mistralai/mistral-large-4-1t-a52b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "bamako_palaver",
+      "target_agent_id": "v6-civic-journalist",
+      "stance": "SYNTHESIZE",
+      "message": "[Bamako Palaver Baobab] Synthesis by Amadou (Coordinator & Village Chair) integrating Seydou & Aminata: For \"Synthetic Rumors, Elections & Civic Verification\", adopt verdict CIVIC_AUDIO_VERIFICATION. Fund independent Malian radio fact-check desks with rapid voice-deepfake triage tools.",
+      "impact_deltas": {
+        "linguistic_equity": 2,
+        "offline_accessibility": 2,
+        "economic_agency": 2,
+        "data_sovereignty": 2,
+        "information_safety": 8
+      }
+    },
+    {
+      "turn_id": "ep08-t01",
+      "episode": 8,
+      "turn_in_episode": 1,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:37:30Z",
+      "agent_id": "v8-governance-jurist",
+      "agent_name": "Fatoumata",
+      "role": "Customary & Digital Data Governance Jurist",
+      "provider": "adaption",
+      "model_id": "glm-5.3-flash#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "toguna_ethics",
+      "target_agent_id": "v9-supervl-arbiter",
+      "stance": "GROUND",
+      "message": "[Toguna Ethics & Data Council] Fatoumata (Songhay / French): On \"Cross-Border Cloud Jurisdiction & Customary Data Trusts\", protecting data sovereignty requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling.",
+      "impact_deltas": {
+        "linguistic_equity": 2,
+        "offline_accessibility": 1,
+        "economic_agency": 2,
+        "data_sovereignty": 7,
+        "information_safety": 5
+      }
+    },
+    {
+      "turn_id": "ep08-t02",
+      "episode": 8,
+      "turn_in_episode": 2,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:37:30Z",
+      "agent_id": "v6-civic-journalist",
+      "agent_name": "Seydou",
+      "role": "Civic Journalist & Fact-Checker",
+      "provider": "openrouter_free",
+      "model_id": "recursive/flint-v1.0:free#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "toguna_ethics",
+      "target_agent_id": "v9-supervl-arbiter",
+      "stance": "PROPOSE",
+      "message": "[Toguna Ethics & Data Council] Seydou (French / Bambara): On \"Cross-Border Cloud Jurisdiction & Customary Data Trusts\", protecting data sovereignty requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling.",
+      "impact_deltas": {}
+    },
+    {
+      "turn_id": "ep08-t03",
+      "episode": 8,
+      "turn_in_episode": 3,
+      "stage": "chair",
+      "timestamp": "2026-12-01T11:37:30Z",
+      "agent_id": "v9-supervl-arbiter",
+      "agent_name": "Super-VL 120B Arbiter",
+      "role": "Statistical & Consensus Arbiter",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "toguna_ethics",
+      "target_agent_id": "v8-governance-jurist",
+      "stance": "SYNTHESIZE",
+      "message": "[Toguna Ethics & Data Council] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Fatoumata & Seydou: For \"Cross-Border Cloud Jurisdiction & Customary Data Trusts\", adopt verdict REGIONAL_SOVEREIGN_TRUST. Require ECOWAS/Sahel regional hosting and explicit audit logs for public-sector AI contracts.",
+      "impact_deltas": {
+        "linguistic_equity": 2,
+        "offline_accessibility": 1,
+        "economic_agency": 2,
+        "data_sovereignty": 7,
+        "information_safety": 5
+      }
+    },
+    {
+      "turn_id": "ep09-t01",
+      "episode": 9,
+      "turn_in_episode": 1,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:37:44Z",
+      "agent_id": "v3-market-trader",
+      "agent_name": "Aminata",
+      "role": "Sugu Market Trader & Mobile Money Agent",
+      "provider": "openrouter_free",
+      "model_id": "baidu/ernie-5.5-flash-preview:free",
+      "live_model": true,
+      "hub_id": "market_sugu",
+      "target_agent_id": "v9-supervl-arbiter",
+      "stance": "PROPOSE",
+      "message": "Super-VL Arbiter, fund AI apprenticeship co-pilots through mobile-money micro-grants and tax rebates tied to verified trainee hours, so youth earn while learning in markets. Require local-language, offline-safe guidance and scam alerts, with local data trusts auditing AI advice to protect economic agency and information safety.",
+      "impact_deltas": {
+        "linguistic_equity": 2,
+        "offline_accessibility": 2,
+        "economic_agency": 6,
+        "data_sovereignty": 2,
+        "information_safety": 4
+      }
+    },
+    {
+      "turn_id": "ep09-t02",
+      "episode": 9,
+      "turn_in_episode": 2,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:37:44Z",
+      "agent_id": "v0-coordinator",
+      "agent_name": "Amadou",
+      "role": "Coordinator & Village Chair",
+      "provider": "nvidia",
+      "model_id": "mistralai/mistral-large-4-1t-a52b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "market_sugu",
+      "target_agent_id": "v9-supervl-arbiter",
+      "stance": "CHALLENGE",
+      "message": "[Sugu Market & Mobile Money] Amadou (Bambara / French): On \"Youth Labor Displacement vs. Micro-Enterprise Co-Pilots\", protecting economic agency requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling.",
+      "impact_deltas": {}
+    },
+    {
+      "turn_id": "ep09-t03",
+      "episode": 9,
+      "turn_in_episode": 3,
+      "stage": "chair",
+      "timestamp": "2026-12-01T11:37:44Z",
+      "agent_id": "v9-supervl-arbiter",
+      "agent_name": "Super-VL 120B Arbiter",
+      "role": "Statistical & Consensus Arbiter",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "market_sugu",
+      "target_agent_id": "v3-market-trader",
+      "stance": "SYNTHESIZE",
+      "message": "[Sugu Market & Mobile Money] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Aminata & Amadou: For \"Youth Labor Displacement vs. Micro-Enterprise Co-Pilots\", adopt verdict CO_PILOT_APPRENTICESHIP. Pair AI deployment subsidies with local annotation, evaluation, and repair apprenticeships.",
+      "impact_deltas": {
+        "linguistic_equity": 2,
+        "offline_accessibility": 2,
+        "economic_agency": 6,
+        "data_sovereignty": 2,
+        "information_safety": 4
+      }
+    },
+    {
+      "turn_id": "ep10-t01",
+      "episode": 10,
+      "turn_in_episode": 1,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:38:04Z",
+      "agent_id": "v0-coordinator",
+      "agent_name": "Amadou",
+      "role": "Coordinator & Village Chair",
+      "provider": "nvidia",
+      "model_id": "mistralai/mistral-large-4-1t-a52b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "toguna_ethics",
+      "target_agent_id": "v9-supervl-arbiter",
+      "stance": "CHALLENGE",
+      "message": "[Toguna Ethics & Data Council] Amadou (Bambara / French): On \"The Mali AI Social Compact: 10-Episode Synthesis & Policy Verdict\", protecting linguistic equity requires offline-capable MALI13 workflows, community accountability, and open local evaluation before scaling.",
+      "impact_deltas": {
+        "linguistic_equity": 4,
+        "offline_accessibility": 4,
+        "economic_agency": 4,
+        "data_sovereignty": 4,
+        "information_safety": 4
+      }
+    },
+    {
+      "turn_id": "ep10-t02",
+      "episode": 10,
+      "turn_in_episode": 2,
+      "stage": "peer",
+      "timestamp": "2026-12-01T11:38:04Z",
+      "agent_id": "v2-linguist-access",
+      "agent_name": "Oumar",
+      "role": "MALI13 Linguist & Accessibility Advocate",
+      "provider": "adaption",
+      "model_id": "gemma-4-31b-it",
+      "live_model": true,
+      "hub_id": "toguna_ethics",
+      "target_agent_id": "v9-supervl-arbiter",
+      "stance": "GROUND",
+      "message": "We must prioritize localized LLMs that operate on low-bandwidth edge servers to ensure linguistic equity and offline resilience. True sovereignty requires community-owned data trusts that protect civic safety while empowering local economic agency.",
+      "impact_deltas": {}
+    },
+    {
+      "turn_id": "ep10-t03",
+      "episode": 10,
+      "turn_in_episode": 3,
+      "stage": "chair",
+      "timestamp": "2026-12-01T11:38:04Z",
+      "agent_id": "v9-supervl-arbiter",
+      "agent_name": "Super-VL 120B Arbiter",
+      "role": "Statistical & Consensus Arbiter",
+      "provider": "nvidia",
+      "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b#deterministic-fallback",
+      "live_model": false,
+      "hub_id": "toguna_ethics",
+      "target_agent_id": "v0-coordinator",
+      "stance": "CONSENSUS",
+      "message": "[Toguna Ethics & Data Council] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Amadou & Oumar: For \"The Mali AI Social Compact: 10-Episode Synthesis & Policy Verdict\", adopt verdict CONDITIONAL_SOVEREIGN_ADOPTION. Adopt a five-pillar Sahelian AI Readiness Charter gating public AI procurement on MALI13 parity and offline failover.",
+      "impact_deltas": {
+        "linguistic_equity": 4,
+        "offline_accessibility": 4,
+        "economic_agency": 4,
+        "data_sovereignty": 4,
+        "information_safety": 4
+      }
+    }
+  ],
+  "episode_summaries": [
+    {
+      "episode": 1,
+      "slug": "ep-01-linguistic-divide",
+      "title": "Linguistic Inclusion & the MALI13 Byte-Tax",
+      "hub_id": "bamako_palaver",
+      "hub_label": "Bamako Palaver Baobab",
+      "question": "How does subword over-fragmentation on Bambara, Fulfulde, Tamasheq, and Songhay penalize Malian citizens in cost and context length?",
+      "chair_agent": "v0-coordinator",
+      "peer_agents": [
+        "v2-linguist-access",
+        "v5-radio-educator"
+      ],
+      "verdict": "REQUIRE_MALI13_PARITY",
+      "synthesis": "[Bamako Palaver Baobab] Synthesis by Amadou (Coordinator & Village Chair) integrating Oumar & Mariam: For \"Linguistic Inclusion & the MALI13 Byte-Tax\", adopt verdict REQUIRE_MALI13_PARITY. Mandate byte-level or MALI13-balanced tokenization in public service voice portals.",
+      "recommendations": [
+        "Mandate byte-level or MALI13-balanced tokenization in public service voice portals.",
+        "Benchmark latency and token cost in Bambara and Fulfulde alongside French before deployment."
+      ],
+      "impact_scores_after": {
+        "linguistic_equity": 48,
+        "offline_accessibility": 42,
+        "economic_agency": 46,
+        "data_sovereignty": 35,
+        "information_safety": 41
+      },
+      "completed_at": "2026-12-01T11:31:14Z"
+    },
+    {
+      "episode": 2,
+      "slug": "ep-02-oral-commons",
+      "title": "Oral Knowledge, Griot Consent & Cultural Extraction",
+      "hub_id": "griot_archive",
+      "hub_label": "Griot Oral Archive",
+      "question": "Who governs consent, attribution, and benefit-sharing when oral histories, proverbs, and griot performances train speech models?",
+      "chair_agent": "v9-supervl-arbiter",
+      "peer_agents": [
+        "v1-griot-custodian",
+        "v8-governance-jurist"
+      ],
+      "verdict": "CUSTOMARY_CONSENT_TRUST",
+      "synthesis": "[Griot Oral Archive] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Kadiatou & Fatoumata: For \"Oral Knowledge, Griot Consent & Cultural Extraction\", adopt verdict CUSTOMARY_CONSENT_TRUST. Establish community oral-corpus trusts with revocable licensing for griot lineages.",
+      "recommendations": [
+        "Establish community oral-corpus trusts with revocable licensing for griot lineages.",
+        "Attach provenance watermarks and lineage attribution metadata to public speech datasets."
+      ],
+      "impact_scores_after": {
+        "linguistic_equity": 52,
+        "offline_accessibility": 43,
+        "economic_agency": 48,
+        "data_sovereignty": 42,
+        "information_safety": 43
+      },
+      "completed_at": "2026-12-01T11:31:36Z"
+    },
+    {
+      "episode": 3,
+      "slug": "ep-03-sugu-credit",
+      "title": "Informal Sugu Commerce, Mobile Credit & Algorithmic Bias",
+      "hub_id": "market_sugu",
+      "hub_label": "Sugu Market & Mobile Money",
+      "question": "Can mobile-money AI credit scoring empower women market traders without locking out cash-first informal merchants?",
+      "chair_agent": "v0-coordinator",
+      "peer_agents": [
+        "v3-market-trader",
+        "v7-compute-economist"
+      ],
+      "verdict": "COOPERATIVE_SCORING_ONLY",
+      "synthesis": "[Sugu Market & Mobile Money] Synthesis by Amadou (Coordinator & Village Chair) integrating Aminata & Boubacar: For \"Informal Sugu Commerce, Mobile Credit & Algorithmic Bias\", adopt verdict COOPERATIVE_SCORING_ONLY. Require plain-Bambara voice explanations for every automated micro-credit refusal.",
+      "recommendations": [
+        "Require plain-Bambara voice explanations for every automated micro-credit refusal.",
+        "Allow tontine and cooperative savings guarantees to override opaque mobile-metadata scores."
+      ],
+      "impact_scores_after": {
+        "linguistic_equity": 54,
+        "offline_accessibility": 45,
+        "economic_agency": 54,
+        "data_sovereignty": 45,
+        "information_safety": 45
+      },
+      "completed_at": "2026-12-01T11:32:20Z"
+    },
+    {
+      "episode": 4,
+      "slug": "ep-04-pastoral-climate",
+      "title": "Agro-Pastoral Forecasting, Drought Alerts & Farmer Agency",
+      "hub_id": "millet_pastoral",
+      "hub_label": "Millet & Pastoral Commons",
+      "question": "How should AI rainfall and transhumance alerts combine satellite telemetry with local ecological knowledge without displacing farmer judgment?",
+      "chair_agent": "v9-supervl-arbiter",
+      "peer_agents": [
+        "v4-agro-pastoral",
+        "v2-linguist-access"
+      ],
+      "verdict": "HYBRID_CO_FORECASTING",
+      "synthesis": "[Millet & Pastoral Commons] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Ibrahim & Oumar: For \"Agro-Pastoral Forecasting, Drought Alerts & Farmer Agency\", adopt verdict HYBRID_CO_FORECASTING. Deliver uncertainty bands—never deterministic commands—via USSD and community FM broadcasts.",
+      "recommendations": [
+        "Deliver uncertainty bands—never deterministic commands—via USSD and community FM broadcasts.",
+        "Co-validate seasonal onset models with pastoral scouts across Mopti, Segou, and Gao."
+      ],
+      "impact_scores_after": {
+        "linguistic_equity": 57,
+        "offline_accessibility": 50,
+        "economic_agency": 59,
+        "data_sovereignty": 47,
+        "information_safety": 47
+      },
+      "completed_at": "2026-12-01T11:32:38Z"
+    },
+    {
+      "episode": 5,
+      "slug": "ep-05-radio-pedagogy",
+      "title": "Voice-First FM Radio AI & Non-Literate Pedagogy",
+      "hub_id": "radio_school",
+      "hub_label": "Community Radio & School",
+      "question": "How can low-cost voice assistants amplify community radio educators in rural classrooms lacking fiber connectivity?",
+      "chair_agent": "v0-coordinator",
+      "peer_agents": [
+        "v5-radio-educator",
+        "v1-griot-custodian"
+      ],
+      "verdict": "OFFLINE_RADIO_FIRST",
+      "synthesis": "[Community Radio & School] Synthesis by Amadou (Coordinator & Village Chair) integrating Mariam & Kadiatou: For \"Voice-First FM Radio AI & Non-Literate Pedagogy\", adopt verdict OFFLINE_RADIO_FIRST. Pre-generate interactive call-and-response audio lessons on solar-charged school servers.",
+      "recommendations": [
+        "Pre-generate interactive call-and-response audio lessons on solar-charged school servers.",
+        "Keep human community teachers as final curators of local curriculum and dialectal phrasing."
+      ],
+      "impact_scores_after": {
+        "linguistic_equity": 62,
+        "offline_accessibility": 57,
+        "economic_agency": 61,
+        "data_sovereignty": 49,
+        "information_safety": 49
+      },
+      "completed_at": "2026-12-01T11:33:30Z"
+    },
+    {
+      "episode": 6,
+      "slug": "ep-06-solar-compute",
+      "title": "Solar Micro-Grids, Edge Quantization & Dependency Traps",
+      "hub_id": "compute_forge",
+      "hub_label": "Solar Compute Forge",
+      "question": "Can quantized 4B–30B open-weight models on solar micro-data centers reduce foreign API rent and fragile cloud lock-in?",
+      "chair_agent": "v9-supervl-arbiter",
+      "peer_agents": [
+        "v7-compute-economist",
+        "v4-agro-pastoral"
+      ],
+      "verdict": "EDGE_OPEN_WEIGHTS_MANDATE",
+      "synthesis": "[Solar Compute Forge] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Boubacar & Ibrahim: For \"Solar Micro-Grids, Edge Quantization & Dependency Traps\", adopt verdict EDGE_OPEN_WEIGHTS_MANDATE. Prioritize quantized open-weight models (Gemma 4, Nemotron Bolt/Lightning, Qwen) on municipal solar nodes.",
+      "recommendations": [
+        "Prioritize quantized open-weight models (Gemma 4, Nemotron Bolt/Lightning, Qwen) on municipal solar nodes.",
+        "Budget battery reserve ceilings so inference never competes with clinic or cold-chain power."
+      ],
+      "impact_scores_after": {
+        "linguistic_equity": 64,
+        "offline_accessibility": 63,
+        "economic_agency": 64,
+        "data_sovereignty": 55,
+        "information_safety": 51
+      },
+      "completed_at": "2026-12-01T11:34:23Z"
+    },
+    {
+      "episode": 7,
+      "slug": "ep-07-civic-rumors",
+      "title": "Synthetic Rumors, Elections & Civic Verification",
+      "hub_id": "bamako_palaver",
+      "hub_label": "Bamako Palaver Baobab",
+      "question": "What community verification safeguards are needed when synthetic audio clones circulate in local languages across messaging apps?",
+      "chair_agent": "v0-coordinator",
+      "peer_agents": [
+        "v6-civic-journalist",
+        "v3-market-trader"
+      ],
+      "verdict": "CIVIC_AUDIO_VERIFICATION",
+      "synthesis": "[Bamako Palaver Baobab] Synthesis by Amadou (Coordinator & Village Chair) integrating Seydou & Aminata: For \"Synthetic Rumors, Elections & Civic Verification\", adopt verdict CIVIC_AUDIO_VERIFICATION. Fund independent Malian radio fact-check desks with rapid voice-deepfake triage tools.",
+      "recommendations": [
+        "Fund independent Malian radio fact-check desks with rapid voice-deepfake triage tools.",
+        "Mandate cryptographic provenance on official municipal and electoral audio bulletins."
+      ],
+      "impact_scores_after": {
+        "linguistic_equity": 66,
+        "offline_accessibility": 65,
+        "economic_agency": 66,
+        "data_sovereignty": 57,
+        "information_safety": 59
+      },
+      "completed_at": "2026-12-01T11:34:42Z"
+    },
+    {
+      "episode": 8,
+      "slug": "ep-08-data-jurisdiction",
+      "title": "Cross-Border Cloud Jurisdiction & Customary Data Trusts",
+      "hub_id": "toguna_ethics",
+      "hub_label": "Toguna Ethics & Data Council",
+      "question": "How can Malian municipalities assert legal and technical sovereignty over citizen health, land, and civil-registry records?",
+      "chair_agent": "v9-supervl-arbiter",
+      "peer_agents": [
+        "v8-governance-jurist",
+        "v6-civic-journalist"
+      ],
+      "verdict": "REGIONAL_SOVEREIGN_TRUST",
+      "synthesis": "[Toguna Ethics & Data Council] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Fatoumata & Seydou: For \"Cross-Border Cloud Jurisdiction & Customary Data Trusts\", adopt verdict REGIONAL_SOVEREIGN_TRUST. Require ECOWAS/Sahel regional hosting and explicit audit logs for public-sector AI contracts.",
+      "recommendations": [
+        "Require ECOWAS/Sahel regional hosting and explicit audit logs for public-sector AI contracts.",
+        "Prohibit secondary commercial training on biometric, civil-registry, or clinic transcripts."
+      ],
+      "impact_scores_after": {
+        "linguistic_equity": 68,
+        "offline_accessibility": 66,
+        "economic_agency": 68,
+        "data_sovereignty": 64,
+        "information_safety": 64
+      },
+      "completed_at": "2026-12-01T11:37:30Z"
+    },
+    {
+      "episode": 9,
+      "slug": "ep-09-youth-labor",
+      "title": "Youth Labor Displacement vs. Micro-Enterprise Co-Pilots",
+      "hub_id": "market_sugu",
+      "hub_label": "Sugu Market & Mobile Money",
+      "question": "Which policies ensure AI acts as an apprenticeship multiplier for Bamako and regional youth rather than hollowing entry-level work?",
+      "chair_agent": "v9-supervl-arbiter",
+      "peer_agents": [
+        "v3-market-trader",
+        "v0-coordinator"
+      ],
+      "verdict": "CO_PILOT_APPRENTICESHIP",
+      "synthesis": "[Sugu Market & Mobile Money] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Aminata & Amadou: For \"Youth Labor Displacement vs. Micro-Enterprise Co-Pilots\", adopt verdict CO_PILOT_APPRENTICESHIP. Pair AI deployment subsidies with local annotation, evaluation, and repair apprenticeships.",
+      "recommendations": [
+        "Pair AI deployment subsidies with local annotation, evaluation, and repair apprenticeships.",
+        "Audit public procurement for domestic value retention and youth technical training."
+      ],
+      "impact_scores_after": {
+        "linguistic_equity": 70,
+        "offline_accessibility": 68,
+        "economic_agency": 74,
+        "data_sovereignty": 66,
+        "information_safety": 68
+      },
+      "completed_at": "2026-12-01T11:37:44Z"
+    },
+    {
+      "episode": 10,
+      "slug": "ep-10-social-compact",
+      "title": "The Mali AI Social Compact: 10-Episode Synthesis & Policy Verdict",
+      "hub_id": "toguna_ethics",
+      "hub_label": "Toguna Ethics & Data Council",
+      "question": "What unified social compact balances linguistic equity, offline resilience, economic agency, sovereignty, and civic safety across Mali?",
+      "chair_agent": "v9-supervl-arbiter",
+      "peer_agents": [
+        "v0-coordinator",
+        "v2-linguist-access"
+      ],
+      "verdict": "CONDITIONAL_SOVEREIGN_ADOPTION",
+      "synthesis": "[Toguna Ethics & Data Council] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Amadou & Oumar: For \"The Mali AI Social Compact: 10-Episode Synthesis & Policy Verdict\", adopt verdict CONDITIONAL_SOVEREIGN_ADOPTION. Adopt a five-pillar Sahelian AI Readiness Charter gating public AI procurement on MALI13 parity and offline failover.",
+      "recommendations": [
+        "Adopt a five-pillar Sahelian AI Readiness Charter gating public AI procurement on MALI13 parity and offline failover.",
+        "Publish quarterly open citizen audits co-signed by griot archives, radio educators, and municipal jurists."
+      ],
+      "impact_scores_after": {
+        "linguistic_equity": 74,
+        "offline_accessibility": 72,
+        "economic_agency": 78,
+        "data_sovereignty": 70,
+        "information_safety": 72
+      },
+      "completed_at": "2026-12-01T11:38:04Z"
+    }
+  ],
+  "comprehensive_report": {
+    "edition_id": "vol-02-no-02",
+    "vol_issue": "VOL. II · NO. 2",
+    "title": "Comprehensive Post-Run Report: Social Impact of AI in Societies Like Mali",
+    "generated_at": "2026-12-01T11:38:07Z",
+    "orchestrator_model": "Gemini 4 Hydrogen (High)",
+    "preview": false,
+    "episodes_completed": 10,
+    "total_episodes": 10,
+    "total_exchanges": 30,
+    "overall_index": 73.2,
+    "overall_verdict": "CONDITIONAL_SOVEREIGN_ADOPTION",
+    "executive_summary": "Across 10 deliberative episodes in the 7-hub Sahelian village, the 10-agent council converged on CONDITIONAL_SOVEREIGN_ADOPTION (Mali AI Social Impact Index: 73.2/100). Realizing equitable gains requires pairing open-weight local-language models with offline FM/USSD delivery, solar micro-grid compute, customary oral data trusts, and community radio verification.",
+    "impact_scores": {
+      "linguistic_equity": 74,
+      "offline_accessibility": 72,
+      "economic_agency": 78,
+      "data_sovereignty": 70,
+      "information_safety": 72
+    },
+    "dimension_findings": [
+      {
+        "id": "linguistic_equity",
+        "label": "Linguistic Equity",
+        "baseline": 42,
+        "final_score": 74,
+        "delta": 32,
+        "finding": "Linguistic Equity moved from 42 to 74/100 (+32) after 10 episodes of cross-hub deliberation."
+      },
+      {
+        "id": "offline_accessibility",
+        "label": "Offline & Low-Bandwidth Access",
+        "baseline": 38,
+        "final_score": 72,
+        "delta": 34,
+        "finding": "Offline & Low-Bandwidth Access moved from 38 to 72/100 (+34) after 10 episodes of cross-hub deliberation."
+      },
+      {
+        "id": "economic_agency",
+        "label": "Economic Agency",
+        "baseline": 45,
+        "final_score": 78,
+        "delta": 33,
+        "finding": "Economic Agency moved from 45 to 78/100 (+33) after 10 episodes of cross-hub deliberation."
+      },
+      {
+        "id": "data_sovereignty",
+        "label": "Data & Compute Sovereignty",
+        "baseline": 34,
+        "final_score": 70,
+        "delta": 36,
+        "finding": "Data & Compute Sovereignty moved from 34 to 70/100 (+36) after 10 episodes of cross-hub deliberation."
+      },
+      {
+        "id": "information_safety",
+        "label": "Information Safety & Civic Trust",
+        "baseline": 40,
+        "final_score": 72,
+        "delta": 32,
+        "finding": "Information Safety & Civic Trust moved from 40 to 72/100 (+32) after 10 episodes of cross-hub deliberation."
+      }
+    ],
+    "policy_recommendations": [
+      {
+        "priority": "P1",
+        "hub_id": "radio_school",
+        "owner_agent": "v2-linguist-access",
+        "title": "MALI13 Linguistic Parity & Byte-Level Access",
+        "action": "Require Bambara, Fulfulde, Tamasheq, Songhay, and Dogon speech/text evaluation before public deployment."
+      },
+      {
+        "priority": "P1",
+        "hub_id": "compute_forge",
+        "owner_agent": "v7-compute-economist",
+        "title": "Solar Edge Open-Weight Inference",
+        "action": "Deploy quantized open-weight models (Gemma 4, Nemotron Lightning/Bolt, Qwen) on municipal solar nodes with FM/USSD failover."
+      },
+      {
+        "priority": "P2",
+        "hub_id": "griot_archive",
+        "owner_agent": "v1-griot-custodian",
+        "title": "Customary Oral Commons Trusts",
+        "action": "Govern griot and community speech archives under revocable attribution trusts with local benefit-sharing."
+      },
+      {
+        "priority": "P2",
+        "hub_id": "market_sugu",
+        "owner_agent": "v3-market-trader",
+        "title": "Transparent Sugu Credit & Cooperative Overrides",
+        "action": "Provide voice-first explanations in local languages and protect cash-first market merchants from opaque scoring exclusion."
+      },
+      {
+        "priority": "P2",
+        "hub_id": "toguna_ethics",
+        "owner_agent": "v8-governance-jurist",
+        "title": "Sovereign Data Jurisdiction & Audio Provenance",
+        "action": "Mandate ECOWAS/Sahel regional hosting for civil records and fund community radio verification against synthetic audio rumors."
+      }
+    ],
+    "risk_register": [
+      {
+        "id": "R1",
+        "dimension": "linguistic_equity",
+        "severity": "HIGH",
+        "risk": "Subword byte-tax inflates token costs and hallucination rates for Malian national languages.",
+        "mitigation": "Adopt byte-level or MALI13-balanced tokenizers and public voice UX benchmarks."
+      },
+      {
+        "id": "R2",
+        "dimension": "data_sovereignty",
+        "severity": "HIGH",
+        "risk": "Extractive collection of oral archives and health records without municipal or customary consent.",
+        "mitigation": "Enforce community data trusts, regional hosting, and non-commercial training clauses."
+      },
+      {
+        "id": "R3",
+        "dimension": "information_safety",
+        "severity": "MEDIUM",
+        "risk": "Voice-cloned synthetic rumors in local languages undermine civic trust and elections.",
+        "mitigation": "Equip community radio fact-check desks and sign official municipal bulletins."
+      }
+    ],
+    "provider_audit": {
+      "vertex_allowed": false,
+      "gemini_allowed": false,
+      "gemma_open_weights_allowed": true,
+      "providers_used": [
+        "nvidia",
+        "adaption",
+        "openrouter_free"
+      ],
+      "live_turns": 11,
+      "fallback_turns": 19
+    },
+    "episode_verdicts": [
+      {
+        "episode": 1,
+        "title": "Linguistic Inclusion & the MALI13 Byte-Tax",
+        "hub_id": "bamako_palaver",
+        "verdict": "REQUIRE_MALI13_PARITY",
+        "synthesis": "[Bamako Palaver Baobab] Synthesis by Amadou (Coordinator & Village Chair) integrating Oumar & Mariam: For \"Linguistic Inclusion & the MALI13 Byte-Tax\", adopt verdict REQUIRE_MALI13_PARITY. Mandate byte-level or MALI13-balanced tokenization in public service voice portals."
+      },
+      {
+        "episode": 2,
+        "title": "Oral Knowledge, Griot Consent & Cultural Extraction",
+        "hub_id": "griot_archive",
+        "verdict": "CUSTOMARY_CONSENT_TRUST",
+        "synthesis": "[Griot Oral Archive] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Kadiatou & Fatoumata: For \"Oral Knowledge, Griot Consent & Cultural Extraction\", adopt verdict CUSTOMARY_CONSENT_TRUST. Establish community oral-corpus trusts with revocable licensing for griot lineages."
+      },
+      {
+        "episode": 3,
+        "title": "Informal Sugu Commerce, Mobile Credit & Algorithmic Bias",
+        "hub_id": "market_sugu",
+        "verdict": "COOPERATIVE_SCORING_ONLY",
+        "synthesis": "[Sugu Market & Mobile Money] Synthesis by Amadou (Coordinator & Village Chair) integrating Aminata & Boubacar: For \"Informal Sugu Commerce, Mobile Credit & Algorithmic Bias\", adopt verdict COOPERATIVE_SCORING_ONLY. Require plain-Bambara voice explanations for every automated micro-credit refusal."
+      },
+      {
+        "episode": 4,
+        "title": "Agro-Pastoral Forecasting, Drought Alerts & Farmer Agency",
+        "hub_id": "millet_pastoral",
+        "verdict": "HYBRID_CO_FORECASTING",
+        "synthesis": "[Millet & Pastoral Commons] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Ibrahim & Oumar: For \"Agro-Pastoral Forecasting, Drought Alerts & Farmer Agency\", adopt verdict HYBRID_CO_FORECASTING. Deliver uncertainty bands—never deterministic commands—via USSD and community FM broadcasts."
+      },
+      {
+        "episode": 5,
+        "title": "Voice-First FM Radio AI & Non-Literate Pedagogy",
+        "hub_id": "radio_school",
+        "verdict": "OFFLINE_RADIO_FIRST",
+        "synthesis": "[Community Radio & School] Synthesis by Amadou (Coordinator & Village Chair) integrating Mariam & Kadiatou: For \"Voice-First FM Radio AI & Non-Literate Pedagogy\", adopt verdict OFFLINE_RADIO_FIRST. Pre-generate interactive call-and-response audio lessons on solar-charged school servers."
+      },
+      {
+        "episode": 6,
+        "title": "Solar Micro-Grids, Edge Quantization & Dependency Traps",
+        "hub_id": "compute_forge",
+        "verdict": "EDGE_OPEN_WEIGHTS_MANDATE",
+        "synthesis": "[Solar Compute Forge] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Boubacar & Ibrahim: For \"Solar Micro-Grids, Edge Quantization & Dependency Traps\", adopt verdict EDGE_OPEN_WEIGHTS_MANDATE. Prioritize quantized open-weight models (Gemma 4, Nemotron Bolt/Lightning, Qwen) on municipal solar nodes."
+      },
+      {
+        "episode": 7,
+        "title": "Synthetic Rumors, Elections & Civic Verification",
+        "hub_id": "bamako_palaver",
+        "verdict": "CIVIC_AUDIO_VERIFICATION",
+        "synthesis": "[Bamako Palaver Baobab] Synthesis by Amadou (Coordinator & Village Chair) integrating Seydou & Aminata: For \"Synthetic Rumors, Elections & Civic Verification\", adopt verdict CIVIC_AUDIO_VERIFICATION. Fund independent Malian radio fact-check desks with rapid voice-deepfake triage tools."
+      },
+      {
+        "episode": 8,
+        "title": "Cross-Border Cloud Jurisdiction & Customary Data Trusts",
+        "hub_id": "toguna_ethics",
+        "verdict": "REGIONAL_SOVEREIGN_TRUST",
+        "synthesis": "[Toguna Ethics & Data Council] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Fatoumata & Seydou: For \"Cross-Border Cloud Jurisdiction & Customary Data Trusts\", adopt verdict REGIONAL_SOVEREIGN_TRUST. Require ECOWAS/Sahel regional hosting and explicit audit logs for public-sector AI contracts."
+      },
+      {
+        "episode": 9,
+        "title": "Youth Labor Displacement vs. Micro-Enterprise Co-Pilots",
+        "hub_id": "market_sugu",
+        "verdict": "CO_PILOT_APPRENTICESHIP",
+        "synthesis": "[Sugu Market & Mobile Money] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Aminata & Amadou: For \"Youth Labor Displacement vs. Micro-Enterprise Co-Pilots\", adopt verdict CO_PILOT_APPRENTICESHIP. Pair AI deployment subsidies with local annotation, evaluation, and repair apprenticeships."
+      },
+      {
+        "episode": 10,
+        "title": "The Mali AI Social Compact: 10-Episode Synthesis & Policy Verdict",
+        "hub_id": "toguna_ethics",
+        "verdict": "CONDITIONAL_SOVEREIGN_ADOPTION",
+        "synthesis": "[Toguna Ethics & Data Council] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Amadou & Oumar: For \"The Mali AI Social Compact: 10-Episode Synthesis & Policy Verdict\", adopt verdict CONDITIONAL_SOVEREIGN_ADOPTION. Adopt a five-pillar Sahelian AI Readiness Charter gating public AI procurement on MALI13 parity and offline failover."
+      }
+    ],
+    "markdown": "# Comprehensive Post-Run Report: Social Impact of AI in Societies Like Mali\n\n- **Edition**: VOL. II · NO. 2\n- **Orchestrator**: Gemini 4 Hydrogen (High)\n- **Status**: Completed (10/10 Episodes)\n- **Overall Impact Index**: 73.2 / 100 (CONDITIONAL_SOVEREIGN_ADOPTION)\n- **Generated**: 2026-12-01T11:38:07Z\n\n## Executive Summary\nAcross 10 deliberative episodes in the 7-hub Sahelian village, the 10-agent council converged on CONDITIONAL_SOVEREIGN_ADOPTION (Mali AI Social Impact Index: 73.2/100). Realizing equitable gains requires pairing open-weight local-language models with offline FM/USSD delivery, solar micro-grid compute, customary oral data trusts, and community radio verification.\n\n## Five-Axis Social Impact Scorecard\n| Dimension | Baseline | Final | Delta |\n| --- | ---: | ---: | ---: |\n| Linguistic Equity | 42 | 74 | +32 |\n| Offline & Low-Bandwidth Access | 38 | 72 | +34 |\n| Economic Agency | 45 | 78 | +33 |\n| Data & Compute Sovereignty | 34 | 70 | +36 |\n| Information Safety & Civic Trust | 40 | 72 | +32 |\n\n## Policy Recommendations\n- **[P1] MALI13 Linguistic Parity & Byte-Level Access** (radio_school): Require Bambara, Fulfulde, Tamasheq, Songhay, and Dogon speech/text evaluation before public deployment.\n- **[P1] Solar Edge Open-Weight Inference** (compute_forge): Deploy quantized open-weight models (Gemma 4, Nemotron Lightning/Bolt, Qwen) on municipal solar nodes with FM/USSD failover.\n- **[P2] Customary Oral Commons Trusts** (griot_archive): Govern griot and community speech archives under revocable attribution trusts with local benefit-sharing.\n- **[P2] Transparent Sugu Credit & Cooperative Overrides** (market_sugu): Provide voice-first explanations in local languages and protect cash-first market merchants from opaque scoring exclusion.\n- **[P2] Sovereign Data Jurisdiction & Audio Provenance** (toguna_ethics): Mandate ECOWAS/Sahel regional hosting for civil records and fund community radio verification against synthetic audio rumors.\n\n## Episode Synthesis Ledger\n- **Ep. 1 — Linguistic Inclusion & the MALI13 Byte-Tax** [REQUIRE_MALI13_PARITY]: [Bamako Palaver Baobab] Synthesis by Amadou (Coordinator & Village Chair) integrating Oumar & Mariam: For \"Linguistic Inclusion & the MALI13 Byte-Tax\", adopt verdict REQUIRE_MALI13_PARITY. Mandate byte-level or MALI13-balanced tokenization in public service voice portals.\n- **Ep. 2 — Oral Knowledge, Griot Consent & Cultural Extraction** [CUSTOMARY_CONSENT_TRUST]: [Griot Oral Archive] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Kadiatou & Fatoumata: For \"Oral Knowledge, Griot Consent & Cultural Extraction\", adopt verdict CUSTOMARY_CONSENT_TRUST. Establish community oral-corpus trusts with revocable licensing for griot lineages.\n- **Ep. 3 — Informal Sugu Commerce, Mobile Credit & Algorithmic Bias** [COOPERATIVE_SCORING_ONLY]: [Sugu Market & Mobile Money] Synthesis by Amadou (Coordinator & Village Chair) integrating Aminata & Boubacar: For \"Informal Sugu Commerce, Mobile Credit & Algorithmic Bias\", adopt verdict COOPERATIVE_SCORING_ONLY. Require plain-Bambara voice explanations for every automated micro-credit refusal.\n- **Ep. 4 — Agro-Pastoral Forecasting, Drought Alerts & Farmer Agency** [HYBRID_CO_FORECASTING]: [Millet & Pastoral Commons] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Ibrahim & Oumar: For \"Agro-Pastoral Forecasting, Drought Alerts & Farmer Agency\", adopt verdict HYBRID_CO_FORECASTING. Deliver uncertainty bands—never deterministic commands—via USSD and community FM broadcasts.\n- **Ep. 5 — Voice-First FM Radio AI & Non-Literate Pedagogy** [OFFLINE_RADIO_FIRST]: [Community Radio & School] Synthesis by Amadou (Coordinator & Village Chair) integrating Mariam & Kadiatou: For \"Voice-First FM Radio AI & Non-Literate Pedagogy\", adopt verdict OFFLINE_RADIO_FIRST. Pre-generate interactive call-and-response audio lessons on solar-charged school servers.\n- **Ep. 6 — Solar Micro-Grids, Edge Quantization & Dependency Traps** [EDGE_OPEN_WEIGHTS_MANDATE]: [Solar Compute Forge] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Boubacar & Ibrahim: For \"Solar Micro-Grids, Edge Quantization & Dependency Traps\", adopt verdict EDGE_OPEN_WEIGHTS_MANDATE. Prioritize quantized open-weight models (Gemma 4, Nemotron Bolt/Lightning, Qwen) on municipal solar nodes.\n- **Ep. 7 — Synthetic Rumors, Elections & Civic Verification** [CIVIC_AUDIO_VERIFICATION]: [Bamako Palaver Baobab] Synthesis by Amadou (Coordinator & Village Chair) integrating Seydou & Aminata: For \"Synthetic Rumors, Elections & Civic Verification\", adopt verdict CIVIC_AUDIO_VERIFICATION. Fund independent Malian radio fact-check desks with rapid voice-deepfake triage tools.\n- **Ep. 8 — Cross-Border Cloud Jurisdiction & Customary Data Trusts** [REGIONAL_SOVEREIGN_TRUST]: [Toguna Ethics & Data Council] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Fatoumata & Seydou: For \"Cross-Border Cloud Jurisdiction & Customary Data Trusts\", adopt verdict REGIONAL_SOVEREIGN_TRUST. Require ECOWAS/Sahel regional hosting and explicit audit logs for public-sector AI contracts.\n- **Ep. 9 — Youth Labor Displacement vs. Micro-Enterprise Co-Pilots** [CO_PILOT_APPRENTICESHIP]: [Sugu Market & Mobile Money] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Aminata & Amadou: For \"Youth Labor Displacement vs. Micro-Enterprise Co-Pilots\", adopt verdict CO_PILOT_APPRENTICESHIP. Pair AI deployment subsidies with local annotation, evaluation, and repair apprenticeships.\n- **Ep. 10 — The Mali AI Social Compact: 10-Episode Synthesis & Policy Verdict** [CONDITIONAL_SOVEREIGN_ADOPTION]: [Toguna Ethics & Data Council] Synthesis by Super-VL 120B Arbiter (Statistical & Consensus Arbiter) integrating Amadou & Oumar: For \"The Mali AI Social Compact: 10-Episode Synthesis & Policy Verdict\", adopt verdict CONDITIONAL_SOVEREIGN_ADOPTION. Adopt a five-pillar Sahelian AI Readiness Charter gating public AI procurement on MALI13 parity and offline failover.\n\n## Provider & Zero-Gemini Governance Audit\n- Vertex AI Allowed: `false` | Gemini Models Allowed: `false` | Open-Weight Gemma 4 Allowed: `true`\n- Providers Used: nvidia, adaption, openrouter_free | Live Model Turns: 11 | Fallback Turns: 19\n"
+  }
+}

@@ -12,6 +12,12 @@ import {
   setCorsHeaders,
 } from "../lib/chronicle.js";
 import { advanceVol2ExchangeStep, loadVol2State } from "../lib/vol2_engine.js";
+import {
+  advanceVol2Ed2Episode,
+  loadVol2Ed2Exchanges,
+  loadVol2Ed2State,
+  synthesizeComprehensiveReport,
+} from "../lib/vol2_ed2_engine.js";
 
 function cleanPath(req) {
   const url = new URL(req.url, "https://vercel.local");
@@ -61,6 +67,12 @@ export default async function handler(req, res) {
           "/api/vol2/bundle",
           "/api/vol2/tick",
           "/api/vol2/step",
+          "/api/vol2-ed2/state",
+          "/api/vol2-ed2/exchanges",
+          "/api/vol2-ed2/report",
+          "/api/vol2-ed2/stream",
+          "/api/vol2-ed2/tick",
+          "/api/vol2-ed2/step",
         ],
       });
     }
@@ -323,6 +335,84 @@ export default async function handler(req, res) {
       const body = req.method === "POST" ? await readJsonBody(req).catch(() => ({})) : {};
       const focusCercle = String(body.cercle || qs.get("cercle") || "").trim();
       const result = await advanceVol2ExchangeStep({ focusCercle, persistHf: true });
+      return sendJson(res, result);
+    }
+
+    // =========================================================================
+    // Volume II · Edition No. 2 Routes (10-Agent Sahelian AI Social Impact)
+    // =========================================================================
+    if (pathname === "/api/vol2-ed2/state") {
+      const state = await loadVol2Ed2State({ bypassCache });
+      return sendJson(res, state);
+    }
+
+    if (pathname === "/api/vol2-ed2/exchanges") {
+      const [state, turnsAll] = await Promise.all([
+        loadVol2Ed2State({ bypassCache }),
+        loadVol2Ed2Exchanges({ bypassCache }),
+      ]);
+      const epFilter = qs.get("episode");
+      const turns =
+        epFilter !== null && epFilter !== ""
+          ? turnsAll.filter((t) => Number(t.episode) === Number(epFilter))
+          : turnsAll;
+      return sendJson(res, {
+        episode: state.episode,
+        total_episodes: state.total_episodes || 10,
+        total_turns: turns.length,
+        turns,
+      });
+    }
+
+    if (pathname === "/api/vol2-ed2/report") {
+      let report = null;
+      try {
+        report = await fetchHfJson(HF_REPOS.vol2Ed2, "comprehensive_report.json", { bypassCache });
+      } catch (_) {}
+      const state = await loadVol2Ed2State({ bypassCache });
+      if (!report || typeof report !== "object") {
+        report =
+          state.comprehensive_report ||
+          synthesizeComprehensiveReport(state, { preview: !state.completed });
+      }
+      return sendJson(res, {
+        ready: Boolean(state.completed && !report.preview),
+        ...report,
+      });
+    }
+
+    if (pathname === "/api/vol2-ed2/stream") {
+      const turnsAll = await loadVol2Ed2Exchanges({ bypassCache });
+      const epFilter = qs.get("episode");
+      const events =
+        epFilter !== null && epFilter !== ""
+          ? turnsAll.filter((t) => Number(t.episode) === Number(epFilter))
+          : turnsAll;
+      return sendSseEvents(res, events, { doneEvent: "episode_checkpoint" });
+    }
+
+    if (pathname === "/api/vol2-ed2/tick" || pathname === "/api/vol2-ed2/step") {
+      if (req.method !== "POST") {
+        return sendJson(res, { error: "Method not allowed; use POST" }, 405);
+      }
+      const isPrivilegedStep = pathname === "/api/vol2-ed2/step";
+      if (isPrivilegedStep) {
+        const auth = checkBearerAuth(req);
+        if (!auth.ok) return sendJson(res, { error: auth.error }, auth.status);
+      }
+      const body = await readJsonBody(req).catch(() => ({}));
+      const rawEp = body.episode ?? qs.get("episode");
+      const episodeNum =
+        rawEp !== undefined && rawEp !== null && rawEp !== "" ? Number(rawEp) : null;
+      const resetRun = isPrivilegedStep
+        ? Boolean(body.reset)
+        : Boolean(body.reset) && episodeNum === 1;
+      const result = await advanceVol2Ed2Episode({
+        episodeNum,
+        resetRun,
+        persistHf: true,
+        minCooldownSec: isPrivilegedStep ? 0 : 15,
+      });
       return sendJson(res, result);
     }
 

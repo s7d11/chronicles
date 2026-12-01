@@ -1,5 +1,53 @@
 [
   {
+    "id": "vol-02-no-02",
+    "short_title": "Vol. II · No. 2",
+    "issue_num": 7,
+    "is_edition": true,
+    "parent_edition": null,
+    "vol_issue": "VOL. II · NO. 2",
+    "date": "2026-12-01",
+    "title": "Vol. II, No. 2: Mali AI Social Impact Village — 10-Agent Multi-Provider Deliberation on Vercel",
+    "summary": "Ten articulated Sahelian village agents across 7 hubs (NVIDIA Build, Adaption Labs incl. gemma-4-31b-it, and OpenRouter :free — strictly zero Vertex/Gemini) deliberating the social impact of AI in Mali across 10 live Vercel episodes, 5 scorecard axes, and a downloadable comprehensive report.",
+    "url": "editions/vol-02-no-02/index.html",
+    "kind": "Lead Edition",
+    "tagCls": "api",
+    "builds_on": [
+      {
+        "id": "vol-02-no-01",
+        "note": "Extends Vol. II's multi-provider NVIDIA Build + OpenRouter :free observatory and Vercel serverless architecture from Mali conflict proofs to Mali AI social impact governance."
+      },
+      {
+        "id": "vol-01-no-04",
+        "note": "Reimagines Edition No. 4's Three.js Sudano-Sahelian village into a 7-hub, 10-agent deliberative forum with directed exchange arcs and floating verdict bubbles."
+      },
+      {
+        "id": "vol-01-no-05",
+        "note": "Grounds the village's Linguistic Equity and Offline Accessibility axes in Edition No. 5's MALI13 byte-level vs. subword tokenizer findings."
+      }
+    ]
+  },
+  {
+    "id": "vol2-ed2-village",
+    "short_title": "Mali AI Village (3D)",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-02-no-02",
+    "vol_issue": "3D AI VILLAGE",
+    "date": "2026-12-01",
+    "title": "Vol. II, No. 2 Interactive 3D Mali AI Social Impact Village & Live Vercel Observatory",
+    "summary": "Fullscreen Light Newsprint Three.js 3D Sahelian village (7 hubs, 10 agents, 5-axis Mali AI Social Impact Scorecard) with static-first JSON replay and on-demand Vercel 10-episode live execution.",
+    "url": "editions/vol-02-no-02/village.html",
+    "kind": "3D World",
+    "tagCls": "slm",
+    "builds_on": [
+      {
+        "id": "vol-02-no-02",
+        "note": "Fullscreen 3D Sahelian village stage and interactive 10-episode Vercel runner companion for Vol. II · Edition No. 2."
+      }
+    ]
+  },
+  {
     "id": "vol-01-no-05",
     "short_title": "Edition No. 5",
     "issue_num": 6,
@@ -10,7 +58,7 @@
     "title": "Edition No. 5: Bolmo Byte-Level Tokenization vs. Subword Embedding Efficiency Across MALI13",
     "summary": "Zero-inference analytical and pure-tokenizer audit comparing AllenAI Bolmo's 520-ID byte+boundary codec, reversed-byte-trie utilization, and Stage-1/Stage-2 patch coarsening against SentencePiece/BPE tokenizers across all 13 MALI13 languages and bbo OOD.",
     "url": "editions/vol-01-no-05/index.html",
-    "kind": "Lead Edition",
+    "kind": "Archive Edition",
     "tagCls": "sebeni",
     "builds_on": [
       {

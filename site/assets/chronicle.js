@@ -56,6 +56,7 @@
 
   async function hydrateFrontPage() {
     const kpiBox = document.getElementById("liveFactbox");
+    const vol2Ed2Box = document.getElementById("liveVol2Ed2Factbox");
     const ed5Box = document.getElementById("liveEd5Factbox");
     const vol2Box = document.getElementById("liveVol2Factbox");
     const ed4Box = document.getElementById("liveEd4Factbox");
@@ -67,6 +68,48 @@
     const archiveBody = document.getElementById("editionsArchiveBody");
     const metaEl = document.getElementById("liveRunMeta");
     const ribbonParts = [];
+
+    if (vol2Ed2Box) {
+      try {
+        const v2e2 = await fetchJson("data/vol2_ed2.json");
+        const ep = Number(v2e2.episode ?? 0);
+        const totalEp = Number(v2e2.total_episodes ?? 10);
+        const hubsCount = (v2e2.hubs || []).length || 7;
+        const agentsCount = (v2e2.agents || []).length || 10;
+        const scores = v2e2.impact_scores || {};
+        const scoreVals = Object.values(scores).map(Number).filter((n) => !Number.isNaN(n));
+        const report = v2e2.comprehensive_report || null;
+        const meanImpact = report && report.overall_index != null
+          ? Number(report.overall_index)
+          : scoreVals.length
+            ? scoreVals.reduce((a, b) => a + b, 0) / scoreVals.length
+            : 0;
+        const exchangesCount = (report && report.total_exchanges) || (v2e2.recent_exchanges || []).length || 0;
+        const verdictLabel = (report && report.overall_verdict) || (v2e2.completed ? "COMPLETED" : "READY");
+        ribbonParts.push(
+          `VOL. II NO. 2: ${ep}/${totalEp} EPISODES (${agentsCount} AGENTS · ${hubsCount} HUBS · IMPACT ${meanImpact.toFixed(1)}/100)`
+        );
+        vol2Ed2Box.innerHTML = `
+          <div class="spec-item">
+            <div class="lbl">Village Deliberation Progress</div>
+            <div class="val">Episode ${ep} / ${totalEp} &bull; ${esc(verdictLabel)}</div>
+            <div class="sub">${agentsCount} agents across ${hubsCount} Sahelian hubs &bull; ${exchangesCount} exchanges</div>
+          </div>
+          <div class="spec-item">
+            <div class="lbl">5-Axis Mali AI Impact Index</div>
+            <div class="val">${meanImpact.toFixed(1)} / 100</div>
+            <div class="sub">Equity ${scores.linguistic_equity ?? "-"} &middot; Offline ${scores.offline_accessibility ?? "-"} &middot; Agency ${scores.economic_agency ?? "-"} &middot; Sov ${scores.data_sovereignty ?? "-"} &middot; Safety ${scores.information_safety ?? "-"}</div>
+          </div>
+          <div class="spec-item">
+            <div class="lbl">Multi-Provider Stack (Zero Vertex/Gemini)</div>
+            <div class="val">NVIDIA &times; Adaption &times; OR :free</div>
+            <div class="sub">Includes open-weight <code>gemma-4-31b-it</code> via Adaption Labs &bull; Vercel Live ready</div>
+          </div>
+        `;
+      } catch (err) {
+        vol2Ed2Box.innerHTML = `<div class="spec-item"><div class="lbl">Vol. II &middot; No. 2 Telemetry</div><div class="sub">Awaiting vol2_ed2.json (${esc(err.message)})</div></div>`;
+      }
+    }
 
     if (ed5Box) {
       try {
