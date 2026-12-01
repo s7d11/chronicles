@@ -86,14 +86,18 @@
             : 0;
         const exchangesCount = (report && report.total_exchanges) || (v2e2.recent_exchanges || []).length || 0;
         const verdictLabel = (report && report.overall_verdict) || (v2e2.completed ? "COMPLETED" : "READY");
+        const prettyVerdict = String(verdictLabel)
+          .toLowerCase()
+          .replaceAll("_", " ")
+          .replace(/\b\w/g, (ch) => ch.toUpperCase());
         ribbonParts.push(
           `VOL. II NO. 2: ${ep}/${totalEp} EPISODES (${agentsCount} AGENTS · ${hubsCount} HUBS · IMPACT ${meanImpact.toFixed(1)}/100)`
         );
         vol2Ed2Box.innerHTML = `
           <div class="spec-item">
             <div class="lbl">Village Deliberation Progress</div>
-            <div class="val">Episode ${ep} / ${totalEp} &bull; ${esc(verdictLabel)}</div>
-            <div class="sub">${agentsCount} agents across ${hubsCount} Sahelian hubs &bull; ${exchangesCount} exchanges</div>
+            <div class="val">Episode ${ep} / ${totalEp}</div>
+            <div class="sub">${esc(prettyVerdict)} &bull; ${agentsCount} agents across ${hubsCount} hubs &bull; ${exchangesCount} exchanges</div>
           </div>
           <div class="spec-item">
             <div class="lbl">5-Axis Mali AI Impact Index</div>

@@ -98,13 +98,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   padding: 12px 28px 52px;
 }
 
+.front-spread > *,
+.pareto-grid > *,
+.cols-3 > *,
+.two-col > *,
+.continuity-grid > *,
+.continuity-pager > *,
+.ed5-split > * {
+  min-width: 0;
+}
+
 /* Folio Strip */
 .folio-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px 14px;
   font-family: var(--sans);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -113,7 +123,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   padding: 4px 0 8px;
   border-bottom: 1px solid var(--rule-hair);
 }
-.folio-controls { display: flex; gap: 8px; align-items: center; }
+.folio-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex-shrink: 0; }
 
 /* Masthead */
 .masthead {
@@ -490,9 +500,12 @@ blockquote.pull-quote cite {
 }
 .kpi-item .val, .spec-item .val {
   font-family: var(--sans);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
+  line-height: 1.24;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .kpi-item .sub, .spec-item .sub {
   font-size: 0.875rem;
@@ -764,8 +777,9 @@ footer.colophon {
 }
 
 @media (max-width: 960px) {
-  .sheet { padding: 10px 16px 40px; }
-  nav.ed-nav { justify-content: flex-start; }
+  .sheet { padding: 10px 14px 40px; overflow-x: clip; }
+  nav.ed-nav { justify-content: flex-start; max-width: 100%; overflow-x: auto; gap: 4px 14px; }
+  .table-wrap { max-width: 100%; }
   .front-spread, .pareto-grid, .cols-3, .continuity-grid, .continuity-pager { grid-template-columns: 1fr; }
   .pager-slot.right { text-align: left; }
   .lead-story, .col-pane { padding-right: 0; border-right: none; }

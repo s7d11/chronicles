@@ -37,6 +37,14 @@ const IMPACT_AXES = [
   { id: "information_safety", label: "Information Safety", baseline: 40 },
 ];
 
+function humanizeKey(raw) {
+  const s = String(raw || "");
+  if (s === "openrouter_free") return "OpenRouter :free";
+  if (s === "nvidia") return "NVIDIA Build";
+  if (s === "adaption") return "Adaption Labs";
+  return s.replaceAll("_", " ").replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
 function esc(s) {
   return String(s ?? "")
     .replaceAll("&", "&amp;")
@@ -219,7 +227,7 @@ class MaliAiVillageWorld {
       <div class="v2v-telemetry-bar" id="v2vTelemetryBar">
         <div class="v2v-progress-box">
           <div class="v2v-progress-head">
-            <span id="v2vRunHeadline">Vol. II &middot; No. 2 &bull; Mali AI Social Impact Village</span>
+            <span id="v2vRunHeadline">Sahelian Village Council</span>
             <span id="v2vEpProgressTxt">Episode 0 / 10</span>
           </div>
           <div class="v2v-progress-track">
@@ -240,40 +248,40 @@ class MaliAiVillageWorld {
       </div>
 
       <div class="v2v-main-grid ${this.fullscreen ? "fullscreen" : ""}">
-        <div>
-          <div class="v2v-toolbar">
-            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-              <button type="button" id="v2vPlayBtn">Pause</button>
-              <button type="button" id="v2vReplayBtn">Replay</button>
-              <select id="v2vSpeedSel" aria-label="Playback speed">
-                <option value="0.9">Slow (0.9x)</option>
-                <option value="1.6" selected>Normal (1.6x)</option>
-                <option value="3.2">Fast (3.2x)</option>
-              </select>
-              <select id="v2vCamSel" aria-label="Camera preset">
-                <option value="overview">View: Full Village (7 Hubs)</option>
-                <option value="bamako_palaver">Hub: Bamako Palaver</option>
-                <option value="griot_archive">Hub: Griot Archive</option>
-                <option value="market_sugu">Hub: Market Sugu</option>
-                <option value="millet_pastoral">Hub: Millet &amp; Pastoral</option>
-                <option value="radio_school">Hub: Radio School</option>
-                <option value="compute_forge">Hub: Compute Forge</option>
-                <option value="toguna_ethics">Hub: Toguna Ethics</option>
-                <option value="follow">Follow Selected Villager</option>
-              </select>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-              <button type="button" id="v2vConnectLiveBtn">Connect Vercel Live</button>
-              <button type="button" id="v2vRunNextBtn">Run Next Episode (Vercel)</button>
-              <button type="button" class="primary-run-btn" id="v2vRun10Btn">Run 10 Episodes Live (Vercel)</button>
-            </div>
+        <div class="v2v-toolbar">
+          <div class="v2v-toolbar-group">
+            <button type="button" id="v2vPlayBtn">Pause</button>
+            <button type="button" id="v2vReplayBtn">Replay</button>
+            <select id="v2vSpeedSel" aria-label="Playback speed">
+              <option value="0.9">Slow (0.9x)</option>
+              <option value="1.6" selected>Normal (1.6x)</option>
+              <option value="3.2">Fast (3.2x)</option>
+            </select>
+            <select id="v2vCamSel" aria-label="Camera preset">
+              <option value="overview">View: Full Village (7 Hubs)</option>
+              <option value="bamako_palaver">Hub: Bamako Palaver</option>
+              <option value="griot_archive">Hub: Griot Archive</option>
+              <option value="market_sugu">Hub: Market Sugu</option>
+              <option value="millet_pastoral">Hub: Millet &amp; Pastoral</option>
+              <option value="radio_school">Hub: Radio School</option>
+              <option value="compute_forge">Hub: Compute Forge</option>
+              <option value="toguna_ethics">Hub: Toguna Ethics</option>
+              <option value="follow">Follow Selected Villager</option>
+            </select>
           </div>
-
-          <div class="v2v-stepper-banner" id="v2vStepperBanner">
-            <span id="v2vModeStatus">Static-First Replay (<code>vol2_ed2.json</code> &bull; 0 remote requests)</span>
-            <span id="v2vStepperProgress">Ready</span>
+          <div class="v2v-toolbar-group">
+            <button type="button" id="v2vConnectLiveBtn">Connect Vercel Live</button>
+            <button type="button" id="v2vRunNextBtn">Run Next Episode (Vercel)</button>
+            <button type="button" class="primary-run-btn" id="v2vRun10Btn">Run 10 Episodes Live (Vercel)</button>
           </div>
+        </div>
 
+        <div class="v2v-stepper-banner" id="v2vStepperBanner">
+          <span id="v2vModeStatus">Static-First Replay (<code>vol2_ed2.json</code> &bull; 0 remote requests)</span>
+          <span id="v2vStepperProgress">Ready</span>
+        </div>
+
+        <div class="v2v-stage-col">
           <div class="v2v-stage-box" id="v2vStageBox">
             <canvas id="v2vCanvas"></canvas>
             <div class="v2v-labels-layer" id="v2vLabelsLayer"></div>
@@ -299,9 +307,8 @@ class MaliAiVillageWorld {
 
       <section class="v2v-report-panel" id="v2vReportPanel">
         <div class="v2v-report-head">
-          <div>
-            <div class="section-kicker" style="margin-bottom:2px">Post-Run Synthesis &bull; 10-Episode Adjudication</div>
-            <h3 style="margin:0" id="v2vReportTitle">Comprehensive Post-Run Report</h3>
+          <div class="v2v-report-title-wrap">
+            <h3 id="v2vReportTitle">Comprehensive Post-Run Report</h3>
           </div>
           <div class="v2v-report-actions">
             <button type="button" id="v2vDownloadMdBtn">Download Report (.md)</button>
@@ -409,18 +416,20 @@ class MaliAiVillageWorld {
       scene.fog = new THREE.FogExp2(pal.fog, 0.014);
 
       const camera = new THREE.PerspectiveCamera(
-        45,
+        44,
         Math.max(1, this.$stageBox.clientWidth) / Math.max(1, this.$stageBox.clientHeight),
         0.1,
         160
       );
-      camera.position.set(17, 17.5, 22.5);
+      camera.position.set(15.5, 22.5, 24.5);
 
       const controls = new OrbitControls(camera, this.$canvas);
       controls.enableDamping = true;
+      controls.target.set(0, 0.5, 0.4);
       controls.maxPolarAngle = Math.PI / 2.1;
       controls.minDistance = 8;
-      controls.maxDistance = 50;
+      controls.maxDistance = 52;
+      controls.update();
 
       const hemi = new THREE.HemisphereLight(pal.hemiSky, pal.hemiGround, pal.hemiInt);
       const sun = new THREE.DirectionalLight(pal.sunColor, pal.sunInt);
@@ -729,8 +738,8 @@ class MaliAiVillageWorld {
       this.controls.target.set(h.x, 1.0, h.z);
       this.camera.position.set(h.x + 6.5, 7.2, h.z + 8.5);
     } else {
-      this.camera.position.set(17, 17.5, 22.5);
-      this.controls.target.set(0, 0.7, 0.5);
+      this.camera.position.set(15.5, 22.5, 24.5);
+      this.controls.target.set(0, 0.5, 0.4);
     }
     this.controls.update();
   }
@@ -775,8 +784,12 @@ class MaliAiVillageWorld {
   _applyState(data, modeMsg = null) {
     if (!data || typeof data !== "object") return;
     this.state = data;
+    const ep = Number(data.episode ?? 0);
+    const totalEp = Number(data.total_episodes ?? 10);
     if (data.comprehensive_report) {
       this.report = data.comprehensive_report;
+    } else if (!data.completed && ep < totalEp) {
+      this.report = null;
     }
     if (Array.isArray(data.hubs) && data.hubs.length) {
       this.hubMap = new Map(data.hubs.map((h) => [h.id, h]));
@@ -899,12 +912,19 @@ class MaliAiVillageWorld {
     const pct = Math.min(100, Math.max(0, (ep / Math.max(1, totalEp)) * 100));
     const scores = st.impact_scores || {};
     const vals = Object.values(scores).map(Number).filter((n) => !Number.isNaN(n));
-    const overall = this.report && this.report.overall_index != null
+    const reportMatchesState = Boolean(
+      this.report
+      && this.report.overall_index != null
+      && Number(this.report.episodes_completed ?? ep) === ep
+    );
+    const overall = reportMatchesState
       ? Number(this.report.overall_index)
       : vals.length
         ? vals.reduce((a, b) => a + b, 0) / vals.length
         : 0;
-    const exCount = (this.report && this.report.total_exchanges) || (st.recent_exchanges || []).length || 0;
+    const exCount = reportMatchesState && this.report.total_exchanges != null
+      ? Number(this.report.total_exchanges)
+      : (st.recent_exchanges || []).length || 0;
     const nHubs = (st.hubs || []).length || 7;
     const nAgents = (st.agents || []).length || 10;
 
@@ -1125,15 +1145,16 @@ class MaliAiVillageWorld {
       return;
     }
 
-    this.$reportTitle.textContent = `${r.title || "Comprehensive Post-Run Report"} — ${r.overall_verdict || "ADJUDICATED"} (${Number(r.overall_index || 0).toFixed(1)}/100)`;
+    const readableVerdict = humanizeKey(r.overall_verdict || "ADJUDICATED");
+    this.$reportTitle.textContent = `${r.title || "Comprehensive Post-Run Report"} — ${readableVerdict} (${Number(r.overall_index || 0).toFixed(1)}/100)`;
     const pa = r.provider_audit || {};
     const findings = r.dimension_findings || [];
     const recs = r.policy_recommendations || [];
     const risks = r.risk_register || [];
     const verdicts = r.episode_verdicts || [];
     const providersList = Array.isArray(pa.providers_used) && pa.providers_used.length
-      ? pa.providers_used.join(", ")
-      : "nvidia, adaption, openrouter_free";
+      ? pa.providers_used.map(humanizeKey).join(", ")
+      : "NVIDIA Build, Adaption Labs, OpenRouter :free";
 
     this.$reportBody.innerHTML = `
       <div class="v2v-report-meta">
@@ -1178,20 +1199,25 @@ class MaliAiVillageWorld {
         <div class="v2v-report-box">
           <h4>Policy Recommendations</h4>
           ${recs.map((p) => {
-            const hubLabel = (this.hubMap && this.hubMap[p.hub_id] && this.hubMap[p.hub_id].label) || p.hub_id;
-            return `<div class="v2v-report-item"><strong>[${esc(p.priority)}] ${esc(p.title)}</strong> <span class="v2v-muted">(${esc(hubLabel)})</span><br/><span class="v2v-muted">${esc(p.action)}</span></div>`;
+            const hubObj = this.hubMap instanceof Map ? this.hubMap.get(p.hub_id) : null;
+            const hubLabel = (hubObj && hubObj.label) || humanizeKey(p.hub_id);
+            return `<div class="v2v-report-item"><span class="tag api">${esc(p.priority)}</span> <strong>${esc(p.title)}</strong> <span class="v2v-muted">(${esc(hubLabel)})</span><br/><span class="v2v-muted">${esc(p.action)}</span></div>`;
           }).join("") || "No recommendations"}
         </div>
         <div class="v2v-report-box">
           <h4>Risk Register &amp; Mitigations</h4>
-          ${risks.map((rk) => `<div class="v2v-report-item"><strong>[${esc(rk.severity)}] ${esc(rk.dimension)}</strong>: ${esc(rk.risk)}<br/><span style="color:var(--forest)">Mitigation: ${esc(rk.mitigation)}</span></div>`).join("") || "No open risks"}
+          ${risks.map((rk) => {
+            const sevUp = String(rk.severity || "").toUpperCase();
+            const sevCls = sevUp === "HIGH" ? "slm" : "api";
+            return `<div class="v2v-report-item"><span class="tag ${sevCls}">${esc(rk.severity)}</span> <strong>${esc(humanizeKey(rk.dimension))}</strong>: ${esc(rk.risk)}<br/><span style="color:var(--forest)">Mitigation: ${esc(rk.mitigation)}</span></div>`;
+          }).join("") || "No open risks"}
         </div>
         <div class="v2v-report-box">
           <h4>Provider &amp; Zero-Vertex Governance Audit</h4>
           <div class="v2v-report-item">
-            <strong>Vertex AI Allowed:</strong> ${String(Boolean(pa.vertex_allowed))}<br/>
-            <strong>Gemini Models Allowed:</strong> ${String(Boolean(pa.gemini_allowed))}<br/>
-            <strong>Open-Weight Gemma 4 Allowed:</strong> ${String(pa.gemma_open_weights_allowed !== false)}
+            <strong>Vertex AI Allowed:</strong> <span class="tag">${pa.vertex_allowed ? "Yes" : "No (Blocked)"}</span><br/>
+            <strong>Gemini APIs Allowed:</strong> <span class="tag">${pa.gemini_allowed ? "Yes" : "No (Blocked)"}</span><br/>
+            <strong>Open-Weight Gemma 4 Allowed:</strong> <span class="tag sebeni">${pa.gemma_open_weights_allowed !== false ? "Yes (Adaption Labs)" : "No"}</span>
           </div>
           <div class="v2v-report-item">
             <strong>Providers Used:</strong> ${esc(providersList)}<br/>
@@ -1201,12 +1227,13 @@ class MaliAiVillageWorld {
       </div>
       ${verdicts.length ? `
         <h4 class="v2v-report-subhead" style="margin-top:14px">10-Episode Synthesis Ledger</h4>
-        <div class="table-wrap">
+        <div class="table-wrap" style="margin-bottom:0">
           <table>
             <thead><tr><th class="num">Ep</th><th>Episode Theme</th><th>Village Hub</th><th>Verdict</th><th>Adjudicated Synthesis</th></tr></thead>
             <tbody>
               ${verdicts.map((v) => {
-                const hubLabel = (this.hubMap && this.hubMap[v.hub_id] && this.hubMap[v.hub_id].label) || v.hub_id;
+                const hubObj = this.hubMap instanceof Map ? this.hubMap.get(v.hub_id) : null;
+                const hubLabel = (hubObj && hubObj.label) || humanizeKey(v.hub_id);
                 return `<tr><td class="num">${v.episode}</td><td><strong>${esc(v.title)}</strong></td><td>${esc(hubLabel)}</td><td><span class="tag sebeni">${esc(v.verdict)}</span></td><td>${esc(v.synthesis)}</td></tr>`;
               }).join("")}
             </tbody>
@@ -1245,14 +1272,20 @@ class MaliAiVillageWorld {
         fetch(`${this.liveOrigin}/api/vol2-ed2/state?fresh=1`, { cache: "no-store" }),
         fetch(`${this.liveOrigin}/api/vol2-ed2/report?fresh=1`, { cache: "no-store" }),
       ]);
+      let pendingRep = null;
       if (repRes.ok) {
         const repJson = await repRes.json();
         if (repJson && repJson.ready !== false && repJson.overall_index != null) {
-          this.report = repJson;
+          pendingRep = repJson;
         }
       }
       if (stRes.ok) {
         const stJson = await stRes.json();
+        if (pendingRep && (stJson.completed || Number(pendingRep.episodes_completed ?? -1) === Number(stJson.episode ?? 0))) {
+          this.report = pendingRep;
+        } else if (!stJson.comprehensive_report && !stJson.completed) {
+          this.report = null;
+        }
         this._applyState(stJson, `Vercel Live Connected (${this.liveOrigin})`);
       }
     } catch (err) {
@@ -1375,31 +1408,60 @@ class MaliAiVillageWorld {
     if (!this.THREE || !this.camera) return;
     const w = this.$stageBox.clientWidth;
     const h = this.$stageBox.clientHeight;
+    if (!w || !h) return;
     const now = performance.now();
+    const minY = 20;
+    const maxY = Math.max(minY + 40, h - (w < 640 ? 96 : 114));
+    const clampX = (x) => Math.max(54, Math.min(w - 54, x));
+    const clampY = (y) => Math.max(minY, Math.min(maxY, y));
+    const placed = [];
+
+    const placeNonOverlapping = (x, y, minDx = 112, minDy = 26) => {
+      let cx = clampX(x);
+      let cy = clampY(y);
+      for (let pass = 0; pass < 8; pass++) {
+        let collided = false;
+        for (const p of placed) {
+          if (Math.abs(cx - p.x) < minDx && Math.abs(cy - p.y) < minDy) {
+            const nextY = cy >= p.y ? p.y + minDy : p.y - minDy;
+            cy = clampY(nextY >= maxY ? p.y - minDy : nextY <= minY ? p.y + minDy : nextY);
+            collided = true;
+          }
+        }
+        if (!collided) break;
+      }
+      placed.push({ x: cx, y: cy });
+      return { x: cx, y: cy };
+    };
+
     let html = "";
 
     for (const hub of this.hubMap.values()) {
-      const vec = new this.THREE.Vector3(hub.x, 3.3, hub.z).project(this.camera);
+      const vec = new this.THREE.Vector3(hub.x, 4.1, hub.z).project(this.camera);
       if (vec.z > 1) continue;
-      const sx = (vec.x * 0.5 + 0.5) * w;
-      const sy = (-vec.y * 0.5 + 0.5) * h;
-      html += `<div class="v2v-zone-badge" style="left:${sx.toFixed(1)}px;top:${sy.toFixed(1)}px">${esc(hub.label)}</div>`;
+      const rawX = (vec.x * 0.5 + 0.5) * w;
+      const rawY = (-vec.y * 0.5 + 0.5) * h;
+      const pos = placeNonOverlapping(rawX, rawY, 136, 26);
+      html += `<div class="v2v-zone-badge" style="left:${pos.x.toFixed(1)}px;top:${pos.y.toFixed(1)}px">${esc(hub.label)}</div>`;
     }
 
     const agentsById = new Map(((this.state && this.state.agents) || DEFAULT_AGENTS).map((a) => [a.id, a]));
     for (const [aid, node] of this.agentNodes.entries()) {
       const vec = new this.THREE.Vector3(node.position.x, 2.25, node.position.z).project(this.camera);
       if (vec.z > 1) continue;
-      const sx = (vec.x * 0.5 + 0.5) * w;
-      const sy = (-vec.y * 0.5 + 0.5) * h;
+      const rawX = (vec.x * 0.5 + 0.5) * w;
+      const rawY = (-vec.y * 0.5 + 0.5) * h;
+      const pos = placeNonOverlapping(rawX, rawY, 108, 28);
       const ag = agentsById.get(aid) || {};
       const roleCls = ag.role_key === "coordinator" ? "role-coordinator" : ag.role_key === "arbiter" ? "role-arbiter" : "";
       const selCls = aid === this.selectedAgentId ? "selected" : "";
       const label = ag.name ? `${ag.short_id || ""} ${ag.name}`.trim() : aid;
-      html += `<button type="button" class="v2v-agent-tag ${roleCls} ${selCls}" data-lbl-agent="${esc(aid)}" style="left:${sx.toFixed(1)}px;top:${sy.toFixed(1)}px">${esc(label)}</button>`;
+      html += `<button type="button" class="v2v-agent-tag ${roleCls} ${selCls}" data-lbl-agent="${esc(aid)}" style="left:${pos.x.toFixed(1)}px;top:${pos.y.toFixed(1)}px">${esc(label)}</button>`;
       const fb = this.floatingBubbles.find((b) => b.agentId === aid && b.until > now);
       if (fb) {
-        html += `<div class="v2v-zone-badge" style="left:${sx.toFixed(1)}px;top:${(sy - 26).toFixed(1)}px;max-width:220px;overflow:hidden;text-overflow:ellipsis;border-color:var(--crimson)">${esc(fb.text)}</div>`;
+        const bx = clampX(pos.x);
+        const by = Math.max(minY, pos.y - 26);
+        html += `<div class="v2v-zone-badge" style="left:${bx.toFixed(1)}px;top:${by.toFixed(1)}px;max-width:210px;overflow:hidden;text-overflow:ellipsis;border-color:var(--crimson)">${esc(fb.text)}</div>`;
       }
     }
 
