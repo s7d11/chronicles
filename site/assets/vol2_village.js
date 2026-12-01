@@ -1131,41 +1131,88 @@ class MaliAiVillageWorld {
     const recs = r.policy_recommendations || [];
     const risks = r.risk_register || [];
     const verdicts = r.episode_verdicts || [];
+    const providersList = Array.isArray(pa.providers_used) && pa.providers_used.length
+      ? pa.providers_used.join(", ")
+      : "nvidia, adaption, openrouter_free";
 
     this.$reportBody.innerHTML = `
-      <div class="flow-card good" style="margin-bottom:10px">
-        <strong>Executive Summary (${r.episodes_completed ?? 10}/${r.total_episodes ?? 10} Episodes &bull; ${r.total_exchanges ?? 0} Exchanges &bull; Orchestrator: ${esc(r.orchestrator_model || "Gemini 4 Hydrogen (High)")}):</strong><br/>
-        ${esc(r.executive_summary || "")}
+      <div class="v2v-report-meta">
+        <span><strong>Edition:</strong> ${esc(r.vol_issue || "VOL. II · NO. 2")}</span>
+        <span><strong>Status:</strong> ${r.preview ? "In-Progress Preview" : "Completed"} (${r.episodes_completed ?? 10}/${r.total_episodes ?? 10} Episodes)</span>
+        <span><strong>Exchanges:</strong> ${r.total_exchanges ?? 0}</span>
+        <span><strong>Index:</strong> ${Number(r.overall_index || 0).toFixed(1)} / 100 (${esc(r.overall_verdict || "ADJUDICATED")})</span>
+        <span><strong>Generated:</strong> ${esc(r.generated_at || "")}</span>
+        <span><strong>Orchestrator:</strong> ${esc(r.orchestrator_model || "Gemini 4 Hydrogen (High)")}</span>
       </div>
-      <div class="v2v-report-cols">
-        <div class="v2v-report-box">
-          <h4>5-Axis Dimension Findings</h4>
-          ${findings.map((f) => `<div style="margin-bottom:6px"><strong>${esc(f.label)}</strong>: ${f.baseline} &rarr; <strong>${f.final_score}</strong> (${f.delta >= 0 ? "+" : ""}${f.delta})<br/><span style="color:var(--ink-muted)">${esc(f.finding)}</span></div>`).join("") || "No findings"}
-        </div>
-        <div class="v2v-report-box">
-          <h4>Policy Recommendations</h4>
-          ${recs.map((p) => `<div style="margin-bottom:6px"><strong>[${esc(p.priority)}] ${esc(p.title)}</strong> (<code>${esc(p.hub_id)}</code>)<br/><span style="color:var(--ink-muted)">${esc(p.action)}</span></div>`).join("") || "No recommendations"}
-        </div>
-        <div class="v2v-report-box">
-          <h4>Risk Register &amp; Provider Audit</h4>
-          ${risks.map((rk) => `<div style="margin-bottom:6px"><strong>[${esc(rk.severity)}] ${esc(rk.dimension)}</strong>: ${esc(rk.risk)}<br/><span style="color:var(--forest)">Mitigation: ${esc(rk.mitigation)}</span></div>`).join("")}
-          <div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--rule-hair);font-size:0.78rem">
-            <strong>Zero-Vertex / Zero-Gemini Guard:</strong> Vertex=${String(Boolean(pa.vertex_allowed))}, Gemini=${String(Boolean(pa.gemini_allowed))}, Open-Weight Gemma=${String(pa.gemma_open_weights_allowed !== false)}<br/>
-            Live turns: ${pa.live_turns ?? 0} &bull; Fallback turns: ${pa.fallback_turns ?? 0}
-          </div>
-        </div>
+      <div class="flow-card good" style="margin-bottom:12px">
+        <strong>Executive Summary:</strong> ${esc(r.executive_summary || "")}
       </div>
-      ${verdicts.length ? `
-        <div class="table-wrap" style="margin-top:12px">
+      ${findings.length ? `
+        <h4 class="v2v-report-subhead">Five-Axis Social Impact Scorecard</h4>
+        <div class="table-wrap" style="margin-bottom:12px">
           <table>
-            <thead><tr><th>Ep</th><th>Title</th><th>Hub</th><th>Verdict</th><th>Synthesis</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th class="num">Baseline</th>
+                <th class="num">Final</th>
+                <th class="num">Delta</th>
+                <th>Deliberative Finding</th>
+              </tr>
+            </thead>
             <tbody>
-              ${verdicts.map((v) => `<tr><td class="num">${v.episode}</td><td><strong>${esc(v.title)}</strong></td><td><code>${esc(v.hub_id)}</code></td><td><span class="tag sebeni">${esc(v.verdict)}</span></td><td>${esc(v.synthesis)}</td></tr>`).join("")}
+              ${findings.map((f) => `
+                <tr>
+                  <td><strong>${esc(f.label)}</strong></td>
+                  <td class="num">${f.baseline}</td>
+                  <td class="num"><strong>${f.final_score}</strong></td>
+                  <td class="num"><span class="tag sebeni">${f.delta >= 0 ? "+" : ""}${f.delta}</span></td>
+                  <td>${esc(f.finding)}</td>
+                </tr>
+              `).join("")}
             </tbody>
           </table>
         </div>
       ` : ""}
-      ${r.markdown ? `<pre class="v2v-report-md">${esc(r.markdown)}</pre>` : ""}
+      <div class="v2v-report-cols">
+        <div class="v2v-report-box">
+          <h4>Policy Recommendations</h4>
+          ${recs.map((p) => {
+            const hubLabel = (this.hubMap && this.hubMap[p.hub_id] && this.hubMap[p.hub_id].label) || p.hub_id;
+            return `<div class="v2v-report-item"><strong>[${esc(p.priority)}] ${esc(p.title)}</strong> <span class="v2v-muted">(${esc(hubLabel)})</span><br/><span class="v2v-muted">${esc(p.action)}</span></div>`;
+          }).join("") || "No recommendations"}
+        </div>
+        <div class="v2v-report-box">
+          <h4>Risk Register &amp; Mitigations</h4>
+          ${risks.map((rk) => `<div class="v2v-report-item"><strong>[${esc(rk.severity)}] ${esc(rk.dimension)}</strong>: ${esc(rk.risk)}<br/><span style="color:var(--forest)">Mitigation: ${esc(rk.mitigation)}</span></div>`).join("") || "No open risks"}
+        </div>
+        <div class="v2v-report-box">
+          <h4>Provider &amp; Zero-Vertex Governance Audit</h4>
+          <div class="v2v-report-item">
+            <strong>Vertex AI Allowed:</strong> ${String(Boolean(pa.vertex_allowed))}<br/>
+            <strong>Gemini Models Allowed:</strong> ${String(Boolean(pa.gemini_allowed))}<br/>
+            <strong>Open-Weight Gemma 4 Allowed:</strong> ${String(pa.gemma_open_weights_allowed !== false)}
+          </div>
+          <div class="v2v-report-item">
+            <strong>Providers Used:</strong> ${esc(providersList)}<br/>
+            <strong>Live Model Turns:</strong> ${pa.live_turns ?? 0} &bull; <strong>Fallback Turns:</strong> ${pa.fallback_turns ?? 0}
+          </div>
+        </div>
+      </div>
+      ${verdicts.length ? `
+        <h4 class="v2v-report-subhead" style="margin-top:14px">10-Episode Synthesis Ledger</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th class="num">Ep</th><th>Episode Theme</th><th>Village Hub</th><th>Verdict</th><th>Adjudicated Synthesis</th></tr></thead>
+            <tbody>
+              ${verdicts.map((v) => {
+                const hubLabel = (this.hubMap && this.hubMap[v.hub_id] && this.hubMap[v.hub_id].label) || v.hub_id;
+                return `<tr><td class="num">${v.episode}</td><td><strong>${esc(v.title)}</strong></td><td>${esc(hubLabel)}</td><td><span class="tag sebeni">${esc(v.verdict)}</span></td><td>${esc(v.synthesis)}</td></tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      ` : ""}
     `;
   }
 

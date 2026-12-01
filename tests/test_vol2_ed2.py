@@ -213,3 +213,8 @@ def test_model_attribution_and_static_first_js() -> None:
     assert "/api/vol2-ed2/tick" in js_txt
     # Static-first guard: initial load calls _loadStaticReplay and gates live connect on ?live=1
     assert 'get("live") === "1"' in js_txt or "live=1" in js_txt
+    # Website report must render formatted HTML tables/cards, never raw markdown <pre>
+    assert "v2v-report-md" not in js_txt
+    assert "<pre" not in js_txt.lower()
+    assert "Five-Axis Social Impact Scorecard" in js_txt
+    assert "10-Episode Synthesis Ledger" in js_txt

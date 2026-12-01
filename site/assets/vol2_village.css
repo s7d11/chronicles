@@ -496,14 +496,32 @@
   padding-bottom: 4px;
 }
 
-.v2v-report-md {
-  margin-top: 12px;
-  padding: 10px 12px;
-  border: 1px solid var(--rule-hair);
-  background: var(--paper);
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  max-height: 280px;
-  overflow-y: auto;
-  white-space: pre-wrap;
+.v2v-report-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.v2v-report-subhead {
+  font-family: var(--serif);
+  font-size: 1rem;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.v2v-report-item {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.v2v-report-item:last-child {
+  margin-bottom: 0;
+}
+
+.v2v-muted {
+  color: var(--ink-muted);
 }
