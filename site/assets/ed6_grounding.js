@@ -88,6 +88,25 @@
     return [];
   }
 
+  function cleanDialogueText(raw) {
+    let s = String(raw ?? "").trim();
+    if (!s) return "";
+    if (s.startsWith("```")) {
+      const stripped = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+      try {
+        const parsed = JSON.parse(stripped);
+        if (parsed && typeof parsed === "object") {
+          return pickVal(parsed, ["summary", "statement", "critique", "rationale"], stripped);
+        }
+      } catch (_e) {
+        const m = stripped.match(/"summary"\s*:\s*"([^"]+)"/);
+        if (m) return m[1];
+      }
+      return stripped;
+    }
+    return s;
+  }
+
   function formatRuleText(rule) {
     if (typeof rule === "string") return rule;
     if (!rule || typeof rule !== "object") return String(rule ?? "");
@@ -123,32 +142,67 @@
       this.observingStream = false;
       this.eventSource = null;
       this.pollTimer = null;
+      this.previewStep = null;
+      this.villageMotion = true;
+      this.villageStage = null;
 
       this._renderShell();
+      this._initVillageStage();
       this._bindEvents();
       this._initialLoad();
     }
 
     _renderShell() {
       this.mount.innerHTML = `
-        <div class="ed6-workbench">
+        <div class="ed6-workbench${this.isFullscreen ? " fullscreen" : ""}">
           <div class="ed6-lang-ribbon" id="ed6LangRibbon" role="tablist" aria-label="9 Overlapping Malian Languages"></div>
 
-          <div class="ed6-toolbar">
-            <div class="ed6-btn-row">
-              <button type="button" class="ed6-btn primary" id="ed6RunLangBtn">Run Live Experiment (BAM)</button>
-              <button type="button" class="ed6-btn" id="ed6NextStepBtn">Run Next Step</button>
-              <button type="button" class="ed6-btn" id="ed6ResetLangBtn">Reset Lang</button>
-              <button type="button" class="ed6-btn" id="ed6StreamBtn" aria-pressed="false">Observe Live Stream</button>
-              <button type="button" class="ed6-btn" id="ed6RefreshBtn">Refresh</button>
+          <section class="ed6-village-frame" aria-label="3D Sahelian Grounding Village and Live Two-Agent Dialogue">
+            <div class="ed6-village-toolbar">
+              <div class="ed6-btn-row">
+                <button type="button" class="ed6-btn primary" id="ed6RunLangBtn">Run Live Experiment (BAM)</button>
+                <button type="button" class="ed6-btn" id="ed6NextStepBtn">Run Next Step</button>
+                <button type="button" class="ed6-btn" id="ed6ResetLangBtn">Reset Lang</button>
+                <button type="button" class="ed6-btn" id="ed6StreamBtn" aria-pressed="false">Observe Live Stream</button>
+                <button type="button" class="ed6-btn" id="ed6RefreshBtn">Refresh</button>
+              </div>
+              <div class="ed6-village-controls">
+                <select id="ed6CamSel" aria-label="Village camera preset">
+                  <option value="overview">View: Full Grounding Village</option>
+                  <option value="palaver_grounding">Hub: Grounding Palaver (Rules)</option>
+                  <option value="adaption_scriptorium">Hub: Adaption Labs (Agent 1)</option>
+                  <option value="nvidia_scriptorium">Hub: NVIDIA Build (Agent 2)</option>
+                  <option value="split_archive">Hub: Held-Out Vault &amp; HF</option>
+                  <option value="selected_lang">Station: Selected Language</option>
+                  <option value="follow">Follow Active Agent</option>
+                </select>
+                <button type="button" id="ed6VillageMotionBtn" class="active-btn">Agents Walk</button>
+                <div class="ed6-conn-pill">
+                  <span class="ed6-conn-dot" id="ed6ConnDot"></span>
+                  <span id="ed6StatusText">Connecting to live Vercel backend...</span>
+                </div>
+              </div>
             </div>
-            <div class="ed6-conn-pill">
-              <span class="ed6-conn-dot" id="ed6ConnDot"></span>
-              <span id="ed6StatusText">Connecting to live Vercel backend...</span>
-            </div>
-          </div>
 
-          <div class="ed6-step-rail" id="ed6StepRail" aria-label="Granular Serverless Step Progress"></div>
+            <div class="ed6-step-rail" id="ed6StepRail" style="grid-column:1 / -1" aria-label="Granular Serverless Step Progress"></div>
+
+            <div class="ed6-village-stage-col">
+              <div class="ed6-village-stage" id="ed6VillageStage">
+                <canvas id="ed6VillageCanvas"></canvas>
+                <div class="ed6-village-labels" id="ed6VillageLabels"></div>
+                <div class="ed6-speech-bubble" id="ed6SpeechBubble">Initializing Sahelian Grounding Village...</div>
+              </div>
+            </div>
+
+            <aside class="ed6-village-side" aria-label="Two-Agent Rulebook Dialogue and Sign-Off Gate">
+              <div class="ed6-panel-head">
+                <h4>Two-Agent Village Dialogue &amp; Gate</h4>
+                <span class="tag api" id="ed6GateTag">Pending Induction</span>
+              </div>
+              <div class="ed6-gate-banner" id="ed6GateBanner"></div>
+              <div class="ed6-dialogue-feed" id="ed6DialogueFeed" style="max-height:none;flex:1"></div>
+            </aside>
+          </section>
 
           <div id="ed6OfflineSlot"></div>
 
@@ -183,14 +237,8 @@
               <div class="ed6-verse-list" id="ed6VerseList"></div>
             </section>
 
-            <section class="ed6-panel" aria-label="Two-Agent Rulebook Dialogue and Diff">
+            <section class="ed6-panel" aria-label="Consolidated Rulebook Diff and Markdown">
               <div class="ed6-panel-head">
-                <h4>Two-Agent Rulebook Dialogue, Diff &amp; Sign-Off Gate</h4>
-                <span class="tag api" id="ed6GateTag">Pending Induction</span>
-              </div>
-              <div class="ed6-gate-banner" id="ed6GateBanner"></div>
-              <div class="ed6-dialogue-feed" id="ed6DialogueFeed"></div>
-              <div class="ed6-panel-head" style="margin-top:6px">
                 <h4>Consolidated Rulebook Diff &amp; Rules</h4>
                 <span id="ed6RuleCountTag" style="font-size:0.75rem;color:var(--ink-muted)">0 rules</span>
               </div>
@@ -228,6 +276,12 @@
       this.$resetBtn = this.mount.querySelector("#ed6ResetLangBtn");
       this.$streamBtn = this.mount.querySelector("#ed6StreamBtn");
       this.$refreshBtn = this.mount.querySelector("#ed6RefreshBtn");
+      this.$camSel = this.mount.querySelector("#ed6CamSel");
+      this.$motionBtn = this.mount.querySelector("#ed6VillageMotionBtn");
+      this.$villageStage = this.mount.querySelector("#ed6VillageStage");
+      this.$villageCanvas = this.mount.querySelector("#ed6VillageCanvas");
+      this.$villageLabels = this.mount.querySelector("#ed6VillageLabels");
+      this.$speechBubble = this.mount.querySelector("#ed6SpeechBubble");
       this.$connDot = this.mount.querySelector("#ed6ConnDot");
       this.$statusText = this.mount.querySelector("#ed6StatusText");
       this.$stepRail = this.mount.querySelector("#ed6StepRail");
@@ -249,6 +303,23 @@
       this.$streamLog = this.mount.querySelector("#ed6StreamLog");
     }
 
+    _initVillageStage() {
+      if (typeof window.Ed6VillageStage !== "function" || !this.$villageStage || !this.$villageCanvas) {
+        return;
+      }
+      this.villageStage = new window.Ed6VillageStage({
+        stageBox: this.$villageStage,
+        canvas: this.$villageCanvas,
+        labelsLayer: this.$villageLabels,
+        speechBubble: this.$speechBubble,
+        onSelectLang: (lang) => this.selectLang(lang),
+        onSelectAgent: (agentId) => {
+          this.statusMessage = `Focused ${agentId} in Grounding Village (${this.selectedLang.toUpperCase()})`;
+          this._renderStatusBar();
+        },
+      });
+    }
+
     _bindEvents() {
       this.$runBtn.addEventListener("click", () => {
         if (this.runningFull) {
@@ -264,6 +335,19 @@
       this.$resetBtn.addEventListener("click", () => this._resetLang());
       this.$streamBtn.addEventListener("click", () => this._toggleObserveStream());
       this.$refreshBtn.addEventListener("click", () => this._refreshAll(true));
+      if (this.$camSel) {
+        this.$camSel.addEventListener("change", () => {
+          if (this.villageStage) this.villageStage.setCameraPreset(this.$camSel.value);
+        });
+      }
+      if (this.$motionBtn) {
+        this.$motionBtn.addEventListener("click", () => {
+          this.villageMotion = !this.villageMotion;
+          this.$motionBtn.classList.toggle("active-btn", this.villageMotion);
+          this.$motionBtn.textContent = this.villageMotion ? "Agents Walk" : "Agents Paused";
+          if (this.villageStage) this.villageStage.setMotionEnabled(this.villageMotion);
+        });
+      }
     }
 
     async _apiJson(path, options = {}) {
@@ -333,6 +417,7 @@
     async selectLang(lang) {
       if (!CANONICAL_LANGS.some((l) => l.lang === lang)) return;
       this.selectedLang = lang;
+      this.previewStep = null;
       this.streamEvents = [];
       this.streamSince = 0;
       if (this.observingStream) {
@@ -607,6 +692,7 @@
       this._renderHfReceipt();
       this._renderStreamLog();
       this._updateTopBanner();
+      this._syncVillageStage();
     }
 
     _renderRibbon() {
@@ -708,14 +794,76 @@
         if (done.has(st.id)) cls += " done";
         else if (activeStep === st.id && (this.runningFull || this.runningStep)) cls += " active";
         else if (nextStep === st.id) cls += " next";
+        if (this.previewStep === st.id) cls += " previewed";
         const mark = done.has(st.id) ? "OK" : nextStep === st.id ? "NEXT" : "WAIT";
         return `
-          <div class="${cls}">
+          <button type="button" class="${cls}" data-step-preview="${esc(st.id)}" title="Inspect this step in the 3D Sahelian Village">
             <span class="s-name">${esc(st.label)} &middot; ${mark}</span>
             <span class="s-desc">${esc(st.desc)}</span>
-          </div>
+          </button>
         `;
       }).join("");
+
+      this.$stepRail.querySelectorAll("[data-step-preview]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sid = btn.getAttribute("data-step-preview");
+          this.previewStep = this.previewStep === sid ? null : sid;
+          this._renderStepRail();
+          this._syncVillageStage();
+        });
+      });
+    }
+
+    _syncVillageStage() {
+      if (!this.villageStage) return;
+      const lg = this.langState || {};
+      const s = this._getLangSummary(this.selectedLang);
+      const completedSteps = Array.isArray(s.completed_steps) ? s.completed_steps : [];
+      const activeStep = s.current_step || completedSteps[completedSteps.length - 1] || s.next_step || "idle";
+      const stepToShow = this.previewStep || activeStep;
+      const ind = lg.induction || {};
+      const dialogue = Array.isArray(ind.dialogue) ? ind.dialogue : [];
+      const matchedTurn = dialogue.find((t) => t && t.step === stepToShow) || dialogue[dialogue.length - 1];
+      let excerpt = "";
+      if (matchedTurn) {
+        excerpt = pickVal(matchedTurn, ["message", "summary", "text", "critique"], "");
+      } else if (stepToShow === "baseline_a" || stepToShow === "baseline_b") {
+        const bVerses = Array.isArray(lg.baseline?.verses) ? lg.baseline.verses : [];
+        if (bVerses.length) {
+          const v = bVerses[bVerses.length - 1];
+          excerpt = `Pre-Rule Verse ${v.verse_index || bVerses.length}: "${v.prediction || v.hypothesis || ""}"`;
+        } else {
+          excerpt = `Agent 1 zero-shot evaluation (${stepToShow}) on held-out ${this.selectedLang.toUpperCase()} verses.`;
+        }
+      } else if (stepToShow === "post_rule_a" || stepToShow === "post_rule_b") {
+        const pVerses = Array.isArray(lg.post_rule?.verses) ? lg.post_rule.verses : [];
+        if (pVerses.length) {
+          const v = pVerses[pVerses.length - 1];
+          excerpt = `Post-Rule Verse ${v.verse_index || pVerses.length}: "${v.prediction || v.hypothesis || ""}"`;
+        } else {
+          excerpt = `Re-translating held-out ${this.selectedLang.toUpperCase()} verses using signed rulebook.`;
+        }
+      } else {
+        excerpt = this.statusMessage;
+      }
+
+      const sc = s.scorecard || {};
+      const d = sc.deltas || s.deltas || {};
+      if (d.smoothed_bleu_4 != null && !this.previewStep) {
+        const dTxt = fmtDelta(d.smoothed_bleu_4).text;
+        excerpt = `${excerpt} (sBLEU Δ ${dTxt}, chrF++ Δ ${fmtDelta(d.chrf_pp).text})`;
+      }
+
+      this.villageStage.update({
+        selectedLang: this.selectedLang,
+        languages: (this.masterState && this.masterState.languages) || {},
+        activeStep,
+        previewStep: this.previewStep,
+        running: this.runningFull || this.runningStep,
+        completed: s.status === "completed" || completedSteps.length >= STEP_META.length,
+        mutualReady: Boolean(lg.mutual_ready || (ind.signoff && (ind.signoff.mutual_ready || ind.signoff.ready_for_assessment))),
+        speechExcerpt: excerpt.slice(0, 220),
+      });
     }
 
     _renderOfflineCard() {
@@ -984,7 +1132,7 @@
             const isSignoff = step === "induce_signoff" || t.ready_for_assessment;
             const isA2 = step === "induce_critique" || /agent\s*2|nvidia|critic/i.test(String(t.agent || t.role || ""));
             const cls = isSignoff ? "ed6-turn-card signoff" : isA2 ? "ed6-turn-card agent-2" : "ed6-turn-card agent-1";
-            const msg = pickVal(t, ["message", "summary", "text", "critique", "rationale"], "");
+            const msg = cleanDialogueText(pickVal(t, ["message", "summary", "text", "critique", "rationale"], ""));
             const model = pickVal(t, ["model", "model_id"], "");
             const provider = pickVal(t, ["provider"], "");
             return `

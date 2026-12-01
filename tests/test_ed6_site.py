@@ -51,6 +51,7 @@ def test_ed6_html_dom_and_attribution_contracts() -> None:
         assert "../../assets/apple-touch-icon.png" in txt, page_name
         assert "../../favicon.ico" in txt, page_name
         assert "../../assets/chronicle.js" in txt, page_name
+        assert "../../assets/ed6_village.js" in txt, page_name
         assert "../../assets/ed6_grounding.css" in txt, page_name
         assert "../../assets/ed6_grounding.js" in txt, page_name
         assert 'id="ed6GroundingMount"' in txt, page_name
@@ -65,23 +66,35 @@ def test_ed6_html_dom_and_attribution_contracts() -> None:
 def test_ed6_js_and_css_live_contracts() -> None:
     css_path = SITE_DIR / "assets" / "ed6_grounding.css"
     js_path = SITE_DIR / "assets" / "ed6_grounding.js"
+    village_js_path = SITE_DIR / "assets" / "ed6_village.js"
     chron_js_path = SITE_DIR / "assets" / "chronicle.js"
     assert css_path.is_file()
     assert js_path.is_file()
+    assert village_js_path.is_file()
     assert chron_js_path.is_file()
 
     css_txt = css_path.read_text(encoding="utf-8")
     js_txt = js_path.read_text(encoding="utf-8")
+    village_txt = village_js_path.read_text(encoding="utf-8")
     chron_txt = chron_js_path.read_text(encoding="utf-8")
+
+    assert "Ed6VillageStage" in village_txt
+    assert "three@0.170.0" in village_txt
+    assert "palaver_grounding" in village_txt
+    for lang in CANONICAL_9_LANGS:
+        assert f'lang: "{lang}"' in village_txt
 
     # CSS contracts: Evening theme support, tabular-nums, reduced motion, responsive mobile
     assert '[data-theme="evening"]' in css_txt
+    assert ".ed6-village-stage" in css_txt
     assert "tabular-nums" in css_txt
     assert "prefers-reduced-motion" in css_txt
     assert "@media (max-width: 600px)" in css_txt
 
     # JS contracts: live API endpoints, 9 canonical languages, 7 steps, all required UI controls & metrics
     assert "https://chronicles-api.vercel.app" in js_txt
+    assert "ed6VillageCanvas" in js_txt
+    assert "Ed6VillageStage" in js_txt
     assert "/api/vol1-ed6/state" in js_txt
     assert "/api/vol1-ed6/lang" in js_txt
     assert "/api/vol1-ed6/stream" in js_txt
@@ -124,10 +137,9 @@ def test_ed6_js_and_css_live_contracts() -> None:
     assert "/api/vol1-ed6/state" in chron_txt
 
     if shutil.which("node"):
-        proc = subprocess.run(["node", "--check", str(js_path)], capture_output=True, text=True)
-        assert proc.returncode == 0, proc.stderr
-        proc2 = subprocess.run(["node", "--check", str(chron_js_path)], capture_output=True, text=True)
-        assert proc2.returncode == 0, proc2.stderr
+        for target_js in (js_path, village_js_path, chron_js_path):
+            proc = subprocess.run(["node", "--check", str(target_js)], capture_output=True, text=True)
+            assert proc.returncode == 0, proc.stderr
 
 
 def test_ed6_editions_manifest_and_front_promotion() -> None:
