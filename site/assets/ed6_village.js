@@ -612,6 +612,17 @@
         }
       }
 
+      // Draw concurrent telemetry beams to every language actively running in parallel
+      const runningLangs = Array.isArray(payload.activeLangs) ? payload.activeLangs : [];
+      for (const rl of runningLangs) {
+        if (rl === this.selectedLang) continue;
+        const lst = this.langMap.get(rl);
+        if (lst) {
+          arcs.push({ from: a1Hub, to: lst, color: 0x1b4d6e });
+          arcs.push({ from: a2Hub, to: lst, color: 0x8c1d24 });
+        }
+      }
+
       this._rebuildArcs(arcs);
       this._updateSpeechBubble(payload, step);
     }
@@ -659,11 +670,16 @@
       const langUpper = String(payload.selectedLang || "bam").toUpperCase();
       const speakerLabel = AGENTS_SPEC.find((a) => a.id === this.activeSpeakerId)?.tag || "Grounder";
       const excerpt = payload.speechExcerpt || `Inspecting ${langUpper} linguistic grounding (${step}).`;
+      const conc = Array.isArray(payload.activeLangs) && payload.activeLangs.length
+        ? ` <span class="tag api" style="margin-left:4px">${payload.activeLangs.length * 2} AGENTS CONCURRENT</span>`
+        : payload.runSealed
+          ? ` <span class="tag" style="margin-left:4px">SEALED · REPLAY</span>`
+          : "";
       const badge = payload.mutualReady
         ? `<span class="tag sebeni" style="margin-left:6px">READY FOR ASSESSMENT</span>`
         : "";
       this.$speechBubble.innerHTML = `
-        <strong>${esc(speakerLabel)}</strong> &middot; <code>${esc(langUpper)}</code> (${esc(step)})${badge}<br/>
+        <strong>${esc(speakerLabel)}</strong> &middot; <code>${esc(langUpper)}</code> (${esc(step)})${conc}${badge}<br/>
         <span>${esc(excerpt)}</span>
       `;
     }

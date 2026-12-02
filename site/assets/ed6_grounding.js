@@ -133,12 +133,11 @@
       this.streamEvents = [];
       this.streamSince = 0;
 
-      this.backendStatus = "connecting"; // connecting | online | offline
+      this.backendStatus = "connecting"; // connecting | online | offline | static
       this.backendError = "";
-      this.statusMessage = "Connecting to Vercel live grounding API...";
-      this.runningFull = false;
-      this.runningStep = false;
-      this.cancelRequested = false;
+      this.statusMessage = "Connecting to Vercel live telemetry...";
+      this.replayingSteps = false;
+      this.replayTimer = null;
       this.observingStream = false;
       this.eventSource = null;
       this.pollTimer = null;
@@ -160,11 +159,10 @@
           <section class="ed6-village-frame" aria-label="3D Sahelian Grounding Village and Live Two-Agent Dialogue">
             <div class="ed6-village-toolbar">
               <div class="ed6-btn-row">
-                <button type="button" class="ed6-btn primary" id="ed6RunLangBtn">Run Live Experiment (BAM)</button>
-                <button type="button" class="ed6-btn" id="ed6NextStepBtn">Run Next Step</button>
-                <button type="button" class="ed6-btn" id="ed6ResetLangBtn">Reset Lang</button>
+                <button type="button" class="ed6-btn primary" id="ed6ReplayBtn">Replay Steps (BAM)</button>
                 <button type="button" class="ed6-btn" id="ed6StreamBtn" aria-pressed="false">Observe Live Stream</button>
-                <button type="button" class="ed6-btn" id="ed6RefreshBtn">Refresh</button>
+                <button type="button" class="ed6-btn" id="ed6RefreshBtn">Refresh Telemetry</button>
+                <span class="tag api" id="ed6LockBadge">LIVE OBSERVER / SEALED REPLAY</span>
               </div>
               <div class="ed6-village-controls">
                 <select id="ed6CamSel" aria-label="Village camera preset">
@@ -271,11 +269,10 @@
       `;
 
       this.$ribbon = this.mount.querySelector("#ed6LangRibbon");
-      this.$runBtn = this.mount.querySelector("#ed6RunLangBtn");
-      this.$nextBtn = this.mount.querySelector("#ed6NextStepBtn");
-      this.$resetBtn = this.mount.querySelector("#ed6ResetLangBtn");
+      this.$replayBtn = this.mount.querySelector("#ed6ReplayBtn");
       this.$streamBtn = this.mount.querySelector("#ed6StreamBtn");
       this.$refreshBtn = this.mount.querySelector("#ed6RefreshBtn");
+      this.$lockBadge = this.mount.querySelector("#ed6LockBadge");
       this.$camSel = this.mount.querySelector("#ed6CamSel");
       this.$motionBtn = this.mount.querySelector("#ed6VillageMotionBtn");
       this.$villageStage = this.mount.querySelector("#ed6VillageStage");
@@ -321,18 +318,7 @@
     }
 
     _bindEvents() {
-      this.$runBtn.addEventListener("click", () => {
-        if (this.runningFull) {
-          this.cancelRequested = true;
-          this.statusMessage = `Cancelling live run for ${this.selectedLang.toUpperCase()} after current step...`;
-          this._renderStatusBar();
-          return;
-        }
-        this._runFullLangExperiment();
-      });
-
-      this.$nextBtn.addEventListener("click", () => this._runNextStep());
-      this.$resetBtn.addEventListener("click", () => this._resetLang());
+      this.$replayBtn.addEventListener("click", () => this._toggleStepReplay());
       this.$streamBtn.addEventListener("click", () => this._toggleObserveStream());
       this.$refreshBtn.addEventListener("click", () => this._refreshAll(true));
       if (this.$camSel) {
@@ -386,14 +372,38 @@
         this.selectedLang = qLang;
       }
       await this._refreshAll(false);
-      if (qs.get("stream") === "1" || qs.get("live") === "1") {
+      await this._fetchStreamHistory();
+      const isLive = Boolean(this.masterState && this.masterState.run_mode === "live_running" && !this.masterState.run_sealed);
+      if (isLive || ((qs.get("stream") === "1" || qs.get("live") === "1") && !this.masterState?.run_sealed)) {
         this._startObserveStream();
       }
     }
 
+    async _fetchStreamHistory() {
+      try {
+        const res = await fetch(`${this.liveOrigin}/api/vol1-ed6/stream?lang=${encodeURIComponent(this.selectedLang)}&fresh=1`, { cache: "no-store" });
+        if (!res.ok) return;
+        const txt = await res.text();
+        const events = [];
+        for (const chunk of txt.split(/\n\n+/)) {
+          const dataLine = chunk.split("\n").find((l) => l.startsWith("data: "));
+          if (!dataLine) continue;
+          try {
+            const ev = JSON.parse(dataLine.slice(6));
+            if (ev && (ev.step || ev.event_id)) events.push(ev);
+          } catch (_e) {}
+        }
+        if (events.length) {
+          this.streamEvents = events.slice(-80);
+          this.streamSince = Number(events[events.length - 1]?.seq || events.length);
+          this._renderStreamLog();
+        }
+      } catch (_e) {}
+    }
+
     async _refreshAll(showStatus = true) {
       if (showStatus) {
-        this.statusMessage = `Syncing ${this.selectedLang.toUpperCase()} from ${this.liveOrigin}...`;
+        this.statusMessage = `Syncing ${this.selectedLang.toUpperCase()} telemetry from ${this.liveOrigin}...`;
         this._renderStatusBar();
       }
       try {
@@ -405,11 +415,33 @@
         this.langState = lg;
         this.backendStatus = "online";
         this.backendError = "";
-        this.statusMessage = `Live Vercel Sync OK (${this.selectedLang.toUpperCase()})`;
+        const concAgents = Number(st?.concurrent_agents || 0);
+        if (st?.run_sealed) {
+          this.statusMessage = `Sealed Completed Run — Replay Mode (${this.selectedLang.toUpperCase()})`;
+          if (this.observingStream) this._stopObserveStream(true);
+        } else if (concAgents > 0) {
+          this.statusMessage = `Live Concurrent Session: ${concAgents} Agents Active (${this.selectedLang.toUpperCase()})`;
+        } else {
+          this.statusMessage = `Live Telemetry Sync OK (${this.selectedLang.toUpperCase()})`;
+        }
       } catch (err) {
+        // Attempt static backup snapshot if available when API unreachable
+        try {
+          const snapRes = await fetch("../../data/vol1_ed6.json", { cache: "no-store" });
+          if (snapRes.ok) {
+            const snap = await snapRes.json();
+            this.masterState = snap.state || snap;
+            this.langState = (snap.langs && snap.langs[this.selectedLang]) || this.masterState?.languages?.[this.selectedLang] || null;
+            this.backendStatus = "static";
+            this.backendError = "";
+            this.statusMessage = `Archived Sealed Snapshot Replay (${this.selectedLang.toUpperCase()})`;
+            this._renderAll();
+            return;
+          }
+        } catch (_e) {}
         this.backendStatus = "offline";
         this.backendError = err.message || "Backend unreachable";
-        this.statusMessage = `Live API offline or unseeded (${this.backendError})`;
+        this.statusMessage = `Live API offline (${this.backendError})`;
       }
       this._renderAll();
     }
@@ -428,7 +460,10 @@
         this.langState = lg;
         this.backendStatus = "online";
         this.backendError = "";
-        this.statusMessage = `Loaded ${lang.toUpperCase()} live state`;
+        this.statusMessage = this.masterState?.run_sealed
+          ? `Replay Mode (${lang.toUpperCase()} · Sealed)`
+          : `Loaded ${lang.toUpperCase()} live telemetry`;
+        await this._fetchStreamHistory();
       } catch (err) {
         this.langState = null;
         this.backendStatus = "offline";
@@ -438,184 +473,71 @@
       this._renderAll();
     }
 
-    async _postTickWithCooldown(payload, label) {
-      for (let attempt = 0; attempt < 5; attempt++) {
-        if (this.cancelRequested) return null;
-        const out = await this._apiJson("/api/vol1-ed6/tick", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-          timeoutMs: 36000,
-        });
-        if (out && out.cooldown) {
-          const waitSec = Math.max(2, Number(out.retry_after_sec || 10));
-          for (let s = waitSec; s > 0; s--) {
-            if (this.cancelRequested) return null;
-            this.statusMessage = `${label}: cooldown ${s}s...`;
-            this._renderStatusBar();
-            await sleep(1000);
-          }
-          continue;
-        }
-        return out;
+    _toggleStepReplay() {
+      if (this.replayingSteps) {
+        this._stopStepReplay();
+        return;
       }
-      throw new Error("Tick cooldown retry limit exceeded");
+      this.replayingSteps = true;
+      let idx = 0;
+      const runTick = () => {
+        if (!this.replayingSteps) return;
+        const stepObj = STEP_META[idx];
+        this.previewStep = stepObj.id;
+        this.statusMessage = `Replaying ${this.selectedLang.toUpperCase()} · ${stepObj.label}`;
+        this._renderStepRail();
+        this._renderStatusBar();
+        this._syncVillageStage();
+        idx = (idx + 1) % STEP_META.length;
+      };
+      runTick();
+      this.replayTimer = setInterval(runTick, 2200);
+      this._renderControls();
     }
 
-    _ingestTickResult(out) {
-      if (!out) return;
-      if (out.state) this.masterState = out.state;
-      if (out.lang_state) {
-        this.langState = out.lang_state;
-      } else if (out.state && out.state.languages && out.state.languages[this.selectedLang]) {
-        this.langState = { ...(this.langState || {}), ...out.state.languages[this.selectedLang] };
+    _stopStepReplay() {
+      this.replayingSteps = false;
+      if (this.replayTimer) {
+        clearInterval(this.replayTimer);
+        this.replayTimer = null;
       }
-      if (out.hf_receipt && this.langState) {
-        this.langState.hf_receipt = out.hf_receipt;
-      }
-      if (Array.isArray(out.events_added) && out.events_added.length) {
-        this._appendStreamEvents(out.events_added);
-      }
-      this.backendStatus = "online";
-      this.backendError = "";
-    }
-
-    async _runNextStep() {
-      if (this.runningFull || this.runningStep) return;
-      this.runningStep = true;
-      this.cancelRequested = false;
-      const lang = this.selectedLang;
-      const nextStep = this._getLangSummary(lang).next_step || "baseline_a";
-      this.statusMessage = `Executing ${lang.toUpperCase()} step '${nextStep}' live on Vercel...`;
-      this._renderAll();
-      try {
-        const out = await this._postTickWithCooldown({ lang }, `${lang.toUpperCase()} ${nextStep}`);
-        if (out) {
-          this._ingestTickResult(out);
-          // Fetch full lang payload to ensure all verse/dialogue details are populated
-          try {
-            const full = await this._apiJson(`/api/vol1-ed6/lang?lang=${encodeURIComponent(lang)}&fresh=1`, { timeoutMs: 12000 });
-            if (full) this.langState = full;
-          } catch (_e) {}
-          this.statusMessage = `Completed ${lang.toUpperCase()} step '${out.step || nextStep}'`;
-        }
-      } catch (err) {
-        this.statusMessage = `Step error (${lang.toUpperCase()}): ${err.message}`;
-      } finally {
-        this.runningStep = false;
-        this._renderAll();
-      }
-    }
-
-    async _resetLang() {
-      if (this.runningFull || this.runningStep) return;
-      this.runningStep = true;
-      this.cancelRequested = false;
-      const lang = this.selectedLang;
-      this.statusMessage = `Resetting ${lang.toUpperCase()} on Vercel...`;
-      this._renderAll();
-      try {
-        const out = await this._postTickWithCooldown({ lang, reset: true }, `Reset ${lang.toUpperCase()}`);
-        if (out) {
-          this.streamEvents = [];
-          this.streamSince = 0;
-          this._ingestTickResult(out);
-          try {
-            const full = await this._apiJson(`/api/vol1-ed6/lang?lang=${encodeURIComponent(lang)}&fresh=1`, { timeoutMs: 12000 });
-            if (full) this.langState = full;
-          } catch (_e) {}
-          this.statusMessage = `Reset ${lang.toUpperCase()} to ready`;
-        }
-      } catch (err) {
-        this.statusMessage = `Reset failed (${lang.toUpperCase()}): ${err.message}`;
-      } finally {
-        this.runningStep = false;
-        this._renderAll();
-      }
-    }
-
-    async _runFullLangExperiment() {
-      if (this.runningFull || this.runningStep) return;
-      const lang = this.selectedLang;
-      this.runningFull = true;
-      this.cancelRequested = false;
-      this._renderAll();
-
-      try {
-        const summary = this._getLangSummary(lang);
-        const completedSteps = Array.isArray(summary.completed_steps) ? summary.completed_steps : [];
-        const alreadyDone = completedSteps.length >= STEP_META.length || summary.status === "completed";
-
-        if (alreadyDone) {
-          this.statusMessage = `Resetting ${lang.toUpperCase()} for fresh 7-step live experiment...`;
-          this._renderStatusBar();
-          const resetOut = await this._postTickWithCooldown({ lang, reset: true }, `Reset ${lang.toUpperCase()}`);
-          if (resetOut) {
-            this.streamEvents = [];
-            this.streamSince = 0;
-            this._ingestTickResult(resetOut);
-            this._renderAll();
-          }
-        }
-
-        for (let i = 0; i < STEP_META.length; i++) {
-          if (this.cancelRequested) break;
-          const curSummary = this._getLangSummary(lang);
-          const doneSet = new Set(curSummary.completed_steps || []);
-          const stepObj = STEP_META[i];
-          if (doneSet.has(stepObj.id)) continue;
-
-          this.statusMessage = `Live (${lang.toUpperCase()}): Running step ${i + 1}/${STEP_META.length} (${stepObj.id})...`;
-          this._renderStatusBar();
-
-          const out = await this._postTickWithCooldown(
-            { lang, step: stepObj.id },
-            `${lang.toUpperCase()} · ${stepObj.id}`
-          );
-          if (!out || this.cancelRequested) break;
-          this._ingestTickResult(out);
-          try {
-            const full = await this._apiJson(`/api/vol1-ed6/lang?lang=${encodeURIComponent(lang)}&fresh=1`, { timeoutMs: 12000 });
-            if (full) this.langState = full;
-          } catch (_e) {}
-          this._renderAll();
-        }
-
-        if (this.cancelRequested) {
-          this.statusMessage = `Cancelled live experiment for ${lang.toUpperCase()}`;
-        } else {
-          this.statusMessage = `Completed all 7 live steps for ${lang.toUpperCase()} (HF committed)`;
-        }
-      } catch (err) {
-        this.statusMessage = `Live run error (${lang.toUpperCase()}): ${err.message}`;
-      } finally {
-        this.runningFull = false;
-        this.cancelRequested = false;
-        this._renderAll();
-      }
+      this.previewStep = null;
+      this.statusMessage = this.masterState?.run_sealed
+        ? `Sealed Completed Run — Replay Mode (${this.selectedLang.toUpperCase()})`
+        : `Live Telemetry Sync OK (${this.selectedLang.toUpperCase()})`;
+      this._renderControls();
+      this._renderStepRail();
+      this._renderStatusBar();
+      this._syncVillageStage();
     }
 
     _toggleObserveStream() {
+      if (this.masterState?.run_sealed) {
+        this.statusMessage = "Run is sealed (9/9 completed); live session cannot restart — use Replay Steps.";
+        this._renderStatusBar();
+        return;
+      }
       if (this.observingStream) {
-        this._stopObserveStream();
+        this._stopObserveStream(false);
       } else {
         this._startObserveStream();
       }
     }
 
     _startObserveStream() {
+      if (this.masterState?.run_sealed) return;
       this.observingStream = true;
       this._restartEventSource();
       if (this.pollTimer) clearInterval(this.pollTimer);
       this.pollTimer = setInterval(() => {
-        if (!this.observingStream || this.runningFull || this.runningStep) return;
+        if (!this.observingStream) return;
         this._refreshAll(false);
       }, 4000);
       this._renderControls();
       this._renderStatusBar();
     }
 
-    _stopObserveStream() {
+    _stopObserveStream(sealedAutoStop = false) {
       this.observingStream = false;
       if (this.eventSource) {
         this.eventSource.close();
@@ -625,7 +547,9 @@
         clearInterval(this.pollTimer);
         this.pollTimer = null;
       }
-      this.statusMessage = `Stream observer paused (${this.selectedLang.toUpperCase()})`;
+      if (!sealedAutoStop) {
+        this.statusMessage = `Stream observer paused (${this.selectedLang.toUpperCase()})`;
+      }
       this._renderControls();
       this._renderStatusBar();
     }
@@ -700,7 +624,7 @@
         const s = this._getLangSummary(meta.lang);
         const completedSteps = Array.isArray(s.completed_steps) ? s.completed_steps : [];
         const isDone = s.status === "completed" || completedSteps.length >= STEP_META.length;
-        const isRunning = s.status === "running" || ((this.runningFull || this.runningStep) && this.selectedLang === meta.lang);
+        const isRunning = !isDone && (s.status === "running" || (this.masterState?.active_langs || []).includes(meta.lang));
         const isPartial = !isDone && completedSteps.length > 0;
 
         let cardCls = "ed6-lang-card";
@@ -713,7 +637,7 @@
         const badgeText = isDone
           ? "7/7"
           : isRunning
-            ? "LIVE"
+            ? (completedSteps.length > 0 ? `LIVE ${completedSteps.length}/7` : "LIVE")
             : completedSteps.length > 0
               ? `${completedSteps.length}/7`
               : "READY";
@@ -760,22 +684,41 @@
 
     _renderControls() {
       const codeUp = this.selectedLang.toUpperCase();
-      this.$runBtn.textContent = this.runningFull
-        ? `Cancel Live Run (${codeUp})`
-        : `Run Live Experiment (${codeUp})`;
-      this.$runBtn.disabled = this.runningStep;
-      this.$nextBtn.disabled = this.runningFull || this.runningStep;
-      this.$resetBtn.disabled = this.runningFull || this.runningStep;
+      const sealed = Boolean(this.masterState?.run_sealed);
+      const liveRunning = this.masterState?.run_mode === "live_running" && !sealed;
+      const concAgents = Number(this.masterState?.concurrent_agents || 0);
+
+      this.$replayBtn.textContent = this.replayingSteps
+        ? `Stop Replay (${codeUp})`
+        : `Replay Steps (${codeUp})`;
       this.$streamBtn.classList.toggle("active-stream", this.observingStream);
       this.$streamBtn.setAttribute("aria-pressed", this.observingStream ? "true" : "false");
-      this.$streamBtn.textContent = this.observingStream ? "Streaming Live (SSE)" : "Observe Live Stream";
+      this.$streamBtn.disabled = sealed;
+      this.$streamBtn.textContent = sealed
+        ? "Live Session Sealed"
+        : this.observingStream
+          ? "Streaming Live (SSE)"
+          : "Observe Live Stream";
+
+      if (this.$lockBadge) {
+        if (sealed) {
+          this.$lockBadge.className = "tag sebeni";
+          this.$lockBadge.textContent = "SEALED · REPLAY ONLY";
+        } else if (liveRunning) {
+          this.$lockBadge.className = "tag api";
+          this.$lockBadge.textContent = `LIVE CONCURRENT · ${concAgents || 18} AGENTS`;
+        } else {
+          this.$lockBadge.className = "tag";
+          this.$lockBadge.textContent = "SINGLE-RUN OBSERVER";
+        }
+      }
     }
 
     _renderStatusBar() {
       this.$connDot.className = "ed6-conn-dot";
-      if (this.runningFull || this.runningStep || this.observingStream) {
+      if (this.observingStream || this.masterState?.run_mode === "live_running") {
         this.$connDot.classList.add("busy");
-      } else if (this.backendStatus === "online") {
+      } else if (this.backendStatus === "online" || this.backendStatus === "static") {
         this.$connDot.classList.add("online");
       } else if (this.backendStatus === "offline") {
         this.$connDot.classList.add("offline");
@@ -792,7 +735,7 @@
       this.$stepRail.innerHTML = STEP_META.map((st) => {
         let cls = "ed6-step-node";
         if (done.has(st.id)) cls += " done";
-        else if (activeStep === st.id && (this.runningFull || this.runningStep)) cls += " active";
+        else if (activeStep === st.id && s.status === "running") cls += " active";
         else if (nextStep === st.id) cls += " next";
         if (this.previewStep === st.id) cls += " previewed";
         const mark = done.has(st.id) ? "OK" : nextStep === st.id ? "NEXT" : "WAIT";
@@ -806,6 +749,7 @@
 
       this.$stepRail.querySelectorAll("[data-step-preview]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          if (this.replayingSteps) this._stopStepReplay();
           const sid = btn.getAttribute("data-step-preview");
           this.previewStep = this.previewStep === sid ? null : sid;
           this._renderStepRail();
@@ -854,28 +798,37 @@
         excerpt = `${excerpt} (sBLEU Δ ${dTxt}, chrF++ Δ ${fmtDelta(d.chrf_pp).text})`;
       }
 
+      const activeLangs = Array.isArray(this.masterState?.active_langs)
+        ? this.masterState.active_langs
+        : [];
+
       this.villageStage.update({
         selectedLang: this.selectedLang,
         languages: (this.masterState && this.masterState.languages) || {},
+        activeLangs,
+        runSealed: Boolean(this.masterState?.run_sealed),
         activeStep,
         previewStep: this.previewStep,
-        running: this.runningFull || this.runningStep,
+        running: s.status === "running" || activeLangs.length > 0,
         completed: s.status === "completed" || completedSteps.length >= STEP_META.length,
         mutualReady: Boolean(lg.mutual_ready || (ind.signoff && (ind.signoff.mutual_ready || ind.signoff.ready_for_assessment))),
-        speechExcerpt: excerpt.slice(0, 220),
+        speechExcerpt: cleanDialogueText(excerpt).slice(0, 220),
       });
     }
 
     _renderOfflineCard() {
-      const s = this._getLangSummary(this.selectedLang);
-      const completed = Array.isArray(s.completed_steps) ? s.completed_steps.length : 0;
+      const m = this.masterState || {};
+      const sealed = Boolean(m.run_sealed);
+      const activeLangs = Array.isArray(m.active_langs) ? m.active_langs : [];
+      const completedCount = Array.isArray(m.completed_langs) ? m.completed_langs.length : 0;
+
       if (this.backendStatus === "offline") {
         this.$offlineSlot.innerHTML = `
           <div class="ed6-offline-card">
-            <h4>Live Vercel Backend Not Yet Active or Unreachable (${esc(this.liveOrigin)})</h4>
-            <p style="margin:0 0 8px">No fake run-first-then-replay fallback is shown here: this workbench streams strictly from real executions on <code>/api/vol1-ed6/*</code> and Hugging Face <code>${esc(this.hfRepo)}</code>. Detail: <code>${esc(this.backendError || "offline")}</code>.</p>
+            <h4>Live Vercel Backend Unreachable (${esc(this.liveOrigin)})</h4>
+            <p style="margin:0 0 8px">This observatory streams strictly from real server executions on <code>/api/vol1-ed6/*</code> and Hugging Face <code>${esc(this.hfRepo)}</code>. Detail: <code>${esc(this.backendError || "offline")}</code>.</p>
             <div style="display:flex;flex-wrap:wrap;gap:8px">
-              <button type="button" class="ed6-btn" id="ed6RetryOfflineBtn">Retry Live Connection</button>
+              <button type="button" class="ed6-btn" id="ed6RetryOfflineBtn">Retry Connection</button>
               <a class="btn-link" href="https://huggingface.co/datasets/${esc(this.hfRepo)}" target="_blank" rel="noopener">Inspect HF Dataset Repo &rarr;</a>
             </div>
           </div>
@@ -885,12 +838,21 @@
         return;
       }
 
-      if (completed === 0 && !this.runningFull && !this.runningStep) {
-        const meta = CANONICAL_LANGS.find((l) => l.lang === this.selectedLang) || { name: this.selectedLang };
+      if (sealed) {
         this.$offlineSlot.innerHTML = `
-          <div class="ed6-offline-card" style="border-left-color:var(--slate)">
-            <h4>${esc(meta.name)} (<code>${esc(this.selectedLang)}</code>): Ready for Live Grounding Run (0 / 7 Steps)</h4>
-            <p style="margin:0">Backend is online and split <code>splits/${esc(this.selectedLang)}.json</code> is staged. Click <strong>Run Live Experiment (${esc(this.selectedLang.toUpperCase())})</strong> to run all 7 steps live, or <strong>Run Next Step</strong> to step through <code>baseline_a</code> &rarr; <code>post_rule_b</code> one stage at a time.</p>
+          <div class="ed6-offline-card" style="border-left-color:var(--forest)">
+            <h4>SEALED &middot; Single Live Session Completed (${completedCount} / 9 Languages · Replay-Only)</h4>
+            <p style="margin:0">The one-time concurrent 9-language (2 agents/language = 18 agents) live run completed at <code>${esc(m.sealed_at || m.updated_at || "")}</code> and is permanently sealed. Missed live sessions cannot be restarted; use <strong>Replay Steps</strong>, click any step node, switch between all 9 language pavilions, and inspect all rules and Hugging Face receipts.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (m.run_mode === "live_running" || activeLangs.length > 0) {
+        this.$offlineSlot.innerHTML = `
+          <div class="ed6-offline-card" style="border-left-color:var(--crimson)">
+            <h4>LIVE CONCURRENT SESSION IN PROGRESS &middot; ${Math.max(2, activeLangs.length * 2)} Agents Active (${completedCount}/9 Completed)</h4>
+            <p style="margin:0">Two dedicated agents per language are executing concurrently across all remaining <code>sebeni &times; bible-pairs</code> pavilions (<code>${esc(activeLangs.join(", ") || this.selectedLang)}</code>). Once 9/9 finish, this session will permanently seal into read-only replay.</p>
           </div>
         `;
         return;
@@ -1238,7 +1200,8 @@
       const evs = this.streamEvents;
       this.$streamCount.textContent = `${evs.length} event${evs.length === 1 ? "" : "s"}`;
       if (!evs.length) {
-        this.$streamLog.innerHTML = `<div class="ed6-stream-item">No live SSE/step events captured yet in this view. Click <strong>Run Live Experiment</strong>, <strong>Run Next Step</strong>, or <strong>Observe Live Stream</strong>.</div>`;
+        const sealed = Boolean(this.masterState?.run_sealed);
+        this.$streamLog.innerHTML = `<div class="ed6-stream-item">${sealed ? "No SSE events recorded in this view. Use <strong>Replay Steps</strong> or switch languages to inspect archived steps." : "Awaiting live SSE/step events. Telemetry updates automatically while the concurrent session is live, or click <strong>Observe Live Stream</strong>."}</div>`;
         return;
       }
       this.$streamLog.innerHTML = evs
@@ -1262,7 +1225,12 @@
       const cur = this._getLangSummary(this.selectedLang);
       const d = cur.deltas || {};
       const deltaTxt = d.smoothed_bleu_4 != null ? ` · ${this.selectedLang.toUpperCase()} ΔsBLEU ${fmtDelta(d.smoothed_bleu_4).text}` : "";
-      banner.textContent = `THE SEBENI CHRONICLE • VOL. I, NO. 6 • ${completedCount}/9 LANGUAGES COMPLETED LIVE ON VERCEL${deltaTxt} • HF: ${this.hfRepo}`;
+      const sealTxt = this.masterState.run_sealed
+        ? " · SEALED REPLAY-ONLY"
+        : this.masterState.concurrent_agents
+          ? ` · ${this.masterState.concurrent_agents} AGENTS CONCURRENT`
+          : "";
+      banner.textContent = `THE SEBENI CHRONICLE • VOL. I, NO. 6 • ${completedCount}/9 LANGUAGES COMPLETED${sealTxt}${deltaTxt} • HF: ${this.hfRepo}`;
     }
   }
 

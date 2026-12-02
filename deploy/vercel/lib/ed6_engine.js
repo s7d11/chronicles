@@ -20,9 +20,9 @@ export { assertNoVertexGemini };
 export const EDITION_ID = "vol-01-no-06";
 export const VOL_ISSUE = "VOL. I · NO. 6";
 export const ORCHESTRATOR_MODEL = "Gemini 4 Hydrogen (High)";
-export const VERSE_TIMEOUT_MS = 10_500;
-export const INDUCTION_TIMEOUT_MS = 13_500;
-export const STEP_BUDGET_MS = 22_000;
+export const VERSE_TIMEOUT_MS = 15_000;
+export const INDUCTION_TIMEOUT_MS = 24_000;
+export const STEP_BUDGET_MS = 50_000;
 
 export const ED6_LANG_META = {
   bam: {
@@ -282,23 +282,19 @@ export async function callEd6OpenAiCompatible({
   timeoutMs = VERSE_TIMEOUT_MS,
   maxTokens = 450,
   temperature = 0.15,
+  frequencyPenalty = null,
+  presencePenalty = null,
   maxChars = 4200,
 }) {
   assertNoVertexGemini(provider, modelId);
   const cfg = providerConfig(provider);
   if (!cfg.apiKey) return { ok: false, reason: "missing_key" };
 
-  const ac = new AbortController();
-  const tid = setTimeout(() => ac.abort(), timeoutMs);
-  try {
-    const r = await fetch(cfg.endpoint, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${cfg.apiKey}`,
-        "Content-Type": "application/json",
-        ...cfg.extraHeaders,
-      },
-      body: JSON.stringify({
+  const attemptCall = async (withPenalties) => {
+    const ac = new AbortController();
+    const tid = setTimeout(() => ac.abort(), timeoutMs);
+    try {
+      const payload = {
         model: modelId,
         messages: [
           { role: "system", content: systemPrompt },
@@ -306,40 +302,63 @@ export async function callEd6OpenAiCompatible({
         ],
         temperature,
         max_tokens: maxTokens,
-      }),
-      signal: ac.signal,
-    });
+      };
+      if (withPenalties && frequencyPenalty !== null && frequencyPenalty !== undefined) {
+        payload.frequency_penalty = frequencyPenalty;
+      }
+      if (withPenalties && presencePenalty !== null && presencePenalty !== undefined) {
+        payload.presence_penalty = presencePenalty;
+      }
 
-    if (!r.ok) {
-      return { ok: false, status: r.status, reason: `http_${r.status}` };
+      const r = await fetch(cfg.endpoint, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${cfg.apiKey}`,
+          "Content-Type": "application/json",
+          ...cfg.extraHeaders,
+        },
+        body: JSON.stringify(payload),
+        signal: ac.signal,
+      });
+
+      if (!r.ok) {
+        return { ok: false, status: r.status, reason: `http_${r.status}` };
+      }
+      const data = await r.json();
+      if (data?.model) {
+        assertNoVertexGemini("response", data.model);
+      }
+      if (data?.provider && /vertex/i.test(String(data.provider))) {
+        throw new Error(`Blocked Vertex-routed response (${data.provider})`);
+      }
+      const msg = data?.choices?.[0]?.message || {};
+      const cleaned = stripThinking(msg.content || "");
+      if (!cleaned) {
+        return { ok: false, reason: "empty_response" };
+      }
+      return {
+        ok: true,
+        text: cleaned.slice(0, maxChars),
+        provider,
+        model_id: data?.model || modelId,
+        requested_model_id: modelId,
+      };
+    } catch (err) {
+      if (err?.message && /Blocked (forbidden|Vertex)/i.test(err.message)) {
+        throw err;
+      }
+      return { ok: false, reason: err?.name === "AbortError" ? "timeout" : "network_error" };
+    } finally {
+      clearTimeout(tid);
     }
-    const data = await r.json();
-    if (data?.model) {
-      assertNoVertexGemini("response", data.model);
-    }
-    if (data?.provider && /vertex/i.test(String(data.provider))) {
-      throw new Error(`Blocked Vertex-routed response (${data.provider})`);
-    }
-    const msg = data?.choices?.[0]?.message || {};
-    const cleaned = stripThinking(msg.content || "");
-    if (!cleaned) {
-      return { ok: false, reason: "empty_response" };
-    }
-    return {
-      ok: true,
-      text: cleaned.slice(0, maxChars),
-      provider,
-      model_id: data?.model || modelId,
-      requested_model_id: modelId,
-    };
-  } catch (err) {
-    if (err?.message && /Blocked (forbidden|Vertex)/i.test(err.message)) {
-      throw err;
-    }
-    return { ok: false, reason: err?.name === "AbortError" ? "timeout" : "network_error" };
-  } finally {
-    clearTimeout(tid);
+  };
+
+  const wantPenalties = frequencyPenalty !== null || presencePenalty !== null;
+  const first = await attemptCall(wantPenalties);
+  if (!first.ok && wantPenalties && (first.status === 400 || first.status === 422)) {
+    return attemptCall(false);
   }
+  return first;
 }
 
 export async function callProviderChain({
@@ -349,6 +368,8 @@ export async function callProviderChain({
   timeoutMs = VERSE_TIMEOUT_MS,
   maxTokens = 450,
   temperature = 0.15,
+  frequencyPenalty = null,
+  presencePenalty = null,
   startedAt = Date.now(),
   budgetMs = STEP_BUDGET_MS,
 }) {
@@ -368,6 +389,8 @@ export async function callProviderChain({
       timeoutMs: callTimeout,
       maxTokens,
       temperature,
+      frequencyPenalty,
+      presencePenalty,
     });
     attempts.push({
       provider: target.provider,
@@ -386,6 +409,74 @@ export async function callProviderChain({
     }
   }
   return { live_model: false, text: "", provider: chain[0].provider, model_id: chain[0].model_id, attempts };
+}
+
+export function hasRepetitionLoop(text) {
+  const toks = tokenizeWords(text);
+  if (toks.length < 10) return false;
+  let sameRun = 1;
+  for (let i = 1; i < toks.length; i++) {
+    if (toks[i].toLowerCase() === toks[i - 1].toLowerCase()) {
+      sameRun += 1;
+      if (sameRun >= 4) return true;
+    } else {
+      sameRun = 1;
+    }
+  }
+  const biCounts = new Map();
+  for (let i = 0; i < toks.length - 1; i++) {
+    const bg = `${toks[i].toLowerCase()} ${toks[i + 1].toLowerCase()}`;
+    const c = (biCounts.get(bg) || 0) + 1;
+    biCounts.set(bg, c);
+    if (c >= 4) return true;
+  }
+  const uniqueRatio = new Set(toks.map((t) => t.toLowerCase())).size / toks.length;
+  return toks.length >= 18 && uniqueRatio < 0.38;
+}
+
+function truncateRepetition(text) {
+  const s = String(text || "").trim();
+  if (!hasRepetitionLoop(s)) return s;
+  const words = s.split(/\s+/);
+  const seenBigrams = new Map();
+  const kept = [];
+  for (let i = 0; i < words.length; i++) {
+    kept.push(words[i]);
+    if (i > 0) {
+      const bg = `${words[i - 1].toLowerCase()} ${words[i].toLowerCase()}`;
+      const cnt = (seenBigrams.get(bg) || 0) + 1;
+      seenBigrams.set(bg, cnt);
+      if (cnt >= 3) {
+        kept.pop();
+        break;
+      }
+    }
+  }
+  return kept.join(" ").replace(/[,;:\-]+$/, "").trim() || s;
+}
+
+function selectFewShotExamples(trainRefs = [], verse = {}, limit = 4) {
+  if (!Array.isArray(trainRefs) || !trainRefs.length) return [];
+  const srcToks = new Set(
+    tokenizeWords(`${verse.fra_v1 || ""} ${verse.eng_v1 || ""}`)
+      .map((w) => w.toLowerCase())
+      .filter((w) => w.length >= 4)
+  );
+  return [...trainRefs]
+    .map((ref, idx) => {
+      const refToks = tokenizeWords(`${ref.fra_v1 || ""} ${ref.eng_v1 || ""}`)
+        .map((w) => w.toLowerCase())
+        .filter((w) => w.length >= 4);
+      let overlap = 0;
+      for (const t of refToks) {
+        if (srcToks.has(t)) overlap += 1;
+      }
+      const lenDiff = Math.abs(tokenizeWords(ref.fra_v1 || "").length - tokenizeWords(verse.fra_v1 || "").length);
+      return { ref, score: overlap * 10 - lenDiff * 0.25 - idx * 0.01 };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((x) => x.ref);
 }
 
 function nowUtcIso() {
@@ -750,6 +841,12 @@ export function createInitialEd6State({ runId } = {}) {
     languages_order: [...ED6_LANGS],
     excluded_non_sebeni: [...EXCLUDED_NON_SEBENI_LANGS],
     active_lang: ED6_LANGS[0],
+    active_langs: [],
+    concurrent_agents: 0,
+    run_mode: "ready",
+    run_sealed: false,
+    run_started_at: null,
+    sealed_at: null,
     step_order: [...STEP_ORDER],
     status: "ready",
     completed_langs: [],
@@ -769,13 +866,50 @@ export function createInitialEd6State({ runId } = {}) {
 }
 
 export async function loadEd6State({ bypassCache = false } = {}) {
-  try {
-    const remote = await fetchHfJson(HF_REPOS.vol1Ed6, "state.json", { bypassCache });
-    if (remote && typeof remote === "object" && remote.languages) {
-      return remote;
+  const base = await fetchHfJson(HF_REPOS.vol1Ed6, "state.json", { bypassCache }).catch(() => null);
+  const shardDocs = await Promise.all(
+    ED6_LANGS.map((code) =>
+      fetchHfJson(HF_REPOS.vol1Ed6, `runs/${code}.json`, { bypassCache }).catch(() => null)
+    )
+  );
+
+  const root = base && typeof base === "object" && base.languages ? { ...base } : createInitialEd6State();
+  const languages = { ...(root.languages || {}) };
+  let latestUpdate = root.updated_at || "";
+
+  ED6_LANGS.forEach((code, idx) => {
+    const runDoc = shardDocs[idx];
+    if (runDoc && typeof runDoc === "object" && runDoc.lang === code) {
+      languages[code] = summarizeLangForMaster(runDoc);
+      if (runDoc.updated_at && (!latestUpdate || runDoc.updated_at > latestUpdate)) {
+        latestUpdate = runDoc.updated_at;
+      }
+    } else if (!languages[code]) {
+      languages[code] = summarizeLangForMaster(createInitialLangState(code));
     }
-  } catch (_) {}
-  return createInitialEd6State();
+  });
+
+  const completedArr = ED6_LANGS.filter(
+    (k) => languages[k]?.status === "completed" || (languages[k]?.completed_steps || []).length >= STEP_ORDER.length
+  );
+  const runningArr = ED6_LANGS.filter(
+    (k) => !completedArr.includes(k) && (languages[k]?.status === "running" || (languages[k]?.completed_steps || []).length > 0)
+  );
+  const allCompleted = completedArr.length === ED6_LANGS.length;
+  const runSealed = Boolean(root.run_sealed);
+
+  return {
+    ...root,
+    languages,
+    completed_langs: completedArr,
+    active_langs: runningArr,
+    active_lang: runningArr[0] || completedArr[completedArr.length - 1] || root.active_lang || ED6_LANGS[0],
+    concurrent_agents: runningArr.length * 2,
+    run_mode: runSealed ? "sealed_completed" : root.run_mode || (runningArr.length ? "live_running" : allCompleted ? "completed" : "ready"),
+    run_sealed: runSealed,
+    status: runSealed || allCompleted ? "completed" : runningArr.length || root.run_mode === "live_running" ? "running" : root.status || "ready",
+    updated_at: latestUpdate || root.updated_at,
+  };
 }
 
 export async function loadEd6Split(lang, { bypassCache = false } = {}) {
@@ -796,11 +930,11 @@ export async function loadEd6LangState(lang, { bypassCache = false } = {}) {
 
   const fallback = createInitialLangState(code);
   try {
-    const [scoresDoc, rulesDoc, rulesMd, master] = await Promise.all([
+    const [scoresDoc, rulesDoc, rulesMd, base] = await Promise.all([
       fetchHfJson(HF_REPOS.vol1Ed6, `scores/${code}.json`, { bypassCache }).catch(() => null),
       fetchHfJson(HF_REPOS.vol1Ed6, `rules/${code}/rules.json`, { bypassCache }).catch(() => null),
       fetchHfText(HF_REPOS.vol1Ed6, `rules/${code}/rules.md`, { bypassCache }).catch(() => ""),
-      loadEd6State({ bypassCache }).catch(() => null),
+      fetchHfJson(HF_REPOS.vol1Ed6, "state.json", { bypassCache }).catch(() => null),
     ]);
     if (scoresDoc) {
       fallback.scorecard.pre_rule = scoresDoc.pre_rule || null;
@@ -818,8 +952,8 @@ export async function loadEd6LangState(lang, { bypassCache = false } = {}) {
       fallback.induction.dialogue = rulesDoc.dialogue || [];
     }
     if (rulesMd) fallback.rules_md = rulesMd;
-    if (master?.languages?.[code]) {
-      const m = master.languages[code];
+    if (base?.languages?.[code]) {
+      const m = base.languages[code];
       fallback.status = m.status || fallback.status;
       fallback.current_step = m.current_step || fallback.current_step;
       fallback.completed_steps = m.completed_steps || fallback.completed_steps;
@@ -831,17 +965,39 @@ export async function loadEd6LangState(lang, { bypassCache = false } = {}) {
 }
 
 export async function loadEd6Events({ lang = "", bypassCache = false } = {}) {
-  let rows = [];
-  try {
-    rows = await fetchHfJsonl(HF_REPOS.vol1Ed6, "events.jsonl", { bypassCache });
-  } catch (_) {
-    rows = [];
-  }
   if (lang) {
     const code = assertSupportedEd6Lang(lang);
-    return rows.filter((ev) => String(ev?.lang || "").toLowerCase() === code);
+    try {
+      const shardRows = await fetchHfJsonl(HF_REPOS.vol1Ed6, `events/${code}.jsonl`, { bypassCache });
+      if (Array.isArray(shardRows) && shardRows.length) return shardRows;
+    } catch (_) {}
+    try {
+      const legacy = await fetchHfJsonl(HF_REPOS.vol1Ed6, "events.jsonl", { bypassCache });
+      return legacy.filter((ev) => String(ev?.lang || "").toLowerCase() === code);
+    } catch (_) {
+      return [];
+    }
   }
-  return rows;
+
+  const perLangShards = await Promise.all(
+    ED6_LANGS.map((code) =>
+      fetchHfJsonl(HF_REPOS.vol1Ed6, `events/${code}.jsonl`, { bypassCache }).catch(() => [])
+    )
+  );
+  const merged = perLangShards.flat().filter(Boolean);
+  if (merged.length > 0) {
+    return merged.sort((a, b) => {
+      const ta = String(a.timestamp || "");
+      const tb = String(b.timestamp || "");
+      if (ta !== tb) return ta.localeCompare(tb);
+      return Number(a.seq || 0) - Number(b.seq || 0);
+    });
+  }
+  try {
+    return await fetchHfJsonl(HF_REPOS.vol1Ed6, "events.jsonl", { bypassCache });
+  } catch (_) {
+    return [];
+  }
 }
 
 async function translateVerseBatch({
@@ -850,41 +1006,75 @@ async function translateVerseBatch({
   meta,
   rulesText = "",
   rulesList = [],
+  trainRefs = [],
   testVersesAll,
   startedAt,
 }) {
   const withRules = Boolean(rulesText);
   const sysPrompt = withRules
-    ? `You are an expert ${meta.name} (${lang}, ${meta.family}) translator. Apply the provided verified grounding rules strictly. Output ONLY the translated ${meta.name} sentence with no commentary, quotes, or French/English labels.`
-    : `You are an expert ${meta.name} (${lang}, ${meta.family}) translator. Translate the parallel French and English verse into natural ${meta.name}. Output ONLY the translated ${meta.name} sentence with no commentary, quotes, or French/English labels.`;
+    ? `You are an expert ${meta.name} (${lang}, ${meta.family}) translator. Apply the provided verified grounding rules and attested train_refs patterns strictly. Output ONLY ONE natural sentence in ${meta.name} with zero commentary, zero French/English explanation, and zero repetition.`
+    : `You are an expert ${meta.name} (${lang}, ${meta.family}) translator. Translate the parallel French and English verse into natural ${meta.name}. Output ONLY ONE natural sentence in ${meta.name} with zero commentary and zero repetition.`;
 
   const settled = await Promise.allSettled(
     verses.map(async (verse) => {
+      const fewShots = withRules ? selectFewShotExamples(trainRefs, verse, 4) : [];
+      const shotBlock = fewShots.length
+        ? `\nVerified Parallel Training Examples (disjoint train_refs):\n${fewShots
+            .map((r, i) => `${i + 1}. fra: ${r.fra_v1}\n   eng: ${r.eng_v1}\n   ${lang}: ${r.text}`)
+            .join("\n")}`
+        : "";
+
+      const srcWords = Math.max(8, tokenizeWords(verse.fra_v1 || verse.eng_v1 || "").length);
+      const tokenCap = Math.min(160, Math.max(48, Math.round(srcWords * 2.2) + 24));
+
       const userPrompt = withRules
-        ? `Verified ${meta.name} (${lang}) Rules:\n${rulesText.slice(0, 3200)}\n\nFrench (fra_v1): ${verse.fra_v1}\nEnglish (eng_v1): ${verse.eng_v1}\n\nTranslate into ${meta.name} (${lang}):`
-        : `French (fra_v1): ${verse.fra_v1}\nEnglish (eng_v1): ${verse.eng_v1}\n\nTranslate into ${meta.name} (${lang}):`;
+        ? `Verified ${meta.name} (${lang}) Rules:\n${rulesText.slice(0, 2600)}${shotBlock}\n\nNow translate accurately without repeating phrases:\nFrench (fra_v1): ${verse.fra_v1}\nEnglish (eng_v1): ${verse.eng_v1}\n${meta.name} (${lang}):`
+        : `French (fra_v1): ${verse.fra_v1}\nEnglish (eng_v1): ${verse.eng_v1}\n\nTranslate cleanly into ${meta.name} (${lang}) without repeating phrases:`;
 
       assertPromptHasNoTargetLeakage(`${sysPrompt}\n${userPrompt}`, testVersesAll);
 
-      // Zero-shot baseline uses Agent 1 primary chain; post-rule can use Agent 1 + Agent 2 chain
-      const chain = withRules
-        ? [AGENT1_SPEC.chain[0], AGENT2_SPEC.chain[0], AGENT1_SPEC.chain[2], AGENT1_SPEC.chain[3]]
+      const primaryChain = withRules
+        ? [AGENT1_SPEC.chain[0], AGENT1_SPEC.chain[1], AGENT2_SPEC.chain[0], AGENT1_SPEC.chain[2]]
         : [AGENT1_SPEC.chain[0], AGENT1_SPEC.chain[1], AGENT1_SPEC.chain[2], AGENT1_SPEC.chain[3]];
 
-      const res = await callProviderChain({
-        chain,
+      let res = await callProviderChain({
+        chain: primaryChain,
         systemPrompt: sysPrompt,
         userPrompt,
         timeoutMs: VERSE_TIMEOUT_MS,
-        maxTokens: 220,
+        maxTokens: tokenCap,
         temperature: 0.15,
+        frequencyPenalty: 0.65,
+        presencePenalty: 0.35,
         startedAt,
         budgetMs: STEP_BUDGET_MS,
       });
 
-      const hyp = res.live_model && res.text
-        ? cleanTranslationOutput(res.text)
-        : buildDeterministicTranslation(verse, lang, withRules ? rulesList : []);
+      let cleanedHyp = res.live_model && res.text ? cleanTranslationOutput(res.text) : "";
+      if (cleanedHyp && hasRepetitionLoop(cleanedHyp)) {
+        const retryChain = [AGENT1_SPEC.chain[1], AGENT2_SPEC.chain[0], AGENT1_SPEC.chain[2]];
+        const retryRes = await callProviderChain({
+          chain: retryChain,
+          systemPrompt: sysPrompt,
+          userPrompt: `${userPrompt}\nCRITICAL: Write a single concise sentence and stop immediately at the period.`,
+          timeoutMs: VERSE_TIMEOUT_MS,
+          maxTokens: Math.min(120, tokenCap),
+          temperature: 0.25,
+          frequencyPenalty: 0.85,
+          presencePenalty: 0.45,
+          startedAt,
+          budgetMs: STEP_BUDGET_MS,
+        });
+        const retryClean = retryRes.live_model && retryRes.text ? cleanTranslationOutput(retryRes.text) : "";
+        if (retryClean && !hasRepetitionLoop(retryClean)) {
+          res = retryRes;
+          cleanedHyp = retryClean;
+        } else {
+          cleanedHyp = truncateRepetition(cleanedHyp);
+        }
+      }
+
+      const hyp = cleanedHyp || buildDeterministicTranslation(verse, lang, withRules ? rulesList : []);
 
       const ref = String(verse.text || "");
       return {
@@ -989,6 +1179,85 @@ function makeEvent({ seq, lang, step, type, agent, modelId, liveModel, summary, 
   };
 }
 
+export async function prepareEd6Reset({ persistHf = true } = {}) {
+  const existingBase = await fetchHfJson(HF_REPOS.vol1Ed6, "state.json", { bypassCache: true }).catch(() => null);
+  if (existingBase?.run_sealed) {
+    return {
+      ok: false,
+      sealed: true,
+      statusCode: 409,
+      error: "Edition No. 6 official run is permanently sealed; reset is locked.",
+    };
+  }
+  const freshState = createInitialEd6State();
+  const filesMap = {
+    "state.json": JSON.stringify(freshState, null, 2) + "\n",
+    "events.jsonl": "",
+  };
+  for (const code of ED6_LANGS) {
+    filesMap[`runs/${code}.json`] = JSON.stringify(createInitialLangState(code), null, 2) + "\n";
+    filesMap[`events/${code}.jsonl`] = "";
+  }
+  if (persistHf) {
+    await commitHfFiles(HF_REPOS.vol1Ed6, "Vol. I Ed. 6 reset all 9 language shards for concurrent run", filesMap);
+  }
+  return { ok: true, reset: true, state: freshState };
+}
+
+export async function launchEd6Run({ persistHf = true } = {}) {
+  const curState = await loadEd6State({ bypassCache: true });
+  if (curState.run_sealed) {
+    return {
+      ok: false,
+      sealed: true,
+      statusCode: 409,
+      error: "Edition No. 6 run is already sealed (replay-only).",
+      state: curState,
+    };
+  }
+  const nowIso = nowUtcIso();
+  const launched = {
+    ...curState,
+    run_mode: "live_running",
+    status: "running",
+    run_started_at: curState.run_started_at || nowIso,
+    concurrent_agents: ED6_LANGS.length * 2,
+    active_langs: [...ED6_LANGS],
+    updated_at: nowIso,
+  };
+  if (persistHf) {
+    await commitHfFiles(HF_REPOS.vol1Ed6, "Vol. I Ed. 6 launch concurrent 9-language session", {
+      "state.json": JSON.stringify(launched, null, 2) + "\n",
+    });
+  }
+  return { ok: true, launched: true, state: launched };
+}
+
+export async function sealEd6Experiment({ persistHf = true } = {}) {
+  const [aggState, allEvents] = await Promise.all([
+    loadEd6State({ bypassCache: true }),
+    loadEd6Events({ bypassCache: true }),
+  ]);
+  const nowIso = nowUtcIso();
+  const sealedState = {
+    ...aggState,
+    run_mode: "sealed_completed",
+    run_sealed: true,
+    status: "completed",
+    sealed_at: aggState.sealed_at || nowIso,
+    updated_at: nowIso,
+    concurrent_agents: 0,
+    active_langs: [],
+  };
+  if (persistHf) {
+    await commitHfFiles(HF_REPOS.vol1Ed6, "Vol. I Ed. 6 seal completed 9-language experiment (replay-only)", {
+      "state.json": JSON.stringify(sealedState, null, 2) + "\n",
+      "events.jsonl": allEvents.map((e) => JSON.stringify(e)).join("\n") + (allEvents.length ? "\n" : ""),
+    });
+  }
+  return { ok: true, sealed: true, state: sealedState, events_count: allEvents.length };
+}
+
 export async function advanceVol1Ed6Step({
   lang = "bam",
   step = null,
@@ -1000,18 +1269,46 @@ export async function advanceVol1Ed6Step({
   const code = assertSupportedEd6Lang(lang);
   const meta = ED6_LANG_META[code];
 
-  const [masterState, prevLangState, existingEvents] = await Promise.all([
-    loadEd6State({ bypassCache: true }),
+  const [baseState, prevLangState, langEvents] = await Promise.all([
+    fetchHfJson(HF_REPOS.vol1Ed6, "state.json", { bypassCache: true }).catch(() => null),
     loadEd6LangState(code, { bypassCache: true }),
-    loadEd6Events({ bypassCache: true }),
+    loadEd6Events({ lang: code, bypassCache: true }),
   ]);
+
+  if (baseState?.run_sealed) {
+    return {
+      ok: false,
+      sealed: true,
+      locked: true,
+      statusCode: 409,
+      error: "Edition No. 6 run is sealed and completed (replay-only).",
+      lang: code,
+      lang_state: prevLangState,
+    };
+  }
 
   const requestedStep = step ? String(step).trim() : null;
   if (requestedStep && !STEP_ORDER.includes(requestedStep)) {
     throw new Error(`Invalid Ed. 6 step '${requestedStep}'`);
   }
 
-  // Cooldown guard for public /tick endpoint (per-language)
+  // Immutable once a language reaches completed (unless explicit pre-seal reset is requested).
+  if (prevLangState.status === "completed" && !reset) {
+    return {
+      ok: true,
+      already_completed: true,
+      backend: "vercel",
+      lang: code,
+      step: prevLangState.current_step,
+      next_step: null,
+      completed: true,
+      lang_state: prevLangState,
+      events_added: [],
+      hf_receipt: prevLangState.hf_receipt || null,
+    };
+  }
+
+  // Cooldown guard if ever invoked with minCooldownSec > 0
   if (
     minCooldownSec > 0 &&
     !reset &&
@@ -1031,7 +1328,6 @@ export async function advanceVol1Ed6Step({
           step: prevLangState.current_step,
           next_step: prevLangState.next_step,
           completed: prevLangState.status === "completed",
-          state: masterState,
           lang_state: prevLangState,
         };
       }
@@ -1049,24 +1345,13 @@ export async function advanceVol1Ed6Step({
     verse_index: Number(r.verse_index || i + 1),
   }));
 
-  // Handle reset-only request
+  // Handle reset-only request (strictly allowed only prior to global seal)
   if (reset && !requestedStep) {
     const resetLangState = createInitialLangState(code, splitDoc);
     const nowIso = nowUtcIso();
     resetLangState.updated_at = nowIso;
-    const nextMaster = {
-      ...masterState,
-      active_lang: code,
-      updated_at: nowIso,
-      completed_langs: (masterState.completed_langs || []).filter((l) => l !== code),
-      languages: {
-        ...(masterState.languages || {}),
-        [code]: summarizeLangForMaster(resetLangState),
-      },
-    };
-    const nextSeq = existingEvents.length + 1;
     const ev = makeEvent({
-      seq: nextSeq,
+      seq: langEvents.length + 1,
       lang: code,
       step: "reset",
       type: "lang_reset",
@@ -1075,14 +1360,13 @@ export async function advanceVol1Ed6Step({
       liveModel: false,
       summary: `Reset ${meta.name} (${code}) experiment state to ready.`,
     });
-    const nextEvents = [...existingEvents, ev];
+    const nextLangEvents = [...langEvents, ev];
 
     let hfCommit = null;
     if (persistHf) {
       hfCommit = await commitHfFiles(HF_REPOS.vol1Ed6, `Vol. I Ed. 6 reset ${code}`, {
         [`runs/${code}.json`]: JSON.stringify(resetLangState, null, 2) + "\n",
-        "state.json": JSON.stringify(nextMaster, null, 2) + "\n",
-        "events.jsonl": nextEvents.map((e) => JSON.stringify(e)).join("\n") + "\n",
+        [`events/${code}.jsonl`]: nextLangEvents.map((e) => JSON.stringify(e)).join("\n") + "\n",
       });
     }
     return {
@@ -1093,18 +1377,13 @@ export async function advanceVol1Ed6Step({
       step: null,
       next_step: STEP_ORDER[0],
       completed: false,
-      state: nextMaster,
       lang_state: resetLangState,
       events_added: [ev],
       hf_commit: hfCommit ? hfCommit.commitUrl || true : false,
     };
   }
 
-  const shouldResetFirst =
-    Boolean(reset) ||
-    (prevLangState.status === "completed" && (!requestedStep || requestedStep === "baseline_a"));
-
-  const langState = shouldResetFirst
+  const langState = reset
     ? createInitialLangState(code, splitDoc)
     : structuredClone(prevLangState);
 
@@ -1121,7 +1400,7 @@ export async function advanceVol1Ed6Step({
 
   const nowIso = nowUtcIso();
   const eventsAdded = [];
-  let seqCursor = existingEvents.length + 1;
+  let seqCursor = langEvents.length + 1;
   const extraFilesToCommit = {};
 
   if (targetStep === "baseline_a") {
@@ -1580,6 +1859,7 @@ export async function advanceVol1Ed6Step({
       meta,
       rulesText,
       rulesList,
+      trainRefs,
       testVersesAll: testVerses,
       startedAt,
     });
@@ -1627,6 +1907,7 @@ export async function advanceVol1Ed6Step({
       meta,
       rulesText,
       rulesList,
+      trainRefs,
       testVersesAll: testVerses,
       startedAt,
     });
@@ -1710,7 +1991,7 @@ export async function advanceVol1Ed6Step({
     );
   }
 
-  // Update step progression
+  // Update step progression cleanly on sharded per-language files (zero cross-language contention)
   const completedSteps = Array.from(
     new Set([...(langState.completed_steps || []), targetStep])
   ).sort((a, b) => STEP_ORDER.indexOf(a) - STEP_ORDER.indexOf(b));
@@ -1724,24 +2005,13 @@ export async function advanceVol1Ed6Step({
   langState.status = langCompleted ? "completed" : "running";
   langState.updated_at = nowIso;
 
-  // Build updated master state
-  const nextCompletedLangs = new Set(masterState.completed_langs || []);
-  if (langCompleted) nextCompletedLangs.add(code);
-  else nextCompletedLangs.delete(code);
-
-  const nextLanguages = { ...(masterState.languages || {}) };
-  for (const k of ED6_LANGS) {
-    if (!nextLanguages[k]) nextLanguages[k] = summarizeLangForMaster(createInitialLangState(k));
-  }
-
   if (targetStep === "post_rule_b") {
     const receiptFiles = [
       `rules/${code}/rules.json`,
       `rules/${code}/rules.md`,
       `scores/${code}.json`,
       `runs/${code}.json`,
-      "state.json",
-      "events.jsonl",
+      `events/${code}.jsonl`,
     ];
     langState.hf_receipt = {
       repo_id: HF_REPOS.vol1Ed6,
@@ -1757,32 +2027,14 @@ export async function advanceVol1Ed6Step({
       JSON.stringify(buildScoresPayload(langState), null, 2) + "\n";
   }
 
-  nextLanguages[code] = summarizeLangForMaster(langState);
-  const completedArr = ED6_LANGS.filter((k) => nextCompletedLangs.has(k));
-  const allCompleted = completedArr.length === ED6_LANGS.length;
-
-  const nextMasterState = {
-    ...masterState,
-    edition_id: EDITION_ID,
-    vol_issue: VOL_ISSUE,
-    orchestrator_model: ORCHESTRATOR_MODEL,
-    state_repo: HF_REPOS.vol1Ed6,
-    active_lang: code,
-    status: allCompleted ? "completed" : "running",
-    completed_langs: completedArr,
-    updated_at: nowIso,
-    languages: nextLanguages,
-  };
-
-  const nextEvents = [...existingEvents, ...eventsAdded];
+  const nextLangEvents = [...langEvents, ...eventsAdded];
 
   let hfCommit = null;
   if (persistHf) {
     const filesMap = {
       ...extraFilesToCommit,
       [`runs/${code}.json`]: JSON.stringify(langState, null, 2) + "\n",
-      "state.json": JSON.stringify(nextMasterState, null, 2) + "\n",
-      "events.jsonl": nextEvents.map((e) => JSON.stringify(e)).join("\n") + "\n",
+      [`events/${code}.jsonl`]: nextLangEvents.map((e) => JSON.stringify(e)).join("\n") + "\n",
     };
     hfCommit = await commitHfFiles(
       HF_REPOS.vol1Ed6,
@@ -1793,10 +2045,16 @@ export async function advanceVol1Ed6Step({
       langState.hf_receipt.commit_url = hfCommit.commitUrl;
       langState.hf_receipt.commit_oid =
         hfCommit.commitOid || String(hfCommit.commitUrl).split("/").filter(Boolean).pop() || "main";
-      nextLanguages[code] = summarizeLangForMaster(langState);
-      nextMasterState.languages = nextLanguages;
     }
   }
+
+  const masterRoot = baseState && typeof baseState === "object" && baseState.languages
+    ? structuredClone(baseState)
+    : createInitialEd6State();
+  masterRoot.languages = masterRoot.languages || {};
+  masterRoot.languages[code] = summarizeLangForMaster(langState);
+  masterRoot.active_lang = code;
+  masterRoot.updated_at = nowIso;
 
   return {
     ok: true,
@@ -1805,7 +2063,7 @@ export async function advanceVol1Ed6Step({
     step: targetStep,
     next_step: nextStep,
     completed: langCompleted,
-    state: nextMasterState,
+    state: masterRoot,
     lang_state: langState,
     events_added: eventsAdded,
     hf_receipt: langState.hf_receipt || null,

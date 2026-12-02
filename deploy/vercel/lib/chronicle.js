@@ -171,7 +171,7 @@ export async function fetchFirestoreDoc(docPath, { timeoutMs = 6000 } = {}) {
   }
 }
 
-export async function commitHfFiles(repoId, commitMessage, filesMap) {
+export async function commitHfFiles(repoId, commitMessage, filesMap, { retries = 3 } = {}) {
   const tok = (process.env.HF_KEY || process.env.HF_TOKEN || "").trim();
   if (!tok) {
     throw new Error("Missing HF_KEY / HF_TOKEN for Hugging Face commit");
@@ -193,22 +193,32 @@ export async function commitHfFiles(repoId, commitMessage, filesMap) {
     );
   }
   const url = `https://huggingface.co/api/datasets/${repoId}/commit/main`;
-  const r = await fetch(url, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${tok}`,
-      "Content-Type": "application/x-ndjson",
-    },
-    body: lines.join("\n") + "\n",
-  });
-  if (!r.ok) {
+  const payload = lines.join("\n") + "\n";
+
+  let lastErr = null;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const r = await fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${tok}`,
+        "Content-Type": "application/x-ndjson",
+      },
+      body: payload,
+    });
+    if (r.ok) {
+      const j = await r.json();
+      for (const p of Object.keys(filesMap)) {
+        CACHE.delete(`hf:${repoId}:${p}`);
+      }
+      return j;
+    }
     const txt = await r.text().catch(() => "");
-    throw new Error(`HF commit HTTP ${r.status}: ${txt.slice(0, 240)}`);
+    lastErr = new Error(`HF commit HTTP ${r.status}: ${txt.slice(0, 240)}`);
+    const retryable = [409, 412, 429, 500, 502, 503, 504].includes(r.status);
+    if (!retryable || attempt === retries) {
+      throw lastErr;
+    }
+    await new Promise((res) => setTimeout(res, 450 * (attempt + 1) + Math.floor(Math.random() * 250)));
   }
-  const j = await r.json();
-  // Bust local cache for modified paths
-  for (const p of Object.keys(filesMap)) {
-    CACHE.delete(`hf:${repoId}:${p}`);
-  }
-  return j;
+  throw lastErr;
 }

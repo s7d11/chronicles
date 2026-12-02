@@ -26,6 +26,8 @@ import {
   assertSupportedEd6Lang,
   callProviderChain,
   createInitialEd6State,
+  hasRepetitionLoop,
+  sealEd6Experiment,
 } from "../deploy/vercel/lib/ed6_engine.js";
 import routerHandler from "../deploy/vercel/api/router.js";
 
@@ -435,13 +437,26 @@ test("7-step granular progression advances baseline -> two-agent induction + sig
       assertPromptHasNoTargetLeakage(cap.prompt, split.test_verses);
     }
 
-    // Verify HF files committed
+    // Verify HF sharded files committed
     assert.ok(hfStore.has("rules/bam/rules.json"));
     assert.ok(hfStore.has("rules/bam/rules.md"));
     assert.ok(hfStore.has("scores/bam.json"));
     assert.ok(hfStore.has("runs/bam.json"));
+    assert.ok(hfStore.has("events/bam.jsonl"));
+
+    // Sealing writes consolidated state.json & events.jsonl and locks future steps
+    const sealedRes = await sealEd6Experiment({ persistHf: true });
+    assert.equal(sealedRes.sealed, true);
     assert.ok(hfStore.has("state.json"));
     assert.ok(hfStore.has("events.jsonl"));
+    assert.equal(JSON.parse(hfStore.get("state.json")).run_sealed, true);
+
+    const blockedAfterSeal = await advanceVol1Ed6Step({ lang: "bmq", persistHf: false });
+    assert.equal(blockedAfterSeal.ok, false);
+    assert.equal(blockedAfterSeal.sealed, true);
+
+    assert.equal(hasRepetitionLoop("kɛ ladi ladi kɛ ladi ladi kɛ ladi ladi kɛ ladi ladi"), true);
+    assert.equal(hasRepetitionLoop("Balimaw, aw kɔni welela hɔrɔnya de kama."), false);
 
     const rulesJson = JSON.parse(hfStore.get("rules/bam/rules.json"));
     assert.equal(rulesJson.lang, "bam");
@@ -523,28 +538,33 @@ test("Router endpoints serve /api/vol1-ed6/state, lang, stream, tick cooldown, a
     await routerHandler(makeReq({ method: "GET", url: "/api/vol1-ed6/tick" }), rTickGet);
     assert.equal(rTickGet.statusCode, 405);
 
-    // POST /api/vol1-ed6/tick advances baseline_a (deterministic fallback because no LLM keys)
-    const rTick1 = makeMockRes();
-    await routerHandler(makeReq({ method: "POST", url: "/api/vol1-ed6/tick", body: { lang: "bam" } }), rTick1);
-    assert.equal(rTick1.statusCode, 200);
-    const tick1Json = JSON.parse(rTick1.body);
-    assert.equal(tick1Json.ok, true);
-    assert.equal(tick1Json.step, "baseline_a");
-    assert.equal(tick1Json.next_step, "baseline_b");
-
-    // Immediate second POST /api/vol1-ed6/tick -> cooldown
-    const rTick2 = makeMockRes();
-    await routerHandler(makeReq({ method: "POST", url: "/api/vol1-ed6/tick", body: { lang: "bam" } }), rTick2);
-    assert.equal(rTick2.statusCode, 200);
-    assert.equal(JSON.parse(rTick2.body).cooldown, true);
+    // Public POST /api/vol1-ed6/tick is disabled/locked -> 403
+    const rTickLocked = makeMockRes();
+    await routerHandler(makeReq({ method: "POST", url: "/api/vol1-ed6/tick", body: { lang: "bam" } }), rTickLocked);
+    assert.equal(rTickLocked.statusCode, 403);
+    assert.equal(JSON.parse(rTickLocked.body).locked, true);
 
     // POST /api/vol1-ed6/step without auth -> 401
     const rStepNoAuth = makeMockRes();
     await routerHandler(makeReq({ method: "POST", url: "/api/vol1-ed6/step", body: { lang: "bam" } }), rStepNoAuth);
     assert.equal(rStepNoAuth.statusCode, 401);
 
-    // POST /api/vol1-ed6/step with auth -> advances to baseline_b
-    const rStep = makeMockRes();
+    // POST /api/vol1-ed6/step action=launch -> opens single live session
+    const rLaunch = makeMockRes();
+    await routerHandler(
+      makeReq({
+        method: "POST",
+        url: "/api/vol1-ed6/step",
+        headers: { authorization: "Bearer admin-tok-ed6" },
+        body: { action: "launch" },
+      }),
+      rLaunch
+    );
+    assert.equal(rLaunch.statusCode, 200);
+    assert.equal(JSON.parse(rLaunch.body).launched, true);
+
+    // POST /api/vol1-ed6/step advances baseline_a then baseline_b
+    const rStepA = makeMockRes();
     await routerHandler(
       makeReq({
         method: "POST",
@@ -552,10 +572,23 @@ test("Router endpoints serve /api/vol1-ed6/state, lang, stream, tick cooldown, a
         headers: { authorization: "Bearer admin-tok-ed6" },
         body: { lang: "bam" },
       }),
-      rStep
+      rStepA
     );
-    assert.equal(rStep.statusCode, 200);
-    const stepJson = JSON.parse(rStep.body);
+    assert.equal(rStepA.statusCode, 200);
+    assert.equal(JSON.parse(rStepA.body).step, "baseline_a");
+
+    const rStepB = makeMockRes();
+    await routerHandler(
+      makeReq({
+        method: "POST",
+        url: "/api/vol1-ed6/step",
+        headers: { authorization: "Bearer admin-tok-ed6" },
+        body: { lang: "bam" },
+      }),
+      rStepB
+    );
+    assert.equal(rStepB.statusCode, 200);
+    const stepJson = JSON.parse(rStepB.body);
     assert.equal(stepJson.step, "baseline_b");
     assert.ok(stepJson.lang_state.scorecard.pre_rule);
 
@@ -566,7 +599,7 @@ test("Router endpoints serve /api/vol1-ed6/state, lang, stream, tick cooldown, a
     const langJson = JSON.parse(rLang.body);
     assert.equal(langJson.baseline.verses.length, 10);
 
-    // GET /api/vol1-ed6/stream?lang=bam returns SSE events
+    // GET /api/vol1-ed6/stream?lang=bam returns SSE events from sharded events/bam.jsonl
     const rSse = makeMockRes();
     await routerHandler(makeReq({ method: "GET", url: "/api/vol1-ed6/stream?lang=bam&fresh=1" }), rSse);
     assert.equal(rSse.statusCode, 200);
@@ -575,8 +608,21 @@ test("Router endpoints serve /api/vol1-ed6/state, lang, stream, tick cooldown, a
     assert.ok(rSse.body.includes("baseline_a"));
     assert.ok(rSse.body.includes("baseline_b"));
 
-    // Reset via /step
-    const rReset = makeMockRes();
+    // Seal via /step action=seal locks future runs & resets (replay-only)
+    const rSeal = makeMockRes();
+    await routerHandler(
+      makeReq({
+        method: "POST",
+        url: "/api/vol1-ed6/step",
+        headers: { authorization: "Bearer admin-tok-ed6" },
+        body: { action: "seal" },
+      }),
+      rSeal
+    );
+    assert.equal(rSeal.statusCode, 200);
+    assert.equal(JSON.parse(rSeal.body).sealed, true);
+
+    const rBlocked = makeMockRes();
     await routerHandler(
       makeReq({
         method: "POST",
@@ -584,12 +630,10 @@ test("Router endpoints serve /api/vol1-ed6/state, lang, stream, tick cooldown, a
         headers: { authorization: "Bearer admin-tok-ed6" },
         body: { lang: "bam", reset: true },
       }),
-      rReset
+      rBlocked
     );
-    assert.equal(rReset.statusCode, 200);
-    const resetJson = JSON.parse(rReset.body);
-    assert.equal(resetJson.reset, true);
-    assert.equal(resetJson.next_step, "baseline_a");
+    assert.equal(rBlocked.statusCode, 409);
+    assert.equal(JSON.parse(rBlocked.body).sealed, true);
   } finally {
     globalThis.fetch = origFetch;
     for (const [k, v] of Object.entries(origEnv)) {

@@ -91,14 +91,14 @@ def test_ed6_js_and_css_live_contracts() -> None:
     assert "prefers-reduced-motion" in css_txt
     assert "@media (max-width: 600px)" in css_txt
 
-    # JS contracts: live API endpoints, 9 canonical languages, 7 steps, all required UI controls & metrics
+    # JS contracts: live observer + replay-only lock endpoints, 9 canonical languages, 7 steps, all required UI controls & metrics
     assert "https://chronicles-api.vercel.app" in js_txt
     assert "ed6VillageCanvas" in js_txt
     assert "Ed6VillageStage" in js_txt
     assert "/api/vol1-ed6/state" in js_txt
     assert "/api/vol1-ed6/lang" in js_txt
     assert "/api/vol1-ed6/stream" in js_txt
-    assert "/api/vol1-ed6/tick" in js_txt
+    assert "/api/vol1-ed6/tick" not in js_txt
     assert "EventSource" in js_txt
     assert "s7d11/chronicles-vol1-ed6-rules" in js_txt
 
@@ -119,10 +119,9 @@ def test_ed6_js_and_css_live_contracts() -> None:
         assert step in js_txt
 
     for control_label in (
-        "Run Live Experiment",
-        "Run Next Step",
-        "Reset Lang",
+        "Replay Steps",
         "Observe Live Stream",
+        "SEALED",
         "READY FOR ASSESSMENT",
         "BLEU-4",
         "Smoothed BLEU",

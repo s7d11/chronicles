@@ -22,9 +22,12 @@ import {
   ED6_LANGS,
   advanceVol1Ed6Step,
   assertSupportedEd6Lang,
+  launchEd6Run,
   loadEd6Events,
   loadEd6LangState,
   loadEd6State,
+  prepareEd6Reset,
+  sealEd6Experiment,
 } from "../lib/ed6_engine.js";
 
 function cleanPath(req) {
@@ -469,16 +472,49 @@ export default async function handler(req, res) {
       return sendSseEvents(res, events, { doneEvent: "ed6_checkpoint" });
     }
 
-    if (pathname === "/api/vol1-ed6/tick" || pathname === "/api/vol1-ed6/step") {
+    if (pathname === "/api/vol1-ed6/tick") {
       if (req.method !== "POST") {
         return sendJson(res, { error: "Method not allowed; use POST" }, 405);
       }
-      const isPrivilegedStep = pathname === "/api/vol1-ed6/step";
-      if (isPrivilegedStep) {
-        const auth = checkBearerAuth(req);
-        if (!auth.ok) return sendJson(res, { error: auth.error }, auth.status);
+      const curState = await loadEd6State({ bypassCache: true }).catch(() => null);
+      return sendJson(
+        res,
+        {
+          ok: false,
+          locked: true,
+          run_sealed: Boolean(curState?.run_sealed),
+          run_mode: curState?.run_mode || "ready",
+          error: curState?.run_sealed
+            ? "Edition No. 6 run is permanently sealed (replay-only; cannot restart live again)."
+            : "Public triggering is disabled; Edition No. 6 runs as one authenticated live session (observe live telemetry or replay).",
+        },
+        403
+      );
+    }
+
+    if (pathname === "/api/vol1-ed6/step") {
+      if (req.method !== "POST") {
+        return sendJson(res, { error: "Method not allowed; use POST" }, 405);
       }
+      const auth = checkBearerAuth(req);
+      if (!auth.ok) return sendJson(res, { error: auth.error }, auth.status);
+
       const body = await readJsonBody(req).catch(() => ({}));
+      const action = String(body.action || qs.get("action") || "").trim().toLowerCase();
+
+      if (action === "prepare_reset") {
+        const resReset = await prepareEd6Reset({ persistHf: true });
+        return sendJson(res, resReset, resReset.statusCode || 200);
+      }
+      if (action === "launch") {
+        const resLaunch = await launchEd6Run({ persistHf: true });
+        return sendJson(res, resLaunch, resLaunch.statusCode || 200);
+      }
+      if (action === "seal") {
+        const resSeal = await sealEd6Experiment({ persistHf: true });
+        return sendJson(res, resSeal, 200);
+      }
+
       const rawLang = String(body.lang || qs.get("lang") || ED6_LANGS[0]).trim().toLowerCase();
       let langCode;
       try {
@@ -493,9 +529,9 @@ export default async function handler(req, res) {
         step: requestedStep ? String(requestedStep).trim() : null,
         reset: resetFlag,
         persistHf: true,
-        minCooldownSec: isPrivilegedStep ? 0 : 10,
+        minCooldownSec: 0,
       });
-      return sendJson(res, result);
+      return sendJson(res, result, result.statusCode || 200);
     }
 
     return sendJson(res, { error: `Unknown route '${pathname}'` }, 404);
