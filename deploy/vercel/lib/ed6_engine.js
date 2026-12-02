@@ -132,10 +132,10 @@ export const AGENT2_SPEC = {
   name: "Agent 2 · NVIDIA Rule Critic",
   role: "Rulebook Auditor & Sign-Off Critic",
   provider: "nvidia",
-  primary_model: "mistralai/mistral-large-4-1t-a52b",
+  primary_model: "nvidia/nemotron-3.5-bolt-e4b",
   secondary_model: "nvidia/nemotron-3-ultra-550b-a55b",
   chain: [
-    { provider: "nvidia", model_id: "mistralai/mistral-large-4-1t-a52b" },
+    { provider: "nvidia", model_id: "nvidia/nemotron-3.5-bolt-e4b" },
     { provider: "nvidia", model_id: "nvidia/nemotron-3-ultra-550b-a55b" },
     { provider: "adaption", model_id: "glm-5.3-flash" },
     { provider: "openrouter_free", model_id: "baidu/ernie-5.5-flash-preview:free" },
@@ -293,6 +293,8 @@ export async function callEd6OpenAiCompatible({
   const attemptCall = async (withPenalties) => {
     const ac = new AbortController();
     const tid = setTimeout(() => ac.abort(), timeoutMs);
+    const isThinkingModel = /qwen3|glm-5|mistral-large-4/i.test(String(modelId));
+    const effectiveMaxTokens = isThinkingModel ? Math.max(maxTokens, 750) : maxTokens;
     try {
       const payload = {
         model: modelId,
@@ -301,7 +303,7 @@ export async function callEd6OpenAiCompatible({
           { role: "user", content: userPrompt },
         ],
         temperature,
-        max_tokens: maxTokens,
+        max_tokens: effectiveMaxTokens,
       };
       if (withPenalties && frequencyPenalty !== null && frequencyPenalty !== undefined) {
         payload.frequency_penalty = frequencyPenalty;
@@ -1025,7 +1027,7 @@ async function translateVerseBatch({
         : "";
 
       const srcWords = Math.max(8, tokenizeWords(verse.fra_v1 || verse.eng_v1 || "").length);
-      const tokenCap = Math.min(160, Math.max(48, Math.round(srcWords * 2.2) + 24));
+      const tokenCap = Math.min(170, Math.max(56, Math.round(srcWords * 2.2) + 28));
 
       const userPrompt = withRules
         ? `Verified ${meta.name} (${lang}) Rules:\n${rulesText.slice(0, 2600)}${shotBlock}\n\nNow translate accurately without repeating phrases:\nFrench (fra_v1): ${verse.fra_v1}\nEnglish (eng_v1): ${verse.eng_v1}\n${meta.name} (${lang}):`
@@ -1034,8 +1036,8 @@ async function translateVerseBatch({
       assertPromptHasNoTargetLeakage(`${sysPrompt}\n${userPrompt}`, testVersesAll);
 
       const primaryChain = withRules
-        ? [AGENT1_SPEC.chain[0], AGENT1_SPEC.chain[1], AGENT2_SPEC.chain[0], AGENT1_SPEC.chain[2]]
-        : [AGENT1_SPEC.chain[0], AGENT1_SPEC.chain[1], AGENT1_SPEC.chain[2], AGENT1_SPEC.chain[3]];
+        ? [AGENT1_SPEC.chain[0], AGENT2_SPEC.chain[0], AGENT1_SPEC.chain[1], AGENT1_SPEC.chain[2]]
+        : [AGENT1_SPEC.chain[0], AGENT1_SPEC.chain[1], AGENT2_SPEC.chain[0], AGENT1_SPEC.chain[2]];
 
       let res = await callProviderChain({
         chain: primaryChain,
@@ -1050,16 +1052,32 @@ async function translateVerseBatch({
         budgetMs: STEP_BUDGET_MS,
       });
 
+      if (!res.live_model && Date.now() - startedAt < STEP_BUDGET_MS - 4000) {
+        await new Promise((r) => setTimeout(r, 400));
+        res = await callProviderChain({
+          chain: [AGENT2_SPEC.chain[0], AGENT1_SPEC.chain[0], AGENT1_SPEC.chain[1]],
+          systemPrompt: sysPrompt,
+          userPrompt,
+          timeoutMs: VERSE_TIMEOUT_MS,
+          maxTokens: tokenCap,
+          temperature: 0.2,
+          frequencyPenalty: 0.65,
+          presencePenalty: 0.35,
+          startedAt,
+          budgetMs: STEP_BUDGET_MS,
+        });
+      }
+
       let cleanedHyp = res.live_model && res.text ? cleanTranslationOutput(res.text) : "";
       if (cleanedHyp && hasRepetitionLoop(cleanedHyp)) {
-        const retryChain = [AGENT1_SPEC.chain[1], AGENT2_SPEC.chain[0], AGENT1_SPEC.chain[2]];
+        const retryChain = [AGENT2_SPEC.chain[0], AGENT1_SPEC.chain[0]];
         const retryRes = await callProviderChain({
           chain: retryChain,
           systemPrompt: sysPrompt,
           userPrompt: `${userPrompt}\nCRITICAL: Write a single concise sentence and stop immediately at the period.`,
-          timeoutMs: VERSE_TIMEOUT_MS,
+          timeoutMs: 8000,
           maxTokens: Math.min(120, tokenCap),
-          temperature: 0.25,
+          temperature: 0.28,
           frequencyPenalty: 0.85,
           presencePenalty: 0.45,
           startedAt,
@@ -1264,16 +1282,19 @@ export async function advanceVol1Ed6Step({
   reset = false,
   persistHf = true,
   minCooldownSec = 0,
+  _stateOverride = null,
 } = {}) {
-  const startedAt = Date.now();
+  const startedAt = _stateOverride?.startedAt || Date.now();
   const code = assertSupportedEd6Lang(lang);
   const meta = ED6_LANG_META[code];
 
-  const [baseState, prevLangState, langEvents] = await Promise.all([
-    fetchHfJson(HF_REPOS.vol1Ed6, "state.json", { bypassCache: true }).catch(() => null),
-    loadEd6LangState(code, { bypassCache: true }),
-    loadEd6Events({ lang: code, bypassCache: true }),
-  ]);
+  const [baseState, prevLangState, langEvents] = _stateOverride
+    ? [_stateOverride.baseState, _stateOverride.langState, _stateOverride.langEvents]
+    : await Promise.all([
+        fetchHfJson(HF_REPOS.vol1Ed6, "state.json", { bypassCache: true }).catch(() => null),
+        loadEd6LangState(code, { bypassCache: true }),
+        loadEd6Events({ lang: code, bypassCache: true }),
+      ]);
 
   if (baseState?.run_sealed) {
     return {
@@ -1335,7 +1356,7 @@ export async function advanceVol1Ed6Step({
   }
 
   // Load & verify disjoint 10+36 language split
-  const splitDoc = await loadEd6Split(code, { bypassCache: true });
+  const splitDoc = _stateOverride?.splitDoc || (await loadEd6Split(code, { bypassCache: true }));
   const testVerses = splitDoc.test_verses.map((v, i) => ({
     ...v,
     verse_index: Number(v.verse_index || i + 1),
@@ -1697,8 +1718,8 @@ export async function advanceVol1Ed6Step({
         chain: AGENT1_SPEC.chain,
         systemPrompt: `You are Agent 1 verifying the consolidated ${meta.name} rulebook. Confirm with READY_FOR_ASSESSMENT.`,
         userPrompt: signPrompt,
-        timeoutMs: 9000,
-        maxTokens: 160,
+        timeoutMs: 14_000,
+        maxTokens: 450,
         temperature: 0.1,
         startedAt,
         budgetMs: STEP_BUDGET_MS,
@@ -1707,8 +1728,8 @@ export async function advanceVol1Ed6Step({
         chain: AGENT2_SPEC.chain,
         systemPrompt: `You are Agent 2 verifying that all amendments are integrated in the ${meta.name} rulebook. Confirm with READY_FOR_ASSESSMENT.`,
         userPrompt: signPrompt,
-        timeoutMs: 9000,
-        maxTokens: 160,
+        timeoutMs: 14_000,
+        maxTokens: 450,
         temperature: 0.1,
         startedAt,
         budgetMs: STEP_BUDGET_MS,
@@ -2067,6 +2088,97 @@ export async function advanceVol1Ed6Step({
     lang_state: langState,
     events_added: eventsAdded,
     hf_receipt: langState.hf_receipt || null,
+    hf_commit: hfCommit ? hfCommit.commitUrl || true : false,
+    _nextEvents: nextLangEvents,
+    _extraFiles: extraFilesToCommit,
+  };
+}
+
+export async function advanceVol1Ed6Batch({ lang = "bam", steps = [], persistHf = true } = {}) {
+  const startedAt = Date.now();
+  const code = assertSupportedEd6Lang(lang);
+  if (!Array.isArray(steps) || !steps.length) {
+    throw new Error("steps must be a non-empty array");
+  }
+  for (const s of steps) {
+    if (!STEP_ORDER.includes(s)) throw new Error(`Invalid Ed. 6 step '${s}'`);
+  }
+
+  const [baseState, initLangState, initEvents, splitDoc] = await Promise.all([
+    fetchHfJson(HF_REPOS.vol1Ed6, "state.json", { bypassCache: true }).catch(() => null),
+    loadEd6LangState(code, { bypassCache: true }),
+    loadEd6Events({ lang: code, bypassCache: true }),
+    loadEd6Split(code, { bypassCache: true }),
+  ]);
+
+  if (baseState?.run_sealed) {
+    return {
+      ok: false,
+      sealed: true,
+      locked: true,
+      statusCode: 409,
+      error: "Edition No. 6 run is sealed and completed (replay-only).",
+      lang: code,
+      lang_state: initLangState,
+    };
+  }
+
+  let curLangState = initLangState;
+  let curEvents = initEvents;
+  let combinedExtras = {};
+  let allAdded = [];
+  let lastRes = null;
+
+  for (const s of steps) {
+    const stepRes = await advanceVol1Ed6Step({
+      lang: code,
+      step: s,
+      persistHf: false,
+      _stateOverride: { baseState, langState: curLangState, langEvents: curEvents, splitDoc, startedAt: Date.now() },
+    });
+    if (stepRes.statusCode) return stepRes;
+    if (stepRes.already_completed) {
+      lastRes = stepRes;
+      continue;
+    }
+    curLangState = stepRes.lang_state;
+    curEvents = stepRes._nextEvents || curEvents;
+    combinedExtras = { ...combinedExtras, ...(stepRes._extraFiles || {}) };
+    allAdded = allAdded.concat(stepRes.events_added || []);
+    lastRes = stepRes;
+  }
+
+  let hfCommit = null;
+  if (persistHf && allAdded.length > 0) {
+    const filesMap = {
+      ...combinedExtras,
+      [`runs/${code}.json`]: JSON.stringify(curLangState, null, 2) + "\n",
+      [`events/${code}.jsonl`]: curEvents.map((e) => JSON.stringify(e)).join("\n") + "\n",
+    };
+    hfCommit = await commitHfFiles(
+      HF_REPOS.vol1Ed6,
+      `Vol. I Ed. 6 [${code}] phase (${steps.join(",")})`,
+      filesMap
+    );
+    if (curLangState.hf_receipt && hfCommit?.commitUrl) {
+      curLangState.hf_receipt.commit_url = hfCommit.commitUrl;
+      curLangState.hf_receipt.commit_oid =
+        hfCommit.commitOid || String(hfCommit.commitUrl).split("/").filter(Boolean).pop() || "main";
+    }
+  }
+
+  return {
+    ok: true,
+    backend: "vercel",
+    lang: code,
+    steps_executed: steps,
+    step: lastRes?.step || curLangState.current_step,
+    next_step: curLangState.next_step,
+    completed: curLangState.status === "completed",
+    state: lastRes?.state,
+    lang_state: curLangState,
+    events_added: allAdded,
+    hf_receipt: curLangState.hf_receipt || null,
     hf_commit: hfCommit ? hfCommit.commitUrl || true : false,
   };
 }

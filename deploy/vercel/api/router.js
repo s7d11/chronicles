@@ -20,6 +20,7 @@ import {
 } from "../lib/vol2_ed2_engine.js";
 import {
   ED6_LANGS,
+  advanceVol1Ed6Batch,
   advanceVol1Ed6Step,
   assertSupportedEd6Lang,
   launchEd6Run,
@@ -522,6 +523,16 @@ export default async function handler(req, res) {
       } catch (err) {
         return sendJson(res, { error: err.message }, 404);
       }
+      const requestedSteps = Array.isArray(body.steps) ? body.steps : null;
+      if (requestedSteps && requestedSteps.length) {
+        const batchRes = await advanceVol1Ed6Batch({
+          lang: langCode,
+          steps: requestedSteps.map((s) => String(s).trim()),
+          persistHf: true,
+        });
+        return sendJson(res, batchRes, batchRes.statusCode || 200);
+      }
+
       const requestedStep = body.step || qs.get("step") || null;
       const resetFlag = Boolean(body.reset);
       const result = await advanceVol1Ed6Step({
