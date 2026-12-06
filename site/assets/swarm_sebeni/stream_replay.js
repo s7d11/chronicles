@@ -287,7 +287,7 @@ export function mountSwarmSebeniObservatory(rootEl) {
         if (msg.event_seq) lastSeq = Math.max(lastSeq, Number(msg.event_seq));
         if (msg.type === "sim_frame" && msg.data) {
           frames.push(msg.data);
-          if (frames.length > 400) frames.shift();
+          if (frames.length > 60) frames.shift();
           renderFrameAt(frames.length - 1);
           statusEl.textContent = `LIVE · ${msg.data.run_id} · ${msg.data.ep_id} (Tick ${msg.data.tick})`;
         } else if (msg.type === "campaign_completed" && msg.data?.verdict) {
