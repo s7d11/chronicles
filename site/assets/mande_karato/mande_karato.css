@@ -1,0 +1,262 @@
+/* The Sebeni Chronicle · Edition No. 8 (Mande Karato) Shared Styles */
+.mk-stage-shell {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  background: #19224D;
+  border: 2px solid var(--ink, #1b2033);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 16px 0 22px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: #F4F2EC;
+}
+.mk-stage-shell.mk-fullscreen {
+  height: calc(100vh - 156px);
+  min-height: 520px;
+  margin: 10px 0 14px;
+}
+.mk-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* 8% Cinematic Letterbox Bars */
+.mk-lb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: #090C1C;
+  z-index: 15;
+  transition: height .4s ease;
+}
+.mk-lb-top { top: 0; }
+.mk-lb-bot { bottom: 0; }
+.mk-lb.show { height: 8%; }
+
+.mk-cin-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  transform: translateX(-50%);
+  z-index: 18;
+  max-width: 82%;
+  text-align: center;
+  background: rgba(15, 20, 42, .86);
+  border: 1px solid rgba(217, 155, 50, .6);
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: .9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+.mk-cin-caption.show { opacity: 1; }
+.mk-cin-skip {
+  position: absolute;
+  right: 16px;
+  bottom: 2.2%;
+  z-index: 20;
+  background: #D99B32;
+  color: #14182D;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .78rem;
+  cursor: pointer;
+  display: none;
+}
+.mk-cin-skip.show { display: block; }
+
+/* Diegetic HUD */
+.mk-hud-top {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.mk-pill {
+  pointer-events: auto;
+  background: rgba(15, 20, 42, .78);
+  border: 1px solid rgba(217, 155, 50, .48);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: .78rem;
+  color: #F4F2EC;
+}
+.mk-cord-btn {
+  pointer-events: auto;
+  background: #263266;
+  color: #AEB9F2;
+  border: 1.5px solid #4A5894;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .78rem;
+  cursor: not-allowed;
+}
+.mk-cord-btn.unlocked {
+  background: #D99B32;
+  color: #14182D;
+  border-color: #F4F2EC;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(217, 155, 50, .55);
+}
+.mk-banner {
+  position: absolute;
+  left: 50%;
+  top: 52px;
+  transform: translateX(-50%);
+  z-index: 12;
+  background: rgba(15, 20, 42, .88);
+  border-left: 4px solid #D99B32;
+  padding: 8px 15px;
+  border-radius: 0 8px 8px 0;
+  font-size: .86rem;
+  max-width: 86%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+.mk-banner.show { opacity: 1; }
+.mk-controls-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 10;
+  background: rgba(15, 20, 42, .72);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: .72rem;
+  color: #D6DAE8;
+}
+.mk-touch-bar {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 12;
+  display: flex;
+  gap: 5px;
+}
+.mk-touch-btn {
+  background: rgba(15, 20, 42, .8);
+  color: #F4F2EC;
+  border: 1px solid rgba(217, 155, 50, .55);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: .74rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+.mk-touch-btn:active { background: #D99B32; color: #14182D; }
+
+/* Interactive Modal (Bùlon Gate / Gates of Parts / Proverbial Duel) */
+.mk-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: rgba(10, 14, 32, .76);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.mk-modal.open { display: flex; }
+.mk-modal-card {
+  background: #F4F2EC;
+  color: #1B2033;
+  max-width: 540px;
+  width: 100%;
+  border-radius: 10px;
+  padding: 18px 22px;
+  border: 2px solid #D99B32;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .45);
+}
+.mk-modal-card h4 { margin: 0 0 6px; color: #19224D; font-size: 1rem; }
+.mk-modal-prompt { font-size: 1rem; font-weight: 700; margin: 6px 0 12px; color: #8C3F27; }
+.mk-choice-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1.5px solid #CBD0D6;
+  border-radius: 7px;
+  padding: 9px 12px;
+  margin: 7px 0;
+  font-size: .88rem;
+  cursor: pointer;
+  color: #1B2033;
+}
+.mk-choice-btn:hover { border-color: #D99B32; background: #FFF9EE; }
+.mk-modal-fb { min-height: 20px; font-size: .82rem; color: #3F7A5A; font-weight: 700; margin-top: 6px; }
+
+/* Knotted Memory-Cord Drawer */
+.mk-cord-drawer {
+  position: absolute;
+  top: 0;
+  right: -390px;
+  width: 360px;
+  max-width: 90%;
+  height: 100%;
+  z-index: 30;
+  background: #F4F2EC;
+  color: #1B2033;
+  border-left: 3px solid #D99B32;
+  padding: 16px;
+  overflow-y: auto;
+  transition: right .3s ease;
+}
+.mk-cord-drawer.open { right: 0; }
+.mk-cord-item {
+  background: #fff;
+  border: 1px solid #D2CEC2;
+  border-radius: 7px;
+  padding: 10px 12px;
+  margin: 8px 0;
+}
+.mk-cord-head { display: flex; justify-content: space-between; align-items: center; font-size: .78rem; color: #19224D; margin-bottom: 4px; }
+.mk-cord-bam { font-weight: 700; font-size: .88rem; margin-bottom: 5px; }
+.mk-morph-pill { display: inline-block; background: #ECE8DD; padding: 2px 6px; border-radius: 4px; font-size: .72rem; margin: 2px 4px 2px 0; }
+.mk-mdf-ref { font-size: .72rem; color: #555B6E; margin-top: 5px; }
+.mk-btn-sm { background: #19224D; color: #fff; border: none; border-radius: 4px; padding: 3px 9px; font-size: .72rem; cursor: pointer; }
+
+/* Sebeni MDF & Morphotactics Inspector (Dispatch Page) */
+.mk-inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 14px 0 22px;
+}
+.mk-inspector-card {
+  border: 1px solid var(--rule, #d2cec2);
+  background: var(--paper-alt, #fff);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.mk-inspector-card h4 { margin: 0 0 6px; font-size: .95rem; }
+.mk-plate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin: 16px 0 22px;
+}
+.mk-plate-fig {
+  margin: 0;
+  border: 1px solid var(--rule, #d2cec2);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--paper-alt, #fff);
+}
+.mk-plate-fig img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.mk-plate-fig figcaption { padding: 8px 11px; font-size: .82rem; line-height: 1.45; }

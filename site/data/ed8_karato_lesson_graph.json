@@ -1,0 +1,431 @@
+{
+  "schemaVersion": "1.0.0",
+  "edition": "vol-01-no-08",
+  "lang": "bam",
+  "audioPipeline": "djelia-tts-demo",
+  "cordUnlockedAfter": "ch1-niarela-blon-01",
+  "sebeniSource": {
+    "mdfFile": "sebeni/beni/data/baselines/bam/baseline.dict",
+    "mdfEntriesTotal": 13530,
+    "mdfBytes": 2631230,
+    "grammarFile": "site/data/sebeni_grammar_bam.json",
+    "grammarSha256": "dc2b1cdb9a368206bd237d30a9c5dab994c580d96e34ca004e083c20635ac05b",
+    "attestedSuffixes": [
+      "'n",
+      "baa|tɔ",
+      "baga|tɔ",
+      "bali",
+      "la",
+      "lata",
+      "len",
+      "len|ba",
+      "len|nin",
+      "ma",
+      "na",
+      "nata",
+      "nen",
+      "nen|ba",
+      "nen|nin",
+      "ta",
+      "tɔ",
+      "tɔ|la",
+      "w"
+    ],
+    "dabaxStrictParse": true
+  },
+  "nodes": [
+    {
+      "id": "bam-ch1-01-title",
+      "act": 1,
+      "roomId": "ch1-niarela-01",
+      "speaker": "Niaréla Elder",
+      "mechanic": "ambient-callout",
+      "bamanankan": "Nsan! Kárato!",
+      "audio": "../../assets/mande_karato/audio/bam/djelia_ch1_01_title.ogg",
+      "tokens": [
+        {
+          "form": "Nsan",
+          "slot": "STEM",
+          "morphs": [
+            "nsàn"
+          ],
+          "gloss": [
+            "Nsan (2nd son)"
+          ]
+        },
+        {
+          "form": "Kárato",
+          "slot": "DERIV",
+          "morphs": [
+            "kára",
+            "tɔ"
+          ],
+          "gloss": [
+            "reckless",
+            "ST"
+          ]
+        }
+      ],
+      "teaches": [
+        "m:STEM-nsan",
+        "m:STAT-tɔ"
+      ],
+      "mdfRef": {
+        "lx": "kárankarantɔ",
+        "ps": "adj",
+        "gf": "téméraire",
+        "smf": "(étourdi jusqu'à l'imprudence)",
+        "mm": [
+          "káran:v:veiller",
+          "tɔ:mrph:ST"
+        ]
+      }
+    },
+    {
+      "id": "bam-ch1-02-clause1",
+      "act": 1,
+      "roomId": "ch1-niarela-02",
+      "speaker": "Màma Kɔrɔ",
+      "mechanic": "cinematic-handoff",
+      "bamanankan": "I ni sɔgɔma, Nsan. Kuma-kɔrɔ minɛ ka taa bùlon fɛ.",
+      "audio": "../../assets/mande_karato/audio/bam/djelia_ch1_02_clause1.ogg",
+      "tokens": [
+        {
+          "form": "I ni sɔgɔma",
+          "slot": "PART",
+          "morphs": [
+            "i",
+            "ni",
+            "sɔgɔma"
+          ],
+          "gloss": [
+            "2SG",
+            "and",
+            "morning"
+          ]
+        },
+        {
+          "form": "bùlon",
+          "slot": "STEM",
+          "morphs": [
+            "bùlon"
+          ],
+          "gloss": [
+            "vestibule / gatehouse"
+          ]
+        }
+      ],
+      "teaches": [
+        "m:PART-greeting",
+        "m:STEM-bulon"
+      ],
+      "mdfRef": {
+        "lx": "bùlon",
+        "ps": "n",
+        "gf": "antichambre",
+        "smf": "(case à deux portes servant de vestibule)",
+        "mm": []
+      }
+    },
+    {
+      "id": "bam-ch1-03-blon-gate",
+      "act": 1,
+      "roomId": "ch1-niarela-03",
+      "speaker": "Bùlon Gate-Keeper",
+      "mechanic": "call-and-answer",
+      "promptBamanankan": "I ni sɔgɔma! Jɔn bɛ bùlon da la?",
+      "audio": "../../assets/mande_karato/audio/bam/djelia_ch1_03_prompt.ogg",
+      "choices": [
+        {
+          "id": "ans-correct",
+          "bamanankan": "Nba! Nsan bɛ yan — Màma Kɔrɔ ka kuma bɛ n bolo.",
+          "audio": "../../assets/mande_karato/audio/bam/djelia_ch1_03_ans_ok.ogg",
+          "correct": true,
+          "tokens": [
+            {
+              "form": "Nba",
+              "slot": "PART",
+              "morphs": [
+                "nba"
+              ],
+              "gloss": [
+                "respectful reply"
+              ]
+            },
+            {
+              "form": "kuma",
+              "slot": "STEM",
+              "morphs": [
+                "kuma"
+              ],
+              "gloss": [
+                "word / testimony"
+              ]
+            }
+          ],
+          "feedback": "The heavy banco bar lifts; the Knotted Memory-Cord awakens."
+        },
+        {
+          "id": "ans-wrong-1",
+          "bamanankan": "Ayi, kaba kelen dɔrɔn.",
+          "audio": "../../assets/mande_karato/audio/bam/djelia_ch1_03_ans_w1.ogg",
+          "correct": false,
+          "tokens": [
+            {
+              "form": "kaba",
+              "slot": "STEM",
+              "morphs": [
+                "kaba"
+              ],
+              "gloss": [
+                "stone"
+              ]
+            }
+          ],
+          "feedback": "The keeper chuckles behind the lattice — a pebble rolls out instead of the bolt."
+        },
+        {
+          "id": "ans-wrong-2",
+          "bamanankan": "Sɛrɛ ka sira bɛ tugu.",
+          "audio": "../../assets/mande_karato/audio/bam/djelia_ch1_03_ans_w2.ogg",
+          "correct": false,
+          "tokens": [
+            {
+              "form": "Sɛrɛ",
+              "slot": "STEM",
+              "morphs": [
+                "sɛ́rɛ"
+              ],
+              "gloss": [
+                "Sɛrɛ / rigid order"
+              ]
+            }
+          ],
+          "feedback": "The shutter slams briefly — invoking Sɛrɛ's seal tightens the bar."
+        }
+      ],
+      "teaches": [
+        "m:PART-nba",
+        "m:STEM-kuma",
+        "m:STEM-bulon"
+      ],
+      "mdfRef": {
+        "lx": "kɛ́nɛ",
+        "ps": "n",
+        "gf": "clarté",
+        "smf": "",
+        "mm": []
+      }
+    },
+    {
+      "id": "bam-ch1-04-plural-bridge",
+      "act": 1,
+      "roomId": "ch1-niarela-03",
+      "speaker": "Kɔnɔ / Dye-Pit Cistern",
+      "mechanic": "plural-bridge",
+      "bamanankan": "kaba → kabaw",
+      "audio": "../../assets/mande_karato/audio/bam/djelia_ch1_04_kabaw.ogg",
+      "tokens": [
+        {
+          "form": "kaba",
+          "slot": "STEM",
+          "morphs": [
+            "kaba"
+          ],
+          "gloss": [
+            "stone"
+          ]
+        },
+        {
+          "form": "kabaw",
+          "slot": "SUFF",
+          "morphs": [
+            "kaba",
+            "w"
+          ],
+          "gloss": [
+            "stone",
+            "PL"
+          ]
+        }
+      ],
+      "teaches": [
+        "m:STEM-kaba",
+        "m:PL-w"
+      ],
+      "mdfRef": {
+        "lx": "kàba",
+        "ps": "n",
+        "gf": "ciel",
+        "smf": "",
+        "mm": []
+      }
+    },
+    {
+      "id": "bam-ch2-01-gates-of-parts",
+      "act": 2,
+      "roomId": "ch2-marche-01",
+      "speaker": "Grand Marché Vault Gate",
+      "mechanic": "gates-of-parts",
+      "promptBamanankan": "Slot the stative suffix (-tɔ) onto the daredevil root to open the Marché arch:",
+      "bamanankan": "kára + -tɔ → kárato",
+      "audio": "../../assets/mande_karato/audio/bam/djelia_ch2_01_parts.ogg",
+      "choices": [
+        {
+          "id": "parts-ok",
+          "bamanankan": "kára + -tɔ (stative → kárato)",
+          "audio": "../../assets/mande_karato/audio/bam/djelia_ch2_01_ok.ogg",
+          "correct": true,
+          "tokens": [
+            {
+              "form": "kárato",
+              "slot": "DERIV",
+              "morphs": [
+                "kára",
+                "tɔ"
+              ],
+              "gloss": [
+                "reckless",
+                "ST"
+              ]
+            }
+          ],
+          "feedback": "Bògòlanfini relief ignites in ochre — the Grand Marché vault opens!"
+        },
+        {
+          "id": "parts-w1",
+          "bamanankan": "kára + -bali (privative → without)",
+          "audio": "../../assets/mande_karato/audio/bam/djelia_ch2_01_w1.ogg",
+          "correct": false,
+          "tokens": [
+            {
+              "form": "kárabali",
+              "slot": "DERIV",
+              "morphs": [
+                "kára",
+                "bali"
+              ],
+              "gloss": [
+                "root",
+                "PRIV"
+              ]
+            }
+          ],
+          "feedback": "Privative -bali locks the stone tight — try the stative suffix -tɔ."
+        }
+      ],
+      "teaches": [
+        "m:STAT-tɔ",
+        "m:PRIV-bali"
+      ],
+      "mdfRef": {
+        "lx": "dùsu",
+        "ps": "n",
+        "gf": "coeur",
+        "smf": "",
+        "mm": []
+      }
+    },
+    {
+      "id": "bam-ch2-02-proverbial-duel",
+      "act": 2,
+      "roomId": "ch2-marche-01",
+      "speaker": "Dusu (Rival Courier)",
+      "mechanic": "proverbial-duel",
+      "bamanankan": "Kuma bɛ taa, nka kuma-kɔrɔ bɛ to kɛ́nɛ kàn.",
+      "audio": "../../assets/mande_karato/audio/bam/djelia_ch2_02_duel.ogg",
+      "rounds": [
+        {
+          "call": "Dusu: « Kárato! I bɛ teliya, nka i tɛ kuma mɛn! »",
+          "audio": "../../assets/mande_karato/audio/bam/djelia_duel_r1.ogg",
+          "options": [
+            {
+              "text": "N bɛ teliya, nka Màma Kɔrɔ ka kuma bɛ n dusu la.",
+              "correct": true
+            },
+            {
+              "text": "Kaba kelen tɛ jɔ.",
+              "correct": false
+            },
+            {
+              "text": "Sɛrɛ ka sira ka di.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "call": "Dusu: « Bùlon tugu la! Jɔn bɛna sira da yɛlɛ? »",
+          "audio": "../../assets/mande_karato/audio/bam/djelia_duel_r2.ogg",
+          "options": [
+            {
+              "text": "Kuma-kɔrɔ bɛ bùlon yɛlɛ, kɛ́nɛ kàn!",
+              "correct": true
+            },
+            {
+              "text": "Ayi, an bɛ segin kɔfɛ.",
+              "correct": false
+            },
+            {
+              "text": "Kɔnɔ tɛ pan.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "call": "Dusu: « Nba, Nsan... an bɛ taa ɲɔgɔn fɛ? »",
+          "audio": "../../assets/mande_karato/audio/bam/djelia_duel_r3.ogg",
+          "options": [
+            {
+              "text": "Awɔ! An bɛ taa ɲɔgɔn fɛ fo Great Kɛ́nɛ!",
+              "correct": true
+            },
+            {
+              "text": "N kelen bɛ taa.",
+              "correct": false
+            },
+            {
+              "text": "Taa kɔfɛ!",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "tokens": [
+        {
+          "form": "dusu",
+          "slot": "STEM",
+          "morphs": [
+            "dùsu"
+          ],
+          "gloss": [
+            "heart / courage"
+          ]
+        },
+        {
+          "form": "kɛ́nɛ kàn",
+          "slot": "PART",
+          "morphs": [
+            "kɛ́nɛ",
+            "kàn"
+          ],
+          "gloss": [
+            "openly / in public"
+          ]
+        }
+      ],
+      "teaches": [
+        "m:STEM-dusu",
+        "m:STEM-kene",
+        "m:DUEL-proverb"
+      ],
+      "mdfRef": {
+        "lx": "sɛ̀rɛ",
+        "ps": "n",
+        "gf": "alluvion",
+        "smf": "(apportée par les eaux de ruissellement)",
+        "mm": []
+      }
+    }
+  ],
+  "bundleDigest": "46e8b049a2b6b89b"
+}

@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="newsprint">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mande Karato Story Bible (Draft 1.0) | Vol. I No. 8 · The Sebeni Chronicle</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="shortcut icon" href="../../favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="../../assets/chronicle.css" />
+  <style>
+    .bible-body{max-width:1160px;margin:0 auto;padding:8px 0 36px;--ind:#1F2A5C;--oc:#B9801F;--lat:#8C3F27;--ban:#B98D52;--riv:#3F7A5A;--ln:var(--rule,#D2CEC2);--card:var(--paper-alt,#FFFFFF);--soft:var(--bg-soft,#ECE8DD)}
+    [data-theme="evening"] .bible-body{--ind:#AEB9F2;--oc:#E0AA4A;--lat:#D97A5B;--riv:#68B88C;--card:#1A1F3A;--soft:#161A31}
+    .bible-body section{padding-top:28px;margin-top:28px;border-top:2px solid var(--ln)}
+    .bible-body section:first-child{border-top:none;margin-top:0;padding-top:6px}
+    .bible-body .kicker{font:800 .74rem/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--oc);margin-bottom:4px}
+    .bible-body h2{font-size:1.85rem;margin:0 0 12px;color:var(--ind)}
+    .bible-body h3{font-size:1.12rem;margin:24px 0 8px}
+    .bible-body h4{font-size:.96rem;margin:14px 0 6px;color:var(--ind)}
+    .bible-body .t{display:inline-block;font:700 .7rem/1 "Plus Jakarta Sans",sans-serif;padding:2px 8px;border-radius:3px;vertical-align:middle;margin-left:6px}
+    .bible-body .d{background:var(--ind);color:#F4F2EC}
+    [data-theme="evening"] .bible-body .d{color:#121526}
+    .bible-body .p{border:1.5px solid var(--oc);color:var(--oc)}
+    .bible-body .o{border:1.5px dashed var(--muted,#666);color:var(--muted,#666)}
+    .bible-body .callout{border-left:5px solid var(--oc);background:var(--card);padding:14px 18px;margin:16px 0;border-radius:0 8px 8px 0}
+    .bible-body .callout.indigo{border-left-color:var(--ind)}
+    .bible-body .callout.river{border-left-color:var(--riv)}
+    .bible-body figure.plate{margin:20px 0;background:var(--card);border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+    .bible-body figure.plate img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+    .bible-body figure.plate figcaption{padding:10px 14px;font-size:.84rem;border-top:1px solid var(--ln)}
+    .bible-body .blueprint{margin:20px 0;background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:14px;overflow-x:auto}
+    .bible-body .blueprint svg{display:block;width:100%;height:auto;min-width:640px}
+    .bible-body .blueprint-cap{font:600 .82rem/1.45 "Plus Jakarta Sans",sans-serif;margin-top:8px;opacity:.85}
+    .bible-body .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:16px 0}
+    .bible-body .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+    .bible-body .card{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:14px 16px}
+    .bible-body .card-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--ln)}
+    .bible-body .card-head h3{margin:0;font-size:1.02rem;color:var(--ind)}
+    .bible-body .badge{font:700 .72rem "Plus Jakarta Sans",sans-serif;padding:2px 8px;border-radius:999px;background:var(--soft)}
+    .bible-body .char-meta{font:600 .78rem/1.4 "Plus Jakarta Sans",sans-serif;opacity:.8;margin-bottom:8px}
+    .bible-body .char-card dt{font:700 .72rem "Plus Jakarta Sans",sans-serif;text-transform:uppercase;color:var(--oc);margin-top:8px}
+    .bible-body .char-card dd{margin:2px 0 0;font-size:.9rem}
+    .bible-body .act-card{background:var(--card);border:1px solid var(--ln);border-left:5px solid var(--ind);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:12px}
+    .bible-body .act-card.turn{border-left-color:var(--lat)}
+    .bible-body .act-card.climax{border-left-color:var(--oc)}
+    .bible-body .act-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:6px}
+    .bible-body .scroll{overflow-x:auto;margin:14px 0}
+    .bible-body pre{background:var(--card);border:1px solid var(--ln);padding:12px 14px;overflow-x:auto;font:400 .8rem/1.5 "JetBrains Mono",monospace;border-radius:6px}
+    .bible-body .code-label{font:700 .72rem "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--oc);margin:14px 0 4px}
+    .bible-body .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+    .bible-body .swatch{background:var(--card);border:1px solid var(--ln);border-radius:6px;overflow:hidden}
+    .bible-body .swatch-chip{height:50px}
+    .bible-body .swatch-meta{padding:7px 9px;font-size:.76rem}
+    .bible-body .sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0 20px}
+    .bible-body .pn{background:var(--card);border:1px solid var(--ln);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+    .bible-body .pn-frame{aspect-ratio:16/9;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;font:700 .72rem "Plus Jakarta Sans",sans-serif}
+    .bible-body .pn-frame .shot{align-self:flex-start;background:rgba(15,20,42,.6);padding:2px 6px;border-radius:3px}
+    .bible-body .pn-frame .cue{align-self:flex-end;background:rgba(185,128,31,.9);color:#111;padding:2px 6px;border-radius:3px}
+    .bible-body .cap{padding:9px 11px;font-size:.83rem}
+    .bible-body .cap b{display:block;color:var(--ind);margin-bottom:3px}
+    .bible-body .morph-tag{display:inline-block;margin-top:5px;font:600 .72rem "JetBrains Mono",monospace;background:var(--soft);padding:2px 6px;border-radius:4px}
+  </style>
+</head>
+<body data-root="../.." data-page-id="ed8-story-bible">
+  <div class="sheet" style="max-width:1440px">
+    <div class="folio-bar">
+      <span>VOL. I &bull; NO. 8 &bull; MANDE KARATO PRODUCTION STORY BIBLE BOOKLET (DRAFT 1.0 · 6/6 LOCKED)</span>
+      <span>BAMBARA (<code>bam</code>) &middot; 3D SKELETAL RIGS + EMBEDDED CINEMATICS &middot; DJELIA TTS</span>
+      <div class="folio-controls">
+        <button id="themeToggle" type="button">Evening Edition</button>
+        <button type="button" onclick="window.print()">Print Booklet</button>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="kicker">Vol. I, No. 8 Companion Booklet &bull; Draft 1.0 Locked Vertical-Slice Specification</div>
+      <h1><a href="../../index.html">The Sebeni Chronicle</a></h1>
+      <p class="subtitle">Mande Karato Story Bible: Reimagined Bamako Underground, Traditional Sudano-Sahelian Layouts, Sebeni (DabaX &middot; Open MDF &middot; Morphotactics), Babylon.js Cinematics &amp; 12-Panel Storyboard</p>
+    </header>
+
+    <nav class="ed-nav" data-chronicle-nav="1">
+      <a href="../../index.html">Front Page</a>
+      <a href="index.html">Edition No. 8 <span class="nav-badge">New</span></a>
+      <a href="play.html">Mande Karato (3D)</a>
+      <a href="bible.html" class="active">Karato Story Bible</a>
+      <a href="../vol-01-no-07/index.html">Edition No. 7</a>
+      <a href="../../leaderboard.html">MALI13 Leaderboard</a>
+    </nav>
+
+    <nav class="ed-subnav" aria-label="Story Bible Chapters">
+      <a href="#vision">01 Vision</a>
+      <a href="#story">02 Mission Arc</a>
+      <a href="#characters">03 Characters</a>
+      <a href="#world">04 Bamako Underground</a>
+      <a href="#chapters">05 6-Chapter Path</a>
+      <a href="#sebeni">06 Sebeni Engine</a>
+      <a href="#play">07 Gameplay</a>
+      <a href="#babylon">08 Babylon.js &amp; Cinematics</a>
+      <a href="#art">09 Art &amp; Sound</a>
+      <a href="#boards">10 Storyboards</a>
+      <a href="#appx">11 Appendices</a>
+      <a href="#open">12 Decision Ledger</a>
+    </nav>
+
+    <article class="bible-body">
+
+
+<!-- 01 VISION -->
+<section id="vision">
+  <div class="kicker">Chapter 01 · Creative Direction</div>
+  <h2>Vision &amp; Pillars</h2>
+  <p><strong>Mande Karato</strong> is a tight, atmospheric, grid-precise cinematic platformer where players inhabit a living Bamanankan-speaking Bamako underground. You never sit through a grammar lesson or flashcard screen. Instead, every passphrase at a mud-brick <em>blon</em> gate, every plural tally bridge beneath the Grand Marché, every river-ferry call in Bozola, and every proverbial duel at dusk teaches the language by making its structure physical.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h4>1. Immersion, Not Instruction <span class="t d">Decided</span></h4>
+      <p>Zero lesson menus, zero vocabulary scores, and no English translation by default. Meaning is carried by posture, architecture, gesture, and consequence.</p>
+    </div>
+    <div class="card">
+      <h4>2. Sebeni Morphemes as Architecture <span class="t d">Decided</span></h4>
+      <p>Roots, particles, and suffixes (validated offline via <strong>Sebeni + DabaX + MDF</strong>) behave like carved physical mechanisms—bridges, locks, and verbal counters.</p>
+    </div>
+    <div class="card">
+      <h4>3. Deliberate Weight &amp; Flow <span class="t d">Decided</span></h4>
+      <p>1989 <em>Prince of Persia</em> discipline: grid-exact footwork, readable leap distances, ledge mantling, and <em>toron</em>-pole momentum where every jump is a real decision.</p>
+    </div>
+    <div class="card">
+      <h4>4. Tense, Non-Gory Stakes <span class="t d">Decided</span></h4>
+      <p>Patrolling sentries, timed sluice-gates, crumbling laterite, pursuit beats, and sharp civic stakes—with language and wit replacing blades, and crisp sundial rewinds on failure.</p>
+    </div>
+    <div class="card">
+      <h4>5. Made With, Not About <span class="t o">Open</span></h4>
+      <p>Bambara/Manding speakers, jeliw, and cultural consultants co-author every spoken clause, character name, and architectural detail before production locks.</p>
+    </div>
+    <div class="card">
+      <h4>6. Accessible Without Reading <span class="t d">Decided</span></h4>
+      <p>Designed for Teen/YA and Adult players (plus family co-play). You can finish the entire game by ear and eye alone; an opt-in Knotted Memory-Cord unlocks deep morphological inspection.</p>
+    </div>
+  </div>
+
+  <h3>One Game, Three Depths</h3>
+  <ul>
+    <li><b>The Action-Atmosphere Player</b> experiences a taut, tactile 2.5D stealth-platformer across an unforgettable West African subterranean city.</li>
+    <li><b>The Narrative &amp; Cultural Player</b> follows an early-20s courier's coming-of-age across six historic-feeling Bamako quarters, resolving a conflict between living memory and technocratic erasure.</li>
+    <li><b>The Language Learner</b> absorbs real Bamanankan phonology, tone, and morphotactics organically—and can open the in-world <b>Knotted Memory-Cord</b> at any moment to replay audio, inspect Sebeni morpheme splits, or enable slow listening loops.</li>
+  </ul>
+</section>
+
+<!-- 02 TITLE & STORY -->
+<section id="story">
+  <div class="kicker">Chapter 02 · Narrative Spine</div>
+  <h2>The Title &amp; Mission Arc: <em>The Silenced Testimony</em></h2>
+
+  <h3>Why <em>Kárato</em>? <span class="t d">Decided</span></h3>
+  <p>In Bambara lexicography (attested in <code>bam/baseline.dict</code> alongside <em>kárankarantɔ</em> = <code>káran</code> + <code>-tɔ</code>, <em>téméraire, étourdi jusqu'à l'imprudence</em>, and synonym <em>sìbantɔ</em>), <em>kárato</em> means <em>daredevil, reckless</em>—built visibly from a root + stative suffix (<code>-tɔ</code>). In Niaréla, older couriers and guild elders toss the nickname at our 22-year-old protagonist <b>Nsan</b> (attested traditional 2nd-son Bambara name <code>nsàn</code> in <code>bam/baseline.dict</code>): the runner who vaults compound roofs instead of taking the stair and dives into flooded cisterns on a dare. Over one unbroken day, the story turns <em>kárato</em> from a warning into a title of civic honour—and the word itself is the player's first encounter with meaning built from morpheme parts.</p>
+
+  <div class="callout indigo">
+    <b>Core Mission Premise — The Silenced Testimony:</b><br>
+    Bamako's shared water rights, market passageways, and craft commons are bound together by a living oral charter—the <em>Kuma-Kɔrɔ</em> <span class="t p">Proposed</span>—kept across four underground guilds (Compound, Market, River, Forge) and recited in full at each seasonal assembly. At dawn, the <b>Seal-Keepers</b>—a centralized civic faction led by Chief Redactor <b>Sɛrɛ</b>—raid the Niaréla keeper's <em>blon</em>, detain Karato's mentor <b>Màma Kɔrɔ</b>, and lock the subterranean courier circuit so a silent replacement decree can pass unopposed at the <b>Dusk Assembly (Lajɛ)</b>.
+  </div>
+
+  <h3>Clean Four-Clause Progression (Dawn → Dusk)</h3>
+  <ol>
+    <li><b>Inciting Incident (Dawn · Niaréla):</b> Karato slips out of a compound lockdown with only the opening cadence of the Testimony and Màma Kɔrɔ's <b>Knotted Memory-Cord</b>.</li>
+    <li><b>Gathering the Living Clauses (Morning → Midday · Grand Marché &amp; Bozola):</b> Karato navigates the sunken bazaar vaults and Niger-fed river cisterns, earning the <em>Market Clause</em> and <em>River Clause</em> from guild elders while outpacing both Seal-Keeper patrols and a skeptical rival courier, <b>Dusu</b>.</li>
+    <li><b>Midpoint Reversal &amp; Dark Moment (Early Afternoon · Sotuba Forge Quarter):</b> Inside the laterite smithy caverns, Karato secures the <em>Forge Clause</em>—only to walk into an ambush sprung by Sɛrɛ's lieutenant. Karato escapes a high-tension verbal/platforming trap, but the Memory-Cord is torn and two clauses are scrambled.</li>
+    <li><b>Reassembly &amp; Alliance (Late Afternoon · Kuluba / Point G Escarpment):</b> Climbing into the rock-cut acoustic galleries above the city, Karato and Dusu set aside their rivalry. Using carved Sebeni morpheme-gate stones (<em>Gates of Parts</em>), the player physically rebuilds the fractured clauses from collected roots and suffixes and reaches the detained Màma Kɔrɔ to verify the closing cadence.</li>
+    <li><b>Climax &amp; Resolution (Dusk · The Great Kɛnɛ):</b> After a final rooftop-and-vault sprint past alerted sentries into the sunken council amphitheater, Karato faces Sɛrɛ in a climactic <b>Call-and-Answer Proverbial Duel</b> before the assembled guilds. Delivering the complete Testimony faithfully in Bamanankan breaks the decree and secures the underground commons.</li>
+  </ol>
+</section>
+
+<!-- 03 CHARACTERS -->
+<section id="characters">
+  <div class="kicker">Chapter 03 · Cast &amp; Voices</div>
+  <h2>Character Dossiers</h2>
+  <p>Every character is anchored to a Bamako district, a distinct social role, and a deliberate <b>Bamanankan vocal register</b> so learners hear natural variation in pace, cadence, and idiom. Core names are locked for the vertical slice <span class="t d">Decided</span> and grounded directly in attested entries from <code>sebeni/beni/data/baselines/bam/baseline.dict</code>.</p>
+
+  <figure class="plate">
+    <img src="../../assets/mande_karato/plates/karato-character-plate.jpg" alt="Concept art of Karato, early-20s Bamako underground courier on a banco courtyard ledge at dawn">
+    <figcaption><b>Plate 01 · Character Key Art — Karato (~22):</b> Athletic silhouette built for 2.5D orthographic readability. Deep-indigo tunic with ochre <em>bògòlanfini</em> trim, leather courier satchel, and the knotted memory-cord looped at the belt.</figcaption>
+  </figure>
+
+  <div class="grid-2">
+    <div class="card char-card">
+      <div class="card-head"><h3>Nsan “Karato” <span class="t d">Decided</span></h3><span class="badge">Protagonist · Age 22</span></div>
+      <div class="char-meta">Home Quarter: Niaréla · <code>bam.dict</code>: <em>nsàn</em> (traditional 2nd-son name) + <em>kárankarantɔ</em></div>
+      <dl>
+        <dt>Motivation</dt><dd>Prove that Màma Kɔrɔ's trust wasn't misplaced—and protect the living neighborhood passages that raised them.</dd>
+        <dt>Core Flaw</dt><dd>Moves faster than they listen; treats old ceremony as slow clutter until the city's survival depends on exact words.</dd>
+        <dt>Vocal Register</dt><dd>Youthful, quick Bamako urban Bamanankan—starts clipped and impulsive, grows measured and resonant by Act 6.</dd>
+        <dt>Arc</dt><dd>From reckless rooftop daredevil (<em>kárato</em> as scolding) to poised bearer of the collective charter (<em>kárato</em> as honour).</dd>
+      </dl>
+    </div>
+
+    <div class="card char-card">
+      <div class="card-head"><h3>Màma Kɔrɔ <span class="t d">Decided</span></h3><span class="badge">Mentor · Age 64</span></div>
+      <div class="char-meta">Home Quarter: Niaréla · Role: Elder Jeli &amp; Charter Keeper</div>
+      <dl>
+        <dt>Motivation</dt><dd>Pass the <em>Kuma-Kɔrɔ</em> to a generation that can carry it into a changing city without losing its roots.</dd>
+        <dt>Core Flaw</dt><dd>Refuses to flee her compound at dawn, choosing dignity over escape so Karato has time to slip underground.</dd>
+        <dt>Vocal Register</dt><dd>Warm, unhurried, tonal-crystal Bamanankan—serves as the learner's clearest acoustic anchor in Acts 1 and 5.</dd>
+        <dt>Arc</dt><dd>Detained in Act 1; her knotted cord guides Karato all day until she bears witness at the Dusk Assembly.</dd>
+      </dl>
+    </div>
+
+    <div class="card char-card">
+      <div class="card-head"><h3>Dusu <span class="t d">Decided</span></h3><span class="badge">Rival → Ally · Age 23</span></div>
+      <div class="char-meta">Home Quarter: Grand Marché · <code>bam.dict</code>: <em>dùsu</em> (heart, courage)</div>
+      <dl>
+        <dt>Motivation</dt><dd>Keep the guilds' courier network disciplined and uncompromised; initially believes Karato will get everyone caught.</dd>
+        <dt>Core Flaw</dt><dd>Over-reliant on written tallies and rigid protocol; struggles to improvise when routes collapse.</dd>
+        <dt>Vocal Register</dt><dd>Crisp, formal market Bamanankan; in Acts 2–3, Dusu's contrasting repetitions let the player hear subtle grammatical errors.</dd>
+        <dt>Arc</dt><dd>Races and needles Karato through the bazaar and cisterns, then risks guild exile in Act 5 to help rebuild the torn Testimony.</dd>
+      </dl>
+    </div>
+
+    <div class="card char-card">
+      <div class="card-head"><h3>Sɛrɛ <span class="t d">Decided</span></h3><span class="badge">Antagonist · Age 42</span></div>
+      <div class="char-meta">Quarter: Kuluba / Council Hall · <code>bam.dict</code>: <em>sɛ́rɛ</em> (group, rigid order)</div>
+      <dl>
+        <dt>Motivation</dt><dd>Genuinely believes Bamako's future requires sweeping away "labyrinthine oral customs" in favor of one centralized, silent municipal charter.</dd>
+        <dt>Core Flaw</dt><dd>Confuses uniformity with strength; underestimates the resilience of people who know every alley and proverb by heart.</dd>
+        <dt>Vocal Register</dt><dd>Authoritative, clipped, rhetorical Bamanankan—commands sentries with sharp imperatives and challenges Karato in Act 6's duel.</dd>
+        <dt>Arc</dt><dd>Closes the underground at dawn, orchestrates the Act 4 ambush, and is publicly outmaneuvered—not killed—by the living Testimony at dusk.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h3>Supporting Cast &amp; District Anchors</h3>
+  <div class="grid-3">
+    <div class="card">
+      <h4>The Three Guild Keepers <span class="t d">Decided</span></h4>
+      <p><b>Grand Marché Master Weaver</b> (counting, plurals <code>-w</code>, barter cadence), <b>Bozola River-Keeper</b> (postpositions, directions, quiet stealth), and <b>MPyè</b> (<code>npyɛ̀</code> in <code>bam.dict</code> — traditional 4th-son name), the <b>Sotuba Master Numu</b> (smithing imperatives, rhythm, craft verbs).</p>
+    </div>
+    <div class="card">
+      <h4>The Frame Jeli <span class="t d">Decided</span></h4>
+      <p>The musical framing voice (kora &amp; ngoni; synthesized via <b>Djelia</b> for the vertical-slice demo) heard between acts. Speaks the slowest, most lyrical lines and subtly alters closing couplets based on how faithfully the player held each clause.</p>
+    </div>
+    <div class="card">
+      <h4>Kɔnɔ — The Scout <span class="t d">Decided</span></h4>
+      <p>Named from <code>kɔ̀nɔ</code> (<em>oiseau</em>, attested in <code>bam.dict</code>): a grounded Sahelian kestrel that perches on <em>toron</em> beams, alerts Nsan to hidden alcoves or sentry patrols, and gives physical cues when a spoken phrase is misbuilt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 WORLD -->
+<section id="world">
+  <div class="kicker">Chapter 04 · Setting &amp; Spatial Grammar</div>
+  <h2>Reimagined Bamako Underground (Traditional African Layout)</h2>
+  <p>Rather than generic stone dungeons or European sewers, <strong>Mande Karato's</strong> underground is a <b>hybrid nocturnal and subterranean Bamako</b> shaped by authentic West African / Sudano-Sahelian spatial logic. Above-ground moonlight rooftops and sunken subterranean passages share one continuous architectural language:</p>
+  <ul>
+    <li><b>Concentric Compounds (<em>du</em> / <em>lu</em>):</b> Rooms nest around central sunken courtyards open to narrow sky-wells, giving natural vertical shafts of daylight/moonlight and clear sightlines for 2.5D stealth.</li>
+    <li><b><em>Blon</em> Entrance Vestibules:</b> Transitional mud-brick gatehouses that act as natural room thresholds, checkpoint shrines, and call-and-answer puzzle chambers.</li>
+    <li><b><em>Banco</em> Arches &amp; <em>Toron</em> Timber Poles:</b> Sculpted earth-brick walls studded with projecting wooden beams—authentic structural scaffolding that doubles as Karato's primary parkour handholds and swing-bars.</li>
+    <li><b><em>Bògòlanfini</em> (Mud-Cloth) Geometry:</b> Carved and painted geometric motifs on gateways and lintels serve as diegetic signage for Sebeni morpheme slots, uniting visual heritage with puzzle legibility.</li>
+  </ul>
+
+  <figure class="plate">
+    <img src="../../assets/mande_karato/plates/bamako-underground-architecture.jpg" alt="Environment concept art of the Grand Marché Vaults showing Sudano-Sahelian sunken courtyards, banco arches, and toron timber poles">
+    <figcaption><b>Plate 02 · Environment Concept — Grand Marché Vaults:</b> Concentric sunken bazaar courtyards beneath Bamako. Sky-well sunlight slices into indigo shadow across woven ochre awnings, sculpted <em>banco</em> arches, and climbable <em>toron</em> beams.</figcaption>
+  </figure>
+
+  <div class="blueprint">
+    <svg viewBox="0 0 920 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bamako Underground Six-District Route and Elevation Map">
+      <defs>
+        <linearGradient id="skygrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#273268"/>
+          <stop offset="28%" stop-color="#B9801F"/>
+          <stop offset="55%" stop-color="#3F7A5A"/>
+          <stop offset="78%" stop-color="#8C3F27"/>
+          <stop offset="100%" stop-color="#19224D"/>
+        </linearGradient>
+      </defs>
+      <!-- Sky/Time Ribbon -->
+      <rect x="20" y="14" width="880" height="24" rx="5" fill="url(#skygrad)" opacity="0.92"/>
+      <text x="34" y="30" fill="#FFF" font-family="Noto Sans,sans-serif" font-size="11" font-weight="700">DAWN (Act 1)</text>
+      <text x="195" y="30" fill="#FFF" font-family="Noto Sans,sans-serif" font-size="11" font-weight="700">MORNING (Act 2)</text>
+      <text x="360" y="30" fill="#FFF" font-family="Noto Sans,sans-serif" font-size="11" font-weight="700">MIDDAY (Act 3)</text>
+      <text x="520" y="30" fill="#FFF" font-family="Noto Sans,sans-serif" font-size="11" font-weight="700">AFTERNOON (Act 4)</text>
+      <text x="682" y="30" fill="#FFF" font-family="Noto Sans,sans-serif" font-size="11" font-weight="700">LATE DAY (Act 5)</text>
+      <text x="824" y="30" fill="#FFF" font-family="Noto Sans,sans-serif" font-size="11" font-weight="700">DUSK (Act 6)</text>
+
+      <!-- Surface Ground Line -->
+      <path d="M 20 132 L 320 132 L 350 155 L 480 155 L 520 120 L 660 118 L 720 74 L 900 74" fill="none" stroke="#B98D52" stroke-width="3" stroke-dasharray="6 4"/>
+      <text x="26" y="124" fill="#8C3F27" font-family="Noto Sans,sans-serif" font-size="10" font-weight="700">SURFACE BAMAKO (ROOFTOPS &amp; COURTYARDS)</text>
+      <text x="726" y="66" fill="#8C3F27" font-family="Noto Sans,sans-serif" font-size="10" font-weight="700">KULUBA ESCARPMENT</text>
+
+      <!-- Joliba River Basin -->
+      <path d="M 330 225 Q 410 245 495 225 L 495 268 L 330 268 Z" fill="#3F7A5A" opacity="0.24"/>
+      <text x="358" y="256" fill="#3F7A5A" font-family="Noto Sans,sans-serif" font-size="10" font-weight="700">JOLIBA (NIGER) CISTERNS</text>
+
+      <!-- Route Path -->
+      <path d="M 85 150 C 145 150, 175 186, 240 186 C 305 186, 335 224, 405 224 C 480 224, 505 180, 575 180 C 645 180, 675 112, 735 112 C 790 112, 815 96, 855 96" fill="none" stroke="#B9801F" stroke-width="4"/>
+
+      <!-- District Nodes -->
+      <g font-family="Noto Sans,sans-serif">
+        <circle cx="85" cy="150" r="13" fill="#1F2A5C" stroke="#F4F2EC" stroke-width="3"/>
+        <text x="85" y="154" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">1</text>
+        <text x="85" y="178" text-anchor="middle" fill="#1F2A5C" font-size="11" font-weight="700">Niaréla</text>
+        <text x="85" y="192" text-anchor="middle" fill="#555B6E" font-size="9.5">Compounds &amp; Blon</text>
+
+        <circle cx="240" cy="186" r="13" fill="#B9801F" stroke="#F4F2EC" stroke-width="3"/>
+        <text x="240" y="190" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">2</text>
+        <text x="240" y="214" text-anchor="middle" fill="#1F2A5C" font-size="11" font-weight="700">Grand Marché</text>
+        <text x="240" y="228" text-anchor="middle" fill="#555B6E" font-size="9.5">Sunken Bazaar Vaults</text>
+
+        <circle cx="405" cy="224" r="13" fill="#3F7A5A" stroke="#F4F2EC" stroke-width="3"/>
+        <text x="405" y="228" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">3</text>
+        <text x="405" y="203" text-anchor="middle" fill="#1F2A5C" font-size="11" font-weight="700">Bozola &amp; Joliba</text>
+        <text x="405" y="190" text-anchor="middle" fill="#555B6E" font-size="9.5">River Cisterns &amp; Sluices</text>
+
+        <circle cx="575" cy="180" r="13" fill="#8C3F27" stroke="#F4F2EC" stroke-width="3"/>
+        <text x="575" y="184" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">4</text>
+        <text x="575" y="208" text-anchor="middle" fill="#1F2A5C" font-size="11" font-weight="700">Sotuba Forges</text>
+        <text x="575" y="222" text-anchor="middle" fill="#555B6E" font-size="9.5">Numu Laterite Caverns</text>
+
+        <circle cx="735" cy="112" r="13" fill="#1F2A5C" stroke="#F4F2EC" stroke-width="3"/>
+        <text x="735" y="116" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800">5</text>
+        <text x="735" y="140" text-anchor="middle" fill="#1F2A5C" font-size="11" font-weight="700">Kuluba / Point G</text>
+        <text x="735" y="154" text-anchor="middle" fill="#555B6E" font-size="9.5">Acoustic Rock Galleries</text>
+
+        <circle cx="855" cy="96" r="15" fill="#B9801F" stroke="#1F2A5C" stroke-width="3"/>
+        <text x="855" y="100" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">6</text>
+        <text x="855" y="128" text-anchor="middle" fill="#1F2A5C" font-size="11" font-weight="700">Great Kɛnɛ</text>
+        <text x="855" y="142" text-anchor="middle" fill="#555B6E" font-size="9.5">Dusk Council Courtyard</text>
+      </g>
+
+      <!-- Elevation Footer -->
+      <rect x="20" y="280" width="880" height="22" rx="4" fill="#ECE8DD"/>
+      <text x="34" y="295" fill="#555B6E" font-family="Noto Sans,sans-serif" font-size="10" font-weight="600">SPATIAL ARC: Surface Dawn Courtyard → Deep Subterranean Market &amp; River Cisterns → Laterite Forge Terraces → High Escarpment → Open Dusk Amphitheater</text>
+    </svg>
+    <div class="blueprint-cap"><b>Blueprint 01 · Bamako Underground Route &amp; Elevation Profile:</b> The player descends from Niaréla compounds into the river-level vaults before climbing the sandstone escarpment to the Great Kɛnɛ—mirroring the narrative arc from flight to civic standing.</div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <h4>1. Niaréla Compounds</h4>
+      <p>Concentric mud-brick family courts, indigo dye pits, granary silhouettes, and hidden <em>blon</em> cellar doors. Introduces movement, shadow alcoves, and call-and-answer greetings.</p>
+    </div>
+    <div class="card">
+      <h4>2. Grand Marché Vaults</h4>
+      <p>Sunken covered arcades, overhead cloth-awning rafters, counting halls, and lantern galleries. Home to the Weavers' Guild and plural tally-bridge puzzles.</p>
+    </div>
+    <div class="card">
+      <h4>3. Bozola &amp; Joliba Cisterns</h4>
+      <p>Traditional river-village steps and pirogue landings transposed underground: emerald Niger sluice channels, reed culverts, and echoing water-level stealth.</p>
+    </div>
+    <div class="card">
+      <h4>4. Sotuba Forge Quarter</h4>
+      <p>Terraced red-laterite <em>numu</em> smithy compounds carved beneath the rapids. Rhythmic bellows, suspended <em>toron</em> catwalks, collapsing sandstone, and the Act 4 ambush.</p>
+    </div>
+    <div class="card">
+      <h4>5. Kuluba / Point G Galleries</h4>
+      <p>Rock-cut sandstone ledges and open-air acoustic amphitheaters overlooking Bamako. Carved <em>bògòlanfini</em> morpheme gates where the fractured Testimony is rebuilt.</p>
+    </div>
+    <div class="card">
+      <h4>6. The Great Kɛnɛ</h4>
+      <p>Monumental sunken council square ringed by baobab roots and <em>banco</em> pillars. Lit by twilight indigo and oil lanterns for the final proverbial duel.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CHAPTER PATH -->
+<section id="chapters">
+  <div class="kicker">Chapter 05 · Level Progression</div>
+  <h2>Six-Chapter Path &amp; Room Beat Sheet</h2>
+  <p>Each chapter comprises <b>6 to 10 self-contained <em>Prince of Persia</em> rooms</b> (30–90 seconds per room) linked by <em>blon</em> threshold checkpoints, giving players crisp retry loops and natural breathing pauses.</p>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Ch.</th>
+          <th>Time &amp; Quarter</th>
+          <th>Bamanankan Focus</th>
+          <th>Sebeni Target</th>
+          <th>Core Mechanic</th>
+          <th>Tension / Hazard</th>
+          <th>Testimony Beat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1</b></td>
+          <td>Dawn · Niaréla</td>
+          <td>Greetings, kinship, identity</td>
+          <td><code>PART</code> + <code>STEM</code> call/response</td>
+          <td>Call-and-answer gates; roof-to-cellar traversal</td>
+          <td>Lockdown curfew; first sentry silhouettes</td>
+          <td>Receive opening cadence &amp; Knotted Cord</td>
+        </tr>
+        <tr>
+          <td><b>2</b></td>
+          <td>Morning · Grand Marché</td>
+          <td>Objects, numbers, plurality</td>
+          <td><code>STEM + -w</code> (plural)</td>
+          <td>Plural bridges &amp; awning rafter parkour</td>
+          <td>Bazaar patrols; Dusu's rival race</td>
+          <td>Earn Weavers' Clause; Dusu tests precision</td>
+        </tr>
+        <tr>
+          <td><b>3</b></td>
+          <td>Midday · Bozola &amp; Joliba</td>
+          <td>Postpositions, directions, water</td>
+          <td>Locatives (<code>-la</code>/<code>-na</code>) &amp; spatial particles</td>
+          <td>Spoken directional currents &amp; sluice stealth</td>
+          <td>Timed floodgates; lantern river-sentries</td>
+          <td>Earn River Clause; outwit river-gate block</td>
+        </tr>
+        <tr>
+          <td><b>4</b></td>
+          <td>Afternoon · Sotuba Forges</td>
+          <td>Action verbs, imperatives</td>
+          <td>Verb stems + <code>-ta</code> / <code>-bali</code></td>
+          <td>Heard commands drive leaps &amp; bellows timing</td>
+          <td>Collapsing laterite; lieutenant ambush duel</td>
+          <td>Earn Forge Clause, then cord is torn in trap</td>
+        </tr>
+        <tr>
+          <td><b>5</b></td>
+          <td>Late Day · Kuluba / Point G</td>
+          <td>Derived states, agent nouns</td>
+          <td><code>-tɔ</code>, <code>-nen|ba</code>, <code>-baga|tɔ</code></td>
+          <td>Gates of Parts (morpheme stone assembly)</td>
+          <td>High cliff wind-ledges; Dusu co-op switches</td>
+          <td>Rebuild fractured clauses; verify with Màma Kɔrɔ</td>
+        </tr>
+        <tr>
+          <td><b>6</b></td>
+          <td>Dusk · The Great Kɛnɛ</td>
+          <td>Proverbs, full clauses, questions</td>
+          <td>Full FST-valid multi-clause utterances</td>
+          <td>High-speed pursuit + Proverbial Duel</td>
+          <td>Alerted Seal-Keepers; Sɛrɛ's rhetorical counter</td>
+          <td>Deliver complete Testimony; earn <em>Karato</em> honour</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Act-by-Act Narrative Beats</h3>
+  <div class="act-card">
+    <div class="act-top"><b>Act 1 · Dawn at Niaréla — The Raid &amp; The Threshold</b><span class="act-tags">Clause 1/4 · Onboarding</span></div>
+    <ul class="beat-list">
+      <li><b>Entry:</b> Karato vaults across dawn compound roofs to deliver a routine parcel and spots Seal-Keeper lanterns surrounding Màma Kɔrɔ's <em>blon</em>.</li>
+      <li><b>Obstacle:</b> Slip past two courtyard guards without raising the gong; answer the blind alley-keeper's Bamanankan greeting to unlock the dye-pit descent.</li>
+      <li><b>Turn:</b> Màma Kɔrɔ presses the Knotted Memory-Cord into Karato's palm and speaks the opening cadence slowly before stepping out to stall the raid.</li>
+      <li><b>Exit:</b> Karato drops into the subterranean passage as the heavy <em>banco</em> trapdoor seals overhead.</li>
+    </ul>
+  </div>
+
+  <div class="act-card">
+    <div class="act-top"><b>Act 2 · Morning under Grand Marché — The Weavers' Clause</b><span class="act-tags">Clause 2/4 · Plurality (-w)</span></div>
+    <ul class="beat-list">
+      <li><b>Entry:</b> Emerge into sunken market courtyards lit by shafts from the bazaar above; overhead ochre awnings form a second high-route.</li>
+      <li><b>Obstacle:</b> Single cargo stones block narrow walkways; triggering the spoken plural (<code>STEM + -w</code>) aligns multiple counterweights into passable bridges.</li>
+      <li><b>Turn:</b> Rival courier <b>Dusu</b> intercepts Karato mid-vault, deliberately repeating the opening clause with a wrong suffix so the player hears the mismatch and corrects it.</li>
+      <li><b>Exit:</b> The Master Weaver grants the second knot on the cord and opens the drainage stairwell toward Bozola.</li>
+    </ul>
+  </div>
+
+  <div class="act-card">
+    <div class="act-top"><b>Act 3 · Midday in Bozola &amp; Joliba Cisterns — The River Clause</b><span class="act-tags">Clause 3/4 · Spatial Stealth</span></div>
+    <ul class="beat-list">
+      <li><b>Entry:</b> Descend to emerald Niger water channels lined with stepped stone landings and submerged pirogue docks.</li>
+      <li><b>Obstacle:</b> Follow the Bozo River-Keeper's spoken directional cues (<em>above, beneath, across, inside</em>) while timing jumps between rising sluice-gates and ducking into shadow alcoves as lantern barges glide past.</li>
+      <li><b>Turn:</b> Seal-Keepers flood the main ferry lock; Karato executes a daring <em>toron</em>-pole crossing to save a stranded guild boat, earning the River-Keeper's respect and the third clause.</li>
+      <li><b>Exit:</b> Board a silent subterranean skiff that carries Karato into the roaring laterite caverns beneath Sotuba rapids.</li>
+    </ul>
+  </div>
+
+  <div class="act-card turn">
+    <div class="act-top"><b>Act 4 · Early Afternoon in Sotuba Forges — The Ambush</b><span class="act-tags">Clause 4/4 · Midpoint Reversal</span></div>
+    <ul class="beat-list">
+      <li><b>Entry:</b> Enter terraced red-laterite smithy compounds echoing with <em>numu</em> hammers and rhythmic bellows.</li>
+      <li><b>Obstacle:</b> Classic <em>Prince of Persia</em> pressure-plate and collapsing-ledge gauntlets synced to heard Bambara imperative verbs (<em>jump, crouch, hold, cross</em>).</li>
+      <li><b>Turn:</b> Right after the Master <em>Numu</em> imparts the Forge Clause, Sɛrɛ's lieutenant springs an ambush—triggering the game's first <b>Proverbial Duel</b>. Karato escapes up a chimney shaft, but the cord snags and tears, leaving two clauses fragmented.</li>
+      <li><b>Exit:</b> Bruised and humbled, Karato climbs toward the sandstone cliffs of Kuluba—realizing speed alone cannot mend broken words.</li>
+    </ul>
+  </div>
+
+  <div class="act-card">
+    <div class="act-top"><b>Act 5 · Late Afternoon in Kuluba / Point G — Acoustic Reassembly</b><span class="act-tags">Rebuilding · Morpheme Gates</span></div>
+    <ul class="beat-list">
+      <li><b>Entry:</b> High rock-cut galleries where subterranean tunnels open onto sunlit cliffside terraces overlooking Bamako and the Niger.</li>
+      <li><b>Obstacle:</b> Carved <em>Gates of Parts</em> require pairing root stones and suffix stones (<code>-tɔ</code>, <code>-bali</code>, <code>-nen|ba</code>, <code>-baga|tɔ</code>) in valid Sebeni morphotactic order to open resonant echo-doors.</li>
+      <li><b>Turn:</b> Dusu arrives with the missing cord fragment recovered from Sotuba. Together they reach the cliffside holding courtyard where Màma Kɔrɔ confirms the final cadence through the lattice.</li>
+      <li><b>Exit:</b> With the Testimony whole and dusk tinting the sky indigo, Dusu draws away the hill patrol so Karato can make the final run.</li>
+    </ul>
+  </div>
+
+  <div class="act-card climax">
+    <div class="act-top"><b>Act 6 · Dusk at The Great Kɛnɛ — The Reckoning</b><span class="act-tags">Climax · Proverbial Duel</span></div>
+    <ul class="beat-list">
+      <li><b>Entry:</b> A breathless rooftop-and-archway sprint across twilight Bamako as Seal-Keeper horns sound across the quarters.</li>
+      <li><b>Obstacle:</b> Synthesize every movement and linguistic skill—rapid plural switches, imperative leaps, and stealth slips—to breach the sunken Council Courtyard before the last lantern is extinguished.</li>
+      <li><b>Turn:</b> Confront <b>Sɛrɛ</b> center-stage in a three-phase <b>Call-and-Answer Proverbial Duel</b>. Each time Sɛrɛ tries to dismiss or distort a clause, Karato answers with the exact spoken Testimony clause in rhythm.</li>
+      <li><b>Resolution:</b> The four guilds echo the closing refrain. Sɛrɛ's decree stalls, Màma Kɔrɔ is released, and the Frame Jeli closes the verse by naming the runner <em>Karato</em>—no longer a warning, but a civic honour.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 06 SEBENI ENGINE -->
+<section id="sebeni">
+  <div class="kicker">Chapter 06 · Language-Learning Engine</div>
+  <h2>Sebeni Integration: DabaX, MDF &amp; Morphotactics</h2>
+  <p><strong>Mande Karato</strong> does not bolt arbitrary vocabulary onto a platformer. Its entire linguistic backbone is compiled offline from <b><code>mlsftwrs/sebeni</code></b> using three tightly coupled components—<b>MDF lexicons</b>, <b>FST morphotactic grammars</b>, and <b>DabaX strict parsing</b>—so every puzzle, clue, and learner-cord breakdown is morphologically sound before a single line of voice audio is recorded.</p>
+
+  <div class="blueprint">
+    <svg viewBox="0 0 920 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sebeni MDF, Morphotactics, and DabaX to Babylon.js Pipeline">
+      <g font-family="Noto Sans,sans-serif">
+        <!-- Column 1: Authoring & Sebeni Sources -->
+        <rect x="16" y="18" width="185" height="58" rx="7" fill="#1F2A5C"/>
+        <text x="108" y="42" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">MDF Lexicon (.dict)</text>
+        <text x="108" y="60" text-anchor="middle" fill="#E7BA68" font-size="9.5">2.63 MB bam · \lx \ps \ge \xv</text>
+
+        <rect x="16" y="90" width="185" height="58" rx="7" fill="#1F2A5C"/>
+        <text x="108" y="114" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">Morphotactics (.gram)</text>
+        <text x="108" y="132" text-anchor="middle" fill="#E7BA68" font-size="9.5">25.7 KB FST · START→SUFF→END</text>
+
+        <rect x="16" y="162" width="185" height="56" rx="7" fill="#3F7A5A"/>
+        <text x="108" y="186" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">Speaker Scripts</text>
+        <text x="108" y="203" text-anchor="middle" fill="#F4F2EC" font-size="9.5">Clauses · Proverbial Duels · Cues</text>
+
+        <!-- Arrows to DabaX -->
+        <path d="M 201 47 L 248 106 M 201 119 L 248 119 M 201 190 L 248 132" stroke="#B9801F" stroke-width="2.5" fill="none"/>
+
+        <!-- Column 2: DabaX -->
+        <rect x="252" y="62" width="175" height="114" rx="8" fill="#8C3F27"/>
+        <text x="339" y="92" text-anchor="middle" fill="#FFF" font-size="12.5" font-weight="800">Sebeni / DabaX</text>
+        <text x="339" y="112" text-anchor="middle" fill="#F4F2EC" font-size="10">strict_parse=True</text>
+        <text x="339" y="130" text-anchor="middle" fill="#E7BA68" font-size="9.5">• Validates stem+affix slots</text>
+        <text x="339" y="146" text-anchor="middle" fill="#E7BA68" font-size="9.5">• Scores disambiguation</text>
+        <text x="339" y="162" text-anchor="middle" fill="#E7BA68" font-size="9.5">• Flags invalid distractors</text>
+
+        <!-- Arrow to Speaker Review -->
+        <path d="M 427 119 L 466 119" stroke="#B9801F" stroke-width="3" fill="none"/>
+
+        <!-- Column 3: Demo Audio / Djelia TTS -->
+        <rect x="470" y="62" width="165" height="114" rx="8" fill="#B9801F"/>
+        <text x="552" y="90" text-anchor="middle" fill="#19224D" font-size="11.5" font-weight="800">Djelia Speech (Demo)</text>
+        <text x="552" y="109" text-anchor="middle" fill="#19224D" font-size="9.5">Bambara AI TTS Stems</text>
+        <text x="552" y="126" text-anchor="middle" fill="#19224D" font-size="9.5">Tone &amp; Pace Audit</text>
+        <text x="552" y="143" text-anchor="middle" fill="#19224D" font-size="9.2">Full Release: Native Voices</text>
+        <text x="552" y="163" text-anchor="middle" fill="#FFF" font-size="8.8" font-weight="700">OFFLINE AUDIO BUILD</text>
+
+        <!-- Arrow to Babylon Runtime -->
+        <path d="M 635 119 L 674 119" stroke="#1F2A5C" stroke-width="3" fill="none"/>
+
+        <!-- Column 4: Static Bundles & Babylon Runtime -->
+        <rect x="678" y="34" width="226" height="170" rx="8" fill="#F4F2EC" stroke="#1F2A5C" stroke-width="2.5"/>
+        <text x="791" y="58" text-anchor="middle" fill="#1F2A5C" font-size="12" font-weight="800">Babylon.js Client (Offline)</text>
+        <rect x="694" y="70" width="194" height="32" rx="4" fill="#ECE8DD"/>
+        <text x="791" y="90" text-anchor="middle" fill="#1B2033" font-size="9.8" font-weight="700">lesson_graph.json + morph_fst.json</text>
+        <rect x="694" y="110" width="194" height="32" rx="4" fill="#ECE8DD"/>
+        <text x="791" y="130" text-anchor="middle" fill="#1B2033" font-size="9.8" font-weight="700">Morpheme Gates · Plural Bridges · Duels</text>
+        <rect x="694" y="150" width="194" height="36" rx="4" fill="#1F2A5C"/>
+        <text x="791" y="172" text-anchor="middle" fill="#E7BA68" font-size="9.5" font-weight="700">IndexedDB Mastery · Zero Runtime Parser</text>
+      </g>
+    </svg>
+    <div class="blueprint-cap"><b>Blueprint 02 · Offline Sebeni + Djelia Compilation Pipeline:</b> Open <code>bam/baseline.dict</code> MDF entries and <code>.gram</code> FST rules pass through DabaX offline; for the vertical-slice demo, <b>Djelia</b> synthesizes Bambara <code>.ogg/.m4a</code> voice stems offline (swappable 1-for-1 with studio native recordings for full release). The Babylon.js client runs zero runtime NLP.</div>
+  </div>
+
+  <h3>1. Open MDF Lexicon (<code>bam/baseline.dict</code>) → Game Vocabulary &amp; Cord Glosses <span class="t d">Decided</span></h3>
+  <p>The <b>Bambara MDF lexicon</b> (<code>sebeni/beni/data/baselines/bam/baseline.dict</code>, 13,530 entries, 2.63 MB) is <b>open and cleared for use</b>. During the offline build, Sebeni extracts headwords, morpheme splits (<code>\mm</code>), glosses (<code>\gf</code>), and usage examples (<code>\xv</code>) to populate each chapter's vocabulary and the opt-in <b>Knotted Memory-Cord</b>. Below are verbatim entries directly from <code>bam/baseline.dict</code>:</p>
+  <div class="code-label">Verbatim MDF Specimens (sebeni/beni/data/baselines/bam/baseline.dict)</div>
+  <pre>\lx kárankarantɔ            \lx bùlon                \lx kɛ́nɛ
+\mm káran:v:veiller         \ps n                    \ps n
+\mm tɔ:mrph:ST              \gf antichambre          \gf clarté
+\ps adj/n                   \gvf antichambre         \xv kɛ́nɛ kàn
+\gf téméraire                                        \xf en public, ouvertement
+\smf (étourdi jusqu'à l'imprudence)
+\sy kárankarannci           \lx nsàn                \lx npyɛ̀
+                            \ps n · \gf Nsan         \ps n · \gf MPyè
+                            \smf 2e fils (prénom)    \smf 4e garçon (prénom)</pre>
+
+  <h3>2. Sebeni Morphotactics (<code>.gram</code> FST) → Physical Puzzle Rules</h3>
+  <p>From the repository's <code>sebeni_grammar_bam.json</code> baseline (<code>25,697</code>-byte <code>.gram</code> ruleset, <code>START → STEM → NEXT(SUFF) → TERMINAL</code> transitions), Bambara's productive suffix chains map directly onto interactive room mechanics:</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Sebeni Suffix / Slot</th>
+          <th>Linguistic Function</th>
+          <th>In-Game Diegetic Mechanic</th>
+          <th>Chapter Anchor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>PART</code> + <code>STEM</code></td>
+          <td>Greetings, particles, discourse markers</td>
+          <td><b>Call-and-Answer <em>Blon</em> Gates:</b> Answer a keeper's spoken prompt to unbar compound passages.</td>
+          <td>Ch. 1 · Niaréla</td>
+        </tr>
+        <tr>
+          <td><code>STEM + -w</code></td>
+          <td>Pluralization</td>
+          <td><b>Plural Bridges:</b> A single stone blocks a gap; attaching <code>-w</code> spawns aligned stepping-stones across the vault.</td>
+          <td>Ch. 2 · Grand Marché</td>
+        </tr>
+        <tr>
+          <td><code>-la</code> / <code>-na</code> + postpositions</td>
+          <td>Locative, progressive, agentive</td>
+          <td><b>Spoken Currents &amp; Sluice Paths:</b> Follow heard spatial relations to pick dry ledges and safe barge crossings.</td>
+          <td>Ch. 3 · Bozola</td>
+        </tr>
+        <tr>
+          <td>Verb <code>STEM</code> + <code>-ta</code> / <code>-bali</code></td>
+          <td>Imperatives, gerundive ("to be done"), privative ("un-able")</td>
+          <td><b>Command Timing &amp; Forge Locks:</b> Heard verbs trigger rhythmic bellows/leaps; <code>-bali</code> marks impassable hazards.</td>
+          <td>Ch. 4 · Sotuba</td>
+        </tr>
+        <tr>
+          <td><code>-tɔ</code>, <code>-nen|ba</code>, <code>-nen|nin</code>, <code>-baga|tɔ</code></td>
+          <td>Stative, augmentative/diminutive, chained agent+stative</td>
+          <td><b>Gates of Parts:</b> Slot carved root and suffix tablets in valid FST order; invalid chains trigger comical physical misfires.</td>
+          <td>Ch. 5 · Kuluba</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3. DabaX Strict Parsing &amp; Hidden Learner Model</h3>
+  <ul>
+    <li><b>DabaX Gatekeeper (<code>strict_parse=True</code>):</b> Every game sentence and puzzle combination is parsed offline by DabaX to verify 100% morphotactic legality, generate exact token-to-morpheme alignments, and ensure wrong-answer distractors are either ungrammatical (for misfire puzzles) or semantically distinct (for duel choices).</li>
+    <li><b>Speaker Authority Rule:</b> DabaX proves a Bambara sentence <em>parses</em>—never that it is natural, idiomatic, or socially respectful. Native speakers sign off on every node (<code>reviewedBy</code> + <code>approved: true</code>).</li>
+    <li><b>Demo Audio Strategy (Djelia AI Speech) <span class="t d">Decided</span>:</b> For the vertical-slice demo, all Bamanankan speech stems are pre-generated offline using <b>Djelia</b> (Bambara speech TTS) from DabaX-validated scripts and audited for tone and pacing. Because every utterance is referenced by static <code>utteranceId</code> in <code>lesson_graph.json</code>, demo stems swap 1-for-1 with studio native-speaker recordings for full release.</li>
+    <li><b>Hidden Learner Model &amp; Knotted Memory-Cord Unlock <span class="t d">Decided</span>:</b> Locally in <code>IndexedDB</code>, the runtime tracks exposure, comprehension, and production per morpheme ID (e.g. <code>m:PL-w</code>, <code>m:STAT-tɔ</code>). No score or XP bar is ever displayed. The opt-in <b>Knotted Memory-Cord</b> breakdown unlocks <b>right after the first <em>bùlon</em> gate</b> in Act 1—keeping Room 1 pure zero-text immersion while rewarding curiosity immediately afterward.</li>
+  </ul>
+</section>
+
+<!-- 07 GAMEPLAY -->
+<section id="play">
+  <div class="kicker">Chapter 07 · Mechanics &amp; Feel</div>
+  <h2>Gameplay Systems, Stealth &amp; Proverbial Duels</h2>
+
+  <figure class="plate">
+    <img src="../../assets/mande_karato/plates/babylon-gameplay-mockup.jpg" alt="2.5D side-on orthographic Babylon.js gameplay mockup showing Karato leaping over Bozola river cisterns toward a Morpheme Gate">
+    <figcaption><b>Plate 03 · 2.5D Gameplay Mockup (Babylon.js Orthographic View):</b> Grid-precise <em>Prince of Persia</em> leap across a Bozola river cistern channel toward a <em>toron</em> ledge, with a Seal-Keeper patrol in the archway below and a glowing ochre <em>bògòlanfini</em> Morpheme Gate ahead. Zero HUD clutter.</figcaption>
+  </figure>
+
+  <h3>1. Grid-Precise Locomotion Metrics (1989 <em>Prince of Persia</em> Discipline)</h3>
+  <p>Every room is authored on a <b>1.5 m × 1.5 m</b> architectural tile grid so players read jump reach intuitively from floor slabs and wall beams:</p>
+  <ul>
+    <li><b>Locomotion:</b> Walk, careful half-step (edge-safe), sprint, standing leap (<b>2 tiles</b>), running leap (<b>3 tiles</b>), wall-vault, ledge-hang &amp; mantle (<b>2 tiles vertical</b>), drop-roll, <em>toron</em>-pole swing, shadow-crouch, and sluice/lever pull.</li>
+    <li><b>Animation Weight:</b> Deliberate anticipation frames and momentum recovery—every jump is a commitment, rewarding observation over button-mashing.</li>
+  </ul>
+
+  <div class="blueprint">
+    <svg viewBox="0 0 920 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side-on 2.5D Prince of Persia tile metrics, stealth alcove, and Morpheme Gate blueprint">
+      <!-- Grid background -->
+      <rect x="16" y="16" width="888" height="232" rx="8" fill="#19224D"/>
+      <g stroke="#2C3A78" stroke-width="1" opacity="0.6">
+        <line x1="16" y1="64" x2="904" y2="64"/>
+        <line x1="16" y1="112" x2="904" y2="112"/>
+        <line x1="16" y1="160" x2="904" y2="160"/>
+        <line x1="16" y1="208" x2="904" y2="208"/>
+        <line x1="90" y1="16" x2="90" y2="248"/>
+        <line x1="164" y1="16" x2="164" y2="248"/>
+        <line x1="238" y1="16" x2="238" y2="248"/>
+        <line x1="312" y1="16" x2="312" y2="248"/>
+        <line x1="386" y1="16" x2="386" y2="248"/>
+        <line x1="460" y1="16" x2="460" y2="248"/>
+        <line x1="534" y1="16" x2="534" y2="248"/>
+        <line x1="608" y1="16" x2="608" y2="248"/>
+        <line x1="682" y1="16" x2="682" y2="248"/>
+        <line x1="756" y1="16" x2="756" y2="248"/>
+        <line x1="830" y1="16" x2="830" y2="248"/>
+      </g>
+
+      <!-- Left Banco Platform & Shadow Alcove -->
+      <rect x="16" y="160" width="222" height="88" fill="#8C6A40"/>
+      <rect x="64" y="106" width="74" height="54" rx="28" fill="#0E132B"/>
+      <text x="101" y="98" text-anchor="middle" fill="#AEB9F2" font-family="Noto Sans,sans-serif" font-size="9.5" font-weight="700">SHADOW ALCOVE</text>
+
+      <!-- Water Gap -->
+      <rect x="238" y="214" width="222" height="34" fill="#3F7A5A" opacity="0.85"/>
+      <text x="349" y="235" text-anchor="middle" fill="#F4F2EC" font-family="Noto Sans,sans-serif" font-size="10" font-weight="700">3-TILE WATER GAP (SUNDIAL REWIND ON FALL)</text>
+
+      <!-- Mid Toron Pole -->
+      <circle cx="349" cy="112" r="7" fill="#E0AA4A"/>
+      <text x="349" y="96" text-anchor="middle" fill="#E0AA4A" font-family="Noto Sans,sans-serif" font-size="9.5" font-weight="700">TORON POLE</text>
+
+      <!-- Running Leap Arc -->
+      <path d="M 218 156 Q 284 74 349 112 Q 408 82 472 156" fill="none" stroke="#E7BA68" stroke-width="3" stroke-dasharray="6 4"/>
+      <text x="278" y="64" text-anchor="middle" fill="#E7BA68" font-family="Noto Sans,sans-serif" font-size="10" font-weight="700">RUNNING LEAP (3 TILES)</text>
+
+      <!-- Right Upper & Lower Platform -->
+      <rect x="460" y="160" width="444" height="88" fill="#8C6A40"/>
+      <rect x="460" y="160" width="148" height="10" fill="#B98D52"/>
+
+      <!-- Sentry Patrol Cone -->
+      <polygon points="565,148 648,128 648,160" fill="#E0AA4A" opacity="0.24"/>
+      <circle cx="560" cy="142" r="7" fill="#D97A5B"/>
+      <line x1="560" y1="149" x2="560" y2="160" stroke="#D97A5B" stroke-width="3"/>
+      <text x="580" y="190" text-anchor="middle" fill="#F4F2EC" font-family="Noto Sans,sans-serif" font-size="9.5" font-weight="700">SENTRY PATROL CONE</text>
+
+      <!-- Morpheme Gate -->
+      <rect x="756" y="72" width="38" height="88" fill="#B9801F" stroke="#F4F2EC" stroke-width="2"/>
+      <rect x="708" y="138" width="28" height="22" rx="3" fill="#F4F2EC"/>
+      <text x="722" y="153" text-anchor="middle" fill="#1F2A5C" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700">STEM</text>
+      <rect x="740" y="138" width="18" height="22" rx="3" fill="#E0AA4A"/>
+      <text x="749" y="153" text-anchor="middle" fill="#19224D" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700">-w</text>
+      <text x="775" y="62" text-anchor="middle" fill="#F4F2EC" font-family="Noto Sans,sans-serif" font-size="10" font-weight="700">MORPHEME GATE</text>
+
+      <!-- Exit Blon -->
+      <rect x="844" y="96" width="50" height="64" rx="22" fill="#0E132B" stroke="#E0AA4A" stroke-width="2"/>
+      <text x="869" y="86" text-anchor="middle" fill="#E7BA68" font-family="Noto Sans,sans-serif" font-size="9.5" font-weight="700">BLON EXIT</text>
+    </svg>
+    <div class="blueprint-cap"><b>Blueprint 03 · Side-On Room &amp; Locomotion Metrics:</b> Every room combines readable 1.5 m tile-step jumps, <em>toron</em> poles, shadow-alcove stealth, and a Sebeni Morpheme Gate leading into the next <em>blon</em> checkpoint.</div>
+  </div>
+
+  <h3>2. Tension, Stealth &amp; Non-Gory Consequences</h3>
+  <ul>
+    <li><b>Patrols &amp; Shadow Stealth:</b> Seal-Keeper sentries sweep courtyards with warm lantern cones. Karato can crouch into recessed <em>banco</em> alcoves, climb above onto market awnings, or distract a guard with a tossed pebble. Being caught triggers a brisk capture-and-reset to the room's <em>blon</em> threshold—no graphic violence.</li>
+    <li><b>Environmental Traps:</b> Collapsing laterite slabs, rhythmic forge-bellows gusts, and timed Niger sluice-gates. A missed leap triggers a smooth <b>3-second sundial / kora-chord rewind</b> to the last safe ledge.</li>
+  </ul>
+
+  <h3>3. Call-and-Answer Proverbial Duels (Replacing Sword Combat)</h3>
+  <p>Where 1989 <em>Prince of Persia</em> locks the player into tense sword duels, <strong>Mande Karato</strong> stages theatrical, rhythmic <b>Proverbial Duels</b> (Act 4 Sotuba Ambush and Act 6 Great Kɛnɛ Climax). Both speakers shift stance and distance across the courtyard in three escalating beats:</p>
+  <ol>
+    <li><b>The Call:</b> The opponent steps forward and delivers a sharp Bamanankan challenge or distorted Testimony clause.</li>
+    <li><b>The Counter-Read:</b> Three diegetic cord-knots pulse in time with the kora/balafon beat—one carries the exact Sebeni-valid reply, while two carry tonal or morphological traps.</li>
+    <li><b>The Turn:</b> Answering cleanly shifts spatial momentum, driving the opponent back a tile and rallying watching guilds; misstepping yields ground and cues a swift recovery chance.</li>
+  </ol>
+
+  <h3>4. Accessibility</h3>
+  <p>Adjustable game speed (<code>0.75×</code> / <code>1.0×</code>), infinite listening-loop mode during spoken gates, high-contrast silhouette outlines, zero flashing strobes, and full playability with zero mandatory reading.</p>
+</section>
+
+<!-- 08 BABYLON.JS -->
+<section id="babylon">
+  <div class="kicker">Chapter 08 · Development Framework</div>
+  <h2>Babylon.js Framework &amp; Technical Architecture</h2>
+  <p>The game is built in <b>Babylon.js (v7+ · TypeScript · Vite)</b> targeting 60 FPS on modern desktops, laptops, and tablets—completely offline-first once cached, with zero cloud inference or runtime NLP dependencies.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Camera &amp; 2.5D Presentation</h4>
+      <ul>
+        <li><b>Orthographic Side-On Camera:</b> <code>FreeCamera</code> locked in <code>ORTHOGRAPHIC_CAMERA</code> mode with gentle horizontal lead and room-framing transitions across <em>blon</em> thresholds.</li>
+        <li><b>Lighting &amp; Materials:</b> Custom flat-shaded / stylized PBR materials for <em>banco</em> earth, laterite, and indigo cloth; directional sky-well shafts paired with warm flickering lantern point lights.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Scene Graph &amp; Asset Strategy</h4>
+      <ul>
+        <li><b>Modular <code>glTF/GLB</code> Kits:</b> Shared architectural meshes (arches, <em>toron</em> poles, carved reliefs, awnings) rendered via Babylon <code>ThinInstance</code> batches to keep draw calls under 45 per room.</li>
+        <li><b>Performer-Referenced Animation:</b> Low-poly skeletal rigs animated from real West African movement &amp; gesture reference footage—honoring 1989 rotoscoping craft.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Deterministic 60 Hz Loop &amp; Rewind</h4>
+      <ul>
+        <li><b>Locomotion FSM:</b> Fixed-timestep physics &amp; state machine (<code>Idle · Step · Run · Leap · Hang · Mantle · Crouch · Swing · Duel · Rewind</code>) decoupled from render frame rate.</li>
+        <li><b>Sundial Ring Buffer:</b> Stores 180 compact state snapshots (3 seconds at 60 Hz) for instant, allocation-free rewind on missed jumps.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Voice-First Audio &amp; Local Persistence</h4>
+      <ul>
+        <li><b>Voice Ducking Bus:</b> Web Audio bus automatically ducks kora/balafon/ngoni stems by <code>-8 dB</code> whenever a Bamanankan utterance fires so tone and vowel length stay crystal clear.</li>
+        <li><b>IndexedDB Only:</b> Stores chapter checkpoints and the Hidden Learner Model locally; zero accounts, zero telemetry, zero servers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Character Rendering Pipeline: Option A Locked <span class="t d">Decided</span></h3>
+  <p><b>Option A (Stylized Flat-Shaded 3D Skeletal Rigs)</b> is locked as the canonical rendering pipeline for <strong>Mande Karato</strong>. Keeping characters as real-time 3D skeletal <code>glTF</code> rigs inside Babylon.js delivers dynamic rim lighting on every <em>banco</em> ledge, smooth 60 Hz locomotion blending, and—critically—<b>seamless embedded in-engine 3D cinematics</b> with zero video-file bloat. Option B is retained below as archived A/B exploration.</p>
+
+  <div class="grid-2">
+    <figure class="plate" style="margin:0;border:2px solid var(--ind)">
+      <img src="../../assets/mande_karato/plates/render-option-a-3d-skeletal.jpg" alt="Option A rendering test: stylized flat-shaded 3D skeletal character rig of Nsan Karato in Babylon.js">
+      <figcaption><b>Option A · Stylized Flat-Shaded 3D Skeletal Rig <span class="t d">Selected</span>:</b> Faceted low-poly 3D character catching dynamic sky-well rim light and casting real-time 3D shadows on <em>banco</em> ledges. Enables seamless in-engine perspective cinematics and fast duel-gesture iteration.</figcaption>
+    </figure>
+    <figure class="plate" style="margin:0;opacity:.85">
+      <img src="../../assets/mande_karato/plates/render-option-b-rotoscoped-sprite.jpg" alt="Option B rendering test: high-frame-rate rotoscoped 2D sprite card of Nsan Karato inside a 3D Babylon.js banco courtyard">
+      <figcaption><b>Option B · Rotoscoped 2D Sprite Card (Archived A/B):</b> Crisp hand-traced 2D silhouette over the 3D <em>banco</em> stage. Evaluated and deferred in favor of unified 3D lighting and real-time in-engine cinematic camera pushes.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Embedded In-Engine Cinematics (<code>CinematicDirector</code>) <span class="t d">Decided</span></h3>
+  <p>Story beats are embedded directly inside the live Babylon.js scene—never jarring external MP4 cutaways. When Nsan crosses a cinematic trigger or <em>bùlon</em> threshold, <code>CinematicDirector</code> smoothly hands off from the side-on <code>ORTHOGRAPHIC_CAMERA</code> to a <code>PERSPECTIVE</code> cinematic spline camera (dolly, close two-shot, low-angle standoff) with subtle <code>8%</code> letterbox bars, plays keyframed skeletal <code>AnimationGroup</code> clips synced to <b>Djelia</b> Bamanankan voice stems (auto-ducking music by <code>-8 dB</code>), and eases back into orthographic gameplay control with <b>0 ms reload</b>. Every cutscene supports hold-to-skip and replay from the Knotted Memory-Cord.</p>
+
+  <div class="grid-2">
+    <figure class="plate" style="margin:0">
+      <img src="../../assets/mande_karato/plates/cinematic-01-dawn-cord.jpg" alt="Act 1 in-engine 3D skeletal cinematic: Màma Kɔrɔ handing the glowing ochre Knotted Memory-Cord to Nsan Karato at dawn">
+      <figcaption><b>Cinematic Plate A · <code>cin-01-dawn-cord</code> (Act 1):</b> Close perspective two-shot inside Màma Kɔrɔ's Niaréla <em>bùlon</em> as the elder passes the Knotted Memory-Cord while Seal-Keeper lantern shadows lengthen across the archway.</figcaption>
+    </figure>
+    <figure class="plate" style="margin:0">
+      <img src="../../assets/mande_karato/plates/cinematic-04-sotuba-ambush.jpg" alt="Act 4 in-engine 3D skeletal cinematic: Nsan Karato facing Sɛrɛ's lantern-bearing lieutenant in the red-laterite Sotuba forge cavern">
+      <figcaption><b>Cinematic Plate B · <code>cin-04-sotuba-ambush</code> (Act 4):</b> Dramatic low-angle perspective shot in the red-laterite Sotuba forge cavern right before Nsan's first Proverbial Duel and the tearing of the cord.</figcaption>
+    </figure>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Cinematic ID</th><th>Act &amp; Trigger</th><th>Length</th><th>Camera Grammar</th><th>Djelia Voice Stems</th><th>Gameplay Handoff</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>cin-01-dawn-cord</code></td><td>Act 1 · Niaréla inner court</td><td>~28 s</td><td>Slow push-in → close two-shot → tilt down to dye-pit</td><td>Frame Jeli + Màma Kɔrɔ (Clause 1)</td><td>Drops into 2.5D tunnel; first <em>bùlon</em> gate ahead</td></tr>
+        <tr><td><code>cin-02-marche-dusu</code></td><td>Act 2 · Grand Marché arch</td><td>~18 s</td><td>Pan across rafters → over-the-shoulder face-off</td><td>Dusu (deliberate error) + Nsan</td><td>Rival sprint starts across plural-bridge vaults</td></tr>
+        <tr><td><code>cin-03-bozola-sluice</code></td><td>Act 3 · Joliba ferry dock</td><td>~20 s</td><td>Low waterline dolly → wide sluice flood reveal</td><td>Bozola River-Keeper + sentry horn</td><td>Timed <em>toron</em>-pole crossing over rising water</td></tr>
+        <tr><td><code>cin-04-sotuba-ambush</code></td><td>Act 4 · Sotuba forge bridge</td><td>~25 s</td><td>Low-angle ember reveal → dutch-angle standoff</td><td>MPyè + Lieutenant challenge</td><td>Transitions seamlessly into Proverbial Duel #1</td></tr>
+        <tr><td><code>cin-05-kuluba-lattice</code></td><td>Act 5 · Kuluba cliff court</td><td>~24 s</td><td>Wide cliff panorama → intimate lattice close-up</td><td>Dusu + Màma Kɔrɔ verification</td><td>Twilight rooftop sprint toward The Great Kɛ́nɛ</td></tr>
+        <tr><td><code>cin-06-kene-reckoning</code></td><td>Act 6 · Great Kɛ́nɛ dusk</td><td>~35 s</td><td>Sweeping amphitheater crane → duel two-shot → guild rise</td><td>Sɛrɛ + Nsan + Frame Jeli coda</td><td>Climax Proverbial Duel → closing Testimony verse</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="code-label">Embedded Cinematic Timeline Contract — cinematic_manifest.json</div>
+  <pre>{
+  "cinematicId": "cin-01-dawn-cord",
+  "roomId": "ch1-niarela-03",
+  "letterboxPct": 8,
+  "skippable": true,
+  "cameraBlendMs": 650,
+  "shots": [
+    { "t": 0.0,  "type": "dolly-in",   "fovDeg": 34, "from": [4.2, 2.6, -7.5], "to": [2.4, 1.9, -4.1], "lookAt": "mama_koro_hands" },
+    { "t": 12.5, "type": "two-shot",   "fovDeg": 30, "from": [1.8, 1.8, -3.6], "to": [2.0, 1.8, -3.4], "lookAt": "knotted_cord" },
+    { "t": 22.0, "type": "tilt-down",  "fovDeg": 38, "from": [3.0, 2.2, -5.2], "to": [3.0, 0.9, -5.8], "lookAt": "dye_pit_hatch" }
+  ],
+  "tracks": [
+    { "t": 1.2,  "rig": "mama_koro", "anim": "offer_cord_slow", "audio": "audio/bam/djelia_ch1_clause1.ogg", "duckMusicDb": -8 },
+    { "t": 13.0, "rig": "nsan",      "anim": "receive_cord_nod", "audio": "audio/bam/djelia_ch1_nsan_ack.ogg" },
+    { "t": 19.5, "rig": "sentries",  "anim": "archway_shadow_march", "sfx": "sfx/brass_gong_distant.ogg" }
+  ],
+  "handoff": { "camera": "orthographic-gameplay", "blendMs": 550, "unlockControl": true }
+}</pre>
+
+  <div class="code-label">Static Runtime Contract — Compiled Sebeni + Djelia + Babylon Room Manifest (JSON)</div>
+  <pre>{
+  "roomId": "ch2-marche-04",
+  "district": "grand-marche-vaults",
+  "grid": { "tileMeters": 1.5, "widthTiles": 16, "heightTiles": 7 },
+  "cordUnlockedAfter": "ch1-niarela-blon-01",
+  "mechanic": "plural-bridge",
+  "sebeniNode": {
+    "utteranceId": "bam-ch2-04a",
+    "audio": "audio/bam/djelia_ch2_marche_04a.ogg",
+    "audioSource": "djelia-tts-demo",
+    "tokens": [
+      { "form": "kaba",   "slot": "STEM", "morphs": ["kaba"],      "gloss": ["stone"] },
+      { "form": "kabaw",  "slot": "SUFF", "morphs": ["kaba", "w"], "gloss": ["stone", "PL"] }
+    ],
+    "teaches": ["m:STEM-kaba", "m:PL-w"],
+    "dabaxStrictParse": true,
+    "reviewedBy": "speaker-bam-01",
+    "approved": true
+  },
+  "babylonKit": ["banco_arch_wide.glb", "awning_ochre.glb", "toron_beam.glb"],
+  "patrols": [{ "id": "sentry-01", "tiles": [8, 12], "lanternConeDeg": 42 }]
+}</pre>
+</section>
+
+<!-- 09 ART & SOUND -->
+<section id="art">
+  <div class="kicker">Chapter 09 · Visual &amp; Acoustic Identity</div>
+  <h2>Art Direction, Palette &amp; Sound</h2>
+  <p>The palette draws directly from Bamako's material culture—indigo dye pits, sun-baked <em>banco</em>, red laterite cliffs, ochre market cloth, bone-white mud-cloth linework, and the emerald Joliba river.</p>
+
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-chip" style="background:#1F2A5C"></div><div class="swatch-meta"><b>Deep Indigo</b>#1F2A5C · Shadows &amp; Tunic</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#B9801F"></div><div class="swatch-meta"><b>Lantern Ochre</b>#B9801F · Cues &amp; Gates</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#8C3F27"></div><div class="swatch-meta"><b>Sotuba Laterite</b>#8C3F27 · Cliffs &amp; Forges</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#B98D52"></div><div class="swatch-meta"><b>Banco Earth</b>#B98D52 · Mud-Brick Walls</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#3F7A5A"></div><div class="swatch-meta"><b>Joliba Green</b>#3F7A5A · River Cisterns</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#F4F2EC;border-bottom:1px solid #D2CEC2"></div><div class="swatch-meta"><b>Bone White</b>#F4F2EC · Reliefs &amp; Text</div></div>
+  </div>
+
+  <ul>
+    <li><b>Diegetic <em>Bògòlanfini</em> UI:</b> Mud-cloth geometric patterns decorate gates, stone tablets, and the Knotted Memory-Cord so architecture and puzzle grammar feel cut from one visual cloth.</li>
+    <li><b>Acoustic Direction:</b> Live-recorded <b>kora</b>, <b>balafon</b>, <b>ngoni</b>, and hand percussion composed with Manding musicians. Arrangements thin automatically around speech so Bamanankan voices are always the loudest, clearest element in the mix.</li>
+  </ul>
+</section>
+
+<!-- 10 STORYBOARDS -->
+<section id="boards">
+  <div class="kicker">Chapter 10 · Sequential Visualization</div>
+  <h2>Production Storyboards</h2>
+
+  <figure class="plate">
+    <img src="../../assets/mande_karato/plates/great-kene-duel-keyframe.jpg" alt="Storyboard keyframe of Karato and Sɛrɛ facing off in a proverbial duel at dusk inside the Great Kɛnɛ sunken council amphitheater">
+    <figcaption><b>Plate 04 · Climax Keyframe — Dusk Reckoning at The Great Kɛnɛ:</b> Karato (left, holding the Knotted Memory-Cord) faces Chief Redactor Sɛrɛ (right) in a non-violent proverbial duel surrounded by Bamako's four underground guilds.</figcaption>
+  </figure>
+
+  <h3>Strip A — Act 1 Opening Sequence (Niaréla at Dawn) <span class="t p">Proposed</span></h3>
+  <div class="sb">
+    <div class="pn">
+      <div class="pn-frame" style="background:linear-gradient(155deg,#19224D,#5B467A)"><span class="shot">01 · Wide Still</span><span class="cue">Audio: Frame Jeli</span></div>
+      <div class="cap"><b>Dawn Over Niaréla</b>Compounds in indigo silhouette. Only the Frame Jeli's voice—no music yet—sets the morning's stake.<span class="morph-tag">Intro · Frame Voice</span></div>
+    </div>
+    <div class="pn">
+      <div class="pn-frame" style="background:linear-gradient(155deg,#5B467A,#B9801F)"><span class="shot">02 · Tracking Side-On</span><span class="cue">Audio: Footsteps</span></div>
+      <div class="cap"><b>The Rooftop Leap</b>Karato sprints across sun-kissed granary roofs, vaulting a wide gap as an irritated neighbor calls out the title word.<span class="morph-tag">kára-tɔ (STEM+-tɔ)</span></div>
+    </div>
+    <div class="pn">
+      <div class="pn-frame" style="background:linear-gradient(155deg,#B9801F,#8C3F27)"><span class="shot">03 · High Angle</span><span class="cue">Audio: Brass Gong</span></div>
+      <div class="cap"><b>Lanterns at the Blon</b>Karato freezes on a <em>toron</em> beam: Seal-Keeper sentries are sealing Màma Kɔrɔ's courtyard below.<span class="morph-tag">Stealth · First Threat</span></div>
+    </div>
+    <div class="pn">
+      <div class="pn-frame" style="background:linear-gradient(155deg,#8C3F27,#6B4B2E)"><span class="shot">04 · Close Two-Shot</span><span class="cue">Audio: Slow Cadence</span></div>
+      <div class="cap"><b>The Knotted Cord</b>Inside the inner court, Màma Kɔrɔ hands over the Memory-Cord and speaks the opening Testimony clause slowly.<span class="morph-tag">Clause 1 · Cord UI</span></div>
+    </div>
+    <div class="pn">
+      <div class="pn-frame" style="background:linear-gradient(155deg,#6B4B2E,#1F2A5C)"><span class="shot">05 · Medium Tilt Down</span><span class="cue">Audio: Trapdoor Seal</span></div>
+      <div class="cap"><b>Descent Beneath the Dye Pits</b>Karato drops through the hidden cellar beneath the indigo vats as Màma Kɔrɔ steps forward to stall the raid.<span class="morph-tag">Transition · Underground</span></div>
+    </div>
+    <div class="pn">
+      <div class="pn-frame" style="background:linear-gradient(155deg,#1F2A5C,#3F7A5A)"><span class="shot">06 · 2.5D Orthographic</span><span class="cue">Audio: Keeper Call</span></div>
+      <div class="cap"><b>Control Begins</b>Camera locks to side-on gameplay. A lantern-lit <em>blon</em> gate waits ahead—the first call-and-answer greeting.<span class="morph-tag">PART + Greeting</span></div>
+    </div>
+  </div>
+
+  <h3>Strip B — Mid-Game Mechanics &amp; Act 6 Climax <span class="t p">Proposed</span></h3>
+  <div class="sb">
+    <div class="pn">
+      <div class="pn-frame" style="background:linear-gradient(155deg,#B9801F,#593B1E)"><span class="shot">07 · Wide Vault</span><span class="cue">Ch. 2 · Grand Marché</span></div>
+      <div class="cap"><b>The Plural Bridge</b>Karato slots the <code>-w</code> stone beneath the bazaar sky-well; one boulder multiplies into stepping slabs across the chasm.<span class="morph-tag">STEM + -w (PL)</span></div>
+    </div>
+    <div class="pn">
+      <div class="pn-frame" style="background:linear-gradient(155deg,#1F2A5C,#3F7A5A)"><span class="shot">08 · Low Waterline</span><span class="cue">Ch. 3 · Bozola</span></div>
+      <div class="cap"><b>Sluice-Gate Stealth</b>Crouched in a reed alcove as a Seal-Keeper lantern barge glides past; the River-Keeper whispers the next direction.<span class="morph-tag">Locatives · -la/-na</span></div>
+    </div>
+    <div class="pn">
+      <div class="pn-frame" style="background:linear-gradient(155deg,#8C3F27,#C96428)"><span class="shot">09 · Dynamic Pan</span><span class="cue">Ch. 4 · Sotuba</span></div>
+      <div class="cap"><b>Bellows &amp; Commands</b>The Master <em>Numu</em> calls rhythmic imperatives as forge-flames flare; Karato times a 3-tile leap onto a <em>toron</em> bar.<span class="morph-tag">Verb STEM · Imperative</span></div>
+    </div>
+    <div class="pn">
+      <div class="pn-frame" style="background:linear-gradient(155deg,#5A231D,#19224D)"><span class="shot">10 · Dramatic Dutch</span><span class="cue">Ch. 4 · Ambush</span></div>
+      <div class="cap"><b>The Torn Cord</b>Cornered by Sɛrɛ's lieutenant; Karato wins space via a hasty verbal counter and escapes, but half the cord rips free.<span class="morph-tag">Midpoint · Duel Intro</span></div>
+    </div>
+    <div class="pn">
+      <div class="pn-frame" style="background:linear-gradient(155deg,#3A4D8F,#B98D52)"><span class="shot">11 · Split Courtyard</span><span class="cue">Ch. 5 · Kuluba</span></div>
+      <div class="cap"><b>Gates of Parts</b>High on the sandstone cliff, Karato and Dusu pair carved root and suffix tablets to rebuild the fractured clauses.<span class="morph-tag">-tɔ · -bali · -nen|ba</span></div>
+    </div>
+    <div class="pn">
+      <div class="pn-frame" style="background:linear-gradient(155deg,#19224D,#B9801F)"><span class="shot">12 · Wide Amphitheater</span><span class="cue">Ch. 6 · Great Kɛnɛ</span></div>
+      <div class="cap"><b>The Dusk Reckoning</b>Center-stage in the sunken council square, Karato answers Sɛrɛ's decree with the complete Testimony as the guilds rise.<span class="morph-tag">Full FST · Proverbial Duel</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 APPENDICES -->
+<section id="appx">
+  <div class="kicker">Chapter 11 · Reference &amp; Governance</div>
+  <h2>Appendices, Checklist &amp; License Register</h2>
+
+  <h3>Glossary</h3>
+  <ul>
+    <li><b>Kárato:</b> Daredevil, reckless (<code>kára-tɔ</code>); the game's title word and first morpheme lesson.</li>
+    <li><b>Sebeni:</b> Open-source Malian morphological toolkit (<code>mlsftwrs/sebeni</code>, MIT) housing MDF lexicons and FST grammars.</li>
+    <li><b>DabaX:</b> Strict morphological parser/checker built on Daba, used offline to verify 100% morphotactic legality.</li>
+    <li><b>MDF:</b> SIL Multi-Dictionary Formatter (<code>\lx</code>, <code>\ps</code>, <code>\ge</code>, <code>\xv</code>) for structured lexicon entries.</li>
+    <li><b>Morphotactics:</b> FST rules governing legal root-and-affix combinations (<code>START → STEM → SUFF → TERMINAL</code>).</li>
+    <li><b>Banco &amp; Toron:</b> Traditional Sudano-Sahelian earthen mud-brick construction (<em>banco</em>) and projecting structural timber poles (<em>toron</em>).</li>
+    <li><b>Blon &amp; Kɛnɛ:</b> Traditional compound entrance vestibule (<em>blon</em>) and open communal courtyard/square (<em>kɛnɛ</em>).</li>
+    <li><b>Bògòlanfini:</b> Traditional Malian mud-cloth geometric patterns used here as diegetic puzzle signage.</li>
+    <li><b>Jeli &amp; Numu:</b> Hereditary Mande oral historian/musician (<em>jeli</em>) and master blacksmith/artisan (<em>numu</em>).</li>
+    <li><b>Joliba:</b> The Manding name for the Niger River running through Bamako.</li>
+  </ul>
+
+  <h3>Speaker &amp; Cultural Review Checklist</h3>
+  <ul>
+    <li>Is every Bamanankan clause natural, idiomatic, and socially respectful for the speaker's age and role?</li>
+    <li>Does the recorded native audio match the orthography, vowel length, and tone marks exactly?</li>
+    <li>Are the Bamako district layouts, <em>banco</em>/<em>toron</em> forms, and guild portrayals culturally respectful and grounded?</li>
+    <li>Does each room's tension, stealth, and proverbial duel feel engaging for Teen/YA and Adult players without gratuitous violence?</li>
+    <li>Is every approved node signed with <code>reviewedBy</code> and date in the offline build manifest?</li>
+  </ul>
+
+  <h3>Source &amp; License Register</h3>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Asset / Component</th><th>Source</th><th>License</th><th>Shipped in Client?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Parser (Daba)</td><td><code>maslinych/daba</code></td><td>GPLv2+</td><td>No — Offline build only</td></tr>
+        <tr><td>Sebeni Toolkit &amp; Grammars</td><td><code>mlsftwrs/sebeni</code></td><td>MIT</td><td>Offline build + static FST subset</td></tr>
+        <tr><td>MDF Lexicon (<code>bam/baseline.dict</code>)</td><td>Sebeni <code>bam</code> baseline (13,530 entries)</td><td>Open / Cleared</td><td>Offline extraction → Cord glosses</td></tr>
+        <tr><td>Demo Speech Audio</td><td><b>Djelia</b> (Bambara AI Speech TTS)</td><td>Demo Pipeline</td><td>Yes — Pre-rendered <code>.ogg/.m4a</code></td></tr>
+        <tr><td>Babylon.js Engine</td><td><code>BabylonJS/Babylon.js</code></td><td>Apache 2.0</td><td>Yes — Runtime bundle</td></tr>
+        <tr><td>Full-Release Voices &amp; Music</td><td>Manding Speakers &amp; Musicians</td><td>Contributor agreement</td><td>Production phase swap-in</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 12 OPEN DECISIONS -->
+<section id="open">
+  <div class="kicker">Chapter 12 · Vertical-Slice Sign-Off</div>
+  <h2>Vertical-Slice Decision Ledger</h2>
+  <ol>
+    <li><b>Language Scope:</b> Bambara (<code>bam</code>) locked for the vertical slice. <span class="t d">Decided</span></li>
+    <li><b>Demo Speech Audio:</b> <b>Djelia</b> AI speech TTS generates offline Bambara stems for the playable demo; native studio recordings follow for full release. <span class="t d">Decided</span></li>
+    <li><b>Character &amp; Term Names:</b> Locked with traditional <code>bam/baseline.dict</code> attestations—<b>Nsan “Karato”</b> (<code>nsàn</code>), <b>Màma Kɔrɔ</b>, <b>Dusu</b> (<code>dùsu</code>), <b>Sɛrɛ</b> (<code>sɛ́rɛ</code>), <b>MPyè</b> (<code>npyɛ̀</code>), <b>Kɔnɔ</b> (<code>kɔ̀nɔ</code>), <b>Bùlon</b> (<code>bùlon</code>), and <b>Kɛ́nɛ</b> (<code>kɛ́nɛ kàn</code>). <span class="t d">Decided</span></li>
+    <li><b>Knotted Memory-Cord Unlock:</b> Unlocks immediately <b>after the first <em>bùlon</em> gate</b> in Act 1. <span class="t d">Decided</span></li>
+    <li><b>Character Rendering &amp; Cinematics:</b> <b>Option A (Stylized Flat-Shaded 3D Skeletal Rigs)</b> locked with <b>Embedded In-Engine 3D Cinematics</b> (<code>CinematicDirector</code> + <code>cinematic_manifest.json</code>). <span class="t d">Decided</span></li>
+    <li><b>MDF Dictionary Clearance:</b> <code>sebeni/beni/data/baselines/bam/baseline.dict</code> is open and cleared for offline extraction into the learner cord and puzzle lexicon. <span class="t d">Decided</span></li>
+  </ol>
+  <div class="callout river">
+    <b>Vertical-Slice Gate Cleared (6/6 Decided):</b> Story Bible Draft 1.0 is now locked and ready for Act 1 Babylon.js vertical-slice prototyping (Niaréla dawn rooftop → <code>cin-01-dawn-cord</code> → first <em>bùlon</em> gate → Knotted Memory-Cord unlock).
+  </div>
+</section>
+
+
+
+
+    </article>
+
+    <footer class="colophon">
+      <div><strong>The Sebeni Chronicle</strong> &bull; Vol. I, No. 8 Companion Story Bible (Draft 1.0) &bull; Crediting Antigravity Team, Adaption Labs, NVIDIA Build, and <code>Gemini 4 Neon-High-Orchestrator</code>.</div>
+      <div><a href="index.html">&larr; Back to Edition No. 8 Dispatch</a> &bull; <a href="play.html">Launch Fullscreen 3D Stage &rarr;</a></div>
+    </footer>
+  </div>
+
+  <script src="../../assets/chronicle.js"></script>
+</body>
+</html>

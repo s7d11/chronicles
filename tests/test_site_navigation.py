@@ -203,9 +203,25 @@ def test_editions_manifest_graph_integrity() -> None:
     assert "vol-01-no-07" in rev["vol-01-no-06"]
     assert "ed7-arena" in rev["vol-01-no-07"]
 
+    assert "vol-01-no-08" in by_id
+    assert "ed8-karato-stage" in by_id
+    assert "ed8-story-bible" in by_id
+    ed8 = by_id["vol-01-no-08"]
+    assert ed8["is_edition"] is True
+    assert ed8["issue_num"] == 10
+    assert ed8["parent_edition"] is None
+    assert ed8["vol_issue"] == "VOL. I · NO. 8"
+    assert ed8["short_title"] == "Edition No. 8"
+    assert ed8["url"] == "editions/vol-01-no-08/index.html"
+    ed8_refs = {r["id"] for r in ed8.get("builds_on", [])}
+    assert {"vol-01-no-07", "vol-01-no-04", "vol-01-no-03"}.issubset(ed8_refs)
+    assert "vol-01-no-08" in rev["vol-01-no-07"]
+    assert "ed8-karato-stage" in rev["vol-01-no-08"]
+    assert "ed8-story-bible" in rev["vol-01-no-08"]
+
     numbered = [item for item in manifest if item.get("is_edition") and isinstance(item.get("issue_num"), int)]
     latest = max(numbered, key=lambda x: x["issue_num"])
-    assert latest["id"] == "vol-01-no-07"
+    assert latest["id"] == "vol-01-no-08"
     front_html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
     assert latest["url"] in front_html
     assert latest["short_title"] in front_html or latest["vol_issue"] in front_html

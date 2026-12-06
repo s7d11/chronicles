@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mande Karato — Act 1 Vertical Slice (Babylon.js · Sebeni · Djelia)</title>
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<style>
+  :root{--ind:#19224D;--oc:#D99B32;--bg:#F4F2EC;--ink:#1B2033}
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ind);font-family:system-ui,-apple-system,sans-serif;color:#F4F2EC}
+  #renderCanvas{width:100%;height:100%;display:block;touch-action:none}
+
+  /* Cinematic 8% Letterbox Bars */
+  .lb{position:fixed;left:0;right:0;height:0;background:#090C1C;z-index:20;transition:height .45s ease}
+  #lbTop{top:0}#lbBot{bottom:0}
+  .lb.show{height:8vh}
+
+  #cinCaption{position:fixed;left:50%;bottom:9.5vh;transform:translateX(-50%);z-index:22;max-width:74ch;text-align:center;
+    background:rgba(15,20,42,.82);border:1px solid rgba(217,155,50,.55);padding:10px 18px;border-radius:8px;
+    font-size:.98rem;opacity:0;pointer-events:none;transition:opacity .3s}
+  #cinCaption.show{opacity:1}
+  #cinSkip{position:fixed;right:20px;bottom:2.2vh;z-index:25;background:rgba(217,155,50,.92);color:#14182D;border:none;
+    padding:6px 14px;border-radius:999px;font-weight:700;cursor:pointer;display:none}
+  #cinSkip.show{display:block}
+
+  /* Minimal Diegetic HUD */
+  #topHud{position:fixed;top:14px;left:16px;right:16px;z-index:12;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+  .pill{pointer-events:auto;background:rgba(15,20,42,.74);border:1px solid rgba(217,155,50,.45);padding:6px 13px;border-radius:999px;font-size:.82rem;color:#F4F2EC}
+  #cordBtn{pointer-events:auto;background:#263266;color:#AEB9F2;border:1.5px solid #4A5894;padding:7px 14px;border-radius:999px;font-weight:700;font-size:.82rem;cursor:not-allowed}
+  #cordBtn.unlocked{background:var(--oc);color:#14182D;border-color:#F4F2EC;cursor:pointer;box-shadow:0 0 16px rgba(217,155,50,.5)}
+
+  #diegeticBanner{position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:14;background:rgba(15,20,42,.85);
+    border-left:4px solid var(--oc);padding:9px 16px;border-radius:0 8px 8px 0;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s}
+  #diegeticBanner.show{opacity:1}
+
+  #controlsHint{position:fixed;left:16px;bottom:14px;z-index:12;background:rgba(15,20,42,.68);padding:6px 12px;border-radius:6px;font-size:.76rem;color:#D6DAE8}
+
+  /* Bùlon Call-and-Answer Panel */
+  #gatePanel{position:fixed;inset:0;z-index:30;background:rgba(10,14,32,.72);display:none;align-items:center;justify-content:center;padding:20px}
+  #gatePanel.open{display:flex}
+  .gate-card{background:var(--bg);color:var(--ink);max-width:560px;width:100%;border-radius:10px;padding:22px 24px;border:2px solid var(--oc);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  .gate-card h3{margin:0 0 6px;color:var(--ind)}
+  #gatePrompt{font-size:1.12rem;font-weight:700;margin:8px 0 14px;color:#8C3F27}
+  .choice-btn{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #CBD0D6;border-radius:7px;padding:10px 13px;margin:8px 0;font-size:.94rem;cursor:pointer;color:var(--ink)}
+  .choice-btn:hover{border-color:var(--oc);background:#FFF9EE}
+  #gateFeedback{min-height:22px;font-size:.86rem;color:#3F7A5A;font-weight:600;margin-top:8px}
+
+  /* Knotted Memory-Cord Drawer */
+  #cordDrawer{position:fixed;top:0;right:-400px;width:380px;max-width:92vw;height:100%;z-index:35;background:var(--bg);color:var(--ink);
+    border-left:3px solid var(--oc);padding:20px;overflow-y:auto;transition:right .3s ease;box-shadow:-10px 0 30px rgba(0,0,0,.35)}
+  #cordDrawer.open{right:0}
+  .cord-item{background:#fff;border:1px solid #D2CEC2;border-radius:8px;padding:12px;margin:10px 0}
+  .cord-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:.82rem;color:var(--ind)}
+  .cord-bam{font-weight:700;margin-bottom:6px}
+  .morph-pill{display:inline-block;background:#ECE8DD;padding:2px 7px;border-radius:4px;font-size:.76rem;margin:2px 4px 2px 0}
+  .mdf-ref{font-size:.74rem;color:#555B6E;margin-top:6px}
+  .replay-btn{background:var(--ind);color:#fff;border:none;border-radius:4px;padding:3px 9px;font-size:.74rem;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="renderCanvas"></canvas>
+
+<div id="lbTop" class="lb"></div>
+<div id="lbBot" class="lb"></div>
+<div id="cinCaption"></div>
+<button id="cinSkip">Skip Cinematic</button>
+
+<div id="topHud">
+  <div class="pill"><b>Mande Karato</b> · Act 1: Dawn at Niaréla (<code>bam</code>)</div>
+  <button id="cordBtn" disabled title="Unlocks after clearing the first bùlon gate">Knotted Cord · Locked (First Bùlon)</button>
+</div>
+<div id="diegeticBanner"></div>
+<div id="controlsHint"><b>A / D</b> Run · <b>Shift</b> Careful Step · <b>W / Space</b> Leap · <b>S</b> Shadow Crouch · <b>E</b> Call/Answer / -w · <b>R</b> Sundial Rewind</div>
+
+<div id="gatePanel">
+  <div class="gate-card">
+    <h3>Bùlon Gate — Call &amp; Answer</h3>
+    <div id="gatePrompt"></div>
+    <div id="gateChoices"></div>
+    <div id="gateFeedback"></div>
+    <div style="text-align:right;margin-top:10px"><button id="gateClose" class="replay-btn">Step Back</button></div>
+  </div>
+</div>
+
+<aside id="cordDrawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <h3 style="margin:0;color:var(--ind)">Knotted Memory-Cord</h3>
+    <button id="cordClose" class="replay-btn">Close</button>
+  </div>
+  <label style="font-size:.84rem;display:flex;gap:8px;align-items:center;margin-bottom:12px">
+    <input type="checkbox" id="slowLoopChk"> Slow Listening Mode (0.75× Djelia playback)
+  </label>
+  <div id="cordList"></div>
+</aside>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

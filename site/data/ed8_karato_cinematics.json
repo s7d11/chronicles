@@ -1,0 +1,96 @@
+{
+  "edition": "vol-01-no-08",
+  "cinematics": {
+    "cin-01-dawn-cord": {
+      "cinematicId": "cin-01-dawn-cord",
+      "roomId": "ch1-niarela-02",
+      "letterboxPct": 8,
+      "skippable": true,
+      "durationSec": 11.0,
+      "shots": [
+        {
+          "t": 0.0,
+          "type": "dolly-in",
+          "fovDeg": 36,
+          "from": [
+            16.5,
+            4.2,
+            -10.5
+          ],
+          "to": [
+            17.4,
+            2.7,
+            -6.2
+          ],
+          "lookAt": [
+            18.2,
+            1.8,
+            0.0
+          ]
+        },
+        {
+          "t": 4.0,
+          "type": "two-shot",
+          "fovDeg": 30,
+          "from": [
+            17.2,
+            2.3,
+            -4.8
+          ],
+          "to": [
+            18.0,
+            2.2,
+            -4.4
+          ],
+          "lookAt": [
+            18.3,
+            1.6,
+            0.0
+          ]
+        },
+        {
+          "t": 8.0,
+          "type": "tilt-down",
+          "fovDeg": 38,
+          "from": [
+            18.8,
+            2.8,
+            -6.4
+          ],
+          "to": [
+            21.0,
+            2.1,
+            -7.2
+          ],
+          "lookAt": [
+            21.5,
+            0.3,
+            0.0
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "t": 0.4,
+          "rig": "mama_koro",
+          "anim": "offerCord",
+          "caption": "Màma Kɔrɔ: « I ni sɔgɔma, Nsan. Kuma-kɔrɔ minɛ ka taa bùlon fɛ. »",
+          "utteranceId": "bam-ch1-02-clause1",
+          "duckMusicDb": -8
+        },
+        {
+          "t": 4.6,
+          "rig": "nsan",
+          "anim": "receiveCord",
+          "caption": "Nsan “Karato” knots the glowing ochre Memory-Cord to his belt."
+        },
+        {
+          "t": 7.8,
+          "rig": "sentry_01",
+          "anim": "patrolWalk",
+          "caption": "Seal-Keeper lanterns sweep Niaréla's outer arch — drop through the indigo dye pit."
+        }
+      ]
+    }
+  }
+}

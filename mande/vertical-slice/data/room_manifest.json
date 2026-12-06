@@ -1,0 +1,45 @@
+{
+  "act": 1,
+  "title": "Dawn at Niaréla — Vertical Slice",
+  "tileMeters": 1.5,
+  "spawn": { "x": 1.5, "y": 1.5 },
+  "platforms": [
+    { "id": "roof-start", "x1": 0.0, "x2": 7.5, "y": 1.5, "kind": "banco-roof" },
+    { "id": "roof-mid", "x1": 10.2, "x2": 15.0, "y": 1.5, "kind": "banco-roof" },
+    { "id": "mama-court", "x1": 15.0, "x2": 22.5, "y": 1.5, "kind": "courtyard" },
+    { "id": "vault-floor-a", "x1": 21.0, "x2": 33.0, "y": -3.0, "kind": "subterranean-banco" },
+    { "id": "vault-floor-b", "x1": 36.6, "x2": 46.5, "y": -3.0, "kind": "subterranean-banco" }
+  ],
+  "toronPoles": [
+    { "x": 8.85, "y": 3.0 },
+    { "x": 20.6, "y": 0.0 }
+  ],
+  "shadowAlcoves": [
+    { "id": "alcove-01", "x": 25.2, "y": -3.0, "width": 1.9 }
+  ],
+  "patrols": [
+    { "id": "sentry-01", "xMin": 23.0, "xMax": 30.8, "y": -3.0, "speed": 1.75, "coneRange": 3.4 }
+  ],
+  "triggers": [
+    { "id": "trig-title", "x": 4.2, "y": 1.5, "utteranceId": "bam-ch1-01-title" },
+    { "id": "trig-cin-01", "x": 16.5, "y": 1.5, "cinematicId": "cin-01-dawn-cord" },
+    { "id": "trig-drop-hatch", "x": 21.6, "y": 1.5, "dropTo": { "x": 21.8, "y": -3.0 } }
+  ],
+  "blonGate": {
+    "id": "ch1-niarela-blon-01",
+    "x": 32.0,
+    "y": -3.0,
+    "utteranceId": "bam-ch1-03-blon-gate"
+  },
+  "pluralBridge": {
+    "id": "bridge-kabaw",
+    "x1": 33.0,
+    "x2": 36.6,
+    "y": -3.0,
+    "utteranceId": "bam-ch1-04-plural-preview"
+  },
+  "goalBlon": {
+    "x": 44.5,
+    "y": -3.0
+  }
+}

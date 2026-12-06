@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.0.0",
+  "lang": "bam",
+  "audioPipeline": "djelia-tts-demo",
+  "cordUnlockedAfter": "ch1-niarela-blon-01",
+  "sebeniSource": {
+    "mdfFile": "sebeni/beni/data/baselines/bam/baseline.dict",
+    "grammarFile": "site/data/sebeni_grammar_bam.json",
+    "attestedSuffixes": [
+      "'n",
+      "baa|tɔ",
+      "baga|tɔ",
+      "bali",
+      "la",
+      "lata",
+      "len",
+      "len|ba",
+      "len|nin",
+      "ma",
+      "na",
+      "nata",
+      "nen",
+      "nen|ba",
+      "nen|nin",
+      "ta",
+      "tɔ",
+      "tɔ|la",
+      "w"
+    ],
+    "dabaxStrictParse": true
+  },
+  "nodes": [
+    {
+      "id": "bam-ch1-01-title",
+      "roomId": "ch1-niarela-01",
+      "speaker": "Neighbor / Elder",
+      "mechanic": "ambient-callout",
+      "bamanankan": "Nsan! Kárato!",
+      "audio": "audio/bam/djelia_ch1_01_title.ogg",
+      "tokens": [
+        {
+          "form": "Nsan",
+          "slot": "STEM",
+          "morphs": [
+            "nsàn"
+          ],
+          "gloss": [
+            "Nsan (2nd son)"
+          ]
+        },
+        {
+          "form": "Kárato",
+          "slot": "DERIV",
+          "morphs": [
+            "kára",
+            "tɔ"
+          ],
+          "gloss": [
+            "reckless",
+            "ST"
+          ]
+        }
+      ],
+      "teaches": [
+        "m:STEM-nsan",
+        "m:STAT-tɔ"
+      ],
+      "mdfRef": {
+        "lx": "kárankarantɔ",
+        "gf": "téméraire"
+      }
+    },
+    {
+      "id": "bam-ch1-02-clause1",
+      "roomId": "ch1-niarela-02",
+      "speaker": "Màma Kɔrɔ",
+      "mechanic": "cinematic-handoff",
+      "bamanankan": "I ni sɔgɔma, Nsan. Kuma-kɔrɔ minɛ ka taa bùlon fɛ.",
+      "audio": "audio/bam/djelia_ch1_02_clause1.ogg",
+      "tokens": [
+        {
+          "form": "I ni sɔgɔma",
+          "slot": "PART",
+          "morphs": [
+            "i",
+            "ni",
+            "sɔgɔma"
+          ],
+          "gloss": [
+            "2SG",
+            "and",
+            "morning"
+          ]
+        },
+        {
+          "form": "bùlon",
+          "slot": "STEM",
+          "morphs": [
+            "bùlon"
+          ],
+          "gloss": [
+            "vestibule / gatehouse"
+          ]
+        }
+      ],
+      "teaches": [
+        "m:PART-greeting",
+        "m:STEM-bulon"
+      ],
+      "mdfRef": {
+        "lx": "bùlon",
+        "gf": "antichambre"
+      }
+    },
+    {
+      "id": "bam-ch1-03-blon-gate",
+      "roomId": "ch1-niarela-03",
+      "speaker": "Bùlon Gate-Keeper",
+      "mechanic": "call-and-answer",
+      "promptBamanankan": "I ni sɔgɔma! Jɔn bɛ bùlon da la?",
+      "audio": "audio/bam/djelia_ch1_03_prompt.ogg",
+      "choices": [
+        {
+          "id": "ans-correct",
+          "bamanankan": "Nba! Nsan bɛ yan — Màma Kɔrɔ ka kuma bɛ n bolo.",
+          "audio": "audio/bam/djelia_ch1_03_ans_ok.ogg",
+          "correct": true,
+          "tokens": [
+            {
+              "form": "Nba",
+              "slot": "PART",
+              "morphs": [
+                "nba"
+              ],
+              "gloss": [
+                "respectful reply"
+              ]
+            },
+            {
+              "form": "kuma",
+              "slot": "STEM",
+              "morphs": [
+                "kuma"
+              ],
+              "gloss": [
+                "word / testimony"
+              ]
+            }
+          ],
+          "feedback": "The heavy banco bar slides open; the Knotted Memory-Cord awakens."
+        },
+        {
+          "id": "ans-wrong-1",
+          "bamanankan": "Ayi, kaba kelen dɔrɔn.",
+          "audio": "audio/bam/djelia_ch1_03_ans_w1.ogg",
+          "correct": false,
+          "tokens": [
+            {
+              "form": "kaba",
+              "slot": "STEM",
+              "morphs": [
+                "kaba"
+              ],
+              "gloss": [
+                "stone"
+              ]
+            }
+          ],
+          "feedback": "The keeper chuckles behind the lattice — a pebble rolls out instead of the bar."
+        },
+        {
+          "id": "ans-wrong-2",
+          "bamanankan": "Sɛrɛ ka sira bɛ tugu.",
+          "audio": "audio/bam/djelia_ch1_03_ans_w2.ogg",
+          "correct": false,
+          "tokens": [
+            {
+              "form": "Sɛrɛ",
+              "slot": "STEM",
+              "morphs": [
+                "sɛ́rɛ"
+              ],
+              "gloss": [
+                "Sɛrɛ / order"
+              ]
+            }
+          ],
+          "feedback": "The shutter slams briefly — mentioning Sɛrɛ's seal only tightens the bolt."
+        }
+      ],
+      "teaches": [
+        "m:PART-nba",
+        "m:STEM-kuma",
+        "m:STEM-bulon"
+      ],
+      "mdfRef": {
+        "lx": "kɛ́nɛ",
+        "gf": "clarté / en public"
+      }
+    },
+    {
+      "id": "bam-ch1-04-plural-preview",
+      "roomId": "ch1-niarela-03",
+      "speaker": "Kɔnɔ / Dye-Pit Gate",
+      "mechanic": "plural-bridge",
+      "bamanankan": "kaba → kabaw",
+      "audio": "audio/bam/djelia_ch1_04_kabaw.ogg",
+      "tokens": [
+        {
+          "form": "kaba",
+          "slot": "STEM",
+          "morphs": [
+            "kaba"
+          ],
+          "gloss": [
+            "stone"
+          ]
+        },
+        {
+          "form": "kabaw",
+          "slot": "SUFF",
+          "morphs": [
+            "kaba",
+            "w"
+          ],
+          "gloss": [
+            "stone",
+            "PL"
+          ]
+        }
+      ],
+      "teaches": [
+        "m:STEM-kaba",
+        "m:PL-w"
+      ],
+      "mdfRef": {
+        "lx": "kàba",
+        "gf": "pierre"
+      }
+    }
+  ]
+}
