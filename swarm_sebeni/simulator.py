@@ -238,6 +238,8 @@ class SwarmSebeniSimulator:
         self.tick: int = 0
         self.plot_owners: Dict[Tuple[int, int], int] = {}
         self.structures: Dict[Tuple[int, int], List[str]] = defaultdict(list)
+        self.plot_h_span: Dict[Tuple[int, int], int] = defaultdict(int)
+        self.plot_v_levels: Dict[Tuple[int, int], int] = defaultdict(int)
         self.resource_nodes: List[Tuple[int, int, str]] = self._init_resource_nodes(shifted=False)
         self.contracts: List[ContractRecord] = []
         self._next_contract_id: int = 1
@@ -495,11 +497,22 @@ class SwarmSebeniSimulator:
                     agent.energy = min(15.0, agent.energy + 0.35)
                     recv.energy = min(15.0, recv.energy + 0.15)
                     agent.wealth += 0.4
-                elif intent_idx == 3:  # BUILD_WALL
+                elif intent_idx == 3:  # BUILD_WALL (horizontal & vertical expansion)
                     ok, _ = self.proxy.check(agent, "placePrimitive_box", plot_owner=owner, resource_cost=1.0)
                     if ok:
                         agent.resources -= 1.0
-                        self.structures[plot_key].append("box" if agent.tier == 0 else "extrude")
+                        cur_h = self.plot_h_span[plot_key]
+                        cur_v = self.plot_v_levels[plot_key]
+                        max_v = 1 if agent.tier == 0 else (2 if agent.tier == 1 else (4 if agent.tier == 2 else 5))
+                        # Expand horizontally first on low tiers, then alternate horizontal wings & vertical stories
+                        if cur_h < 4 and (cur_h <= cur_v or cur_v >= max_v):
+                            self.plot_h_span[plot_key] = cur_h + 1
+                            self.structures[plot_key].append("wing_h")
+                        elif cur_v < max_v:
+                            self.plot_v_levels[plot_key] = cur_v + 1
+                            self.structures[plot_key].append("story_v")
+                        else:
+                            self.structures[plot_key].append("extrude")
                         agent.builds += 1
                         agent.wealth += 1.5
                 elif intent_idx in (4, 7):  # OFFER_CONTRACT / REGIONAL_DIRECTIVE
@@ -525,6 +538,11 @@ class SwarmSebeniSimulator:
                         if fulfilled:
                             agent.fulfilled_contracts += 1
                             recv.builds += 1
+                            # Fulfilled delegated contracts expand the plot both vertically & horizontally
+                            self.plot_h_span[plot_key] = min(4, self.plot_h_span[plot_key] + 1)
+                            max_v = 5 if agent.tier >= 3 else 4
+                            self.plot_v_levels[plot_key] = min(max_v, self.plot_v_levels[plot_key] + 1)
+                            self.structures[plot_key].append("compound_hv")
                             agent.wealth += 2.5
                             recv.wealth += 1.2
                 elif intent_idx == 6:  # RELAY_SIGNAL
@@ -653,7 +671,14 @@ class SwarmSebeniSimulator:
                 for (rx, rz, kind) in self.resource_nodes
             ],
             "plots": [
-                {"x": px, "z": pz, "owner": owner, "n_struct": len(self.structures.get((px, pz), ()))}
+                {
+                    "x": px,
+                    "z": pz,
+                    "owner": owner,
+                    "n_struct": len(self.structures.get((px, pz), ())),
+                    "h_span": self.plot_h_span.get((px, pz), 0),
+                    "v_levels": self.plot_v_levels.get((px, pz), 0),
+                }
                 for (px, pz), owner in list(self.plot_owners.items())[:128]
             ],
             "arcs": self.recent_arcs[:12],

@@ -392,14 +392,20 @@ export class VillageRenderer {
     return group;
   }
 
-  _updatePlotStructure(plot) {
+  _updatePlotStructure(plot, ownedSet) {
     const THREE = this.THREE;
     const pal = this._palette();
     const key = `${plot.x}_${plot.z}`;
     const nStruct = Number(plot.n_struct || 0);
-    const existing = this.plotMeshes.get(key);
+    // Backward-compatible derivation for older replay snapshots lacking h_span / v_levels
+    const hSpan = plot.h_span !== undefined ? Number(plot.h_span) : Math.min(4, Math.ceil(nStruct / 2));
+    const vLevels = plot.v_levels !== undefined ? Number(plot.v_levels) : Math.min(5, Math.floor(nStruct / 2) + (nStruct > 0 ? 1 : 0));
+    const adjE = ownedSet && ownedSet.has(`${plot.x + 1}_${plot.z}`) ? 1 : 0;
+    const adjS = ownedSet && ownedSet.has(`${plot.x}_${plot.z + 1}`) ? 1 : 0;
+    const sig = `${hSpan}_${vLevels}_${adjE}_${adjS}`;
 
-    if (existing && existing.userData.nStruct === nStruct) {
+    const existing = this.plotMeshes.get(key);
+    if (existing && existing.userData.sig === sig) {
       return;
     }
     if (existing) {
@@ -407,61 +413,138 @@ export class VillageRenderer {
     }
 
     const g = new THREE.Group();
+    const bancoMat = new THREE.MeshStandardMaterial({ color: pal.banco, roughness: 0.9 });
+    const bancoDarkMat = new THREE.MeshStandardMaterial({ color: pal.bancoDark, roughness: 0.88 });
+    const thatchMat = new THREE.MeshStandardMaterial({ color: pal.thatch, roughness: 0.92 });
+    const timberMat = new THREE.MeshStandardMaterial({ color: 0x4b3621, roughness: 0.9 });
+
     // Claimed ochre deed plinth
     const plinth = new THREE.Mesh(
-      new THREE.BoxGeometry(0.88, 0.08, 0.88),
+      new THREE.BoxGeometry(0.92, 0.08, 0.92),
       new THREE.MeshStandardMaterial({ color: pal.deed, roughness: 0.85 })
     );
-    plinth.position.y = 0.06;
+    plinth.position.y = 0.05;
     plinth.receiveShadow = true;
     g.add(plinth);
 
-    if (nStruct >= 1) {
-      // Sudano-Sahelian round banco hut + conical thatch roof
-      const hut = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.28, 0.32, 0.42, 10),
-        new THREE.MeshStandardMaterial({ color: pal.banco, roughness: 0.9 })
-      );
-      hut.position.set(-0.14, 0.3, -0.1);
+    // --- HORIZONTAL EXPANSION (hSpan 1..4: huts, courtyard wings, granaries, perimeter walls) ---
+    if (hSpan >= 1) {
+      const hut = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.36, 10), bancoMat);
+      hut.position.set(-0.22, 0.26, -0.2);
       hut.castShadow = true;
       hut.receiveShadow = true;
       g.add(hut);
 
-      const roof = new THREE.Mesh(
-        new THREE.ConeGeometry(0.35, 0.28, 10),
-        new THREE.MeshStandardMaterial({ color: pal.thatch, roughness: 0.92 })
-      );
-      roof.position.set(-0.14, 0.64, -0.1);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.24, 10), thatchMat);
+      roof.position.set(-0.22, 0.56, -0.2);
       roof.castShadow = true;
       g.add(roof);
     }
 
-    if (nStruct >= 2) {
-      // Stepped Sudano-Sahelian mud-brick tower + warm lantern beacon
-      const h = Math.min(1.5, 0.55 + nStruct * 0.16);
-      const tower = new THREE.Mesh(
-        new THREE.BoxGeometry(0.36, h, 0.36),
-        new THREE.MeshStandardMaterial({ color: pal.bancoDark, roughness: 0.88 })
-      );
-      tower.position.set(0.18, 0.08 + h / 2, 0.15);
-      tower.castShadow = true;
-      tower.receiveShadow = true;
-      g.add(tower);
+    if (hSpan >= 2) {
+      // Horizontal courtyard wing + perimeter wall
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.32, 0.24), bancoMat);
+      wing.position.set(0.18, 0.24, -0.24);
+      wing.castShadow = true;
+      wing.receiveShadow = true;
+      g.add(wing);
 
-      const lantern = new THREE.Mesh(
-        new THREE.SphereGeometry(0.075, 8, 8),
-        new THREE.MeshStandardMaterial({
-          color: 0xffd27d,
-          emissive: 0xffa834,
-          emissiveIntensity: 1.1,
-        })
-      );
-      lantern.position.set(0.18, 0.16 + h, 0.15);
-      g.add(lantern);
+      const wallN = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.16, 0.06), bancoDarkMat);
+      wallN.position.set(0, 0.16, -0.43);
+      g.add(wallN);
+    }
+
+    if (hSpan >= 3) {
+      // Second granary silo + shaded porch wing on the -X/+Z side
+      const silo = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.44, 10), bancoDarkMat);
+      silo.position.set(-0.26, 0.3, 0.24);
+      silo.castShadow = true;
+      g.add(silo);
+
+      const siloCap = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.18, 10), thatchMat);
+      siloCap.position.set(-0.26, 0.61, 0.24);
+      g.add(siloCap);
+
+      const wallW = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.16, 0.88), bancoDarkMat);
+      wallW.position.set(-0.43, 0.16, 0);
+      g.add(wallW);
+    }
+
+    if (hSpan >= 4) {
+      // Full compound walls + horizontal connecting walkways/bridges to adjacent owned plots
+      const wallS = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.18, 0.06), bancoDarkMat);
+      wallS.position.set(0, 0.17, 0.43);
+      g.add(wallS);
+      if (adjE) {
+        const bridgeE = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.1, 0.22), bancoMat);
+        bridgeE.position.set(0.5, 0.24, 0.0);
+        bridgeE.castShadow = true;
+        g.add(bridgeE);
+      }
+      if (adjS) {
+        const bridgeS = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.1, 0.45), bancoMat);
+        bridgeS.position.set(0.0, 0.24, 0.5);
+        bridgeS.castShadow = true;
+        g.add(bridgeS);
+      }
+    }
+
+    // --- VERTICAL EXPANSION (vLevels 1..5: stepped Sudano-Sahelian multi-story banco tower + toron beams) ---
+    if (vLevels >= 1) {
+      let curY = 0.08;
+      for (let lvl = 0; lvl < Math.min(5, vLevels); lvl++) {
+        const width = Math.max(0.18, 0.42 - lvl * 0.055);
+        const storyH = 0.34;
+        const story = new THREE.Mesh(
+          new THREE.BoxGeometry(width, storyH, width),
+          lvl % 2 === 0 ? bancoDarkMat : bancoMat
+        );
+        story.position.set(0.18, curY + storyH / 2, 0.18);
+        story.castShadow = true;
+        story.receiveShadow = true;
+        g.add(story);
+
+        // Iconic Djenné toron protruding timber scaffolding poles on stories 2+
+        if (lvl >= 1) {
+          const poleX = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, width + 0.16, 5), timberMat);
+          poleX.rotation.z = Math.PI / 2;
+          poleX.position.set(0.18, curY + storyH * 0.72, 0.18);
+          g.add(poleX);
+
+          const poleZ = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, width + 0.16, 5), timberMat);
+          poleZ.rotation.x = Math.PI / 2;
+          poleZ.position.set(0.18, curY + storyH * 0.72, 0.18);
+          g.add(poleZ);
+        }
+
+        curY += storyH;
+      }
+
+      // Rooftop lantern beacon on 3+ story towers; golden Sovereign spire on 5-story towers
+      if (vLevels >= 3) {
+        const lantern = new THREE.Mesh(
+          new THREE.SphereGeometry(vLevels >= 5 ? 0.095 : 0.068, 8, 8),
+          new THREE.MeshStandardMaterial({
+            color: vLevels >= 5 ? 0xf6c945 : 0xffd27d,
+            emissive: vLevels >= 5 ? 0xf59e0b : 0xffa834,
+            emissiveIntensity: vLevels >= 5 ? 1.45 : 1.0,
+          })
+        );
+        lantern.position.set(0.18, curY + 0.09, 0.18);
+        g.add(lantern);
+      }
+      if (vLevels >= 5) {
+        const spire = new THREE.Mesh(
+          new THREE.ConeGeometry(0.11, 0.28, 6),
+          new THREE.MeshStandardMaterial({ color: 0xf6c945, metalness: 0.4, roughness: 0.35 })
+        );
+        spire.position.set(0.18, curY + 0.26, 0.18);
+        g.add(spire);
+      }
     }
 
     g.position.set(plot.x - HALF + 0.5, 0, plot.z - HALF + 0.5);
-    g.userData = { nStruct };
+    g.userData = { sig };
     this.scene.add(g);
     this.plotMeshes.set(key, g);
   }
@@ -627,8 +710,10 @@ export class VillageRenderer {
       }
     }
 
-    for (const p of frame.plots || []) {
-      this._updatePlotStructure(p);
+    const plots = frame.plots || [];
+    const ownedSet = new Set(plots.map((p) => `${p.x}_${p.z}`));
+    for (const p of plots) {
+      this._updatePlotStructure(p, ownedSet);
     }
 
     if (frame.resource_nodes) {
