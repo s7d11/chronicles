@@ -637,24 +637,45 @@ export class VillageRenderer {
       ud.targetX = a.x - HALF;
       ud.targetZ = a.z - HALF;
 
+      // Dormant / exhausted villagers crouch slightly until they recover energy
+      mesh.scale.y = a.dormant ? 0.72 : (a.patron_id !== null && a.patron_id !== undefined ? 0.88 : 1.0);
+
       const tier = Number(a.tier || 0);
       ud.sash.visible = tier >= 1;
       ud.staff.visible = tier >= 2;
       ud.crown.visible = tier >= 3;
       ud.aura.visible = tier >= 3;
 
-      const energyVal = a.energy !== undefined ? Number(a.energy) : 10.0;
-      const pct = Math.round(Math.max(0, Math.min(1, energyVal / Math.max(1, Number(a.max_energy || 15)))) * 10) * 10;
-      const texKey = `${tier}_${a.arch}_${pct}`;
+      const maxE = Math.max(1, Number(a.max_energy || 10));
+      const energyVal = a.energy !== undefined ? Number(a.energy) : 4.0;
+      const pct = Math.round(Math.max(0, Math.min(1, energyVal / maxE)) * 10) * 10;
+      const tag = a.dormant ? "ZZZ" : a.arch;
+      const texKey = `${tier}_${tag}_${pct}`;
       if (ud.lastTexKey !== texKey) {
         ud.lastTexKey = texKey;
-        ud.sprite.material.map = this._getEnergyTexture(energyVal, a.max_energy || 15.0, tier, a.arch);
+        ud.sprite.material.map = this._getEnergyTexture(energyVal, maxE, tier, tag);
         ud.sprite.material.needsUpdate = true;
       }
     }
 
+    // Remove extra agent meshes when switching to a fresh 12-pioneer episode
+    for (const [id, mesh] of Array.from(this.agentMeshes.entries())) {
+      if (!byId.has(id)) {
+        this.scene.remove(mesh);
+        if (mesh.userData?.sprite?.material) mesh.userData.sprite.material.dispose();
+        this.agentMeshes.delete(id);
+      }
+    }
+
+    // Remove stale plot meshes when switching episodes
     const plots = frame.plots || [];
     const ownedSet = new Set(plots.map((p) => `${p.x}_${p.z}`));
+    for (const [pkey, pmesh] of Array.from(this.plotMeshes.entries())) {
+      if (!ownedSet.has(pkey)) {
+        this.scene.remove(pmesh);
+        this.plotMeshes.delete(pkey);
+      }
+    }
     for (const p of plots) {
       this._updatePlotStructure(p, ownedSet);
     }
@@ -663,7 +684,17 @@ export class VillageRenderer {
       this._updateResources(frame.resource_nodes);
     }
 
-    this._updateArcs(frame.arcs || [], byId);
+    // Combine normal utterance arcs with golden domain-spawn beams
+    const combinedArcs = [...(frame.arcs || [])];
+    for (const sp of frame.spawns || []) {
+      combinedArcs.push({
+        from: sp.founder_id,
+        to: sp.helper_id,
+        valid: true,
+        intent: "REGIONAL_DIRECTIVE",
+      });
+    }
+    this._updateArcs(combinedArcs, byId);
 
     if (this.cameraMode === "sovereign" && agents.length) {
       const best = [...agents].sort((a, b) => (b.tier - a.tier) || (b.wealth - a.wealth))[0];

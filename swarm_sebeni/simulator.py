@@ -34,7 +34,12 @@ from swarm_sebeni.metrics import (
 from swarm_sebeni.providers import ProviderRouter
 
 GRID_SIZE = 16
-N_AGENTS = 48
+INITIAL_AGENTS = 12   # Scarce founding cohort (3 per quadrant)
+MAX_AGENTS = 48       # Hard population cap via merit-earned domain spawning
+N_AGENTS = MAX_AGENTS
+MAX_ENERGY = 10.0     # Tight energy ceiling
+START_ENERGY = 4.0    # Founders start scarce (40% energy)
+START_RESOURCES = 0.5 # Minimal starting resources
 INTENTS: Tuple[str, ...] = (
     "CLAIM_PLOT",
     "HARVEST_CLAY",
@@ -65,10 +70,10 @@ INTENT_TO_BEST_RESP: Dict[int, int] = {
 }
 
 ARCHETYPES: Tuple[Dict[str, Any], ...] = (
-    {"name": "scout", "tau": 1.35, "eta": 0.18, "speed": 1.4, "energy0": 10.0},
-    {"name": "artisan", "tau": 0.90, "eta": 0.26, "speed": 1.0, "energy0": 10.0},
-    {"name": "relay", "tau": 1.00, "eta": 0.22, "speed": 1.1, "energy0": 10.0},
-    {"name": "planner", "tau": 0.85, "eta": 0.22, "speed": 0.9, "energy0": 12.5},
+    {"name": "scout", "tau": 1.35, "eta": 0.18, "speed": 1.35, "energy0": START_ENERGY},
+    {"name": "artisan", "tau": 0.90, "eta": 0.26, "speed": 1.0, "energy0": START_ENERGY},
+    {"name": "relay", "tau": 1.00, "eta": 0.22, "speed": 1.1, "energy0": START_ENERGY},
+    {"name": "planner", "tau": 0.85, "eta": 0.22, "speed": 0.9, "energy0": START_ENERGY + 0.5},
 )
 
 
@@ -89,8 +94,12 @@ class AgentState:
     tau: float
     eta: float
     speed: float
-    resources: float = 2.0
+    resources: float = START_RESOURCES
     wealth: float = 0.0
+    merit: float = 0.0
+    patron_id: Optional[int] = None   # Domain Founder who spawned this helper
+    spawned_helpers: int = 0
+    dormant: bool = False
     ping_acks: int = 0
     builds: int = 0
     fulfilled_contracts: int = 0
@@ -136,6 +145,7 @@ class CapabilityProxy:
         "broadcastRegionalDirective": 3,
         "delegateSubTask": 3,
         "composeCompoundStructure": 3,
+        "spawnHelperAgent": 2,
     }
 
     def __init__(self, flat_agency: bool = False):
@@ -175,7 +185,8 @@ class SwarmSebeniSimulator:
         seed: int,
         fst: Optional[SebeniFST] = None,
         r_comm: float = 3.5,
-        n_agents: int = N_AGENTS,
+        n_agents: int = INITIAL_AGENTS,
+        max_agents: int = MAX_AGENTS,
         turnover_tick: int = 0,
         shock_tick: int = 0,
         enable_layer2: bool = False,
@@ -187,6 +198,9 @@ class SwarmSebeniSimulator:
         self.seed = seed
         self.r_comm = float(r_comm)
         self.n_agents = n_agents
+        self.max_agents = max(n_agents, max_agents)
+        self.total_spawned: int = 0
+        self.recent_spawns: List[Dict[str, Any]] = []
         self.turnover_tick = int(turnover_tick)
         self.shock_tick = int(shock_tick)
         self.enable_layer2 = bool(enable_layer2)
@@ -329,14 +343,53 @@ class SwarmSebeniSimulator:
         if self.flat_agency:
             agent.tier = 3
             return
-        if agent.tier == 0 and agent.ping_acks >= 3 and agent.mvr() >= 0.75:
+        if agent.tier == 0 and agent.ping_acks >= 3 and agent.mvr() >= 0.75 and agent.merit >= 3.0:
             agent.tier = 1
-        elif agent.tier == 1 and agent.spatial_accuracy() >= 0.60 and agent.builds >= 2:
+        elif agent.tier == 1 and agent.spatial_accuracy() >= 0.25 and agent.builds >= 2 and agent.wealth >= 3.0:
             agent.tier = 2
             if self.ticks_to_tier2 is None:
                 self.ticks_to_tier2 = self.tick
-        elif agent.tier == 2 and agent.fulfilled_contracts >= 3:
+        elif agent.tier == 2 and (agent.fulfilled_contracts >= 2 or agent.spawned_helpers >= 1) and agent.wealth >= 6.0:
             agent.tier = 3
+
+    def _maybe_spawn_helper(self, founder: AgentState) -> Optional[AgentState]:
+        """Merit-earned Domain Spawning: Tier 2+ founders invest surplus wealth & energy to spawn helpers."""
+        if len(self.agents) >= self.max_agents:
+            return None
+        if founder.patron_id is not None:
+            return None  # Helpers serve their founder's domain rather than founding new ones
+        ok, _ = self.proxy.check(founder, "spawnHelperAgent")
+        if not ok:
+            return None
+        if founder.wealth < 5.0 or founder.energy < 4.0 or founder.merit < 5.0:
+            return None
+
+        # Deduct merit investment
+        founder.wealth -= 4.0
+        founder.energy = max(1.0, founder.energy - 2.0)
+        founder.spawned_helpers += 1
+
+        new_id = len(self.agents)
+        helper = self._make_agent(new_id, novice_cohort=False)
+        helper.patron_id = founder.agent_id
+        helper.archetype = "artisan" if (founder.spawned_helpers % 2 == 1) else "scout"
+        helper.x = max(0.3, min(GRID_SIZE - 0.3, founder.x + self.rng.uniform(-1.0, 1.0)))
+        helper.z = max(0.3, min(GRID_SIZE - 0.3, founder.z + self.rng.uniform(-1.0, 1.0)))
+        # Vertical cultural transmission: helper inherits 50% of founder's learned lexicon weights
+        helper.q_emit = np.clip(0.5 * founder.q_emit.copy(), -5.0, 5.0)
+        helper.r_dec = np.clip(0.5 * founder.r_dec.copy(), -5.0, 5.0)
+        helper.tier = 1 if self.flat_agency else 0
+
+        self.agents.append(helper)
+        self.total_spawned += 1
+        self.recent_spawns.append({
+            "founder_id": founder.agent_id,
+            "helper_id": helper.agent_id,
+            "x": round(helper.x, 2),
+            "z": round(helper.z, 2),
+            "tick": self.tick,
+        })
+        return helper
 
     def _choose_intent(self, agent: AgentState) -> int:
         if agent.tier >= 3 and self.rng.random() < 0.25:
@@ -368,9 +421,10 @@ class SwarmSebeniSimulator:
     def _apply_stress_probes(self) -> Optional[str]:
         if self.turnover_tick > 0 and self.tick == self.turnover_tick and not self._turnover_done:
             self._turnover_done = True
-            # Replace 25% of agents with fresh zero-knowledge novices
-            n_replace = max(1, self.n_agents // 4)
-            replace_ids = self.rng.sample(range(self.n_agents), n_replace)
+            # Replace 25% of current agents with fresh zero-knowledge novices
+            n_cur = len(self.agents)
+            n_replace = max(1, n_cur // 4)
+            replace_ids = self.rng.sample(range(n_cur), n_replace)
             for aid in replace_ids:
                 self.agents[aid] = self._make_agent(aid, novice_cohort=True)
             return "novice_turnover_25pct"
@@ -383,20 +437,50 @@ class SwarmSebeniSimulator:
         return None
 
     async def step_async(self) -> Dict[str, Any]:
-        """Advance simulation by 1 tick (supports optional async Layer 2 Sovereign calls)."""
+        """Advance simulation by 1 tick with merit-based scarcity, energy limits & domain spawning."""
         self.tick += 1
         probe_event = self._apply_stress_probes()
         self.recent_arcs = []
+        self.recent_spawns = []
 
-        # Sample a subset of 8 active speakers per tick for clean throughput & dynamics
+        # Sample up to 8 active agents per tick
         speakers = self.rng.sample(self.agents, min(8, len(self.agents)))
 
         for agent in speakers:
-            # Movement step toward a nearby resource or random walk
-            ang = self.rng.uniform(0.0, 2.0 * math.pi)
-            step_len = 0.45 * agent.speed
+            # Exhaustion / Dormant recovery: low-energy agents must forage at nearest resource node
+            if agent.dormant:
+                if self.resource_nodes:
+                    rx, rz, _ = min(self.resource_nodes, key=lambda n: (n[0] - agent.x) ** 2 + (n[1] - agent.z) ** 2)
+                    dx, dz = rx - agent.x, rz - agent.z
+                    d = math.hypot(dx, dz)
+                    if d > 0.4:
+                        agent.x += (dx / d) * 0.45
+                        agent.z += (dz / d) * 0.45
+                agent.energy = min(MAX_ENERGY, agent.energy + 0.55)
+                if agent.energy >= 2.2:
+                    agent.dormant = False
+                continue
+
+            # Helpers gravitate near their Founder's domain; Founders roam their territory
+            if agent.patron_id is not None and agent.patron_id < len(self.agents):
+                patron = self.agents[agent.patron_id]
+                dx, dz = patron.x - agent.x, patron.z - agent.z
+                dist_p = math.hypot(dx, dz)
+                if dist_p > 2.8:
+                    ang = math.atan2(dz, dx) + self.rng.uniform(-0.4, 0.4)
+                else:
+                    ang = self.rng.uniform(0.0, 2.0 * math.pi)
+            else:
+                ang = self.rng.uniform(0.0, 2.0 * math.pi)
+
+            step_len = 0.42 * agent.speed
             agent.x = max(0.2, min(GRID_SIZE - 0.2, agent.x + math.cos(ang) * step_len))
             agent.z = max(0.2, min(GRID_SIZE - 0.2, agent.z + math.sin(ang) * step_len))
+            # Active metabolic energy drain
+            agent.energy = max(0.0, agent.energy - 0.08)
+            if agent.energy <= 0.4:
+                agent.dormant = True
+                continue
             px, pz = int(agent.x), int(agent.z)
             quad = plot_quadrant(px, pz)
 
@@ -430,9 +514,12 @@ class SwarmSebeniSimulator:
             is_valid = self.candidate_valid[cand_idx]
             agent.total_emits += 1
 
-            # Enforce immutable Sebeni FST in Arms A, C, D
+            # Enforce immutable Sebeni FST in Arms A, C, D — real energy & merit penalty on syntax errors
             if self.use_fst and not is_valid:
-                agent.energy = max(0.5, agent.energy - 0.05)
+                agent.energy = max(0.0, agent.energy - 0.35)
+                agent.merit = max(0.0, agent.merit - 0.25)
+                if agent.energy <= 0.4:
+                    agent.dormant = True
                 agent.q_emit[intent_idx, cand_idx] = float(
                     np.clip((1.0 - 0.002) * agent.q_emit[intent_idx, cand_idx] + agent.eta * (-0.25), -5.0, 5.0)
                 )
@@ -479,32 +566,44 @@ class SwarmSebeniSimulator:
                 recv.ping_acks += 1
                 agent.spatial_trials += 1
                 agent.spatial_hits += 1
+                # Merit & energy reward for valid coordinated exchange
+                agent.merit += 0.75
+                recv.merit += 0.35
+                agent.energy = min(MAX_ENERGY, agent.energy + 0.55)
+                recv.energy = min(MAX_ENERGY, recv.energy + 0.25)
 
-                # Execute CapabilityProxy-gated Three.js world actions
+                # Execute CapabilityProxy-gated world actions (helpers build on their Patron's domain!)
                 plot_key = (px, pz)
                 owner = self.plot_owners.get(plot_key)
+                domain_owner_id = agent.patron_id if agent.patron_id is not None else agent.agent_id
+                has_domain_auth = (owner == domain_owner_id)
 
                 if intent_idx == 0:  # CLAIM_PLOT
-                    ok, _ = self.proxy.check(agent, "claimPlot", plot_owner=owner, utterance_valid=is_valid)
+                    ok, _ = self.proxy.check(agent, "claimPlot", plot_owner=owner, has_active_contract=has_domain_auth, utterance_valid=is_valid)
                     if ok and owner is None:
-                        self.plot_owners[plot_key] = agent.agent_id
-                        agent.wealth += 2.0
+                        self.plot_owners[plot_key] = domain_owner_id
+                        agent.wealth += 1.6
+                        if agent.patron_id is not None and agent.patron_id < len(self.agents):
+                            self.agents[agent.patron_id].wealth += 1.0
                         self.total_deeds += 1
                         self.total_deed_morphemes += len(seq)
                 elif intent_idx in (1, 2):  # HARVEST
-                    agent.resources += 1.2
-                    recv.resources += 0.6
-                    agent.energy = min(15.0, agent.energy + 0.35)
-                    recv.energy = min(15.0, recv.energy + 0.15)
-                    agent.wealth += 0.4
+                    agent.resources += 1.0
+                    recv.resources += 0.5
+                    agent.energy = min(MAX_ENERGY, agent.energy + 0.45)
+                    recv.energy = min(MAX_ENERGY, recv.energy + 0.20)
+                    agent.wealth += 0.5
                 elif intent_idx == 3:  # BUILD_WALL (horizontal & vertical expansion)
-                    ok, _ = self.proxy.check(agent, "placePrimitive_box", plot_owner=owner, resource_cost=1.0)
-                    if ok:
+                    ok, _ = self.proxy.check(agent, "placePrimitive_box", plot_owner=owner, has_active_contract=has_domain_auth, resource_cost=1.0)
+                    if ok and agent.energy >= 0.6:
                         agent.resources -= 1.0
+                        agent.energy = max(0.0, agent.energy - 0.20)
+                        if owner is None:
+                            self.plot_owners[plot_key] = domain_owner_id
                         cur_h = self.plot_h_span[plot_key]
                         cur_v = self.plot_v_levels[plot_key]
-                        max_v = 1 if agent.tier == 0 else (2 if agent.tier == 1 else (4 if agent.tier == 2 else 5))
-                        # Expand horizontally first on low tiers, then alternate horizontal wings & vertical stories
+                        eff_tier = self.agents[domain_owner_id].tier if domain_owner_id < len(self.agents) else agent.tier
+                        max_v = 1 if eff_tier == 0 else (2 if eff_tier == 1 else (4 if eff_tier == 2 else 5))
                         if cur_h < 4 and (cur_h <= cur_v or cur_v >= max_v):
                             self.plot_h_span[plot_key] = cur_h + 1
                             self.structures[plot_key].append("wing_h")
@@ -515,11 +614,13 @@ class SwarmSebeniSimulator:
                             self.structures[plot_key].append("extrude")
                         agent.builds += 1
                         agent.wealth += 1.5
+                        if agent.patron_id is not None and agent.patron_id < len(self.agents):
+                            self.agents[agent.patron_id].wealth += 0.8
+                            self.agents[agent.patron_id].builds += 1
                 elif intent_idx in (4, 7):  # OFFER_CONTRACT / REGIONAL_DIRECTIVE
                     ok, _ = self.proxy.check(agent, "issueContract", resource_cost=1.0)
                     if ok:
                         agent.resources -= 1.0
-                        # Tiered hierarchy rewards contract specialization cleanly vs flat agency
                         fulfill_prob = 0.88 if (not self.flat_agency and agent.tier >= 2) else 0.52
                         if compute_mode in ("adaption", "nvidia"):
                             fulfill_prob = min(0.96, fulfill_prob + 0.08)
@@ -538,7 +639,6 @@ class SwarmSebeniSimulator:
                         if fulfilled:
                             agent.fulfilled_contracts += 1
                             recv.builds += 1
-                            # Fulfilled delegated contracts expand the plot both vertically & horizontally
                             self.plot_h_span[plot_key] = min(4, self.plot_h_span[plot_key] + 1)
                             max_v = 5 if agent.tier >= 3 else 4
                             self.plot_v_levels[plot_key] = min(max_v, self.plot_v_levels[plot_key] + 1)
@@ -550,6 +650,10 @@ class SwarmSebeniSimulator:
                     self.total_relay_hops += 2 if self.r_comm < 10.0 else 1
             else:
                 agent.spatial_trials += 1
+                # Failed coordination costs small energy & merit
+                agent.energy = max(0.0, agent.energy - 0.12)
+                if agent.energy <= 0.4:
+                    agent.dormant = True
 
             # Clipped contextual associative update (Layer 1)
             if not self.oracle_grounded:
@@ -562,6 +666,8 @@ class SwarmSebeniSimulator:
 
             self._maybe_promote(agent)
             self._maybe_promote(recv)
+            # Check if high-merit Domain Founder earned the right to spawn a new helper agent
+            self._maybe_spawn_helper(agent)
 
             self.recent_arcs.append({
                 "from": agent.agent_id,
@@ -599,9 +705,12 @@ class SwarmSebeniSimulator:
         jsd = inter_quadrant_jsd({q: list(dq) for q, dq in self.quadrant_utterances.items()})
 
         tier_counts = Counter(a.tier for a in self.agents)
-        tier_occ = [round(tier_counts.get(t, 0) / float(self.n_agents), 4) for t in range(4)]
+        n_pop = max(1, len(self.agents))
+        tier_occ = [round(tier_counts.get(t, 0) / float(n_pop), 4) for t in range(4)]
         wealths = [a.wealth for a in self.agents]
         gini = gini_coefficient(wealths)
+        n_dormant = sum(1 for a in self.agents if a.dormant)
+        active_domains = len(set(self.plot_owners.values()))
 
         n_issued = len(self.contracts)
         n_fulfilled = sum(1 for c in self.contracts if c.fulfilled)
@@ -633,6 +742,10 @@ class SwarmSebeniSimulator:
             "contracts_issued": n_issued,
             "contracts_fulfilled": n_fulfilled,
             "tier_occupancy": tier_occ,
+            "population": len(self.agents),
+            "spawned_helpers": self.total_spawned,
+            "dormant_agents": n_dormant,
+            "active_domains": active_domains,
             "plots_claimed": len(self.plot_owners),
             "mean_deed_morphemes": round(self.total_deed_morphemes / max(1, self.total_deeds), 3),
             "mean_relay_hops": round(self.total_relay_hops / max(1, self.total_relays), 3),
@@ -658,14 +771,18 @@ class SwarmSebeniSimulator:
                     "z": round(a.z, 2),
                     "tier": a.tier,
                     "energy": round(a.energy, 2),
-                    "max_energy": 15.0,
+                    "max_energy": MAX_ENERGY,
                     "resources": round(a.resources, 2),
+                    "merit": round(a.merit, 1),
+                    "patron_id": a.patron_id,
+                    "dormant": a.dormant,
                     "builds": a.builds,
                     "wealth": round(a.wealth, 2),
                     "mvr": round(a.mvr(), 3),
                 }
                 for a in self.agents
             ],
+            "spawns": list(self.recent_spawns),
             "resource_nodes": [
                 {"x": rx, "z": rz, "kind": kind}
                 for (rx, rz, kind) in self.resource_nodes

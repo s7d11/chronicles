@@ -156,10 +156,15 @@ export function mountSwarmSebeniObservatory(rootEl) {
     frameInfo.textContent = `Frame ${frameIdx + 1} / ${frames.length} (Tick ${fr.tick ?? 0})`;
     const stageMeta = rootEl.querySelector("#ssStageMeta");
     if (stageMeta) {
-      const avgEnergy = (fr.agents || []).length
-        ? ((fr.agents.reduce((s, a) => s + Number(a.energy ?? 10), 0) / fr.agents.length)).toFixed(1)
+      const ags = fr.agents || [];
+      const pop = ags.length;
+      const helpers = ags.filter((a) => a.patron_id !== null && a.patron_id !== undefined).length;
+      const dormant = ags.filter((a) => a.dormant).length;
+      const maxE = ags[0]?.max_energy || 10;
+      const avgEnergy = pop
+        ? (ags.reduce((s, a) => s + Number(a.energy ?? 4), 0) / pop).toFixed(1)
         : "—";
-      stageMeta.textContent = `${(fr.lang || "—").toUpperCase()} · ${(fr.arm || "—").toUpperCase()} · TICK ${fr.tick ?? 0} · AVG ENERGY ${avgEnergy}/15${fr.probe_event ? ` · PROBE: ${fr.probe_event}` : ""}`;
+      stageMeta.textContent = `${(fr.lang || "—").toUpperCase()} · ${(fr.arm || "—").toUpperCase()} · TICK ${fr.tick ?? 0} · POP ${pop} (+${helpers} SPAWNED · ${dormant} DORMANT) · ENERGY ${avgEnergy}/${maxE}${fr.probe_event ? ` · PROBE: ${fr.probe_event}` : ""}`;
     }
 
     const m = fr.metrics || {};
