@@ -35,6 +35,10 @@ export async function mountMandeKaratoStage(container, options = {}) {
           <span class="mk-knot-dot" data-k="3"></span>
         </div>
       </div>
+      <div class="mk-objective-strip" style="background:#19224D;border-bottom:1.5px solid #D99B32;padding:6px 14px;font-size:.8rem;font-weight:700;color:#FFF4D2;display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <span class="mk-obj-text">NEXT: Move forward (W / ↑) &amp; turn East (D / →) into Màma Kɔrɔ's courtyard</span>
+        <span style="font-size:.7rem;color:#AEB9F2;font-weight:600">Follow the 2D Radar (top-left) · Press E or click golden chips</span>
+      </div>
 
       <!-- 2. Split Wolfenstein 3D Viewport + Zork Console -->
       <div class="mk-split">
@@ -117,6 +121,23 @@ export async function mountMandeKaratoStage(container, options = {}) {
   const energyVal = cabinet.querySelector(".mk-energy-val");
   const zoneNameEl = cabinet.querySelector(".mk-zone-name");
   const stealthPill = cabinet.querySelector(".mk-stealth-pill");
+  const objTextEl = cabinet.querySelector(".mk-obj-text");
+
+  const updateObjectiveBanner = () => {
+    if (!state.cinPlayed) {
+      objTextEl.textContent = "NEXT: Walk South (W/↑), then East (D/→) to meet Màma Kɔrɔ in the inner courtyard";
+    } else if (!state.gateOpen) {
+      objTextEl.textContent = "NEXT: Slip past the patrolling sentry (press H to hide) → Reach the golden Bùlon Gate (East) & press E / 'nba'";
+    } else if (!state.bridgeActive) {
+      objTextEl.textContent = "NEXT: Walk East to the green cistern water → Press E or click 'Invoke -w: kaba → kabaw'";
+    } else if (!state.partsGateOpen) {
+      objTextEl.textContent = "NEXT: Cross the cistern bridge South → At the Grand Marché Gate press E or click 'Slot -tɔ: kára + -tɔ'";
+    } else if (!state.duelWon) {
+      objTextEl.textContent = "NEXT: Step forward to Dusu → Press E or click 'Face Dusu (Proverbial Duel)'";
+    } else {
+      objTextEl.textContent = "COMPLETE! All 4 Testimony Knots collected — open the Knotted Memory-Cord (bottom-right) to inspect your Bambara.";
+    }
+  };
 
   const [lessonGraph] = await Promise.all([
     fetch(`${dataRoot}/ed8_karato_lesson_graph.json`).then((r) => r.json()),
@@ -563,6 +584,7 @@ export async function mountMandeKaratoStage(container, options = {}) {
     }
 
     radar.draw(state);
+    updateObjectiveBanner();
     world.renderer.render(world.scene, world.camera);
   };
   requestAnimationFrame(animate);

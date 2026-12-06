@@ -80,15 +80,19 @@ export async function mountDosPopObservatory(container, options = {}) {
     <div class="mk-cabinet mk-fullscreen" style="background:#0A0D1C">
       <div class="mk-progress-bar">
         <div class="mk-milestones">
-          <span class="mk-step active" data-r="0">I. Niaréla Dawn</span>
-          <span class="mk-step" data-r="1">II. Loose Slabs &amp; Sentry</span>
-          <span class="mk-step" data-r="2">III. Bùlon &amp; Kabaw</span>
-          <span class="mk-step" data-r="3">IV. Dusu Duel</span>
+          <span class="mk-step active" data-r="0" style="cursor:pointer" title="Jump to Room I">I. Niaréla Dawn</span>
+          <span class="mk-step" data-r="1" style="cursor:pointer" title="Jump to Room II">II. Loose Slabs &amp; Sentry</span>
+          <span class="mk-step" data-r="2" style="cursor:pointer" title="Jump to Room III">III. Bùlon &amp; Kabaw</span>
+          <span class="mk-step" data-r="3" style="cursor:pointer" title="Jump to Room IV">IV. Dusu Duel</span>
         </div>
         <div class="mk-knots">
           <span>MS-DOS 1989 PoP MODE &middot;</span>
           <span class="dos-timer" style="font-family:'JetBrains Mono',monospace;color:#F5CF7A">59:59 LEFT</span>
         </div>
+      </div>
+      <div class="dos-objective" style="background:#19224D;border-bottom:1.5px solid #D99B32;padding:7px 14px;font-size:.82rem;font-weight:700;color:#FFF4D2;display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <span class="dos-obj-text">NEXT: Leap the courtyard gap (D + W/Space) → Press E to speak with Màma Kɔrɔ</span>
+        <span style="font-size:.72rem;color:#AEB9F2;font-weight:600">A/D Move · W/Space Leap · S Hide · E Interact</span>
       </div>
 
       <div style="position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 235px);margin:0 auto;background:#080B18;overflow:hidden">
@@ -144,8 +148,42 @@ export async function mountDosPopObservatory(container, options = {}) {
   const ctx = canvas.getContext("2d");
   const bannerEl = cabinet.querySelector(".dos-banner");
   const timerEl = cabinet.querySelector(".dos-timer");
+  const objTextEl = cabinet.querySelector(".dos-obj-text");
   const playerPipsEl = cabinet.querySelector(".dos-pips-player");
   const rivalPipsEl = cabinet.querySelector(".dos-pips-rival");
+
+  const getLiveObjective = () => {
+    const r = ROOMS[state.roomIdx];
+    if (state.roomIdx === 0) {
+      return r.npc.spoken
+        ? "NEXT: Walk off the RIGHT edge → Enter Room II (Subterranean Vault)"
+        : "NEXT: Leap the courtyard gap (D + W/Space) → Stand near Màma Kɔrɔ & press E";
+    }
+    if (state.roomIdx === 1) {
+      return "NEXT: Leap the rattling loose slab, hide in the dark arch (Hold S) → Exit RIGHT to Room III";
+    }
+    if (state.roomIdx === 2) {
+      if (!r.portcullis.open) return "NEXT: Walk to the ochre Bùlon portcullis → Press E to answer in Bamanankan (unlocks Cord)";
+      if (!state.bridgeActive) return "NEXT: Stand by the green cistern water → Press E to invoke kaba → kabaw (-w)";
+      return "NEXT: Cross the ochre Kabaw bridge → Exit RIGHT to Room IV (Dusu Duel)";
+    }
+    return state.duelWon
+      ? "COMPLETE! Open the Knotted Memory-Cord (bottom-right) to replay & inspect all Bambara morphemes."
+      : "NEXT: Walk up to Dusu → Press E to begin the 3-Beat Proverbial Duel in Bamanankan!";
+  };
+
+  // Allow clicking top milestone pills to jump directly to any room
+  cabinet.querySelectorAll(".mk-step").forEach((el) => {
+    el.addEventListener("click", () => {
+      state.roomIdx = Number(el.dataset.r);
+      state.x = 90;
+      state.y = FLOOR_Y[1];
+      state.vx = 0;
+      state.vy = 0;
+      state.grounded = true;
+      updateRoomSteps();
+    });
+  });
 
   const lessonGraph = await fetch(`${dataRoot}/ed8_karato_lesson_graph.json`).then((r) => r.json());
   const audioBus = new AudioBus();
@@ -582,6 +620,39 @@ export async function mountDosPopObservatory(container, options = {}) {
     const heroH = state.crouching ? 104 : 132;
     const heroAlpha = state.crouching && room.arches.some((a) => a.shadow && Math.abs(state.x - a.x) < 42) ? 0.55 : 1.0;
     drawChar(heroImg, state.x, state.y, heroH, state.facing < 0, heroAlpha);
+
+    // Persistent live objective text + on-canvas pulsing [E] & NEXT ROOM -> cues
+    objTextEl.textContent = getLiveObjective();
+    const drawCuePill = (tx, ty, label) => {
+      const bob = Math.sin(tSec * 5) * 4;
+      ctx.save();
+      ctx.font = "700 13px 'Plus Jakarta Sans', sans-serif";
+      const tw = ctx.measureText(label).width + 20;
+      ctx.fillStyle = "rgba(15, 20, 42, 0.9)";
+      ctx.strokeStyle = "#F5CF7A";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(tx - tw / 2, ty + bob - 14, tw, 26, 13);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#FFF4D2";
+      ctx.textAlign = "center";
+      ctx.fillText(label, tx, ty + bob + 4);
+      ctx.restore();
+    };
+
+    if (room.npc && !room.npc.spoken) drawCuePill(room.npc.x, FLOOR_Y[1] - 148, "[E] SPEAK TO MÀMA KƆRƆ");
+    if (room.portcullis && !room.portcullis.open) drawCuePill(room.portcullis.x, FLOOR_Y[1] - 148, "[E] ANSWER BÙLON GATE");
+    if (room.water && room.portcullis?.open && !state.bridgeActive) drawCuePill(540, FLOOR_Y[1] - 96, "[E] kaba → kabaw (-w)");
+    if (room.dusu && !state.duelWon) drawCuePill(room.dusu.x, FLOOR_Y[1] - 152, "[E] PROVERBIAL DUEL");
+
+    const canExitRight =
+      (state.roomIdx === 0 && room.npc.spoken) ||
+      state.roomIdx === 1 ||
+      (state.roomIdx === 2 && state.bridgeActive);
+    if (canExitRight) {
+      drawCuePill(W - 86, FLOOR_Y[1] - 78, "NEXT ROOM →");
+    }
   };
   requestAnimationFrame(loop);
 }
