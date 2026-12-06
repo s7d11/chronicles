@@ -250,18 +250,19 @@ class SwarmSebeniSimulator:
         # Agents
         self.agents: List[AgentState] = self._init_agents()
 
-        # Sliding telemetry window (W = 200 recent broadcast utterances)
-        self.window_utterances: Deque[Tuple[int, ...]] = deque(maxlen=200)
-        self.window_msg_ids: Deque[int] = deque(maxlen=200)
-        self.window_ref_ids: Deque[int] = deque(maxlen=200)
-        self.window_env_feats: Deque[Tuple[float, float, float, float]] = deque(maxlen=200)
-        self.window_quads: Deque[int] = deque(maxlen=200)
+        # Sliding telemetry window (W = 600 recent broadcast utterances for Paninski gamma_t >= 5)
+        self.window_utterances: Deque[Tuple[int, ...]] = deque(maxlen=600)
+        self.window_msg_ids: Deque[int] = deque(maxlen=600)
+        self.window_ref_ids: Deque[int] = deque(maxlen=600)
+        self.window_env_feats: Deque[Tuple[float, float, float, float]] = deque(maxlen=600)
+        self.window_quads: Deque[int] = deque(maxlen=600)
         self.quadrant_utterances: Dict[int, Deque[Tuple[int, ...]]] = {
-            q: deque(maxlen=120) for q in range(4)
+            q: deque(maxlen=200) for q in range(4)
         }
         self.epoch_history: List[Dict[str, Any]] = []
         self.recent_arcs: List[Dict[str, Any]] = []
         self.compute_mode_counts: Counter = Counter()
+        self._last_llm_tick: int = -1000
 
         # Stress-probe tracking (H6)
         self._pre_shock_imm: Optional[float] = None
@@ -401,14 +402,15 @@ class SwarmSebeniSimulator:
             cand_idx = self._boltzmann_choice(agent.q_emit[intent_idx], agent.tau)
             compute_mode = "rule_weight"
 
-            # Optional Layer 2 LLM Sovereign override on Tier 2-3 strategic directives
+            # Optional Layer 2 LLM Sovereign override on strategic directives (cooldown-paced)
             if (
                 self.enable_layer2
                 and self.provider_router is not None
-                and agent.tier >= 2
-                and intent_idx in (4, 7)
-                and self.tick % 40 == 0
+                and (self.tick - self._last_llm_tick) >= 60
+                and (agent.tier >= 1 or agent.archetype == "planner")
+                and intent_idx in (0, 4, 7)
             ):
+                self._last_llm_tick = self.tick
                 valid_indices = [i for i, ok in enumerate(self.candidate_valid) if ok][:6]
                 cand_strs = [self.candidate_surfaces[i] for i in valid_indices]
                 directive = await self.provider_router.choose_sovereign_directive(
@@ -449,10 +451,10 @@ class SwarmSebeniSimulator:
             eff_radius = self.r_comm * (1.6 if (agent.tier >= 3 and intent_idx == 7) else 1.0)
             receivers = self._neighbors(agent, eff_radius)
 
-            # Record utterance telemetry
+            # Record utterance telemetry (8 primary intent referents for Paninski gamma_t >= 5)
             self.window_utterances.append(seq)
             self.window_msg_ids.append(cand_idx)
-            self.window_ref_ids.append(intent_idx * 4 + quad)
+            self.window_ref_ids.append(intent_idx)
             self.window_env_feats.append((agent.x / GRID_SIZE, agent.z / GRID_SIZE, intent_idx / 7.0, agent.tier / 3.0))
             self.window_quads.append(quad)
             self.quadrant_utterances[quad].append(seq)

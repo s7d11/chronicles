@@ -291,9 +291,10 @@ class CampaignOrchestrator:
             completed_ids.append(spec.ep_id)
             completed_set.add(spec.ep_id)
 
-            # Retain 1 featured replay per (lang, arm) in the static snapshot for instant browser playback
+            # Retain compact featured replays (5 languages Arm A + bam Arm B) for fast browser playback
             feat_key = f"{spec.lang}_{spec.arm}"
-            if feat_key not in featured_replays:
+            featured_allow = {"bam_arm_a", "bam_arm_b", "ful_arm_a", "mey_arm_a", "bmq_arm_a", "ses_arm_a"}
+            if feat_key in featured_allow and feat_key not in featured_replays:
                 featured_replays[feat_key] = ep_result["replay_frames"]
 
             verdict_partial = evaluate_campaign_verdict(summaries)
