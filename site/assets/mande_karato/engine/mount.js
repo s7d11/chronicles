@@ -379,8 +379,26 @@ export async function mountMandeKaratoStage(container, options = {}) {
   // Movement & Collision (Wolfenstein 3D smooth first-person)
   const keys = {};
   const dpad = { fwd: false, back: false, left: false, right: false };
+  let dragging = false;
+  let lastX = 0;
+
+  const clearAllInputs = () => {
+    for (const k of Object.keys(keys)) keys[k] = false;
+    dpad.fwd = dpad.back = dpad.left = dpad.right = false;
+    dragging = false;
+  };
+
+  window.addEventListener("blur", clearAllInputs);
+  document.addEventListener("visibilitychange", clearAllInputs);
+  window.addEventListener("pointerup", clearAllInputs);
+  window.addEventListener("pointercancel", clearAllInputs);
+  zork.input.addEventListener("focus", clearAllInputs);
+
   window.addEventListener("keydown", (e) => {
     if (document.activeElement === zork.input) return;
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
+      e.preventDefault();
+    }
     keys[e.code] = true;
     if (e.code === "KeyH") handleCommand("hide");
     if (e.code === "KeyE") {
@@ -394,19 +412,29 @@ export async function mountMandeKaratoStage(container, options = {}) {
 
   cabinet.querySelectorAll(".mk-dpad button").forEach((btn) => {
     const dir = btn.dataset.mv;
-    btn.addEventListener("pointerdown", () => { audioBus.startAmbientKora(); dpad[dir] = true; });
-    btn.addEventListener("pointerup", () => { dpad[dir] = false; });
+    btn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      audioBus.startAmbientKora();
+      clearAllInputs();
+      dpad[dir] = true;
+    });
+    btn.addEventListener("pointerup", (e) => { e.stopPropagation(); dpad[dir] = false; });
     btn.addEventListener("pointerleave", () => { dpad[dir] = false; });
+    btn.addEventListener("pointercancel", () => { dpad[dir] = false; });
   });
 
   // Mouse-drag look on 3D canvas
-  let dragging = false;
-  let lastX = 0;
-  canvas.addEventListener("pointerdown", (e) => { audioBus.startAmbientKora(); dragging = true; lastX = e.clientX; });
-  window.addEventListener("pointerup", () => { dragging = false; });
+  canvas.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    audioBus.startAmbientKora();
+    dragging = true;
+    lastX = e.clientX;
+  });
   window.addEventListener("pointermove", (e) => {
     if (!dragging || state.cinActive || modalOpen || duel.active) return;
-    state.yaw -= (e.clientX - lastX) * 0.006;
+    const dx = Math.max(-60, Math.min(60, e.clientX - lastX));
+    state.yaw -= dx * 0.0055;
     lastX = e.clientX;
   });
 
@@ -426,16 +454,24 @@ export async function mountMandeKaratoStage(container, options = {}) {
   zork.log(ZONES[0].desc);
   refreshChips();
 
+  let lastW = 0;
+  let lastH = 0;
   const resize = () => {
     const rect = canvas.parentElement.getBoundingClientRect();
-    const w = Math.max(240, rect.width);
-    const h = Math.max(240, rect.height);
+    const w = Math.max(240, Math.round(rect.width));
+    const h = Math.max(240, Math.round(rect.height));
+    if (w === lastW && h === lastH) return;
+    lastW = w;
+    lastH = h;
     world.renderer.setSize(w, h, false);
     world.camera.aspect = w / h;
     world.camera.updateProjectionMatrix();
   };
   resize();
   window.addEventListener("resize", resize);
+  if (window.ResizeObserver) {
+    new ResizeObserver(resize).observe(canvas.parentElement);
+  }
 
   let prevTs = performance.now();
   const animate = (ts) => {

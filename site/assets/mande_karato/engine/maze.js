@@ -23,7 +23,7 @@ export const MAZE_ROWS = [
   "################",
 ];
 
-export const SPAWN_CELL = { col: 1, row: 1, yaw: Math.PI / 2 }; // Facing South into Niaréla Court
+export const SPAWN_CELL = { col: 1.5, row: 1.2, yaw: 0 }; // Facing South down open Niaréla Court
 
 export const ENTITIES = {
   mamaKoro: { col: 5, row: 1, sprite: "mama-koro-sprite.png", name: "Màma Kɔrɔ", height: 2.35 },

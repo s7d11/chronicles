@@ -72,7 +72,7 @@
 .mk-split {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
-  min-height: 460px;
+  height: 480px;
 }
 .mk-cabinet.mk-fullscreen .mk-split {
   height: calc(100vh - 250px);
@@ -82,9 +82,12 @@
   position: relative;
   background: #0D1126;
   overflow: hidden;
-  min-height: 400px;
+  height: 100%;
+  min-height: 360px;
 }
 .mk-canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
@@ -195,7 +198,9 @@
   flex-direction: column;
   background: #161C38;
   border-left: 2px solid #2C3666;
-  max-height: 520px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
 .mk-cabinet.mk-fullscreen .mk-zork-panel { max-height: none; }
 .mk-zork-head {
@@ -443,8 +448,9 @@
 .mk-plate-fig figcaption { padding: 8px 11px; font-size: .82rem; line-height: 1.45; }
 
 @media (max-width: 920px) {
-  .mk-split { grid-template-columns: 1fr; }
-  .mk-viewport-wrap { min-height: 320px; }
+  .mk-split { grid-template-columns: 1fr; height: auto; }
+  .mk-viewport-wrap { height: 340px; min-height: 340px; }
+  .mk-zork-panel { height: 300px; }
   .mk-wolf-hud { grid-template-columns: 1fr; gap: 8px; }
   .mk-hud-right { justify-content: flex-start; }
 }
