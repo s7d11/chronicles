@@ -492,6 +492,8 @@ class SwarmSebeniSimulator:
                 elif intent_idx in (1, 2):  # HARVEST
                     agent.resources += 1.2
                     recv.resources += 0.6
+                    agent.energy = min(15.0, agent.energy + 0.35)
+                    recv.energy = min(15.0, recv.energy + 0.15)
                     agent.wealth += 0.4
                 elif intent_idx == 3:  # BUILD_WALL
                     ok, _ = self.proxy.check(agent, "placePrimitive_box", plot_owner=owner, resource_cost=1.0)
@@ -623,7 +625,7 @@ class SwarmSebeniSimulator:
         return row
 
     def snapshot_frame(self) -> Dict[str, Any]:
-        """Compact visual frame for Three.js live streaming and post-run replay."""
+        """Compact 3D gamified visual frame for Three.js live streaming and post-run replay."""
         return {
             "tick": self.tick,
             "lang": self.lang,
@@ -637,10 +639,18 @@ class SwarmSebeniSimulator:
                     "x": round(a.x, 2),
                     "z": round(a.z, 2),
                     "tier": a.tier,
+                    "energy": round(a.energy, 2),
+                    "max_energy": 15.0,
+                    "resources": round(a.resources, 2),
+                    "builds": a.builds,
                     "wealth": round(a.wealth, 2),
                     "mvr": round(a.mvr(), 3),
                 }
                 for a in self.agents
+            ],
+            "resource_nodes": [
+                {"x": rx, "z": rz, "kind": kind}
+                for (rx, rz, kind) in self.resource_nodes
             ],
             "plots": [
                 {"x": px, "z": pz, "owner": owner, "n_struct": len(self.structures.get((px, pz), ()))}

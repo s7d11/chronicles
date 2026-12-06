@@ -60,6 +60,15 @@ export function mountSwarmSebeniObservatory(rootEl) {
 
       <div class="ss-grid">
         <div class="ss-stage-wrap">
+          <div class="ss-cam-bar">
+            <span class="ss-cam-meta" id="ssStageMeta">3D SUDANO-SAHELIAN VILLAGE &middot; DRAG TO ORBIT &middot; SCROLL TO ZOOM</span>
+            <div class="ss-toolbar-group">
+              <button class="ss-btn" data-cam="overview" type="button">Overview</button>
+              <button class="ss-btn" data-cam="street" type="button">Street View</button>
+              <button class="ss-btn" data-cam="sovereign" type="button">Follow Sovereign</button>
+              <button class="ss-btn" data-cam="top" type="button">Top-Down</button>
+            </div>
+          </div>
           <canvas class="ss-canvas" id="ssCanvas"></canvas>
           <div class="ss-scrubber">
             <button class="ss-btn" id="ssPlayBtn" type="button">Play</button>
@@ -67,11 +76,12 @@ export function mountSwarmSebeniObservatory(rootEl) {
             <span id="ssFrameInfo">Frame 0 / 0</span>
           </div>
           <div class="ss-legend">
-            <span><span class="ss-dot" style="background:#7d7569"></span>T0 Novice</span>
-            <span><span class="ss-dot" style="background:#1e5c3a"></span>T1 Artisan / Valid Arc</span>
-            <span><span class="ss-dot" style="background:#1b4d6e"></span>T2 Architect / Contract</span>
-            <span><span class="ss-dot" style="background:#8c1d24"></span>T3 Sovereign / FST Reject</span>
-            <span><span class="ss-dot" style="background:#9a6314"></span>Claimed Deed</span>
+            <span><span class="ss-dot" style="background:#9a6314"></span>Scout</span>
+            <span><span class="ss-dot" style="background:#1e5c3a"></span>Artisan / Valid Arc</span>
+            <span><span class="ss-dot" style="background:#1b4d6e"></span>Relay / Contract</span>
+            <span><span class="ss-dot" style="background:#8c1d24"></span>Planner / FST Reject</span>
+            <span><span class="ss-dot" style="background:#f6c945"></span>T3 Sovereign Crown</span>
+            <span><span class="ss-dot" style="background:#38b26b"></span>Floating Energy Bars</span>
           </div>
         </div>
 
@@ -144,6 +154,13 @@ export function mountSwarmSebeniObservatory(rootEl) {
     scrub.max = String(Math.max(0, frames.length - 1));
     scrub.value = String(frameIdx);
     frameInfo.textContent = `Frame ${frameIdx + 1} / ${frames.length} (Tick ${fr.tick ?? 0})`;
+    const stageMeta = rootEl.querySelector("#ssStageMeta");
+    if (stageMeta) {
+      const avgEnergy = (fr.agents || []).length
+        ? ((fr.agents.reduce((s, a) => s + Number(a.energy ?? 10), 0) / fr.agents.length)).toFixed(1)
+        : "—";
+      stageMeta.textContent = `${(fr.lang || "—").toUpperCase()} · ${(fr.arm || "—").toUpperCase()} · TICK ${fr.tick ?? 0} · AVG ENERGY ${avgEnergy}/15${fr.probe_event ? ` · PROBE: ${fr.probe_event}` : ""}`;
+    }
 
     const m = fr.metrics || {};
     rootEl.querySelector("#kMvr").textContent = fmtNum(m.mvr, 3);
@@ -310,6 +327,9 @@ export function mountSwarmSebeniObservatory(rootEl) {
   liveBtn.addEventListener("click", () => {
     if (liveSocket) stopLive();
     else connectLive();
+  });
+  rootEl.querySelectorAll("[data-cam]").forEach((btn) => {
+    btn.addEventListener("click", () => renderer.setCameraPreset(btn.dataset.cam));
   });
 
   // Re-render canvas on Light Newsprint <-> Evening Edition theme toggle
