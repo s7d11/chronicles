@@ -9,8 +9,8 @@
  */
 
 const CAMPAIGNS = [
-  { id: "run1_validation", label: "Run 1: Validation (105 eps)", staticFile: "ed7_run1_validation.json" },
   { id: "run2_extended", label: "Run 2: Extended Conclusive (765 eps)", staticFile: "ed7_run2_extended.json" },
+  { id: "run1_validation", label: "Run 1: Validation (105 eps)", staticFile: "ed7_run1_validation.json" },
 ];
 
 const LANGS = ["bam", "ful", "mey", "bmq", "ses"];
@@ -244,8 +244,6 @@ export function mountCivilizationAtlas(rootEl) {
   if (!rootEl) return;
   const dataRoot = rootEl.dataset.dataRoot || "../../data";
   const apiOrigin = rootEl.dataset.liveOrigin || "";
-  const urlParams = new URLSearchParams(window.location.search);
-  const autoLive = urlParams.get("live") === "1" && Boolean(apiOrigin);
 
   rootEl.innerHTML = `
     <div class="ss-shell">
@@ -352,10 +350,12 @@ export function mountCivilizationAtlas(rootEl) {
   const elChronicleList = rootEl.querySelector("#ssChronicleList");
 
   let campaignData = null;
+  let lastGoodVerdict = null;
   let frames = [];
   let frameIdx = 0;
   let playing = false;
   let playTimer = null;
+  let refreshTimer = null;
 
   function renderMetrics(m) {
     if (!m) return;
@@ -462,38 +462,91 @@ export function mountCivilizationAtlas(rootEl) {
     }
   }
 
+  function applyCampaignData(data, meta, modeLabel, badgeCls) {
+    campaignData = data;
+    if (data && data.verdict && data.verdict.hypotheses) {
+      lastGoodVerdict = data.verdict;
+    }
+    const done = data.completed_episodes || 0;
+    const tot = data.total_episodes || 0;
+    const st = (data.status || "completed").toUpperCase();
+    elBadge.textContent = modeLabel;
+    elBadge.className = `ss-badge ${badgeCls}`;
+    elRunPill.textContent = `${st} · ${done}/${tot} eps`;
+    elStatus.textContent = `${data.title || meta.label} — ${done}/${tot} episodes (${st})${data.current_episode ? ` · active: ${data.current_episode}` : ""}.`;
+    renderVerdict(data.verdict || lastGoodVerdict);
+    selectFeaturedReplay();
+  }
+
+  function stopAutoRefresh() {
+    if (refreshTimer) {
+      clearInterval(refreshTimer);
+      refreshTimer = null;
+    }
+  }
+
+  async function fetchLiveState(runId, meta, silent = false) {
+    if (!apiOrigin) return false;
+    try {
+      const resp = await fetch(`${apiOrigin}/api/swarm-sebeni/campaigns/${runId}/state`);
+      if (!resp.ok) return false;
+      const liveData = await resp.json();
+      const isRunning = liveData.status === "running";
+      applyCampaignData(
+        liveData,
+        meta,
+        isRunning ? "LIVE AUTOMATED RUN" : "SEALED LIVE SNAPSHOT",
+        isRunning ? "live" : "replay"
+      );
+      if (!isRunning) {
+        stopAutoRefresh();
+      }
+      return true;
+    } catch (_err) {
+      if (!silent && !campaignData) {
+        elRunPill.textContent = "Snapshot pending";
+      }
+      return false;
+    }
+  }
+
   async function loadCampaign(runId) {
+    stopAutoRefresh();
+    lastGoodVerdict = null;
     const meta = CAMPAIGNS.find((c) => c.id === runId) || CAMPAIGNS[0];
     elStatus.textContent = `Loading ${meta.label}...`;
     elRunPill.textContent = "Loading...";
 
+    let loadedStatic = false;
     try {
-      let resp;
-      if (autoLive) {
-        elBadge.textContent = "AUTOMATED LIVE SNAPSHOT";
-        elBadge.className = "ss-badge live";
-        resp = await fetch(`${apiOrigin}/api/swarm-sebeni/campaigns/${runId}/state`);
-      } else {
-        elBadge.textContent = "STATIC CHRONICLE ATLAS";
-        elBadge.className = "ss-badge replay";
-        resp = await fetch(`${dataRoot}/${meta.staticFile}`);
+      const resp = await fetch(`${dataRoot}/${meta.staticFile}`);
+      if (resp.ok) {
+        const staticData = await resp.json();
+        loadedStatic = true;
+        applyCampaignData(staticData, meta, "STATIC CHRONICLE ATLAS", "replay");
       }
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      campaignData = await resp.json();
-      const done = campaignData.completed_episodes || 0;
-      const tot = campaignData.total_episodes || 0;
-      const st = (campaignData.status || "completed").toUpperCase();
-      elRunPill.textContent = `${st} · ${done}/${tot} eps`;
-      elStatus.textContent = `${campaignData.title || meta.label} — ${done}/${tot} episodes (${st}).`;
-      renderVerdict(campaignData.verdict);
-      selectFeaturedReplay();
-    } catch (err) {
-      campaignData = null;
-      frames = [];
-      elRunPill.textContent = "Snapshot pending";
-      elStatus.textContent = `No sealed snapshot yet for ${meta.label} (${err.message}).`;
-      renderVerdict(null);
-      showFrame(0);
+    } catch (_err) {
+      loadedStatic = false;
+    }
+
+    // Automatically sync active or missing snapshots from Railway (no manual Connect button)
+    const shouldSyncLive =
+      Boolean(apiOrigin) &&
+      (!loadedStatic || (campaignData && campaignData.status === "running"));
+    if (shouldSyncLive) {
+      const ok = await fetchLiveState(runId, meta, loadedStatic);
+      if (ok && campaignData && campaignData.status === "running") {
+        refreshTimer = setInterval(() => {
+          fetchLiveState(runId, meta, true);
+        }, 20000);
+      } else if (!ok && !loadedStatic) {
+        campaignData = null;
+        frames = [];
+        elRunPill.textContent = "Snapshot pending";
+        elStatus.textContent = `No snapshot available yet for ${meta.label}.`;
+        renderVerdict(null);
+        showFrame(0);
+      }
     }
   }
 

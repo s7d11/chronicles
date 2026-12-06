@@ -180,6 +180,7 @@ class CampaignOrchestrator:
 
         started_at = ckpt.get("started_at", time.time()) if ckpt else time.time()
         current_ep_id: Optional[str] = None
+        latest_verdict: Optional[Dict[str, Any]] = ckpt.get("verdict") if ckpt else None
 
         def _checkpoint(
             status: str,
@@ -234,7 +235,7 @@ class CampaignOrchestrator:
                 if spec.ep_id in completed_set:
                     continue
 
-                _checkpoint("running", current_ep=spec.ep_id)
+                _checkpoint("running", current_ep=spec.ep_id, verdict=latest_verdict)
                 self.broadcaster.publish(
                     "episode_started",
                     {
@@ -304,8 +305,8 @@ class CampaignOrchestrator:
 
                 self.store.prune_episodes(run_id, keep_ids=featured_ep_ids, max_recent=10)
 
-                verdict_partial = evaluate_campaign_verdict(summaries)
-                _checkpoint("running", current_ep=spec.ep_id, verdict=verdict_partial)
+                latest_verdict = evaluate_campaign_verdict(summaries)
+                _checkpoint("running", current_ep=spec.ep_id, verdict=latest_verdict)
                 self.broadcaster.publish(
                     "episode_completed",
                     {
