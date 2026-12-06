@@ -54,6 +54,9 @@ def test_ed8_sculpted_sprites_are_valid_pngs():
     sprites_dir = ASSETS_DIR / "sprites"
     expected = {
         "nsan-portrait.png",
+        "nsan-pop-idle.png",
+        "nsan-pop-run.png",
+        "nsan-pop-leap.png",
         "mama-koro-sprite.png",
         "sentry-sprite.png",
         "dusu-sprite.png",
@@ -70,7 +73,7 @@ def test_ed8_engine_js_syntax():
     node = shutil.which("node")
     assert node is not None, "node binary required to validate ES modules"
     modules = sorted((ASSETS_DIR / "engine").glob("*.js"))
-    assert len(modules) == 9, f"Expected 9 Three.js engine modules, found {len(modules)}"
+    assert len(modules) == 10, f"Expected 10 engine modules, found {len(modules)}"
     for mod in modules:
         proc = subprocess.run([node, "--check", str(mod)], capture_output=True, text=True)
         assert proc.returncode == 0, f"Syntax error in {mod.name}: {proc.stderr}"
@@ -80,6 +83,7 @@ def test_ed8_pages_and_bible_svgs():
     expected_pages = {
         "index.html": "vol-01-no-08",
         "play.html": "ed8-karato-stage",
+        "dos.html": "ed8-dos-observatory",
         "bible.html": "ed8-story-bible",
     }
     for fname, page_id in expected_pages.items():

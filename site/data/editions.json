@@ -43,7 +43,31 @@
     "builds_on": [
       {
         "id": "vol-01-no-08",
-        "note": "Fullscreen playable Babylon.js 3D skeletal stage companion for Vol. I · Edition No. 8."
+        "note": "Fullscreen playable 3D Wolfenstein + Zork observatory companion for Vol. I · Edition No. 8."
+      }
+    ]
+  },
+  {
+    "id": "ed8-dos-observatory",
+    "short_title": "MS-DOS PoP (1989)",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-01-no-08",
+    "vol_issue": "1989 MS-DOS OBSERVATORY",
+    "date": "2026-12-06",
+    "title": "Edition No. 8 Second Observatory — 1989 MS-DOS Prince of Persia Architecture with Sculpted Character Fidelity",
+    "summary": "Classic screen-by-screen 1989 MS-DOS Prince of Persia side-scroller reimagined in Bamako's Sudano-Sahelian underground with high-fidelity sculpted RGBA character sprites (idle/run/leap Nsan, Màma Kɔrɔ, Sentry, Kɔnɔ, Dusu), loose collapsing slabs, rising bògòlanfini portcullis, triangle-pip HUD, 60:00 sundial timer, and real MMS-TTS Bambara speech.",
+    "url": "editions/vol-01-no-08/dos.html",
+    "kind": "2.5D Observatory",
+    "tagCls": "slm",
+    "builds_on": [
+      {
+        "id": "vol-01-no-08",
+        "note": "Second interactive observatory for Vol. I · Edition No. 8 preserving 1989 MS-DOS Prince of Persia room-by-room architecture with sculpted RGBA character sprites."
+      },
+      {
+        "id": "ed8-karato-stage",
+        "note": "Shares the Sebeni Bambara lesson graph, MMS-TTS audio stems, and sculpted character roster with the Wolfenstein 3D + Zork observatory."
       }
     ]
   },
