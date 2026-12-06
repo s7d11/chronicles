@@ -1,9 +1,10 @@
-"""Persistent Railway FastAPI + WebSocket/SSE Server for Swarm-Sebeni.
+"""Persistent Railway FastAPI Headless Server for Swarm-Sebeni Civilization Society.
 
-Read-only public surface (modeled on ~/prima/oversight):
-- Public viewers stream live runs (WS/SSE) and replay completed Run 1 / Run 2 episodes.
-- Zero public write/sandbox triggers.
-- Campaign start/resume/stop require Bearer SWARM_ADMIN_TOKEN.
+Read-only public surface:
+- Exposes health (with disk & error telemetry), campaign status, sealed states, and episode replays.
+- Automatically compacts /data on startup so the volume never exhausts disk space (ENOSPC).
+- Supports automated startup resume of interrupted campaigns when auto_resume=True.
+- Zero public write/sandbox triggers; campaign start/stop require Bearer SWARM_ADMIN_TOKEN.
 """
 
 from __future__ import annotations
@@ -41,8 +42,10 @@ def create_app(
     data_dir: Optional[Path] = None,
     fst_dir: Path = SITE_DATA_DIR,
     provider_router: Optional[ProviderRouter] = None,
+    auto_resume: bool = False,
 ) -> FastAPI:
     store = CampaignStore(data_dir=data_dir)
+    compaction_stats = store.compact_storage()
     broadcaster = EventBroadcaster(events_path=store.runs_dir / "live.events.jsonl")
     router = provider_router or ProviderRouter()
     orchestrator = CampaignOrchestrator(
@@ -64,12 +67,25 @@ def create_app(
             signal.signal(signal.SIGTERM, _handle_sigterm)
         except Exception:
             pass
+
+        # Automated resume on Railway startup if a campaign was interrupted mid-run
+        if auto_resume and not orchestrator.is_running:
+            for candidate_id in ("run2_extended", "run1_validation"):
+                ckpt = store.load_checkpoint(candidate_id)
+                if ckpt and ckpt.get("status") == "running" and ckpt.get("schema") == "civilization_society_v2":
+                    orchestrator.start_background(
+                        candidate_id,
+                        resume=True,
+                        export_static_dir=SITE_DATA_DIR,
+                    )
+                    break
+
         yield
         orchestrator.request_stop()
 
     app = FastAPI(
-        title="Swarm-Sebeni Railway Observatory API",
-        version="1.0.0",
+        title="Swarm-Sebeni Civilization Society Railway API",
+        version="2.0.0",
         lifespan=lifespan,
     )
     app.add_middleware(
@@ -95,19 +111,23 @@ def create_app(
             raise HTTPException(status_code=403, detail="Invalid admin token")
 
     # ------------------------------------------------------------------
-    # Public Read-Only Endpoints (Stream Visualization + Post-Run Replay)
+    # Public Read-Only Endpoints (Headless Telemetry & Snapshot Replay)
     # ------------------------------------------------------------------
     @app.get("/api/swarm-sebeni/health")
     async def health() -> Dict[str, Any]:
         return {
             "status": "ok",
             "service": "swarm-sebeni",
+            "schema": "civilization_society_v2",
             "ts": round(time.time(), 3),
             "languages": list(LANGUAGES),
             "active_run_id": orchestrator.active_run_id,
             "is_running": orchestrator.is_running,
+            "last_error": orchestrator.last_error,
             "last_event_seq": broadcaster.last_seq,
             "data_dir": str(store.data_dir),
+            "disk": store.disk_usage_mb(),
+            "startup_compaction": compaction_stats,
             "providers": {
                 "adaption_configured": bool(router.adaption_key),
                 "nvidia_configured": bool(router.nvidia_key),
@@ -123,6 +143,7 @@ def create_app(
             ckpt = store.load_checkpoint(run_id)
             items.append({
                 "run_id": run_id,
+                "schema": ckpt.get("schema", "legacy") if ckpt else None,
                 "title": prof.title,
                 "description": prof.description,
                 "status": ckpt.get("status", "not_started") if ckpt else "not_started",
@@ -130,10 +151,12 @@ def create_app(
                 "total_episodes": ckpt.get("total_episodes", 0) if ckpt else 0,
                 "current_episode": ckpt.get("current_episode") if ckpt else None,
                 "has_verdict": bool(ckpt and ckpt.get("verdict")),
+                "last_error": ckpt.get("last_error") if ckpt else None,
             })
         return {
             "languages": LANGUAGE_META,
             "active_run_id": orchestrator.active_run_id,
+            "is_running": orchestrator.is_running,
             "campaigns": items,
         }
 
@@ -156,13 +179,12 @@ def create_app(
         since_seq: int = Query(default=0, ge=0),
         last_event_id: Optional[str] = Header(default=None, alias="Last-Event-ID"),
     ):
-        """Read-only Server-Sent Events stream with Last-Event-ID / since_seq resync."""
+        """Read-only milestone SSE stream with Last-Event-ID / since_seq resync."""
         start_seq = since_seq
         if last_event_id and last_event_id.isdigit():
             start_seq = max(start_seq, int(last_event_id))
 
         async def _gen():
-            # Replay missed events first
             for ev in broadcaster.events_since(start_seq, limit=200):
                 yield f"id: {ev['event_seq']}\nevent: {ev['type']}\ndata: {json.dumps(ev)}\n\n"
             q = broadcaster.subscribe()
@@ -180,7 +202,7 @@ def create_app(
 
     @app.websocket("/api/swarm-sebeni/ws")
     async def ws_stream(websocket: WebSocket, since_seq: int = Query(default=0, ge=0)):
-        """Read-only WebSocket stream with ?since_seq=N resync."""
+        """Read-only milestone WebSocket stream with ?since_seq=N resync."""
         await websocket.accept()
         for ev in broadcaster.events_since(since_seq, limit=200):
             await websocket.send_json(ev)
@@ -223,4 +245,4 @@ def create_app(
     return app
 
 
-app = create_app()
+app = create_app(auto_resume=os.environ.get("SWARM_AUTO_RESUME", "1").strip() != "0")

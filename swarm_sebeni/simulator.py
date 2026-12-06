@@ -1,13 +1,23 @@
-"""Swarm-Sebeni Deterministic Multi-Agent World Engine (Option A Hybrid).
+"""Swarm-Sebeni Deterministic Multi-Era Civilization Society Engine.
 
-Implements:
-- 16x16 plot grid (4 quadrants), resource nodes, plot deeds, escrow labor contracts
-- 48 heterogeneous agents (12 Scouts, 12 Artisans, 12 Relays, 12 Planners)
-- Layer 1 zero-GPU tabular associative Q_i(s, m) / R_j(m, a) with Boltzmann sampling
-- Immutable SebeniFST filter (Arm A/C/D) vs unconstrained tokens (Arm B)
-- CapabilityProxy (Tier 0 Novice -> Tier 3 Sovereign) vs flat agency (Arm C)
-- Mid-run Tick turnover (25% fresh novices) & resource relocation shock probes (H6)
-- Optional Layer 2 paced LLM Sovereign directives (Adaption -> NVIDIA -> rule_weight)
+Implements a 4-era Malian/Sahelian civilization society constrained strictly by
+immutable mlsftwrs/sebeni morphotactic FSTs across 5 languages (bam, ful, mey, bmq, ses):
+
+- Four Civilization Eras:
+    Era 1: Foraging & Scouting (Nomadic bands)
+    Era 2: Agrarian Settlement (Granaries, Wells, permanent city-state borders, demographic growth)
+    Era 3: Guilds & Caravan Trade (Guildhalls, inter-city caravans, diplomatic treaties)
+    Era 4: Civic Institutions & Governance (Civic Councils, Edicts, Oral Griot Archives)
+- 4 Regional City-States (Koulikoro NW, Timbuktu NE, Sikasso SW, Djenné SE)
+- 4-Resource Economy: Food, Water, Craft, Knowledge
+- Inter-City Diplomacy: NEUTRAL, TRADE_PACT, ALLIANCE, RIVALRY
+- Generational Cultural Transmission & Sahelian Drought Shock Probes (H6)
+- 4 Ablation Arms:
+    Arm A: Full FST + Tiered Civic Institutions
+    Arm B: Unconstrained Control (FST disabled)
+    Arm C: Flat-Agency Control (all tiers unlocked from Tick 0)
+    Arm D: Oracle-Grounded Bound (pre-assigned FST dictionary)
+- Optional Layer 2 paced LLM Civic Sovereign deliberation (Adaption -> NVIDIA -> rule_weight)
 """
 
 from __future__ import annotations
@@ -17,6 +27,7 @@ import math
 import random
 from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, field
+from enum import IntEnum
 from pathlib import Path
 from typing import Any, Callable, Deque, Dict, List, Optional, Sequence, Tuple
 
@@ -34,46 +45,69 @@ from swarm_sebeni.metrics import (
 from swarm_sebeni.providers import ProviderRouter
 
 GRID_SIZE = 16
-INITIAL_AGENTS = 12   # Scarce founding cohort (3 per quadrant)
-MAX_AGENTS = 48       # Hard population cap via merit-earned domain spawning
+INITIAL_AGENTS = 12   # 3 founding nomads per regional band
+MAX_AGENTS = 48       # Population ceiling via food/water surplus recruitment
 N_AGENTS = MAX_AGENTS
-MAX_ENERGY = 10.0     # Tight energy ceiling
-START_ENERGY = 4.0    # Founders start scarce (40% energy)
-START_RESOURCES = 0.5 # Minimal starting resources
+MAX_ENERGY = 10.0
+START_ENERGY = 5.0
+START_RESOURCES = 1.0
+
+
+class CivilizationEra(IntEnum):
+    FORAGING = 1
+    SETTLEMENT = 2
+    GUILDS_TRADE = 3
+    CIVIC_INSTITUTIONS = 4
+
+
+ERA_LABELS: Dict[int, str] = {
+    1: "Era I · Foraging",
+    2: "Era II · Settlement",
+    3: "Era III · Guilds & Trade",
+    4: "Era IV · Civic Institutions",
+}
+
+CITY_SEEDS: Tuple[Dict[str, Any], ...] = (
+    {"city_id": 0, "name": "Koulikoro", "region": "NW", "x": 4.0, "z": 4.0},
+    {"city_id": 1, "name": "Timbuktu", "region": "NE", "x": 12.0, "z": 4.0},
+    {"city_id": 2, "name": "Sikasso", "region": "SW", "x": 4.0, "z": 12.0},
+    {"city_id": 3, "name": "Djenné", "region": "SE", "x": 12.0, "z": 12.0},
+)
+
 INTENTS: Tuple[str, ...] = (
-    "CLAIM_PLOT",
-    "HARVEST_CLAY",
-    "HARVEST_TIMBER",
-    "BUILD_WALL",
-    "OFFER_CONTRACT",
-    "ACK_DEED",
-    "RELAY_SIGNAL",
-    "REGIONAL_DIRECTIVE",
+    "FORAGE_FOOD",
+    "DRAW_WATER",
+    "FOUND_SETTLEMENT",
+    "CRAFT_GOODS",
+    "DISPATCH_CARAVAN",
+    "PROPOSE_TREATY",
+    "TRANSMIT_LORE",
+    "ENACT_EDICT",
 )
 RESPONSES: Tuple[str, ...] = (
-    "APPROVE_DEED",
-    "ASSIST_HARVEST",
-    "ACCEPT_CONTRACT",
-    "RELAY_FORWARD",
-    "BUILD_COOP",
-    "IDLE_OBSERVE",
+    "SHARE_HARVEST",
+    "ASSIST_WELL",
+    "RATIFY_CHARTER",
+    "TRADE_GOODS",
+    "SIGN_TREATY",
+    "ARCHIVE_LORE",
 )
 INTENT_TO_BEST_RESP: Dict[int, int] = {
-    0: 0,  # CLAIM_PLOT -> APPROVE_DEED
-    1: 1,  # HARVEST_CLAY -> ASSIST_HARVEST
-    2: 1,  # HARVEST_TIMBER -> ASSIST_HARVEST
-    3: 4,  # BUILD_WALL -> BUILD_COOP
-    4: 2,  # OFFER_CONTRACT -> ACCEPT_CONTRACT
-    5: 0,  # ACK_DEED -> APPROVE_DEED
-    6: 3,  # RELAY_SIGNAL -> RELAY_FORWARD
-    7: 2,  # REGIONAL_DIRECTIVE -> ACCEPT_CONTRACT
+    0: 0,  # FORAGE_FOOD -> SHARE_HARVEST
+    1: 1,  # DRAW_WATER -> ASSIST_WELL
+    2: 2,  # FOUND_SETTLEMENT -> RATIFY_CHARTER
+    3: 3,  # CRAFT_GOODS -> TRADE_GOODS
+    4: 3,  # DISPATCH_CARAVAN -> TRADE_GOODS
+    5: 4,  # PROPOSE_TREATY -> SIGN_TREATY
+    6: 5,  # TRANSMIT_LORE -> ARCHIVE_LORE
+    7: 2,  # ENACT_EDICT -> RATIFY_CHARTER
 }
 
 ARCHETYPES: Tuple[Dict[str, Any], ...] = (
-    {"name": "scout", "tau": 1.35, "eta": 0.18, "speed": 1.35, "energy0": START_ENERGY},
-    {"name": "artisan", "tau": 0.90, "eta": 0.26, "speed": 1.0, "energy0": START_ENERGY},
-    {"name": "relay", "tau": 1.00, "eta": 0.22, "speed": 1.1, "energy0": START_ENERGY},
-    {"name": "planner", "tau": 0.85, "eta": 0.22, "speed": 0.9, "energy0": START_ENERGY + 0.5},
+    {"name": "forager", "tau": 1.30, "eta": 0.18, "speed": 1.25, "energy0": START_ENERGY},
+    {"name": "artisan", "tau": 0.90, "eta": 0.25, "speed": 1.00, "energy0": START_ENERGY},
+    {"name": "merchant", "tau": 1.00, "eta": 0.22, "speed": 1.15, "energy0": START_ENERGY},
+    {"name": "griot", "tau": 0.85, "eta": 0.24, "speed": 0.95, "energy0": START_ENERGY + 0.5},
 )
 
 
@@ -81,6 +115,40 @@ def plot_quadrant(px: int, pz: int) -> int:
     qx = 0 if px < GRID_SIZE // 2 else 1
     qz = 0 if pz < GRID_SIZE // 2 else 1
     return qz * 2 + qx
+
+
+@dataclass
+class CityState:
+    city_id: int
+    name: str
+    region: str
+    x: float
+    z: float
+    era: int = int(CivilizationEra.FORAGING)
+    settled: bool = False
+    radius: float = 1.6
+    food: float = 3.0
+    water: float = 3.0
+    craft: float = 1.0
+    knowledge: float = 0.5
+    granaries: int = 0
+    wells: int = 0
+    guildhalls: int = 0
+    councils: int = 0
+    edicts: int = 0
+    caravans_sent: int = 0
+    treaties_active: int = 0
+    famine_ticks: int = 0
+
+
+@dataclass
+class DiplomacyEdge:
+    city_a: int
+    city_b: int
+    trust: float = 0.0
+    status: str = "NEUTRAL"  # NEUTRAL | TRADE_PACT | ALLIANCE | RIVALRY
+    caravans: int = 0
+    treaties: int = 0
 
 
 @dataclass
@@ -94,10 +162,11 @@ class AgentState:
     tau: float
     eta: float
     speed: float
+    city_id: int = 0
     resources: float = START_RESOURCES
     wealth: float = 0.0
     merit: float = 0.0
-    patron_id: Optional[int] = None   # Domain Founder who spawned this helper
+    patron_id: Optional[int] = None
     spawned_helpers: int = 0
     dormant: bool = False
     ping_acks: int = 0
@@ -119,34 +188,38 @@ class AgentState:
 
 
 @dataclass
-class ContractRecord:
-    contract_id: int
+class TreatyRecord:
+    treaty_id: int
     issuer_id: int
-    worker_id: int
-    plot_id: Tuple[int, int]
+    partner_id: int
+    from_city: int
+    to_city: int
+    kind: str  # "caravan" | "treaty"
     escrow: float
     created_tick: int
     fulfilled: bool = False
 
 
 class CapabilityProxy:
-    """Deterministic Three.js action permission gate (Tier 0 -> Tier 3)."""
+    """Deterministic civic capability gate (Tier 0 Nomad -> Tier 3 Civic Sovereign)."""
 
     ACTION_MIN_TIER: Dict[str, int] = {
-        "moveTo": 0,
-        "harvest": 0,
-        "placePrimitive_box": 0,
-        "claimPlot": 1,
-        "placePrimitive_cylinder": 1,
-        "applyMaterial": 1,
-        "placeCustomBufferGeometry": 2,
-        "addPointLight": 2,
-        "issueContract": 2,
-        "broadcastRegionalDirective": 3,
-        "delegateSubTask": 3,
-        "composeCompoundStructure": 3,
-        "spawnHelperAgent": 2,
+        "move": 0,
+        "forage": 0,
+        "drawWater": 0,
+        "foundSettlement": 1,
+        "buildGranary": 1,
+        "craftGoods": 1,
+        "dispatchCaravan": 2,
+        "proposeTreaty": 2,
+        "recruitCitizen": 2,
+        "enactEdict": 3,
+        "establishCouncil": 3,
+        "coordinateAlliance": 3,
     }
+
+    # Actions requiring a valid FST-verified civic utterance in FST-enabled arms
+    FST_GATED_ACTIONS = frozenset({"foundSettlement", "proposeTreaty", "enactEdict"})
 
     def __init__(self, flat_agency: bool = False):
         self.flat_agency = flat_agency
@@ -156,26 +229,21 @@ class CapabilityProxy:
         agent: AgentState,
         action: str,
         *,
-        plot_owner: Optional[int] = None,
-        has_active_contract: bool = False,
         resource_cost: float = 0.0,
         utterance_valid: bool = True,
     ) -> Tuple[bool, str]:
         req_tier = 0 if self.flat_agency else self.ACTION_MIN_TIER.get(action, 0)
         if agent.tier < req_tier:
             return False, f"tier_required:{req_tier}"
-        if action == "claimPlot" and not utterance_valid:
-            return False, "invalid_deed_utterance"
-        if plot_owner is not None and plot_owner != agent.agent_id and not has_active_contract:
-            if action not in ("moveTo", "harvest"):
-                return False, "plot_owned_by_other"
+        if action in self.FST_GATED_ACTIONS and not utterance_valid:
+            return False, "invalid_civic_utterance"
         if agent.resources < resource_cost:
             return False, "insufficient_resources"
         return True, "ok"
 
 
 class SwarmSebeniSimulator:
-    """Seeded deterministic Swarm-Sebeni episode simulator."""
+    """Seeded deterministic Multi-Era Civilization Society simulator."""
 
     def __init__(
         self,
@@ -200,7 +268,6 @@ class SwarmSebeniSimulator:
         self.n_agents = n_agents
         self.max_agents = max(n_agents, max_agents)
         self.total_spawned: int = 0
-        self.recent_spawns: List[Dict[str, Any]] = []
         self.turnover_tick = int(turnover_tick)
         self.shock_tick = int(shock_tick)
         self.enable_layer2 = bool(enable_layer2)
@@ -215,9 +282,7 @@ class SwarmSebeniSimulator:
         self.rng = random.Random(seed)
         self.np_rng = np.random.default_rng(seed)
 
-        # Build candidate utterance pool:
-        # - For FST-enabled arms: 85% FST-valid sequences + 15% invalid distractors (so agents learn FST)
-        # - For Arm B (unconstrained): arbitrary random token sequences from same ID range
+        # Build candidate utterance pool (80% FST-valid + 20% invalid distractors)
         self.n_candidates = n_candidates
         self.candidates: List[Tuple[int, ...]] = []
         self.candidate_valid: List[bool] = []
@@ -234,7 +299,6 @@ class SwarmSebeniSimulator:
                 self.candidate_valid.append(True)
                 self.candidate_surfaces.append(self.fst.render_surface(seq))
 
-        # Invalid distractors (for testing local FST rejection learning & Arm B noise)
         while len(self.candidates) < n_candidates:
             bad = tuple(self.rng.choice(all_ids) for _ in range(self.rng.randint(2, 5)))
             if bad in seen_seqs:
@@ -248,23 +312,39 @@ class SwarmSebeniSimulator:
                     self.fst.render_surface(bad) if is_val else f"*{bad[0]}_{bad[-1]}"
                 )
 
-        # World state
+        # Civilization state
         self.tick: int = 0
-        self.plot_owners: Dict[Tuple[int, int], int] = {}
-        self.structures: Dict[Tuple[int, int], List[str]] = defaultdict(list)
-        self.plot_h_span: Dict[Tuple[int, int], int] = defaultdict(int)
-        self.plot_v_levels: Dict[Tuple[int, int], int] = defaultdict(int)
-        self.resource_nodes: List[Tuple[int, int, str]] = self._init_resource_nodes(shifted=False)
-        self.contracts: List[ContractRecord] = []
-        self._next_contract_id: int = 1
-        self.ticks_to_tier2: Optional[int] = None
-        self.total_deed_morphemes: int = 0
-        self.total_deeds: int = 0
-        self.total_relay_hops: int = 0
-        self.total_relays: int = 0
+        self.cities: List[CityState] = [
+            CityState(
+                city_id=c["city_id"],
+                name=c["name"],
+                region=c["region"],
+                x=float(c["x"]),
+                z=float(c["z"]),
+            )
+            for c in CITY_SEEDS
+        ]
+        self.diplomacy: Dict[Tuple[int, int], DiplomacyEdge] = {}
+        for i in range(4):
+            for j in range(i + 1, 4):
+                self.diplomacy[(i, j)] = DiplomacyEdge(city_a=i, city_b=j)
 
-        # Agents
-        self.agents: List[AgentState] = self._init_agents()
+        self.resource_nodes: List[Tuple[int, int, str]] = self._init_resource_nodes(shifted=False)
+        self.treaties: List[TreatyRecord] = []
+        self._next_treaty_id: int = 1
+        self.ticks_to_tier2: Optional[int] = None
+        self.total_charter_morphemes: int = 0
+        self.total_charters: int = 0
+        self.total_caravan_hops: int = 0
+        self.total_caravans: int = 0
+        self.drought_active: bool = False
+
+        # Historical Chronicle Log (persisted into compact snapshots)
+        self.chronicle_log: List[Dict[str, Any]] = []
+        self._pending_events: List[Dict[str, Any]] = []
+
+        # Founding population
+        self.agents: List[AgentState] = [self._make_agent(i) for i in range(self.n_agents)]
 
         # Sliding telemetry window (W = 600 recent broadcast utterances for Paninski gamma_t >= 5)
         self.window_utterances: Deque[Tuple[int, ...]] = deque(maxlen=600)
@@ -275,6 +355,7 @@ class SwarmSebeniSimulator:
         self.quadrant_utterances: Dict[int, Deque[Tuple[int, ...]]] = {
             q: deque(maxlen=200) for q in range(4)
         }
+        self.city_word_counts: Dict[int, Counter] = {q: Counter() for q in range(4)}
         self.epoch_history: List[Dict[str, Any]] = []
         self.recent_arcs: List[Dict[str, Any]] = []
         self.compute_mode_counts: Counter = Counter()
@@ -286,9 +367,23 @@ class SwarmSebeniSimulator:
         self._turnover_done: bool = False
         self._shock_done: bool = False
 
+        self._record_event(
+            "founding",
+            "Four nomadic bands gather across Koulikoro, Timbuktu, Sikasso, and Djenné.",
+        )
+
+    def _record_event(self, kind: str, text: str, city_id: Optional[int] = None) -> None:
+        ev = {"tick": self.tick, "kind": kind, "text": text}
+        if city_id is not None:
+            ev["city_id"] = city_id
+        self.chronicle_log.append(ev)
+        self._pending_events.append(ev)
+        if len(self.chronicle_log) > 120:
+            self.chronicle_log = self.chronicle_log[-120:]
+
     def _init_resource_nodes(self, shifted: bool = False) -> List[Tuple[int, int, str]]:
         nodes: List[Tuple[int, int, str]] = []
-        kinds = ("clay", "timber", "stone", "ochre")
+        kinds = ("millet", "water", "clay", "timber")
         for idx in range(16):
             rx = self.rng.randint(0, GRID_SIZE - 1)
             rz = self.rng.randint(0, GRID_SIZE - 1)
@@ -298,19 +393,16 @@ class SwarmSebeniSimulator:
             nodes.append((rx, rz, kinds[idx % len(kinds)]))
         return nodes
 
-    def _make_agent(self, aid: int, novice_cohort: bool = False) -> AgentState:
+    def _make_agent(self, aid: int, city_id: Optional[int] = None, novice_cohort: bool = False) -> AgentState:
         arch = ARCHETYPES[aid % len(ARCHETYPES)]
-        # Cluster agents by quadrant initially to allow natural dialect formation
-        q = aid % 4
-        qx0 = 0 if (q % 2 == 0) else GRID_SIZE // 2
-        qz0 = 0 if (q < 2) else GRID_SIZE // 2
-        x = qx0 + self.rng.uniform(0.5, GRID_SIZE / 2 - 0.5)
-        z = qz0 + self.rng.uniform(0.5, GRID_SIZE / 2 - 0.5)
+        cid = (aid % 4) if city_id is None else city_id
+        city = self.cities[cid]
+        x = max(0.5, min(GRID_SIZE - 0.5, city.x + self.rng.uniform(-2.2, 2.2)))
+        z = max(0.5, min(GRID_SIZE - 0.5, city.z + self.rng.uniform(-2.2, 2.2)))
         q_mat = np.zeros((len(INTENTS), self.n_candidates), dtype=np.float64)
         r_mat = np.zeros((self.n_candidates, len(RESPONSES)), dtype=np.float64)
 
         if self.oracle_grounded and not novice_cohort:
-            # Arm D: pre-assigned deterministic 1-to-1 dictionary on valid utterances
             for intent_idx in range(len(INTENTS)):
                 q_mat[intent_idx, intent_idx] = 4.0
                 r_mat[intent_idx, INTENT_TO_BEST_RESP[intent_idx]] = 4.0
@@ -321,400 +413,547 @@ class SwarmSebeniSimulator:
             x=x,
             z=z,
             tier=3 if self.flat_agency else 0,
-            energy=arch["energy0"],
-            tau=arch["tau"],
-            eta=arch["eta"],
-            speed=arch["speed"],
+            energy=float(arch["energy0"]),
+            tau=float(arch["tau"]),
+            eta=float(arch["eta"]),
+            speed=float(arch["speed"]),
+            city_id=cid,
             is_novice_cohort=novice_cohort,
             q_emit=q_mat,
             r_dec=r_mat,
         )
 
-    def _init_agents(self) -> List[AgentState]:
-        return [self._make_agent(i, novice_cohort=False) for i in range(self.n_agents)]
+    def _edge(self, c1: int, c2: int) -> DiplomacyEdge:
+        a, b = (c1, c2) if c1 < c2 else (c2, c1)
+        return self.diplomacy[(a, b)]
 
-    def _boltzmann_choice(self, logits: np.ndarray, tau: float) -> int:
-        scaled = (logits - np.max(logits)) / max(0.1, tau)
-        probs = np.exp(np.clip(scaled, -30.0, 0.0))
-        probs /= probs.sum()
+    def _update_diplomacy_status(self, edge: DiplomacyEdge) -> None:
+        prev = edge.status
+        if edge.trust >= 0.55 and edge.treaties >= 2:
+            edge.status = "ALLIANCE"
+        elif edge.trust >= 0.20 and edge.caravans >= 2:
+            edge.status = "TRADE_PACT"
+        elif edge.trust <= -0.25:
+            edge.status = "RIVALRY"
+        else:
+            edge.status = "NEUTRAL"
+        if edge.status != prev and edge.status in ("TRADE_PACT", "ALLIANCE", "RIVALRY"):
+            ca = self.cities[edge.city_a].name
+            cb = self.cities[edge.city_b].name
+            label = edge.status.replace("_", " ").title()
+            self._record_event("diplomacy", f"{ca} & {cb} entered {label}.")
+
+    def _check_era_advancement(self, city: CityState) -> None:
+        pop = sum(1 for a in self.agents if a.city_id == city.city_id and not a.dormant)
+        active_links = sum(
+            1
+            for e in self.diplomacy.values()
+            if (e.city_a == city.city_id or e.city_b == city.city_id)
+            and e.status in ("TRADE_PACT", "ALLIANCE")
+        )
+        city.treaties_active = active_links
+
+        if city.era == CivilizationEra.FORAGING and city.settled and city.granaries >= 1 and city.wells >= 1:
+            city.era = int(CivilizationEra.SETTLEMENT)
+            city.radius = 2.4
+            self._record_event(
+                "era",
+                f"{city.name} entered Era II (Agrarian Settlement) with Granary & Well.",
+                city_id=city.city_id,
+            )
+        elif (
+            city.era == CivilizationEra.SETTLEMENT
+            and pop >= 5
+            and city.guildhalls >= 1
+            and city.craft >= 4.0
+        ):
+            city.era = int(CivilizationEra.GUILDS_TRADE)
+            city.radius = 3.1
+            self._record_event(
+                "era",
+                f"{city.name} entered Era III (Guilds & Caravan Trade).",
+                city_id=city.city_id,
+            )
+        elif (
+            city.era == CivilizationEra.GUILDS_TRADE
+            and city.councils >= 1
+            and city.knowledge >= 5.0
+            and active_links >= 1
+        ):
+            city.era = int(CivilizationEra.CIVIC_INSTITUTIONS)
+            city.radius = 3.7
+            self._record_event(
+                "era",
+                f"{city.name} entered Era IV (Civic Institutions & Griot Archives).",
+                city_id=city.city_id,
+            )
+
+    def _softmax_sample(self, logits: np.ndarray, tau: float) -> int:
+        scaled = logits / max(0.15, tau)
+        scaled = scaled - np.max(scaled)
+        probs = np.exp(scaled)
+        total = float(np.sum(probs))
+        if not math.isfinite(total) or total <= 0.0:
+            return int(self.rng.randrange(len(logits)))
+        probs /= total
         return int(self.np_rng.choice(len(logits), p=probs))
 
-    def _maybe_promote(self, agent: AgentState) -> None:
+    def _update_tier(self, agent: AgentState) -> None:
         if self.flat_agency:
             agent.tier = 3
             return
-        if agent.tier == 0 and agent.ping_acks >= 3 and agent.mvr() >= 0.75 and agent.merit >= 3.0:
+        mvr = agent.mvr()
+        old = agent.tier
+        if agent.tier == 0 and agent.ping_acks >= 2 and (not self.use_fst or mvr >= 0.55):
             agent.tier = 1
-        elif agent.tier == 1 and agent.spatial_accuracy() >= 0.25 and agent.builds >= 2 and agent.wealth >= 3.0:
+        if agent.tier == 1 and agent.builds >= 2 and agent.merit >= 4.0 and (not self.use_fst or mvr >= 0.70):
             agent.tier = 2
             if self.ticks_to_tier2 is None:
                 self.ticks_to_tier2 = self.tick
-        elif agent.tier == 2 and (agent.fulfilled_contracts >= 2 or agent.spawned_helpers >= 1) and agent.wealth >= 6.0:
+        if agent.tier == 2 and agent.fulfilled_contracts >= 2 and agent.merit >= 10.0 and (not self.use_fst or mvr >= 0.78):
             agent.tier = 3
-
-    def _maybe_spawn_helper(self, founder: AgentState) -> Optional[AgentState]:
-        """Merit-earned Domain Spawning: Tier 2+ founders invest surplus wealth & energy to spawn helpers."""
-        if len(self.agents) >= self.max_agents:
-            return None
-        if founder.patron_id is not None:
-            return None  # Helpers serve their founder's domain rather than founding new ones
-        ok, _ = self.proxy.check(founder, "spawnHelperAgent")
-        if not ok:
-            return None
-        if founder.wealth < 5.0 or founder.energy < 4.0 or founder.merit < 5.0:
-            return None
-
-        # Deduct merit investment
-        founder.wealth -= 4.0
-        founder.energy = max(1.0, founder.energy - 2.0)
-        founder.spawned_helpers += 1
-
-        new_id = len(self.agents)
-        helper = self._make_agent(new_id, novice_cohort=False)
-        helper.patron_id = founder.agent_id
-        helper.archetype = "artisan" if (founder.spawned_helpers % 2 == 1) else "scout"
-        helper.x = max(0.3, min(GRID_SIZE - 0.3, founder.x + self.rng.uniform(-1.0, 1.0)))
-        helper.z = max(0.3, min(GRID_SIZE - 0.3, founder.z + self.rng.uniform(-1.0, 1.0)))
-        # Vertical cultural transmission: helper inherits 50% of founder's learned lexicon weights
-        helper.q_emit = np.clip(0.5 * founder.q_emit.copy(), -5.0, 5.0)
-        helper.r_dec = np.clip(0.5 * founder.r_dec.copy(), -5.0, 5.0)
-        helper.tier = 1 if self.flat_agency else 0
-
-        self.agents.append(helper)
-        self.total_spawned += 1
-        self.recent_spawns.append({
-            "founder_id": founder.agent_id,
-            "helper_id": helper.agent_id,
-            "x": round(helper.x, 2),
-            "z": round(helper.z, 2),
-            "tick": self.tick,
-        })
-        return helper
+        if agent.tier > old and agent.tier == 3:
+            c = self.cities[agent.city_id]
+            self._record_event(
+                "sovereign",
+                f"Citizen #{agent.agent_id} ({agent.archetype}) rose to Tier 3 Civic Sovereign in {c.name}.",
+                city_id=c.city_id,
+            )
 
     def _choose_intent(self, agent: AgentState) -> int:
-        if agent.tier >= 3 and self.rng.random() < 0.25:
-            return 7  # REGIONAL_DIRECTIVE
-        if (agent.tier >= 2 or agent.archetype == "planner") and agent.resources >= 2.0 and self.rng.random() < 0.28:
-            return 4  # OFFER_CONTRACT
-        if agent.tier >= 1 and self.rng.random() < 0.25:
-            return 0  # CLAIM_PLOT
-        if agent.resources >= 1.5 and self.rng.random() < 0.30:
-            return 3  # BUILD_WALL
-        if agent.archetype == "relay" and self.rng.random() < 0.35:
-            return 6  # RELAY_SIGNAL
-        return self.rng.choice((1, 2, 5))
+        city = self.cities[agent.city_id]
+        if city.food < 2.5:
+            return 0  # FORAGE_FOOD
+        if city.water < 2.5:
+            return 1  # DRAW_WATER
+        if not city.settled and agent.tier >= 1:
+            return 2  # FOUND_SETTLEMENT
+        if agent.tier >= 3 and self.rng.random() < 0.30:
+            return 7  # ENACT_EDICT
+        if agent.tier >= 2 and self.rng.random() < 0.35:
+            return 5 if self.rng.random() < 0.5 else 4  # PROPOSE_TREATY / DISPATCH_CARAVAN
+        if agent.archetype == "griot" and self.rng.random() < 0.45:
+            return 6  # TRANSMIT_LORE
+        if agent.archetype == "artisan" and self.rng.random() < 0.45:
+            return 3  # CRAFT_GOODS
+        return self.rng.randrange(len(INTENTS))
 
-    def _neighbors(self, sender: AgentState, radius: float) -> List[AgentState]:
-        if radius >= 50.0:
-            return [a for a in self.agents if a.agent_id != sender.agent_id]
-        r2 = radius * radius
-        out = []
-        for a in self.agents:
-            if a.agent_id == sender.agent_id:
+    def _find_listeners(self, sender: AgentState) -> List[AgentState]:
+        listeners: List[AgentState] = []
+        r2 = self.r_comm * self.r_comm
+        for other in self.agents:
+            if other.agent_id == sender.agent_id or other.dormant:
                 continue
-            dx = a.x - sender.x
-            dz = a.z - sender.z
+            dx = other.x - sender.x
+            dz = other.z - sender.z
             if dx * dx + dz * dz <= r2:
-                out.append(a)
-        return out
+                listeners.append(other)
+        return listeners
 
-    def _apply_stress_probes(self) -> Optional[str]:
-        if self.turnover_tick > 0 and self.tick == self.turnover_tick and not self._turnover_done:
-            self._turnover_done = True
-            # Replace 25% of current agents with fresh zero-knowledge novices
-            n_cur = len(self.agents)
-            n_replace = max(1, n_cur // 4)
-            replace_ids = self.rng.sample(range(n_cur), n_replace)
-            for aid in replace_ids:
-                self.agents[aid] = self._make_agent(aid, novice_cohort=True)
-            return "novice_turnover_25pct"
-        if self.shock_tick > 0 and self.tick == self.shock_tick and not self._shock_done:
-            self._shock_done = True
-            if self.epoch_history:
-                self._pre_shock_imm = float(self.epoch_history[-1].get("i_mm", 0.0))
-            self.resource_nodes = self._init_resource_nodes(shifted=True)
-            return "resource_relocation_shock"
-        return None
+    def _move_agent(self, agent: AgentState) -> None:
+        if agent.dormant:
+            return
+        city = self.cities[agent.city_id]
+        # Pull gently toward home city or nearest resource node
+        tx, tz = city.x, city.z
+        if self.resource_nodes and self.rng.random() < 0.45:
+            rx, rz, _ = self.rng.choice(self.resource_nodes)
+            tx, tz = float(rx), float(rz)
+        dx = tx - agent.x
+        dz = tz - agent.z
+        dist = math.hypot(dx, dz)
+        if dist > 0.2:
+            step = min(agent.speed * 0.45, dist)
+            agent.x = max(0.3, min(GRID_SIZE - 0.3, agent.x + (dx / dist) * step + self.rng.uniform(-0.25, 0.25)))
+            agent.z = max(0.3, min(GRID_SIZE - 0.3, agent.z + (dz / dist) * step + self.rng.uniform(-0.25, 0.25)))
+
+    def _apply_turnover_probe(self) -> Dict[str, Any]:
+        """Tick turnover probe: replace 25% of elders with fresh novices (cultural transmission H6)."""
+        n_replace = max(2, len(self.agents) // 4)
+        idxs = self.rng.sample(range(len(self.agents)), n_replace)
+        inherited_count = 0
+        for idx in idxs:
+            old_agent = self.agents[idx]
+            cid = old_agent.city_id
+            city = self.cities[cid]
+            novice = self._make_agent(old_agent.agent_id, city_id=cid, novice_cohort=True)
+            # Era IV Oral Griot Archives transfer partial institutional lexicon to novices
+            if city.era >= CivilizationEra.CIVIC_INSTITUTIONS and city.knowledge >= 4.0:
+                novice.q_emit = old_agent.q_emit * 0.35
+                novice.r_dec = old_agent.r_dec * 0.35
+                inherited_count += 1
+            self.agents[idx] = novice
+        self._turnover_done = True
+        self._record_event(
+            "turnover",
+            f"Generational turnover: {n_replace} elders replaced by novices ({inherited_count} tutored by Griot Archives).",
+        )
+        return {"type": "turnover", "replaced": n_replace, "tutored": inherited_count}
+
+    def _apply_drought_shock_probe(self) -> Dict[str, Any]:
+        """Tick shock probe: Sahelian drought shifts fertile/water zones & strains stockpiles (H6)."""
+        self.resource_nodes = self._init_resource_nodes(shifted=True)
+        self.drought_active = True
+        for city in self.cities:
+            # Cities with Wells & Granaries lose less during drought
+            buffer = min(0.5, 0.12 * (city.wells + city.granaries))
+            city.food = max(0.5, city.food * (0.50 + buffer))
+            city.water = max(0.5, city.water * (0.45 + buffer))
+        if self.epoch_history:
+            self._pre_shock_imm = float(self.epoch_history[-1].get("i_mm", 0.1))
+        self._shock_done = True
+        self._record_event(
+            "drought",
+            "Sahelian Drought struck: fertile/water zones shifted; cities rely on Granaries, Wells & Alliances.",
+        )
+        return {"type": "drought_shock", "shifted_nodes": len(self.resource_nodes)}
+
+    def _city_upkeep_and_growth(self) -> None:
+        """Periodic civilization upkeep: Food/Water consumption, famine recovery, and surplus growth."""
+        for city in self.cities:
+            citizens = [a for a in self.agents if a.city_id == city.city_id]
+            active_citizens = [a for a in citizens if not a.dormant]
+            demand = max(0.4, 0.08 * len(active_citizens))
+            if city.food >= demand and city.water >= demand:
+                city.food -= demand
+                city.water -= demand
+                for a in citizens:
+                    a.energy = min(MAX_ENERGY, a.energy + 0.35)
+                    if a.dormant and a.energy >= 2.5:
+                        a.dormant = False
+            else:
+                city.famine_ticks += 1
+                # Allied cities send emergency grain/water aid
+                for other in self.cities:
+                    if other.city_id == city.city_id:
+                        continue
+                    edge = self._edge(city.city_id, other.city_id)
+                    if edge.status == "ALLIANCE" and other.food > 4.0 and other.water > 4.0:
+                        other.food -= 1.0
+                        other.water -= 1.0
+                        city.food += 1.0
+                        city.water += 1.0
+                        edge.caravans += 1
+                        break
+                else:
+                    for a in active_citizens:
+                        a.energy = max(0.0, a.energy - 0.5)
+                        if a.energy <= 0.5:
+                            a.dormant = True
+
+            # Surplus demographic growth (settled cities recruit new citizens)
+            if (
+                city.settled
+                and len(self.agents) < self.max_agents
+                and city.food >= 5.5
+                and city.water >= 5.0
+                and len(citizens) < 14
+            ):
+                city.food -= 2.5
+                city.water -= 2.0
+                new_id = len(self.agents)
+                child = self._make_agent(new_id, city_id=city.city_id)
+                # Inherit slight city lexicon bias if city has knowledge
+                if active_citizens and city.knowledge >= 2.0:
+                    mentor = max(active_citizens, key=lambda x: x.merit)
+                    child.patron_id = mentor.agent_id
+                    mentor.spawned_helpers += 1
+                    child.q_emit = mentor.q_emit * 0.25
+                self.agents.append(child)
+                self.total_spawned += 1
+
+            self._check_era_advancement(city)
 
     async def step_async(self) -> Dict[str, Any]:
-        """Advance simulation by 1 tick with merit-based scarcity, energy limits & domain spawning."""
+        """Advance civilization simulation by one tick."""
         self.tick += 1
-        probe_event = self._apply_stress_probes()
+        probe_event: Optional[Dict[str, Any]] = None
+
+        if self.turnover_tick > 0 and self.tick == self.turnover_tick and not self._turnover_done:
+            probe_event = self._apply_turnover_probe()
+        if self.shock_tick > 0 and self.tick == self.shock_tick and not self._shock_done:
+            probe_event = self._apply_drought_shock_probe()
+
+        if self.tick % 20 == 0:
+            self._city_upkeep_and_growth()
+
         self.recent_arcs = []
-        self.recent_spawns = []
+        active_sample = [a for a in self.agents if not a.dormant]
+        if not active_sample:
+            # Emergency revival of founding citizens so civilization can recover
+            for a in self.agents[:4]:
+                a.dormant = False
+                a.energy = 3.0
+            active_sample = self.agents[:4]
 
-        # Sample up to 8 active agents per tick
-        speakers = self.rng.sample(self.agents, min(8, len(self.agents)))
+        k_speakers = min(len(active_sample), 8)
+        speakers = self.rng.sample(active_sample, k_speakers)
 
-        for agent in speakers:
-            # Exhaustion / Dormant recovery: low-energy agents must forage at nearest resource node
-            if agent.dormant:
-                if self.resource_nodes:
-                    rx, rz, _ = min(self.resource_nodes, key=lambda n: (n[0] - agent.x) ** 2 + (n[1] - agent.z) ** 2)
-                    dx, dz = rx - agent.x, rz - agent.z
-                    d = math.hypot(dx, dz)
-                    if d > 0.4:
-                        agent.x += (dx / d) * 0.45
-                        agent.z += (dz / d) * 0.45
-                agent.energy = min(MAX_ENERGY, agent.energy + 0.55)
-                if agent.energy >= 2.2:
-                    agent.dormant = False
-                continue
+        for sender in speakers:
+            self._move_agent(sender)
+            intent_idx = self._choose_intent(sender)
+            intent_name = INTENTS[intent_idx]
+            city = self.cities[sender.city_id]
 
-            # Helpers gravitate near their Founder's domain; Founders roam their territory
-            if agent.patron_id is not None and agent.patron_id < len(self.agents):
-                patron = self.agents[agent.patron_id]
-                dx, dz = patron.x - agent.x, patron.z - agent.z
-                dist_p = math.hypot(dx, dz)
-                if dist_p > 2.8:
-                    ang = math.atan2(dz, dx) + self.rng.uniform(-0.4, 0.4)
-                else:
-                    ang = self.rng.uniform(0.0, 2.0 * math.pi)
-            else:
-                ang = self.rng.uniform(0.0, 2.0 * math.pi)
-
-            step_len = 0.42 * agent.speed
-            agent.x = max(0.2, min(GRID_SIZE - 0.2, agent.x + math.cos(ang) * step_len))
-            agent.z = max(0.2, min(GRID_SIZE - 0.2, agent.z + math.sin(ang) * step_len))
-            # Active metabolic energy drain
-            agent.energy = max(0.0, agent.energy - 0.08)
-            if agent.energy <= 0.4:
-                agent.dormant = True
-                continue
-            px, pz = int(agent.x), int(agent.z)
-            quad = plot_quadrant(px, pz)
-
-            intent_idx = self._choose_intent(agent)
-            cand_idx = self._boltzmann_choice(agent.q_emit[intent_idx], agent.tau)
+            # Choose utterance (Layer 2 LLM Sovereign override when eligible, else Layer 1 tabular)
             compute_mode = "rule_weight"
-
-            # Optional Layer 2 LLM Sovereign override on strategic directives (cooldown-paced)
             if (
                 self.enable_layer2
                 and self.provider_router is not None
-                and (self.tick - self._last_llm_tick) >= 60
-                and (agent.tier >= 1 or agent.archetype == "planner")
-                and intent_idx in (0, 4, 7)
+                and sender.tier >= 3
+                and intent_idx in (5, 7)
+                and (self.tick - self._last_llm_tick) >= 40
             ):
                 self._last_llm_tick = self.tick
-                valid_indices = [i for i, ok in enumerate(self.candidate_valid) if ok][:6]
-                cand_strs = [self.candidate_surfaces[i] for i in valid_indices]
-                directive = await self.provider_router.choose_sovereign_directive(
+                top_k = np.argsort(sender.q_emit[intent_idx])[-6:][::-1]
+                cand_list = [self.candidate_surfaces[int(i)] for i in top_k]
+                decision = await self.provider_router.choose_sovereign_directive(
                     lang=self.lang,
-                    intent=INTENTS[intent_idx],
-                    candidates=cand_strs,
-                    context_summary=f"tick={self.tick}, quad={quad}, tier={agent.tier}, wealth={agent.wealth:.1f}",
+                    intent=intent_name,
+                    candidates=cand_list,
+                    context_summary=(
+                        f"tick={self.tick} city={city.name} era={city.era} "
+                        f"food={city.food:.1f} water={city.water:.1f} drought={self.drought_active}"
+                    ),
                     fallback_index=0,
                 )
-                cand_idx = valid_indices[directive.chosen_index % len(valid_indices)]
-                compute_mode = directive.compute_mode
+                msg_idx = int(top_k[decision.chosen_index % len(top_k)])
+                compute_mode = decision.compute_mode
+            else:
+                msg_idx = self._softmax_sample(sender.q_emit[intent_idx], sender.tau)
 
             self.compute_mode_counts[compute_mode] += 1
-            seq = self.candidates[cand_idx]
-            is_valid = self.candidate_valid[cand_idx]
-            agent.total_emits += 1
+            seq = self.candidates[msg_idx]
+            surface = self.candidate_surfaces[msg_idx]
+            is_valid = self.candidate_valid[msg_idx]
 
-            # Enforce immutable Sebeni FST in Arms A, C, D — real energy & merit penalty on syntax errors
-            if self.use_fst and not is_valid:
-                agent.energy = max(0.0, agent.energy - 0.35)
-                agent.merit = max(0.0, agent.merit - 0.25)
-                if agent.energy <= 0.4:
-                    agent.dormant = True
-                agent.q_emit[intent_idx, cand_idx] = float(
-                    np.clip((1.0 - 0.002) * agent.q_emit[intent_idx, cand_idx] + agent.eta * (-0.25), -5.0, 5.0)
-                )
-                self.recent_arcs.append({
-                    "from": agent.agent_id,
-                    "to": agent.agent_id,
-                    "valid": False,
-                    "surface": self.candidate_surfaces[cand_idx],
-                    "compute_mode": compute_mode,
-                    "intent": INTENTS[intent_idx],
-                })
-                continue
-
+            sender.total_emits += 1
             if is_valid:
-                agent.valid_emits += 1
+                sender.valid_emits += 1
+                self.city_word_counts[city.city_id][surface] += 1
 
-            # Broadcast within R_comm (Tier 3 Sovereign gets radius boost on directive)
-            eff_radius = self.r_comm * (1.6 if (agent.tier >= 3 and intent_idx == 7) else 1.0)
-            receivers = self._neighbors(agent, eff_radius)
-
-            # Record utterance telemetry (8 primary intent referents for Paninski gamma_t >= 5)
+            # Record telemetry window
             self.window_utterances.append(seq)
-            self.window_msg_ids.append(cand_idx)
+            self.window_msg_ids.append(msg_idx)
             self.window_ref_ids.append(intent_idx)
-            self.window_env_feats.append((agent.x / GRID_SIZE, agent.z / GRID_SIZE, intent_idx / 7.0, agent.tier / 3.0))
-            self.window_quads.append(quad)
-            self.quadrant_utterances[quad].append(seq)
+            self.window_env_feats.append(
+                (
+                    sender.x / GRID_SIZE,
+                    sender.z / GRID_SIZE,
+                    float(city.era) / 4.0,
+                    float(intent_idx) / max(1, len(INTENTS) - 1),
+                )
+            )
+            self.window_quads.append(city.city_id)
+            self.quadrant_utterances[city.city_id].append(seq)
 
-            if not receivers:
+            # Local FST morphotactic rejection in FST-enabled arms
+            if self.use_fst and not is_valid:
+                sender.q_emit[intent_idx, msg_idx] -= sender.eta * 0.65
+                sender.energy = max(0.0, sender.energy - 0.15)
                 continue
 
-            # Select primary receiver
-            recv = self.rng.choice(receivers)
-            resp_idx = self._boltzmann_choice(recv.r_dec[cand_idx], recv.tau)
-            expected_resp = INTENT_TO_BEST_RESP[intent_idx]
+            listeners = self._find_listeners(sender)
+            if not listeners:
+                # Self-sustenance foraging/water when isolated
+                if intent_idx == 0:
+                    city.food = min(25.0, city.food + 0.35)
+                elif intent_idx == 1:
+                    city.water = min(25.0, city.water + 0.35)
+                continue
 
-            # In Arm B (unconstrained), token noise degrades channel fidelity when grammar is absent
-            noise_drop = (not self.use_fst) and (self.rng.random() < 0.22)
-            success = (resp_idx == expected_resp) and (not noise_drop)
+            listener = self.rng.choice(listeners)
+            resp_idx = self._softmax_sample(listener.r_dec[msg_idx], listener.tau)
+            best_resp = INTENT_TO_BEST_RESP[intent_idx]
+            comm_success = resp_idx == best_resp
 
-            reward = 1.0 if success else -0.05
-            if success:
-                agent.ping_acks += 1
-                recv.ping_acks += 1
-                agent.spatial_trials += 1
-                agent.spatial_hits += 1
-                # Merit & energy reward for valid coordinated exchange
-                agent.merit += 0.75
-                recv.merit += 0.35
-                agent.energy = min(MAX_ENERGY, agent.energy + 0.55)
-                recv.energy = min(MAX_ENERGY, recv.energy + 0.25)
+            # Associative Q/R update
+            reward = 1.0 if comm_success else -0.30
+            sender.q_emit[intent_idx, msg_idx] += sender.eta * reward
+            listener.r_dec[msg_idx, resp_idx] += listener.eta * reward
+            sender.spatial_trials += 1
+            if comm_success:
+                sender.spatial_hits += 1
+                sender.ping_acks += 1
+                listener.ping_acks += 1
+                sender.merit += 0.45
+                sender.resources = min(15.0, sender.resources + 0.25)
 
-                # Execute CapabilityProxy-gated world actions (helpers build on their Patron's domain!)
-                plot_key = (px, pz)
-                owner = self.plot_owners.get(plot_key)
-                domain_owner_id = agent.patron_id if agent.patron_id is not None else agent.agent_id
-                has_domain_auth = (owner == domain_owner_id)
+                # Execute civilization world action
+                self._apply_civilization_action(sender, listener, intent_idx, is_valid, len(seq))
 
-                if intent_idx == 0:  # CLAIM_PLOT
-                    ok, _ = self.proxy.check(agent, "claimPlot", plot_owner=owner, has_active_contract=has_domain_auth, utterance_valid=is_valid)
-                    if ok and owner is None:
-                        self.plot_owners[plot_key] = domain_owner_id
-                        agent.wealth += 1.6
-                        if agent.patron_id is not None and agent.patron_id < len(self.agents):
-                            self.agents[agent.patron_id].wealth += 1.0
-                        self.total_deeds += 1
-                        self.total_deed_morphemes += len(seq)
-                elif intent_idx in (1, 2):  # HARVEST
-                    agent.resources += 1.0
-                    recv.resources += 0.5
-                    agent.energy = min(MAX_ENERGY, agent.energy + 0.45)
-                    recv.energy = min(MAX_ENERGY, recv.energy + 0.20)
-                    agent.wealth += 0.5
-                elif intent_idx == 3:  # BUILD_WALL (horizontal & vertical expansion)
-                    ok, _ = self.proxy.check(agent, "placePrimitive_box", plot_owner=owner, has_active_contract=has_domain_auth, resource_cost=1.0)
-                    if ok and agent.energy >= 0.6:
-                        agent.resources -= 1.0
-                        agent.energy = max(0.0, agent.energy - 0.20)
-                        if owner is None:
-                            self.plot_owners[plot_key] = domain_owner_id
-                        cur_h = self.plot_h_span[plot_key]
-                        cur_v = self.plot_v_levels[plot_key]
-                        eff_tier = self.agents[domain_owner_id].tier if domain_owner_id < len(self.agents) else agent.tier
-                        max_v = 1 if eff_tier == 0 else (2 if eff_tier == 1 else (4 if eff_tier == 2 else 5))
-                        if cur_h < 4 and (cur_h <= cur_v or cur_v >= max_v):
-                            self.plot_h_span[plot_key] = cur_h + 1
-                            self.structures[plot_key].append("wing_h")
-                        elif cur_v < max_v:
-                            self.plot_v_levels[plot_key] = cur_v + 1
-                            self.structures[plot_key].append("story_v")
-                        else:
-                            self.structures[plot_key].append("extrude")
-                        agent.builds += 1
-                        agent.wealth += 1.5
-                        if agent.patron_id is not None and agent.patron_id < len(self.agents):
-                            self.agents[agent.patron_id].wealth += 0.8
-                            self.agents[agent.patron_id].builds += 1
-                elif intent_idx in (4, 7):  # OFFER_CONTRACT / REGIONAL_DIRECTIVE
-                    ok, _ = self.proxy.check(agent, "issueContract", resource_cost=1.0)
-                    if ok:
-                        agent.resources -= 1.0
-                        fulfill_prob = 0.88 if (not self.flat_agency and agent.tier >= 2) else 0.52
-                        if compute_mode in ("adaption", "nvidia"):
-                            fulfill_prob = min(0.96, fulfill_prob + 0.08)
-                        fulfilled = self.rng.random() < fulfill_prob
-                        c = ContractRecord(
-                            contract_id=self._next_contract_id,
-                            issuer_id=agent.agent_id,
-                            worker_id=recv.agent_id,
-                            plot_id=plot_key,
-                            escrow=1.0,
-                            created_tick=self.tick,
-                            fulfilled=fulfilled,
-                        )
-                        self._next_contract_id += 1
-                        self.contracts.append(c)
-                        if fulfilled:
-                            agent.fulfilled_contracts += 1
-                            recv.builds += 1
-                            self.plot_h_span[plot_key] = min(4, self.plot_h_span[plot_key] + 1)
-                            max_v = 5 if agent.tier >= 3 else 4
-                            self.plot_v_levels[plot_key] = min(max_v, self.plot_v_levels[plot_key] + 1)
-                            self.structures[plot_key].append("compound_hv")
-                            agent.wealth += 2.5
-                            recv.wealth += 1.2
-                elif intent_idx == 6:  # RELAY_SIGNAL
-                    self.total_relays += 1
-                    self.total_relay_hops += 2 if self.r_comm < 10.0 else 1
-            else:
-                agent.spatial_trials += 1
-                # Failed coordination costs small energy & merit
-                agent.energy = max(0.0, agent.energy - 0.12)
-                if agent.energy <= 0.4:
-                    agent.dormant = True
+            self._update_tier(sender)
+            self._update_tier(listener)
 
-            # Clipped contextual associative update (Layer 1)
-            if not self.oracle_grounded:
-                agent.q_emit[intent_idx, cand_idx] = float(
-                    np.clip((1.0 - 0.002) * agent.q_emit[intent_idx, cand_idx] + agent.eta * reward, -5.0, 5.0)
+            if len(self.recent_arcs) < 8:
+                self.recent_arcs.append(
+                    {
+                        "from": sender.agent_id,
+                        "to": listener.agent_id,
+                        "from_city": sender.city_id,
+                        "to_city": listener.city_id,
+                        "valid": is_valid,
+                        "success": comm_success,
+                        "surface": surface,
+                        "compute_mode": compute_mode,
+                        "intent": intent_name,
+                    }
                 )
-                recv.r_dec[cand_idx, resp_idx] = float(
-                    np.clip((1.0 - 0.002) * recv.r_dec[cand_idx, resp_idx] + recv.eta * reward, -5.0, 5.0)
-                )
-
-            self._maybe_promote(agent)
-            self._maybe_promote(recv)
-            # Check if high-merit Domain Founder earned the right to spawn a new helper agent
-            self._maybe_spawn_helper(agent)
-
-            self.recent_arcs.append({
-                "from": agent.agent_id,
-                "to": recv.agent_id,
-                "valid": is_valid,
-                "success": success,
-                "surface": self.candidate_surfaces[cand_idx],
-                "compute_mode": compute_mode,
-                "intent": INTENTS[intent_idx],
-            })
 
         return {"tick": self.tick, "probe_event": probe_event}
 
-    def compute_epoch_metrics(self, n_perms: int = 200) -> Dict[str, Any]:
-        """Compute full epoch estimator suite including Paninski gamma_t & quadrant-block Mantel."""
+    def _apply_civilization_action(
+        self,
+        sender: AgentState,
+        listener: AgentState,
+        intent_idx: int,
+        is_valid: bool,
+        morpheme_len: int,
+    ) -> None:
+        city = self.cities[sender.city_id]
+        drought_mult = 0.65 if self.drought_active else 1.0
+
+        if intent_idx == 0:  # FORAGE_FOOD
+            gain = 0.85 * drought_mult * (1.0 + 0.15 * city.granaries)
+            city.food = min(30.0, city.food + gain)
+            sender.wealth += 0.35
+        elif intent_idx == 1:  # DRAW_WATER
+            gain = 0.85 * drought_mult * (1.0 + 0.15 * city.wells)
+            city.water = min(30.0, city.water + gain)
+            sender.wealth += 0.35
+        elif intent_idx == 2:  # FOUND_SETTLEMENT / GRANARY & WELL
+            ok, _ = self.proxy.check(sender, "foundSettlement", resource_cost=0.4, utterance_valid=is_valid)
+            if ok:
+                sender.resources -= 0.4
+                sender.builds += 1
+                sender.merit += 1.0
+                sender.wealth += 0.8
+                self.total_charters += 1
+                self.total_charter_morphemes += morpheme_len
+                if not city.settled:
+                    city.settled = True
+                    city.granaries += 1
+                    city.wells += 1
+                    self._record_event("settlement", f"{city.name} founded a permanent settlement!", city_id=city.city_id)
+                else:
+                    if city.granaries <= city.wells:
+                        city.granaries += 1
+                    else:
+                        city.wells += 1
+        elif intent_idx == 3:  # CRAFT_GOODS / GUILDHALL
+            ok, _ = self.proxy.check(sender, "craftGoods", resource_cost=0.3, utterance_valid=is_valid)
+            if ok:
+                sender.resources -= 0.3
+                city.craft = min(30.0, city.craft + 0.9)
+                sender.builds += 1
+                sender.wealth += 0.6
+                if city.settled and city.craft >= 3.0 and city.guildhalls < 4:
+                    city.guildhalls += 1
+        elif intent_idx in (4, 5):  # DISPATCH_CARAVAN / PROPOSE_TREATY
+            action = "dispatchCaravan" if intent_idx == 4 else "proposeTreaty"
+            ok, _ = self.proxy.check(sender, action, resource_cost=0.5, utterance_valid=is_valid)
+            if ok:
+                sender.resources -= 0.5
+                target_city_id = listener.city_id if listener.city_id != sender.city_id else (sender.city_id + 1) % 4
+                target_city = self.cities[target_city_id]
+                edge = self._edge(sender.city_id, target_city_id)
+
+                t_rec = TreatyRecord(
+                    treaty_id=self._next_treaty_id,
+                    issuer_id=sender.agent_id,
+                    partner_id=listener.agent_id,
+                    from_city=sender.city_id,
+                    to_city=target_city_id,
+                    kind="caravan" if intent_idx == 4 else "treaty",
+                    escrow=0.5,
+                    created_tick=self.tick,
+                    fulfilled=False,
+                )
+                self._next_treaty_id += 1
+                self.treaties.append(t_rec)
+
+                # Fulfill if utterance valid (or unconstrained control with lower reliability)
+                fulfill_prob = 0.90 if is_valid else 0.35
+                if self.rng.random() < fulfill_prob:
+                    t_rec.fulfilled = True
+                    sender.fulfilled_contracts += 1
+                    listener.fulfilled_contracts += 1
+                    sender.merit += 1.2
+                    sender.wealth += 1.1
+                    listener.wealth += 0.7
+                    if intent_idx == 4:
+                        edge.caravans += 1
+                        edge.trust = min(1.0, edge.trust + 0.12)
+                        city.caravans_sent += 1
+                        city.craft = max(0.0, city.craft - 0.3)
+                        target_city.craft = min(30.0, target_city.craft + 0.4)
+                        city.food = min(30.0, city.food + 0.5)
+                        self.total_caravans += 1
+                        self.total_caravan_hops += 2
+                    else:
+                        edge.treaties += 1
+                        edge.trust = min(1.0, edge.trust + 0.22)
+                        city.knowledge = min(30.0, city.knowledge + 0.5)
+                        target_city.knowledge = min(30.0, target_city.knowledge + 0.4)
+                else:
+                    edge.trust = max(-1.0, edge.trust - 0.18)
+                self._update_diplomacy_status(edge)
+        elif intent_idx == 6:  # TRANSMIT_LORE (Griot oral tradition)
+            city.knowledge = min(30.0, city.knowledge + 0.65)
+            sender.merit += 0.5
+            listener.merit += 0.3
+            # Mild lexical alignment from elder to listener
+            if sender.merit > listener.merit:
+                listener.q_emit = 0.92 * listener.q_emit + 0.08 * sender.q_emit
+        elif intent_idx == 7:  # ENACT_EDICT / CIVIC COUNCIL
+            ok, _ = self.proxy.check(sender, "enactEdict", resource_cost=0.6, utterance_valid=is_valid)
+            if ok:
+                sender.resources -= 0.6
+                city.edicts += 1
+                city.knowledge = min(30.0, city.knowledge + 0.8)
+                if city.councils < 3:
+                    city.councils += 1
+                sender.merit += 1.5
+                sender.wealth += 1.0
+                if city.edicts in (1, 5):
+                    self._record_event(
+                        "edict",
+                        f"Civic Sovereign #{sender.agent_id} enacted Edict #{city.edicts} in {city.name}.",
+                        city_id=city.city_id,
+                    )
+
+    def compute_epoch_metrics(self, n_perms: int = 100) -> Dict[str, Any]:
+        """Compute full information-theoretic, spatial dialect, and civilization telemetry."""
         total_emits = sum(a.total_emits for a in self.agents)
         valid_emits = sum(a.valid_emits for a in self.agents)
         mvr = round(valid_emits / max(1, total_emits), 5)
 
-        h_m, v_eff = utterance_entropy(list(self.window_utterances))
+        h_m, v_eff = utterance_entropy(list(self.window_msg_ids))
         mi = miller_madow_mi(
             list(self.window_msg_ids),
             list(self.window_ref_ids),
             n_perms=n_perms,
-            seed=self.seed * 1000 + self.tick,
+            seed=self.seed + self.tick,
         )
         mantel = mantel_topographic_similarity(
             list(self.window_utterances),
             list(self.window_env_feats),
             list(self.window_quads),
-            min_freq=3,
             n_perms=n_perms,
-            seed=self.seed * 1000 + self.tick + 17,
+            seed=self.seed + self.tick + 17,
         )
         jsd = inter_quadrant_jsd({q: list(dq) for q, dq in self.quadrant_utterances.items()})
+        gini = gini_coefficient([a.wealth for a in self.agents])
 
-        tier_counts = Counter(a.tier for a in self.agents)
-        n_pop = max(1, len(self.agents))
-        tier_occ = [round(tier_counts.get(t, 0) / float(n_pop), 4) for t in range(4)]
-        wealths = [a.wealth for a in self.agents]
-        gini = gini_coefficient(wealths)
+        n_issued = len(self.treaties)
+        n_fulfilled = sum(1 for t in self.treaties if t.fulfilled)
+        cfr = round(n_fulfilled / max(1, n_issued), 5) if n_issued > 0 else 0.0
+
+        tier_counts = [0, 0, 0, 0]
+        for a in self.agents:
+            tier_counts[min(3, max(0, a.tier))] += 1
+        tier_occ = [round(c / max(1, len(self.agents)), 4) for c in tier_counts]
         n_dormant = sum(1 for a in self.agents if a.dormant)
-        active_domains = len(set(self.plot_owners.values()))
-
-        n_issued = len(self.contracts)
-        n_fulfilled = sum(1 for c in self.contracts if c.fulfilled)
-        cfr = round(n_fulfilled / max(1, n_issued), 5)
 
         if self._shock_done:
             self._post_shock_imm_samples.append(mi["i_mm"])
@@ -723,6 +962,18 @@ class SwarmSebeniSimulator:
         if self._shock_done and self._post_shock_imm_samples:
             base = max(0.05, self._pre_shock_imm or 0.1)
             shock_recovery = round(min(2.0, float(np.mean(self._post_shock_imm_samples)) / base), 5)
+
+        max_era = max(c.era for c in self.cities)
+        mean_era = round(sum(c.era for c in self.cities) / 4.0, 3)
+        cities_settled = sum(1 for c in self.cities if c.settled)
+        treaties_signed = sum(e.treaties for e in self.diplomacy.values())
+        caravans_completed = sum(e.caravans for e in self.diplomacy.values())
+        alliances_active = sum(1 for e in self.diplomacy.values() if e.status == "ALLIANCE")
+        edicts_enacted = sum(c.edicts for c in self.cities)
+        food_security = round(
+            sum(min(1.0, (c.food + c.water) / 12.0) for c in self.cities) / 4.0, 4
+        )
+        knowledge_total = round(sum(c.knowledge for c in self.cities), 2)
 
         row = {
             "tick": self.tick,
@@ -745,10 +996,17 @@ class SwarmSebeniSimulator:
             "population": len(self.agents),
             "spawned_helpers": self.total_spawned,
             "dormant_agents": n_dormant,
-            "active_domains": active_domains,
-            "plots_claimed": len(self.plot_owners),
-            "mean_deed_morphemes": round(self.total_deed_morphemes / max(1, self.total_deeds), 3),
-            "mean_relay_hops": round(self.total_relay_hops / max(1, self.total_relays), 3),
+            "max_era_reached": max_era,
+            "mean_city_era": mean_era,
+            "cities_settled": cities_settled,
+            "treaties_signed": treaties_signed,
+            "caravans_completed": caravans_completed,
+            "alliances_active": alliances_active,
+            "edicts_enacted": edicts_enacted,
+            "food_security_index": food_security,
+            "knowledge_total": knowledge_total,
+            "mean_deed_morphemes": round(self.total_charter_morphemes / max(1, self.total_charters), 3),
+            "mean_relay_hops": round(self.total_caravan_hops / max(1, self.total_caravans), 3),
             "ticks_to_tier2": self.ticks_to_tier2,
             "shock_recovery_score": shock_recovery,
         }
@@ -756,49 +1014,62 @@ class SwarmSebeniSimulator:
         return row
 
     def snapshot_frame(self) -> Dict[str, Any]:
-        """Compact 3D gamified visual frame for Three.js live streaming and post-run replay."""
+        """Compact ~2 KB historical civilization snapshot for 2D Parchment Atlas replay."""
+        events_out = list(self._pending_events[-6:])
+        self._pending_events.clear()
+
+        cities_out = []
+        for c in self.cities:
+            pop = sum(1 for a in self.agents if a.city_id == c.city_id and not a.dormant)
+            top_w = self.city_word_counts[c.city_id].most_common(1)
+            cities_out.append(
+                {
+                    "id": c.city_id,
+                    "name": c.name,
+                    "region": c.region,
+                    "x": c.x,
+                    "z": c.z,
+                    "era": c.era,
+                    "era_label": ERA_LABELS.get(c.era, f"Era {c.era}"),
+                    "settled": c.settled,
+                    "radius": round(c.radius, 2),
+                    "pop": pop,
+                    "food": round(c.food, 1),
+                    "water": round(c.water, 1),
+                    "craft": round(c.craft, 1),
+                    "knowledge": round(c.knowledge, 1),
+                    "granaries": c.granaries,
+                    "wells": c.wells,
+                    "guildhalls": c.guildhalls,
+                    "councils": c.councils,
+                    "edicts": c.edicts,
+                    "top_word": top_w[0][0] if top_w else "—",
+                }
+            )
+
+        relations_out = [
+            {
+                "a": e.city_a,
+                "b": e.city_b,
+                "status": e.status,
+                "trust": round(e.trust, 2),
+                "caravans": e.caravans,
+                "treaties": e.treaties,
+            }
+            for e in self.diplomacy.values()
+        ]
+
         return {
             "tick": self.tick,
             "lang": self.lang,
             "arm": self.arm.value,
             "seed": self.seed,
             "r_comm": self.r_comm,
-            "agents": [
-                {
-                    "id": a.agent_id,
-                    "arch": a.archetype,
-                    "x": round(a.x, 2),
-                    "z": round(a.z, 2),
-                    "tier": a.tier,
-                    "energy": round(a.energy, 2),
-                    "max_energy": MAX_ENERGY,
-                    "resources": round(a.resources, 2),
-                    "merit": round(a.merit, 1),
-                    "patron_id": a.patron_id,
-                    "dormant": a.dormant,
-                    "builds": a.builds,
-                    "wealth": round(a.wealth, 2),
-                    "mvr": round(a.mvr(), 3),
-                }
-                for a in self.agents
-            ],
-            "spawns": list(self.recent_spawns),
-            "resource_nodes": [
-                {"x": rx, "z": rz, "kind": kind}
-                for (rx, rz, kind) in self.resource_nodes
-            ],
-            "plots": [
-                {
-                    "x": px,
-                    "z": pz,
-                    "owner": owner,
-                    "n_struct": len(self.structures.get((px, pz), ())),
-                    "h_span": self.plot_h_span.get((px, pz), 0),
-                    "v_levels": self.plot_v_levels.get((px, pz), 0),
-                }
-                for (px, pz), owner in list(self.plot_owners.items())[:128]
-            ],
-            "arcs": self.recent_arcs[:12],
+            "drought_active": self.drought_active,
+            "cities": cities_out,
+            "relations": relations_out,
+            "chronicle_events": events_out,
+            "arcs": self.recent_arcs[:6],
             "metrics": self.epoch_history[-1] if self.epoch_history else None,
             "compute_modes": dict(self.compute_mode_counts),
         }
@@ -813,7 +1084,7 @@ class SwarmSebeniSimulator:
         n_perms_epoch: int = 100,
         on_frame: Optional[Callable[[Dict[str, Any]], None]] = None,
     ) -> Dict[str, Any]:
-        """Execute a complete episode and return summary + compact replay frames."""
+        """Execute a complete civilization episode and return summary + compact chronicle snapshots."""
         replay_frames: List[Dict[str, Any]] = []
         for _ in range(total_ticks):
             step_info = await self.step_async()
@@ -833,7 +1104,6 @@ class SwarmSebeniSimulator:
                 if on_frame is not None:
                     on_frame(frame)
 
-        # Top emergent lexicon entries
         top_lex = [
             {
                 "surface": self.candidate_surfaces[idx],
@@ -854,6 +1124,7 @@ class SwarmSebeniSimulator:
             "compute_modes": dict(self.compute_mode_counts),
             "final_metrics": self.epoch_history[-1] if self.epoch_history else {},
             "epoch_history": self.epoch_history,
+            "chronicle_log": self.chronicle_log,
             "top_lexicon": top_lex,
             "replay_frames": replay_frames,
         }

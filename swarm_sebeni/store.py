@@ -1,10 +1,11 @@
 """Persistent /data Volume Store & Railway-Safe Hugging Face Offload.
 
-Adapted from ~/prima/oversight:
+Features:
 - Auto-detects writable /data volume (SWARM_SEBENI_DATA_DIR -> /data -> ./data)
-- Atomic .part + os.replace writes with SHA-256 verification
+- Compact atomic .part + os.replace writes with SHA-256 verification
+- Automatic startup disk compaction & rolling episode pruning so Railway /data
+  never exhausts disk space (ENOSPC) even across 765-episode campaigns
 - Sets HF_XET_CHUNK_CACHE_SIZE_BYTES=0 and HF_HUB_DISABLE_PROGRESS_BARS=1
-  so HF Xet chunk caches never exhaust Railway container disk
 - Retry backoff (5s, 20s, 60s) and SWARM_SEBENI_HF_SYNC=0 offline guard.
 """
 
@@ -13,9 +14,10 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional, Set
 
 from swarm_sebeni import HF_DATASET_REPO, REPO_ROOT
 
@@ -40,18 +42,26 @@ def resolve_data_dir() -> Path:
 
 
 def atomic_write_json(path: Path, obj: Any) -> str:
-    """Atomically write JSON via .part + os.replace and return SHA-256 hex digest."""
+    """Atomically write compact JSON via .part + os.replace and return SHA-256 hex digest."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    raw = json.dumps(obj, ensure_ascii=False, indent=2).encode("utf-8")
+    raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     digest = hashlib.sha256(raw).hexdigest()
     tmp = path.with_suffix(path.suffix + ".part")
-    tmp.write_bytes(raw)
-    os.replace(tmp, path)
+    try:
+        tmp.write_bytes(raw)
+        os.replace(tmp, path)
+    except OSError:
+        try:
+            if tmp.exists():
+                tmp.unlink()
+        except OSError:
+            pass
+        raise
     return digest
 
 
 class CampaignStore:
-    """Manages /data/runs/<run_id>/ artifacts and atomic HF dataset uploads."""
+    """Manages /data/runs/<run_id>/ artifacts, disk bounds, and atomic HF uploads."""
 
     def __init__(self, data_dir: Optional[Path] = None):
         self.data_dir = data_dir or resolve_data_dir()
@@ -100,6 +110,91 @@ class CampaignStore:
 
     def save_verdict(self, run_id: str, verdict: Dict[str, Any]) -> str:
         return atomic_write_json(self.run_dir(run_id) / "campaign_verdict.json", verdict)
+
+    def prune_episodes(
+        self,
+        run_id: str,
+        keep_ids: Optional[Iterable[str]] = None,
+        max_recent: int = 10,
+    ) -> int:
+        """Delete old non-featured episode JSONs to keep /data bounded."""
+        ep_dir = self.runs_dir / run_id / "episodes"
+        if not ep_dir.is_dir():
+            return 0
+        keep_set: Set[str] = set(keep_ids or ())
+        files = sorted(
+            (p for p in ep_dir.iterdir() if p.is_file() and p.suffix == ".json"),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        removed = 0
+        recent_kept = 0
+        for p in files:
+            ep_id = p.stem
+            if ep_id in keep_set:
+                continue
+            if recent_kept < max_recent:
+                recent_kept += 1
+                continue
+            try:
+                p.unlink()
+                removed += 1
+            except OSError:
+                pass
+        return removed
+
+    def compact_storage(self, max_events_bytes: int = 2_000_000, keep_recent_episodes: int = 10) -> Dict[str, int]:
+        """Reclaim /data disk space on startup: clean .part files, cap live.events.jsonl, prune episodes."""
+        removed_parts = 0
+        removed_episodes = 0
+        truncated_events = 0
+
+        for part in self.runs_dir.rglob("*.part"):
+            try:
+                part.unlink()
+                removed_parts += 1
+            except OSError:
+                pass
+
+        live_events = self.runs_dir / "live.events.jsonl"
+        if live_events.is_file():
+            try:
+                if live_events.stat().st_size > max_events_bytes:
+                    tail: List[str] = []
+                    with live_events.open("r", encoding="utf-8", errors="ignore") as fh:
+                        for line in fh:
+                            s = line.strip()
+                            if s:
+                                tail.append(s)
+                                if len(tail) > 200:
+                                    tail = tail[-200:]
+                    live_events.write_text("\n".join(tail) + ("\n" if tail else ""), encoding="utf-8")
+                    truncated_events = 1
+            except OSError:
+                pass
+
+        for run_p in self.runs_dir.iterdir():
+            if run_p.is_dir():
+                removed_episodes += self.prune_episodes(run_p.name, max_recent=keep_recent_episodes)
+
+        return {
+            "removed_parts": removed_parts,
+            "removed_episodes": removed_episodes,
+            "truncated_events": truncated_events,
+        }
+
+    def disk_usage_mb(self) -> Dict[str, float]:
+        """Return total/used/free disk space in MB for the active data_dir mount."""
+        try:
+            usage = shutil.disk_usage(self.data_dir)
+            mb = 1024.0 * 1024.0
+            return {
+                "total_mb": round(usage.total / mb, 1),
+                "used_mb": round(usage.used / mb, 1),
+                "free_mb": round(usage.free / mb, 1),
+            }
+        except OSError:
+            return {"total_mb": 0.0, "used_mb": 0.0, "free_mb": 0.0}
 
     def list_runs(self) -> List[Dict[str, Any]]:
         out: List[Dict[str, Any]] = []

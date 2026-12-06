@@ -58,19 +58,19 @@ def test_campaign_queue_counts_match_locked_ladder():
 
 def test_capability_proxy_enforces_tiers_and_deeds():
     proxy = CapabilityProxy(flat_agency=False)
-    novice = AgentState(0, "scout", 1.0, 1.0, tier=0, energy=10.0, tau=1.0, eta=0.2, speed=1.0, resources=5.0)
-    ok, reason = proxy.check(novice, "claimPlot", utterance_valid=True)
+    nomad = AgentState(0, "forager", 1.0, 1.0, tier=0, energy=10.0, tau=1.0, eta=0.2, speed=1.0, resources=5.0)
+    ok, reason = proxy.check(nomad, "foundSettlement", utterance_valid=True)
     assert not ok and reason == "tier_required:1"
 
-    artisan = AgentState(1, "artisan", 1.0, 1.0, tier=1, energy=10.0, tau=1.0, eta=0.2, speed=1.0, resources=5.0)
-    ok_bad, reason_bad = proxy.check(artisan, "claimPlot", utterance_valid=False)
-    assert not ok_bad and reason_bad == "invalid_deed_utterance"
-    ok_good, _ = proxy.check(artisan, "claimPlot", utterance_valid=True)
+    settler = AgentState(1, "artisan", 1.0, 1.0, tier=1, energy=10.0, tau=1.0, eta=0.2, speed=1.0, resources=5.0)
+    ok_bad, reason_bad = proxy.check(settler, "foundSettlement", utterance_valid=False)
+    assert not ok_bad and reason_bad == "invalid_civic_utterance"
+    ok_good, _ = proxy.check(settler, "foundSettlement", utterance_valid=True)
     assert ok_good
 
     # Flat agency control (Arm C) unlocks all tiers
     flat_proxy = CapabilityProxy(flat_agency=True)
-    ok_flat, _ = flat_proxy.check(novice, "issueContract", resource_cost=1.0)
+    ok_flat, _ = flat_proxy.check(nomad, "proposeTreaty", resource_cost=1.0)
     assert ok_flat
 
 
@@ -89,7 +89,12 @@ def test_four_arms_deterministic_and_probes():
         assert fm["gamma_t"] >= 0.0
         assert 0.0 <= fm["mean_d_js"] <= 1.0
         assert 0.0 <= fm["gini"] <= 1.0
+        assert 1 <= fm["max_era_reached"] <= 4
+        assert 0.0 <= fm["food_security_index"] <= 1.0
         assert len(res["replay_frames"]) >= 3
+        first_frame = res["replay_frames"][0]
+        assert len(first_frame["cities"]) == 4
+        assert len(first_frame["relations"]) == 6
         if arm != AblationArm.ARM_B:
             assert fm["mvr"] >= 0.5
 
@@ -172,15 +177,37 @@ def test_provider_router_failover_adaption_to_nvidia_to_floor():
 
 
 def test_broadcaster_backpressure_and_resync(tmp_path: Path):
-    eb = EventBroadcaster(events_path=tmp_path / "events.jsonl", max_queue_size=2)
+    events_file = tmp_path / "events.jsonl"
+    eb = EventBroadcaster(events_path=events_file, max_queue_size=2, max_file_bytes=512)
     q = eb.subscribe()
-    eb.publish("sim_frame", {"tick": 1})
-    eb.publish("sim_frame", {"tick": 2})
-    eb.publish("sim_frame", {"tick": 3})  # triggers drain + resync_required
+    eb.publish("episode_started", {"tick": 1})
+    eb.publish("episode_completed", {"tick": 2})
+    eb.publish("episode_completed", {"tick": 3})  # triggers drain + resync_required
     item = q.get_nowait()
     assert item["type"] == "resync_required"
     missed = eb.events_since(1)
     assert [m["event_seq"] for m in missed] == [2, 3]
+
+
+def test_store_compaction_and_episode_pruning(tmp_path: Path):
+    store = CampaignStore(data_dir=tmp_path)
+    # Create 15 dummy episodes and verify pruning keeps featured + 5 recent
+    for i in range(15):
+        store.save_episode("run2_extended", f"ep_{i:02d}", {"idx": i})
+    removed = store.prune_episodes("run2_extended", keep_ids={"ep_00"}, max_recent=5)
+    assert removed == 9
+    assert store.load_episode("run2_extended", "ep_00") is not None
+
+    # Create oversized live.events.jsonl and stray .part file
+    big_events = store.runs_dir / "live.events.jsonl"
+    big_events.write_text("\n".join(json.dumps({"event_seq": i, "pad": "x" * 100}) for i in range(500)) + "\n", encoding="utf-8")
+    stray_part = store.runs_dir / "stray.json.part"
+    stray_part.write_text("partial", encoding="utf-8")
+    stats = store.compact_storage(max_events_bytes=1024, keep_recent_episodes=5)
+    assert stats["removed_parts"] == 1
+    assert stats["truncated_events"] == 1
+    assert not stray_part.exists()
+    assert store.disk_usage_mb()["total_mb"] > 0
 
 
 def test_campaign_checkpoint_resume_and_server_readonly_api(tmp_path: Path, monkeypatch):
@@ -213,7 +240,11 @@ def test_campaign_checkpoint_resume_and_server_readonly_api(tmp_path: Path, monk
 
     h = client.get("/api/swarm-sebeni/health")
     assert h.status_code == 200
-    assert h.json()["languages"] == list(LANGUAGES)
+    h_json = h.json()
+    assert h_json["languages"] == list(LANGUAGES)
+    assert h_json["schema"] == "civilization_society_v2"
+    assert h_json["last_error"] is None
+    assert "free_mb" in h_json["disk"]
 
     c_list = client.get("/api/swarm-sebeni/campaigns")
     assert c_list.status_code == 200
