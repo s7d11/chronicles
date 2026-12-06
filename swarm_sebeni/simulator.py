@@ -666,8 +666,13 @@ class SwarmSebeniSimulator:
         for _ in range(total_ticks):
             step_info = await self.step_async()
             is_final = self.tick == total_ticks
+            if self.tick % 25 == 0:
+                await asyncio.sleep(0)
             if self.tick % epoch_interval == 0 or is_final:
-                self.compute_epoch_metrics(n_perms=n_perms_final if is_final else n_perms_epoch)
+                await asyncio.to_thread(
+                    self.compute_epoch_metrics,
+                    n_perms=n_perms_final if is_final else n_perms_epoch,
+                )
             if self.tick % frame_interval == 0 or is_final or step_info.get("probe_event"):
                 frame = self.snapshot_frame()
                 if step_info.get("probe_event"):
