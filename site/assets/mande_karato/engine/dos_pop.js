@@ -21,9 +21,9 @@ const ROOMS = [
     title: "ROOM I · NIARÉLA DAWN COURTYARD",
     sky: ["#161E47", "#3A376E", "#A66549"],
     floors: [
-      { tier: 1, x1: 40, x2: 430 },
-      { tier: 1, x1: 520, x2: 940 }, // 2-tile PoP leap gap!
-      { tier: 2, x1: 40, x2: 940 },
+      { tier: 1, x1: 20, x2: 430 },
+      { tier: 1, x1: 520, x2: 960 }, // 2-tile PoP leap gap!
+      { tier: 2, x1: 20, x2: 960 },
     ],
     arches: [{ x: 110, tier: 1 }, { x: 780, tier: 1 }],
     torches: [{ x: 240, tier: 1 }, { x: 640, tier: 1 }, { x: 470, tier: 2 }],
@@ -35,10 +35,10 @@ const ROOMS = [
     title: "ROOM II · SUBTERRANEAN SEAL-KEEPER VAULT",
     sky: ["#0E132B", "#1A2247", "#2B2238"],
     floors: [
-      { tier: 1, x1: 20, x2: 330 },
+      { tier: 1, x1: 0, x2: 330 },
       { tier: 1, x1: 330, x2: 450, loose: true, shake: 0, fallen: false }, // Classic PoP loose slab!
-      { tier: 1, x1: 450, x2: 940 },
-      { tier: 2, x1: 40, x2: 920 },
+      { tier: 1, x1: 450, x2: 960 },
+      { tier: 2, x1: 20, x2: 960 },
     ],
     arches: [{ x: 120, tier: 1 }, { x: 540, tier: 1, shadow: true }, { x: 840, tier: 1 }],
     torches: [{ x: 220, tier: 1 }, { x: 710, tier: 1 }],
@@ -50,8 +50,8 @@ const ROOMS = [
     title: "ROOM III · FIRST BÙLON PORTCULLIS & KABAW CISTERN",
     sky: ["#0D142E", "#192B3D", "#1E4239"],
     floors: [
-      { tier: 1, x1: 20, x2: 520 },
-      { tier: 1, x1: 710, x2: 940 }, // Cistern gap bridged by kaba -> kabaw (-w)
+      { tier: 1, x1: 0, x2: 520 },
+      { tier: 1, x1: 710, x2: 960 }, // Cistern gap bridged by kaba -> kabaw (-w)
     ],
     water: { x1: 520, x2: 710, tier: 1 },
     arches: [{ x: 110, tier: 1 }, { x: 430, tier: 1 }],
@@ -528,20 +528,26 @@ export async function mountDosPopObservatory(container, options = {}) {
       }
 
       // Classic 1989 PoP screen-edge room flips!
-      if (state.x > W - 24 && state.roomIdx < ROOMS.length - 1) {
+      if (state.x >= W - 48 && state.roomIdx < ROOMS.length - 1) {
         state.roomIdx += 1;
-        state.x = 64;
+        state.x = 72;
         state.y = FLOOR_Y[1];
+        state.vx = 0;
+        state.vy = 0;
+        state.grounded = true;
         updateRoomSteps();
-      } else if (state.x < 24 && state.roomIdx > 0) {
+      } else if (state.x <= 44 && state.roomIdx > 0) {
         state.roomIdx -= 1;
-        state.x = W - 76;
+        state.x = W - 82;
         state.y = FLOOR_Y[1];
+        state.vx = 0;
+        state.vy = 0;
+        state.grounded = true;
         updateRoomSteps();
-      } else if (state.x < 36) {
-        state.x = 36;
-      } else if (state.x > W - 36) {
-        state.x = W - 36;
+      } else if (state.roomIdx === 0 && state.x < 44) {
+        state.x = 44;
+      } else if (state.roomIdx === ROOMS.length - 1 && state.x > W - 44) {
+        state.x = W - 44;
       }
     }
 
