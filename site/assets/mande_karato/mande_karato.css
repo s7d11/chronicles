@@ -1,20 +1,88 @@
-/* The Sebeni Chronicle · Edition No. 8 (Mande Karato) Shared Styles */
-.mk-stage-shell {
-  position: relative;
-  width: 100%;
-  height: 540px;
-  background: #19224D;
-  border: 2px solid var(--ink, #1b2033);
-  border-radius: 6px;
-  overflow: hidden;
-  margin: 16px 0 22px;
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+/* The Sebeni Chronicle · Edition No. 8 (Mande Karato) — Wolfenstein 3D + Zork Styles */
+.mk-cabinet {
+  background: #12172E;
   color: #F4F2EC;
+  border: 2px solid var(--ink, #1b2033);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0 24px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  box-shadow: 0 10px 28px rgba(15, 20, 42, .22);
 }
-.mk-stage-shell.mk-fullscreen {
-  height: calc(100vh - 156px);
-  min-height: 520px;
-  margin: 10px 0 14px;
+
+/* 1. Top Mission Progress Line */
+.mk-progress-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  background: #0B0E20;
+  border-bottom: 2px solid #B9801F;
+  padding: 8px 14px;
+  font-size: .76rem;
+}
+.mk-milestones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.mk-step {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #1B2245;
+  color: #8D96B8;
+  border: 1px solid #2D386B;
+  font-weight: 600;
+  transition: all .25s ease;
+}
+.mk-step.active {
+  background: #B9801F;
+  color: #111528;
+  border-color: #F4D082;
+}
+.mk-step.done {
+  background: #2C5E44;
+  color: #E8F7EE;
+  border-color: #5CB888;
+}
+.mk-knots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #E0AA4A;
+}
+.mk-knot-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #262E54;
+  border: 1.5px solid #6E78A3;
+  display: inline-block;
+}
+.mk-knot-dot.lit {
+  background: #E0AA4A;
+  border-color: #FFF4D2;
+  box-shadow: 0 0 8px #E0AA4A;
+}
+
+/* 2. Split Main Area: Wolfenstein 3D Viewport + Zork Console */
+.mk-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  min-height: 460px;
+}
+.mk-cabinet.mk-fullscreen .mk-split {
+  height: calc(100vh - 250px);
+  min-height: 480px;
+}
+.mk-viewport-wrap {
+  position: relative;
+  background: #0D1126;
+  overflow: hidden;
+  min-height: 400px;
 }
 .mk-canvas {
   width: 100%;
@@ -23,33 +91,60 @@
   touch-action: none;
 }
 
+/* 2D Automap Radar + Compass */
+.mk-radar-box {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 12;
+  background: rgba(10, 13, 30, .82);
+  border: 1.5px solid rgba(217, 155, 50, .65);
+  border-radius: 6px;
+  padding: 4px;
+}
+.mk-radar-canvas { display: block; width: 132px; height: 100px; }
+.mk-compass {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  background: rgba(10, 13, 30, .82);
+  border: 1px solid rgba(217, 155, 50, .55);
+  padding: 3px 14px;
+  border-radius: 999px;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: #E7BA68;
+}
+
 /* 8% Cinematic Letterbox Bars */
 .mk-lb {
   position: absolute;
   left: 0;
   right: 0;
   height: 0;
-  background: #090C1C;
-  z-index: 15;
+  background: #070914;
+  z-index: 16;
   transition: height .4s ease;
 }
 .mk-lb-top { top: 0; }
 .mk-lb-bot { bottom: 0; }
 .mk-lb.show { height: 8%; }
-
 .mk-cin-caption {
   position: absolute;
   left: 50%;
   bottom: 10%;
   transform: translateX(-50%);
   z-index: 18;
-  max-width: 82%;
+  max-width: 88%;
   text-align: center;
-  background: rgba(15, 20, 42, .86);
-  border: 1px solid rgba(217, 155, 50, .6);
-  padding: 9px 16px;
-  border-radius: 8px;
-  font-size: .9rem;
+  background: rgba(12, 16, 36, .88);
+  border: 1px solid rgba(217, 155, 50, .65);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: .86rem;
   opacity: 0;
   pointer-events: none;
   transition: opacity .25s;
@@ -57,49 +152,211 @@
 .mk-cin-caption.show { opacity: 1; }
 .mk-cin-skip {
   position: absolute;
-  right: 16px;
-  bottom: 2.2%;
+  right: 12px;
+  bottom: 2%;
   z-index: 20;
   background: #D99B32;
-  color: #14182D;
+  color: #111528;
   border: none;
-  padding: 5px 12px;
+  padding: 4px 11px;
   border-radius: 999px;
   font-weight: 700;
-  font-size: .78rem;
+  font-size: .74rem;
   cursor: pointer;
   display: none;
 }
 .mk-cin-skip.show { display: block; }
 
-/* Diegetic HUD */
-.mk-hud-top {
+/* On-Screen D-Pad inside 3D Viewport */
+.mk-dpad {
   position: absolute;
-  top: 10px;
-  left: 12px;
-  right: 12px;
-  z-index: 10;
+  right: 10px;
+  bottom: 10px;
+  z-index: 13;
+  display: grid;
+  grid-template-columns: repeat(3, 34px);
+  gap: 4px;
+}
+.mk-dpad button {
+  height: 32px;
+  background: rgba(14, 18, 40, .82);
+  color: #F4F2EC;
+  border: 1px solid rgba(217, 155, 50, .55);
+  border-radius: 5px;
+  font-weight: 800;
+  font-size: .76rem;
+  cursor: pointer;
+}
+.mk-dpad button:hover { background: #B9801F; color: #111528; }
+
+/* Right Panel: Zork + Sebeni Command Console */
+.mk-zork-panel {
+  display: flex;
+  flex-direction: column;
+  background: #161C38;
+  border-left: 2px solid #2C3666;
+  max-height: 520px;
+}
+.mk-cabinet.mk-fullscreen .mk-zork-panel { max-height: none; }
+.mk-zork-head {
+  background: #0F142B;
+  padding: 8px 12px;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #E0AA4A;
+  border-bottom: 1px solid #2A3463;
   display: flex;
   justify-content: space-between;
+}
+.mk-zork-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: .95rem;
+  line-height: 1.54;
+}
+.mk-zork-entry { margin-bottom: 10px; }
+.mk-zork-entry.cmd { color: #E7BA68; font-family: "JetBrains Mono", monospace; font-size: .8rem; }
+.mk-zork-entry.bam { color: #8DE0B2; font-weight: 600; border-left: 3px solid #3F7A5A; padding-left: 8px; }
+.mk-zork-entry.warn { color: #F59A7E; font-weight: 600; }
+.mk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px 12px;
+  background: #10152D;
+  border-top: 1px solid #2A3463;
+}
+.mk-chip {
+  background: #232D5C;
+  color: #F4F2EC;
+  border: 1px solid #4A5A9E;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: .74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mk-chip:hover { background: #B9801F; color: #111528; border-color: #F4D082; }
+.mk-chip.sebeni { border-color: #D99B32; color: #F5CF7A; }
+.mk-zork-form {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #0B0E20;
+  border-top: 1px solid #2A3463;
+}
+.mk-zork-input {
+  flex: 1;
+  background: #1A2145;
+  color: #F4F2EC;
+  border: 1px solid #3E4D8C;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: .82rem;
+}
+.mk-zork-send {
+  background: #B9801F;
+  color: #111528;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 14px;
+  font-weight: 800;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+/* 3. Classic Wolfenstein 3D Bottom Status HUD */
+.mk-wolf-hud {
+  display: grid;
+  grid-template-columns: 1.2fr auto 1.2fr;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(180deg, #1E2752 0%, #111630 100%);
+  border-top: 3px solid #B9801F;
+  padding: 10px 16px;
+}
+.mk-hud-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mk-hud-label {
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #AEB9F2;
+  display: flex;
+  justify-content: space-between;
+}
+.mk-energy-track {
+  height: 16px;
+  background: #0A0D1E;
+  border: 1.5px solid #485694;
+  border-radius: 4px;
+  overflow: hidden;
+  padding: 2px;
+}
+.mk-energy-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #3F7A5A, #72C798);
+  border-radius: 2px;
+  transition: width .3s ease, background .3s ease;
+}
+.mk-energy-fill.mid { background: linear-gradient(90deg, #B9801F, #F0B85A); }
+.mk-energy-fill.low { background: linear-gradient(90deg, #8C2F27, #E05A47); }
+
+.mk-portrait-frame {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0B0E20;
+  border: 2px solid #D99B32;
+  border-radius: 8px;
+  padding: 4px 10px 4px 4px;
+}
+.mk-portrait-img {
+  width: 58px;
+  height: 58px;
+  border-radius: 5px;
+  object-fit: cover;
+  border: 1px solid #485694;
+  background: #141B38;
+}
+.mk-portrait-meta { font-size: .74rem; line-height: 1.35; }
+.mk-portrait-meta b { display: block; color: #F5CF7A; font-size: .84rem; }
+.mk-stealth-pill {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  background: #2C5E44;
+  color: #E8F7EE;
+}
+.mk-stealth-pill.hidden { background: #2D3A7A; color: #AEB9F2; }
+.mk-stealth-pill.alert { background: #8C2F27; color: #FFE3DD; }
+
+.mk-hud-right {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 8px;
-  pointer-events: none;
-}
-.mk-pill {
-  pointer-events: auto;
-  background: rgba(15, 20, 42, .78);
-  border: 1px solid rgba(217, 155, 50, .48);
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: .78rem;
-  color: #F4F2EC;
 }
 .mk-cord-btn {
-  pointer-events: auto;
-  background: #263266;
-  color: #AEB9F2;
-  border: 1.5px solid #4A5894;
-  padding: 6px 13px;
+  background: #232D5C;
+  color: #9AA5CE;
+  border: 1.5px solid #485694;
+  padding: 7px 14px;
   border-radius: 999px;
   font-weight: 700;
   font-size: .78rem;
@@ -107,66 +364,18 @@
 }
 .mk-cord-btn.unlocked {
   background: #D99B32;
-  color: #14182D;
+  color: #111528;
   border-color: #F4F2EC;
   cursor: pointer;
-  box-shadow: 0 0 14px rgba(217, 155, 50, .55);
+  box-shadow: 0 0 12px rgba(217, 155, 50, .55);
 }
-.mk-banner {
-  position: absolute;
-  left: 50%;
-  top: 52px;
-  transform: translateX(-50%);
-  z-index: 12;
-  background: rgba(15, 20, 42, .88);
-  border-left: 4px solid #D99B32;
-  padding: 8px 15px;
-  border-radius: 0 8px 8px 0;
-  font-size: .86rem;
-  max-width: 86%;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .25s;
-}
-.mk-banner.show { opacity: 1; }
-.mk-controls-hint {
-  position: absolute;
-  left: 12px;
-  bottom: 10px;
-  z-index: 10;
-  background: rgba(15, 20, 42, .72);
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: .72rem;
-  color: #D6DAE8;
-}
-.mk-touch-bar {
-  position: absolute;
-  right: 12px;
-  bottom: 10px;
-  z-index: 12;
-  display: flex;
-  gap: 5px;
-}
-.mk-touch-btn {
-  background: rgba(15, 20, 42, .8);
-  color: #F4F2EC;
-  border: 1px solid rgba(217, 155, 50, .55);
-  border-radius: 6px;
-  padding: 6px 10px;
-  font-size: .74rem;
-  font-weight: 700;
-  cursor: pointer;
-  user-select: none;
-}
-.mk-touch-btn:active { background: #D99B32; color: #14182D; }
 
-/* Interactive Modal (Bùlon Gate / Gates of Parts / Proverbial Duel) */
+/* Modal & Knotted Cord Drawer */
 .mk-modal {
   position: absolute;
   inset: 0;
-  z-index: 25;
-  background: rgba(10, 14, 32, .76);
+  z-index: 26;
+  background: rgba(8, 11, 26, .8);
   display: none;
   align-items: center;
   justify-content: center;
@@ -176,87 +385,66 @@
 .mk-modal-card {
   background: #F4F2EC;
   color: #1B2033;
-  max-width: 540px;
+  max-width: 520px;
   width: 100%;
   border-radius: 10px;
-  padding: 18px 22px;
+  padding: 18px 20px;
   border: 2px solid #D99B32;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, .45);
 }
-.mk-modal-card h4 { margin: 0 0 6px; color: #19224D; font-size: 1rem; }
-.mk-modal-prompt { font-size: 1rem; font-weight: 700; margin: 6px 0 12px; color: #8C3F27; }
+.mk-modal-card h4 { margin: 0 0 6px; color: #19224D; }
+.mk-modal-prompt { font-size: .98rem; font-weight: 700; margin: 6px 0 10px; color: #8C3F27; }
 .mk-choice-btn {
   display: block;
   width: 100%;
   text-align: left;
   background: #fff;
   border: 1.5px solid #CBD0D6;
-  border-radius: 7px;
+  border-radius: 6px;
   padding: 9px 12px;
-  margin: 7px 0;
-  font-size: .88rem;
+  margin: 6px 0;
+  font-size: .86rem;
   cursor: pointer;
   color: #1B2033;
 }
-.mk-choice-btn:hover { border-color: #D99B32; background: #FFF9EE; }
-.mk-modal-fb { min-height: 20px; font-size: .82rem; color: #3F7A5A; font-weight: 700; margin-top: 6px; }
+.mk-choice-btn:hover { border-color: #D99B32; background: #FFF8EA; }
+.mk-modal-fb { min-height: 20px; font-size: .82rem; color: #2C5E44; font-weight: 700; margin-top: 6px; }
 
-/* Knotted Memory-Cord Drawer */
 .mk-cord-drawer {
-  position: absolute;
+  position: fixed;
   top: 0;
-  right: -390px;
-  width: 360px;
-  max-width: 90%;
+  right: -400px;
+  width: 370px;
+  max-width: 92vw;
   height: 100%;
-  z-index: 30;
+  z-index: 60;
   background: #F4F2EC;
   color: #1B2033;
   border-left: 3px solid #D99B32;
-  padding: 16px;
+  padding: 18px;
   overflow-y: auto;
   transition: right .3s ease;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, .4);
 }
 .mk-cord-drawer.open { right: 0; }
-.mk-cord-item {
-  background: #fff;
-  border: 1px solid #D2CEC2;
-  border-radius: 7px;
-  padding: 10px 12px;
-  margin: 8px 0;
-}
+.mk-cord-item { background: #fff; border: 1px solid #D2CEC2; border-radius: 7px; padding: 10px 12px; margin: 8px 0; }
 .mk-cord-head { display: flex; justify-content: space-between; align-items: center; font-size: .78rem; color: #19224D; margin-bottom: 4px; }
 .mk-cord-bam { font-weight: 700; font-size: .88rem; margin-bottom: 5px; }
-.mk-morph-pill { display: inline-block; background: #ECE8DD; padding: 2px 6px; border-radius: 4px; font-size: .72rem; margin: 2px 4px 2px 0; }
+.mk-morph-pill { display: inline-block; background: #ECE8DD; padding: 2px 6px; border-radius: 4px; font-size: .72rem; margin: 2px 4px 2px 0; color: #1B2033; }
 .mk-mdf-ref { font-size: .72rem; color: #555B6E; margin-top: 5px; }
-.mk-btn-sm { background: #19224D; color: #fff; border: none; border-radius: 4px; padding: 3px 9px; font-size: .72rem; cursor: pointer; }
+.mk-btn-sm { background: #19224D; color: #fff; border: none; border-radius: 4px; padding: 4px 10px; font-size: .74rem; cursor: pointer; }
 
-/* Sebeni MDF & Morphotactics Inspector (Dispatch Page) */
-.mk-inspector-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
-  margin: 14px 0 22px;
-}
-.mk-inspector-card {
-  border: 1px solid var(--rule, #d2cec2);
-  background: var(--paper-alt, #fff);
-  border-radius: 6px;
-  padding: 12px 14px;
-}
+/* Dispatch Inspector & Concept Plates */
+.mk-inspector-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 14px 0 22px; }
+.mk-inspector-card { border: 1px solid var(--rule, #d2cec2); background: var(--paper-alt, #fff); border-radius: 6px; padding: 12px 14px; }
 .mk-inspector-card h4 { margin: 0 0 6px; font-size: .95rem; }
-.mk-plate-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 14px;
-  margin: 16px 0 22px;
-}
-.mk-plate-fig {
-  margin: 0;
-  border: 1px solid var(--rule, #d2cec2);
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--paper-alt, #fff);
-}
+.mk-plate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 16px 0 22px; }
+.mk-plate-fig { margin: 0; border: 1px solid var(--rule, #d2cec2); border-radius: 6px; overflow: hidden; background: var(--paper-alt, #fff); }
 .mk-plate-fig img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
 .mk-plate-fig figcaption { padding: 8px 11px; font-size: .82rem; line-height: 1.45; }
+
+@media (max-width: 920px) {
+  .mk-split { grid-template-columns: 1fr; }
+  .mk-viewport-wrap { min-height: 320px; }
+  .mk-wolf-hud { grid-template-columns: 1fr; gap: 8px; }
+  .mk-hud-right { justify-content: flex-start; }
+}

@@ -50,11 +50,27 @@ def test_ed8_plates_are_valid_jpegs():
         assert p.read_bytes()[:3] == b"\xff\xd8\xff", f"Invalid JPEG header: {p.name}"
 
 
+def test_ed8_sculpted_sprites_are_valid_pngs():
+    sprites_dir = ASSETS_DIR / "sprites"
+    expected = {
+        "nsan-portrait.png",
+        "mama-koro-sprite.png",
+        "sentry-sprite.png",
+        "dusu-sprite.png",
+        "kono-sprite.png",
+    }
+    found = {p.name for p in sprites_dir.glob("*.png")}
+    assert expected.issubset(found), f"Missing sculpted sprites: {expected - found}"
+    for name in expected:
+        raw = (sprites_dir / name).read_bytes()
+        assert raw[:8] == b"\x89PNG\r\n\x1a\n", f"Invalid PNG header: {name}"
+
+
 def test_ed8_engine_js_syntax():
     node = shutil.which("node")
     assert node is not None, "node binary required to validate ES modules"
     modules = sorted((ASSETS_DIR / "engine").glob("*.js"))
-    assert len(modules) == 8, f"Expected 8 engine modules, found {len(modules)}"
+    assert len(modules) == 9, f"Expected 9 Three.js engine modules, found {len(modules)}"
     for mod in modules:
         proc = subprocess.run([node, "--check", str(mod)], capture_output=True, text=True)
         assert proc.returncode == 0, f"Syntax error in {mod.name}: {proc.stderr}"
