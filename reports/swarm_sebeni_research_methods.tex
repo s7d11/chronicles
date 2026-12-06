@@ -1,0 +1,555 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{parskip}
+
+% Editorial Newsprint Palette
+\definecolor{ink}{HTML}{181613}
+\definecolor{crimson}{HTML}{8C1D24}
+\definecolor{slate}{HTML}{1B4D6E}
+\definecolor{forest}{HTML}{1E5C3A}
+\definecolor{muted}{HTML}{554F47}
+\definecolor{rulehair}{HTML}{CBC2AF}
+\definecolor{calloutbg}{HTML}{FBF8F0}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=slate,
+  urlcolor=crimson,
+  citecolor=forest,
+  pdftitle={Swarm-Sebeni: Research Methods and Pre-Registration Protocol},
+  pdfauthor={The Sebeni Chronicle Research Desk (s7d11)}
+}
+
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{0.5em}{}[\vspace{2pt}\color{rulehair}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{slate}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\small\bfseries\color{crimson}}{\thesubsubsection}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}\textsc{Swarm-Sebeni · Research Methods \& Pre-Registration Protocol}}
+\fancyhead[R]{\footnotesize\color{muted}\textsc{Draft for Review · Dec 2026}}
+\fancyfoot[C]{\footnotesize\color{muted}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\sebeni}{\href{https://github.com/mlsftwrs/sebeni}{\code{mlsftwrs/sebeni}}}
+
+\begin{document}
+
+\begin{center}
+  {\footnotesize\bfseries\color{crimson}\textsc{THE SEBENI CHRONICLE · PRE-IMPLEMENTATION METHODOLOGY \& RFC}}\\[6pt]
+  {\LARGE\bfseries\color{ink} Swarm-Sebeni: Emergent Semantics, Social Stratification, and Typological Sensitivity Under Immutable \code{mlsftwrs/sebeni} Morphotactic Constraints}\\[8pt]
+  {\large\itshape\color{muted} Comprehensive Research Methods, Ablation Protocol, and Stateful Railway Architecture}\\[10pt]
+  {\small\color{ink} \textbf{Author:} s7d11 · \textbf{Target Edition:} Vol.\ I, Edition No.\ 7 (Deferred Pending Review) · \textbf{Date:} December 5, 2026}\\[4pt]
+  {\footnotesize\color{muted} Morphotactic Source: \sebeni\ (read-only) · Runtime: Railway (FastAPI + WS/SSE) · Providers: Adaption Labs $\to$ NVIDIA Build · Zero Vercel / Zero Vertex}
+\end{center}
+
+\vspace{4pt}
+\noindent\fcolorbox{rulehair}{calloutbg}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\small
+\textbf{Abstract.} Emergent communication in multi-agent reinforcement learning (MARL) routinely suffers from policy drift, degenerate symbol collapse, and unintelligible noise when both syntax and semantics are learned simultaneously. \textbf{Swarm-Sebeni} tests an alternative paradigm: decoupling \emph{structural validity} from \emph{semantic utility}. Agents in a spatial Three.js world communicate exclusively through an immutable finite-state morphotactic filter compiled from \sebeni\ (RobotsMali, package \code{beni}), while utterance meanings remain completely ungrounded. Communicative success unlocks progressively richer Three.js world-building APIs (Tier 0 Novice through Tier 3 Sovereign), creating direct environmental selection pressure for referential grounding, territorial deeds, and delegated labor contracts. This protocol synthesizes 52 primary-source references across emergent communication, spatial multi-agent economies, Malian computational morphology, and MARL statistical methodology; pre-registers seven falsifiable hypotheses (\textbf{H1--H7}) across a five-language Malian quintet---\textbf{Bambara (\code{bam})}, \textbf{Maasina Fulfulde (\code{ful})}, \textbf{Hassaniya Arabic (\code{mey})}, \textbf{Bomu (\code{bmq})}, and \textbf{Koyraboro Senni (\code{ses})}---and a two-run resumable Railway campaign ladder (\textbf{Run 1: 105-episode Validation}, $\sim 1$--$1.5\text{h}$; \textbf{Run 2: 765-episode Extended Conclusive}, $\sim 23$--$29\text{h}$ live with mid-run novice turnover and resource shock probes). Both runs stream live in read-only visualization mode and remain permanently replayable post-run via static-first snapshots and Hugging Face archives, backed by Adaption Labs (primary) $\to$ NVIDIA Build (fallback) and strict negative-result reporting criteria.
+\end{minipage}%
+}
+
+\vspace{6pt}
+\tableofcontents
+\vspace{8pt}
+
+% ============================================================================
+\section{Theoretical Motivation and Formal Problem Definition}
+
+\subsection{Decoupling Structural Validity from Semantic Utility}
+Standard emergent-communication benchmarks (e.g., Lewis signaling games and continuous-channel MARL) allow agents to emit arbitrary discrete tokens from an unconstrained vocabulary $\Sigma^L$. Without external grammatical regularization, independent learners frequently converge on brittle, non-compositional codes, collapse onto single-symbol equilibria, or exhibit severe drift under non-stationarity.
+
+\textbf{Swarm-Sebeni} introduces a clean structural intervention grounded in computational morphology for low-resource Malian languages:
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Immutable Morphotactic Protocol ($\mathcal{L}_G$)}: All inter-agent messages must belong to the formal regular language $\mathcal{L}_G \subseteq \Sigma^{\le L_{\max}}$ accepted by a deterministic finite-state transducer (FST) compiled from \sebeni's baseline grammar and lexicon (\code{beni/data/baselines/<lang>/}). Invalid emissions are dropped locally before entering the channel and incur a fixed energy penalty $-\Delta E_{\text{syntax}}$.
+  \item \textbf{Ungrounded Semantics ($\phi$)}: The environment assigns \emph{zero} pre-defined semantic meanings to valid sequences in Arms A, B, and C. Agents must infer referential mappings between valid morpheme strings and spatial plots, resource nodes, construction primitives, and labor contracts strictly through embodied interaction and reward.
+  \item \textbf{Environmental Agency Loop}: Rather than optimizing an abstract reconstruction loss, communicative competence directly gates access to Three.js scene-graph constructors via a deterministic \code{CapabilityProxy} (Tier 0 $\to$ Tier 3).
+\end{enumerate}
+
+\subsection{Formal Simulation Tuple}
+We formalize a Swarm-Sebeni run as a deterministic seeded stochastic process:
+\[
+\mathcal{M} = \langle \mathcal{G},\; \mathcal{A},\; \mathcal{L}_G,\; \mathcal{S},\; \mathcal{U},\; \mathcal{C},\; R_{\text{comm}},\; \sigma \rangle
+\]
+where $\mathcal{G} = \{0,\dots,15\}^2$ is a $16\times 16$ discrete plot grid ($256$ claimable plots) embedded in continuous Three.js coordinates; $\mathcal{A} = \{a_1,\dots,a_N\}$ ($N=48$ default) is a heterogeneous swarm of autonomous agents; $\mathcal{L}_G$ is the immutable \sebeni\ morphotactic language; $\mathcal{S}$ is the world state (plot deeds, structures, resource inventories, active contracts, agent tiers, energy); $\mathcal{U}$ is the tiered Three.js action space enforced by \code{CapabilityProxy}; $\mathcal{C}$ is the escrow-backed labor contract ledger; $R_{\text{comm}} = 3.5$ plot units is the Euclidean broadcast radius with line-of-sight occlusion; and $\sigma \in \mathbb{N}$ is the master PRNG seed.
+
+% ============================================================================
+\section{Related Work and Literature Positioning}
+
+\subsection{Emergent Communication, Policy Drift, and Grammatical Constraints}
+Deep MARL agents trained end-to-end on task rewards readily invent discrete signaling protocols~\cite{foerster2016,lazaridou2017,mordatch2018}, yet unconstrained optimization systematically converges on opaque, non-compositional hash-like codes~\cite{kottur2017} and suffers from syntactic and semantic drift under policy gradients~\cite{lee2019} as well as partner-specific co-adaptation overfitting~\cite{rita2022}. Prior mitigation strategies rely almost exclusively on \emph{soft} inductive biases: memory or channel bandwidth bottlenecks~\cite{resnick2020}, seeded iterated learning~\cite{lu2020}, visual-grounding auxiliary objectives~\cite{lee2019}, or post-hoc unsupervised grammar induction~\cite{vanderwal2020}. To our knowledge, no mainstream emergent-communication benchmark enforces a \emph{hard, deterministic finite-state morphotactic grammar} derived from real low-resource languages directly on the broadcast channel---establishing the core novelty of Swarm-Sebeni's Arm A vs.\ Arm B ablation.
+
+Critically, Chaabouni et al.~\cite{chaabouni2020} demonstrate that compositionality---measured via topographic similarity (\code{topsim}), originated by Brighton and Kirby~\cite{brighton2006} and popularized in MARL by Lazaridou et al.~\cite{lazaridou2018}---is neither necessary nor sufficient for raw task generalization, though it governs cross-agent learnability. Contemporary surveys~\cite{boldt2024,peters2025} therefore recommend pairing \code{topsim} with complementary mutual-information, entropy, and cross-agent transfer probes, a design directly reflected in our metric suite.
+
+\subsection{Spatial Language Games, Capability-Gated Economies, and Dialects}
+In decentralized spatial language games~\cite{steels1995,steels2011}, well-mixed populations exhibit a sharp global consensus transition~\cite{baronchelli2006a,baronchelli2018}, whereas embedding agents on 2D spatial grids or finite-radius random geometric graphs produces persistent regional domains (``geographic dialects'') unless bridged by sparse long-range relay shortcuts~\cite{baronchelli2006b,lu2008}. Recently, Ashery, Aiello, and Baronchelli~\cite{ashery2025} confirmed that Naming-Game consensus dynamics transfer directly to LLM populations while introducing emergent collective biases---reinforcing our architectural decision to isolate pure Layer 1 associative runs from Layer 2 LLM Sovereigns.
+
+On the socio-economic axis (\textbf{H3}), heterogeneous skill endowments in spatial gather-and-build worlds naturally generate division of labor and wealth stratification~\cite{zheng2022,leibo2017,leibo2021,suarez2021}. Large-scale spatial LLM sandboxes~\cite{park2023,altera2024} similarly show that spatial co-location gates cultural diffusion and labor specialization. Swarm-Sebeni's escrow-backed delegation protocol is directly grounded in the classical Contract Net Protocol~\cite{smith1980} and formal MARL contracting theory~\cite{christoffersen2023}.
+
+\subsection{Finite-State Morphology and the Malian Typological Quintet}
+Swarm-Sebeni's immutable FST bridge builds on classical two-level and finite-state morphology~\cite{koskenniemi1983,beesley2003,hulden2009} and connects directly to Malian language resources compiled in \sebeni:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Bambara (\code{bam})}: Grounded in \textbf{Daba}~\cite{maslinsky2014} and the \emph{Corpus Bambara de R\'ef\'erence}~\cite{vydrin2014}, representing an isolating/analytic Manding baseline with productive compounding.
+  \item \textbf{Maasina Fulfulde (\code{ful})}: Grounded in Fula nominal/verbal grammar~\cite{arnott1970,mcintosh1984,paradis1992} and specifically the Malian \textbf{Maasinankoore} morphophonological description~\cite{breedveld1995}, capturing $\sim 20+$ suffixal noun classes and initial consonant mutation.
+  \item \textbf{Hassaniya Arabic (\code{mey})}: Grounded in structural dialectology~\cite{cohen1963,tainecheikh2007}, capturing Semitic non-concatenative root-and-pattern templates, article assimilation, and Zenaga contact morphology.
+  \item \textbf{Bomu (\code{bmq}) \& Koyraboro Senni (\code{ses})}: Compiled from \sebeni's verified \code{bmq} (Gur / Niger-Congo noun-class suffixing) and \code{ses} (Songhay agglutinative postpositional/suffixal) baselines, expanding the size-controlled typological contrast from a single pair to a four-way quartet spanning three macro-phyla.
+\end{itemize}
+Cross-linguistic complexity theory~\cite{bentz2016,cotterell2019} formalizes the trade-off between \emph{enumerative (E-) complexity} (paradigm size) and \emph{integrative (I-) complexity} (irregularity/predictability) that motivates \textbf{H5}, while Masakhane benchmarks~\cite{adelani2022,dione2023} document how morphological diversity and data scarcity degrade generic multilingual models across African languages. Dedicated computational morphology toolkits for \code{ful}, \code{mey}, \code{bmq}, and \code{ses} remain notably sparse in ACL/LREC proceedings, reinforcing the empirical value of \sebeni.
+
+\subsection{Information-Theoretic Estimators and MARL Evaluation Standards}
+Every quantitative estimator in this protocol maps to a canonical primary source: Miller--Madow entropy/MI bias correction~\cite{miller1955}, finite-sample undersampling limits~\cite{paninski2003}, Mantel matrix correlation~\cite{mantel1967} and its spatial autocorrelation caveats~\cite{guillot2013,legendre2015}, Jensen--Shannon divergence~\cite{lin1991}, non-parametric rank and effect-size tests~\cite{mann1947,cliff1993}, false discovery rate control under both independence and arbitrary dependence~\cite{benjamini1995,benjamini2001}, and modern multi-seed RL/MARL reporting standards using Interquartile Mean (IQM) and stratified bootstrap confidence intervals~\cite{henderson2018,agarwal2021,gorsane2022}.
+
+% ============================================================================
+\section{Pre-Registered Hypotheses and Statistical Decision Rules}
+
+We pre-register seven falsifiable hypotheses (\textbf{H1--H7}). All confirmatory tests use two-sided $\alpha = 0.05$ with Benjamini--Hochberg False Discovery Rate (BH-FDR) correction ($q_{\text{BH}} < 0.05$)~\cite{benjamini1995} across the pre-registered hypothesis family, accompanied by Benjamini--Yekutieli (BY-FDR, $q_{\text{BY}}$) sensitivity checks~\cite{benjamini2001} for correlated metrics sharing rollout seeds, non-parametric effect sizes (Cliff's $\delta$~\cite{cliff1993} or Hedges' $g$), and \code{rliable} Interquartile Mean (IQM) point estimates with stratified bootstrap $95\%$ confidence intervals~\cite{agarwal2021,gorsane2022}.
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.0cm} X p{3.3cm} p{3.7cm}}
+\toprule
+ID & Hypothesis ($H_1$) vs.\ Null ($H_0$) & Primary Metrics & Statistical Test \& Confirmation Rule \\
+\midrule
+H1 & \textbf{Anti-Drift Structural Stability:} Enforcing $\mathcal{L}_G$ prevents utterance entropy collapse and noise drift compared to unconstrained symbol emission (Arm A vs.\ Arm B). & Morphotactic Validity Rate (\code{MVR}), Shannon Entropy $H(M)$, Effective Vocabulary $|V_{\text{eff}}|$. & Two-sided Mann--Whitney U across $n=30$ seeds/arm (Run 2); Arm A maintains $100\%$ broadcast validity and bounded $H(M)$ variance ($q_{\text{BY}} < 0.05$, $|\delta| \ge 0.5$). \\
+H2 & \textbf{Emergent Semantic Grounding:} Ungrounded valid sequences in Arm A acquire stable referential meaning correlated with spatial plots, resources, and Three.js actions. & Miller--Madow Mutual Info $I_{\text{MM}}(M;R)$ (+ Paninski $\gamma_t$) and Mantel $\rho_{\text{top}}$ (+ quadrant-block perms). & $I_{\text{MM}}(M;R)$ exceeds permutation-null $99\%$ CI on $\gamma_t \ge 5$ windows; quadrant-block $\rho_{\text{top}} > 0.25$ ($B=1{,}000$, $q_{\text{BY}} < 0.05$). \\
+H3 & \textbf{Capability-Gated Hierarchy:} Tiered Three.js capability gating (Arm A) induces stronger division of labor and contract delegation than flat-agency controls (Arm C). & Contract Fulfillment Rate (\code{CFR}), Tier distribution, Plot/Wealth Gini coefficient. & Two-sided Mann--Whitney U (Arm A vs.\ Arm C); Arm A IQM exceeds Arm C on delegation and specialization ($q_{\text{BY}} < 0.05$). \\
+H4 & \textbf{Spatial Attenuation \& Dialects:} Finite radius $R_{\text{comm}}$ produces localized geographic dialects and multi-hop relay chains across all 5 languages. & Inter-quadrant Jensen--Shannon Divergence $D_{\text{JS}}$ (bits) and Mean Relay Hop Count. & Spearman $r(D_{\text{JS}}, d_{\text{quad}}) > 0.30$ and significant $D_{\text{JS}}$ drop under $R_{\text{comm}} \to \infty$ control ($q_{\text{BY}} < 0.05$). \\
+H5 & \textbf{Typological Sensitivity:} Distinct \sebeni\ grammars (\code{bam}, \code{ful}, \code{mey}, \code{bmq}, \code{ses}) measurably alter convergence speed, rejection rate, and compositionality $\rho_{\text{top}}$. & Ticks-to-Tier-2, mean morphemes per deed, local FST rejection rate, $\rho_{\text{top}}$. & Kruskal--Wallis + ANOVA across all 5 languages ($p < 0.05$), with planned 4-way size-controlled contrast across \code{ful}, \code{mey}, \code{bmq}, \code{ses}. \\
+H6 & \textbf{Cultural Transmission \& Shock Resilience:} Emergent \sebeni\ lexicons (Arm A) survive $25\%$ novice turnover (Tick 5{,}000) and recover faster from resource relocation (Tick 7{,}500) than Arm B. & Post-turnover novice \code{MVR}/$I_{\text{MM}}$ re-acquisition ticks; post-shock reward \& $\rho_{\text{top}}$ half-life. & Two-sided Mann--Whitney U (Arm A vs.\ Arm B); shorter recovery half-life in Arm A ($q_{\text{BY}} < 0.05$, $|\delta| \ge 0.4$). \\
+H7 & \textbf{Layer 2 LLM Sovereign Lift vs.\ Prior Contamination:} Paced Adaption/NVIDIA Sovereigns (Stage 2) accelerate macro-delegation (\code{CFR}) while exposing any pre-trained language-prior asymmetry. & Stratified \code{compute\_mode} contrast (\code{rule\_weight} vs.\ \code{adaption}/\code{nvidia}) on \code{CFR}, $I_{\text{MM}}$, cross-lang variance. & Significant Stage 2 vs.\ Stage 1 \code{CFR} lift ($q_{\text{BY}} < 0.05$) with transparent per-language prior-asymmetry audit. \\
+\bottomrule
+\end{tabularx}
+\caption{Pre-registered falsifiable hypotheses (\textbf{H1--H7}), primary estimators, and statistical decision rules.}
+\end{table}
+
+% ============================================================================
+\section{Experimental Design: Two-Run Ladder, 4-Arm Ablations, and 5-Language Quintet}
+
+\subsection{Two-Run Resumable Campaign Ladder (Validation $\to$ Extended Conclusive)}
+Modeled on proven multi-day Railway campaigns (\code{/home/seb/prima/oversight}), execution proceeds in two discrete, permanently replayable runs---both streamed live in read-only mode on the Web UI and archived to Hugging Face:
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{>{\bfseries}l X c c c}
+\toprule
+Campaign Run & Scope \& Strata & Episodes & Horizon & Est.\ Railway Time \\
+\midrule
+Run 1: Validation & $4\text{ arms} \times 5\text{ langs} \times 5\text{ seeds}$ Layer 1 ($100$ eps) + $1\text{ arm (A)} \times 5\text{ langs} \times 1\text{ seed}$ Layer 2 ($5$ eps). Verifies \code{DabaX} parity, streaming, checkpointing, and HF sync. & 105 & 2{,}000 / 2{,}500 & $\sim 1$--$1.5\text{ hrs}$ \\
+Run 2: Extended Conclusive & \textbf{Stage 1A}: $4\text{ arms} \times 5\text{ langs} \times 30\text{ seeds}$ ($600$ eps, with Tick 5{,}000 $25\%$ turnover \& Tick 7{,}500 resource shock). \textbf{Stage 1B}: $4\text{ radii} \times 5\text{ langs} \times 5\text{ seeds}$ net-new spatial ($75$ eps). \textbf{Stage 2}: $3\text{ arms (A,B,C)} \times 5\text{ langs} \times 6\text{ seeds}$ paced Layer 2 LLM Sovereigns ($90$ eps). & 765 & 10{,}000 / 2{,}500 & $\sim 23$--$29\text{ hrs}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Two-run campaign ladder. Both Run 1 (105 eps) and Run 2 (765 eps) are watchable live in read-only mode and selectable post-run via the Web UI Campaign Switcher.}
+\end{table}
+
+\subsection{Controlled 4-Arm Factorial Matrix}
+Every language is evaluated across four experimental arms under matched PRNG spatial seeds:
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{>{\bfseries}l c c c X}
+\toprule
+Experimental Arm & \code{sebeni} FST & Semantics & Three.js Tiers & Causal Mechanism Isolated \\
+\midrule
+Arm A (Full Swarm-Sebeni) & Enabled & Ungrounded & Tiered ($T_0 \to T_3$) & Full proposed protocol \\
+Arm B (Unconstrained Control) & Disabled & Ungrounded & Tiered ($T_0 \to T_3$) & Isolates value of immutable grammar (\textbf{H1, H2, H6}) \\
+Arm C (Flat-Agency Control) & Enabled & Ungrounded & Flat (all unlocked) & Isolates value of capability gating (\textbf{H3}) \\
+Arm D (Oracle-Grounded Bound) & Enabled & Pre-assigned & Tiered ($T_0 \to T_3$) & Efficiency upper bound for grounding (\textbf{H2}) \\
+\bottomrule
+\end{tabularx}
+\caption{Four-arm factorial ablation matrix applied across all five Malian languages.}
+\end{table}
+
+\subsection{Five-Language Malian Typological Quintet (\code{bam}, \code{ful}, \code{mey}, \code{bmq}, \code{ses})}
+All five languages are compiled read-only from \sebeni's canonical \code{beni/data/baselines/<lang>/} files:
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{>{\bfseries}l l r r X}
+\toprule
+Code & Language \& Family & \code{baseline.dict} & \code{baseline.gram} & Typological Profile \& Experimental Role \\
+\midrule
+\code{bam} & Bambara (Manding / Niger-Congo) & 2.63 MB & 25.7 KB & Isolating / lightly agglutinative; analytic TAM particles and compact stems. High-density Manding anchor. \\
+\code{ful} & Maasina Fulfulde (Atlantic / Niger-Congo) & 364 KB & 7.4 KB & Rich suffixal noun-class system ($\sim$20+ classes) and initial consonant mutation. \\
+\code{mey} & Hassaniya Arabic (Semitic / Afroasiatic) & 351 KB & 6.1 KB & Root-and-pattern / templatic Semitic morphology with article assimilation (\code{al-}) and clitic pronouns. \\
+\code{bmq} & Bomu (Gur / Niger-Congo) & 379 KB & 5.3 KB & Gur noun-class suffixing; separates genetic family (Niger-Congo) from typological strategy vs.\ \code{bam}/\code{ful}. \\
+\code{ses} & Koyraboro Senni (Songhay) & 399 KB & 5.2 KB & Agglutinative postpositional/suffixal; independent phylum outside both Niger-Congo and Afroasiatic. \\
+\bottomrule
+\end{tabularx}
+\caption{Verified \sebeni\ baseline inventory for the 5-language Malian quintet. Note the tight $351$--$399\text{ KB}$ ($\pm 6\%$) dictionary band across \code{ful}, \code{mey}, \code{bmq}, and \code{ses}, yielding a 4-way size-controlled typological quartet across three macro-phyla.}
+\end{table}
+
+\paragraph{Methodological Strength of the 4-Way Size-Controlled Quartet.}
+Because \code{ful} ($364\text{ KB}$), \code{mey} ($351\text{ KB}$), \code{bmq} ($379\text{ KB}$), and \code{ses} ($399\text{ KB}$) share nearly identical lexicon footprints ($\pm 6\%$) and compact grammar files ($5.2$--$7.4\text{ KB}$), comparing them isolates \emph{morphological typology} across three macro-phyla without confounding by resource size, while \code{bam} ($2.63\text{ MB}$) provides the high-coverage Manding anchor.
+
+\subsection{Power Analysis and Seed Allocation}
+In Run 2 (Stage 1A), $n = 30$ independent PRNG seeds per \code{(language, arm)} cell ($60$ observations per two-arm comparison) yields $> 80\%$ statistical power to detect medium-to-large effect sizes ($d \ge 0.70$, Cliff's $|\delta| \ge 0.38$) at $\alpha = 0.05$ even after conservative BY-FDR adjustment across all 10 pairwise language contrasts and seven hypotheses. Layer 1 sweeps execute across multi-core CPU workers in $\sim 2.5$--$4.5\text{ hours}$, while Stage 2 paced LLM Sovereigns ($90$ episodes) run over $\sim 20$--$24\text{ hours}$ with per-episode checkpointing and rolling Hugging Face archival every $10$ episodes.
+
+% ============================================================================
+\section{Morphotactic Protocol and \code{mlsftwrs/sebeni} Compiler}
+
+\subsection{Deterministic FST Extraction and Immutability}
+A dedicated offline compiler (\code{swarm\_sebeni/grammar\_compiler.py}) reads \code{beni/data/baselines/<lang>/baseline.gram} and \code{baseline.dict} strictly read-only (never modifying \code{/home/seb/sebenx/sebeni/}) and emits a compact JSON automaton \code{site/data/sebeni\_grammar\_<lang>.json} containing:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \code{morphemes}: indexed inventory of canonical DNAFLA-normalized morphemes with morphological slot tags (\code{PREF}, \code{STEM}, \code{SUFF}, \code{PART}), part-of-speech class, and frequency tier;
+  \item \code{transitions}: deterministic finite-state transition adjacency table $W_{\text{morph}}$ specifying legal slot-to-slot and class-to-class progressions plus valid terminal states ($L_{\max} = 6$ morphemes per utterance);
+  \item \code{branching\_factor}: mean out-degree $\bar{b}_G$ of the automaton (used as a covariate in \textbf{H5} cross-language normalization);
+  \item \code{checksum\_sha256}: SHA-256 digest logged in every episode manifest to guarantee strict immutability across all agents, seeds, and deployments.
+\end{itemize}
+
+\subsection{\code{DabaX(strict\_parse=True)} Parity Audit}
+Before any experimental run is accepted as valid, an automated parity test (\code{tests/test\_swarm\_sebeni.py}) samples $1{,}000$ FST-accepted and $1{,}000$ FST-rejected morpheme sequences per language and verifies agreement against \sebeni's \code{DabaX(strict\_parse=True)} parser (\code{beni/core/morphotactic/dabax.py}). The pre-registered parity threshold is $\ge 99.5\%$ exact agreement on canonical baseline stems/affixes; any discrepancy blocks publication until the compiler rule table is reconciled.
+
+% ============================================================================
+\section{Hybrid Agent Intelligence and Embodied Mechanics (Option A)}
+
+\subsection{Layer 1: Zero-GPU Tabular Associative Swarm}
+To test true de-novo semantic emergence without pre-trained LLM lexical priors—and without requiring local GPUs, ONNX runtimes, or local LLM weights—each agent $i \in \{1,\dots,N\}$ maintains two lightweight tabular float matrices ($< 16\text{ KB}$ RAM per agent, updated in $< 0.05\text{ ms}$ on plain CPU):
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Emitter Policy $Q_i(s, m)$}: Given discretized local state/intent $s \in \mathcal{S}_{\text{local}}$ (e.g., \code{CLAIM\_PLOT}, \code{HARVEST\_CLAY}, \code{BUILD\_WALL}, \code{OFFER\_CONTRACT}, \code{ACK\_DEED}), agent $i$ samples a candidate sequence $m$ via Boltzmann exploration:
+  \[
+    P_i(m \mid s) = \frac{\exp\!\left(Q_i(s, m) / \tau_i\right)}{\sum_{m' \in \mathcal{V}_i} \exp\!\left(Q_i(s, m') / \tau_i\right)}.
+  \]
+  Before broadcast, $m$ is checked by $F_G(m)$. If $F_G(m) = 0$ (invalid), the signal is dropped locally, energy decreases by $\Delta E_{\text{syntax}} = 0.05$, and $Q_i(s, m)$ receives an immediate negative update $r = -0.25$.
+  \item \textbf{Receiver Decoder $R_j(m, a)$}: Every agent $j$ within radius $R_{\text{comm}}$ and unobstructed line-of-sight decodes received valid utterance $m$ to an action $a \in \mathcal{A}_{\text{resp}}$ using the same Boltzmann rule over $R_j(m, a)$.
+  \item \textbf{Clipped Contextual Update}: Upon environmental outcome reward $r \in \{-0.25, 0, +1.0\}$ (e.g., $+1.0$ for a verified ping-ack, valid plot deed, or fulfilled build contract), both participating matrices update with mild weight decay $\lambda = 0.002$ to prevent unbounded saturation:
+  \[
+    Q_i(s, m) \leftarrow \mathrm{clip}\!\left((1-\lambda)Q_i(s, m) + \eta_i r,\; -5,\; +5\right), \quad
+    R_j(m, a) \leftarrow \mathrm{clip}\!\left((1-\lambda)R_j(m, a) + \eta_j r,\; -5,\; +5\right).
+  \]
+\end{enumerate}
+
+\paragraph{Heterogeneous Agent Archetypes.}
+The 48-agent swarm is partitioned evenly across four behavioral archetypes (12 agents each): \textbf{Scouts} (high exploration $\tau_i = 1.4$, fast traversal), \textbf{Artisans} (high learning rate $\eta_i = 0.25$, build-efficiency bonus), \textbf{Relays} (expanded receive buffer and ack reward bonus), and \textbf{Planners} (contract-issuance preference and higher energy reserve).
+
+\subsection{Layer 2: Paced Remote LLM Sovereigns (Adaption Labs $\to$ NVIDIA Build)}
+For live interactive demonstrations and Tier 2--3 macro-coordination, the Railway backend layers paced remote LLM reasoning cleanly on top of Layer 1:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Strict Invocation Scope}: Remote LLMs are called \emph{only} on Tier 2--3 strategic events (contract drafting, territorial dispute arbitration, regional macro-directives), governed by a sliding-window token bucket (\code{SWARM\_LLM\_MIN\_INTERVAL\_SEC=15}).
+  \item \textbf{Rate-Limit-Aware Failover}: Primary calls route to \textbf{Adaption Labs} (\code{ADAPTION\_API\_KEY}/\code{ADOPTION\_KEY}, fast open-weight models \code{gemma-4-26b-a4b-it}, \code{gemma-4-31b-it}, \code{glm-5.3-flash}, \code{deepseek-v4-flash}, \code{qwen3.8-27b}) reusing \code{\_pace\_adaption\_request} and \code{\_push\_back\_adaption\_reset}. On HTTP \code{429}/5xx or RPM saturation, requests fail over to \textbf{NVIDIA Build NIM} (\code{NVIDIA\_KEY}, \code{nvidia/nemotron-3.5-lightning-30b-a3b} or \code{nvidia/nemotron-3.5-super-vl-120b-a12b}). If both providers are cooling down, execution degrades seamlessly to Layer 1 associative ticks.
+  \item \textbf{Contamination Control}: Every utterance carries an immutable \code{compute\_mode} tag (\code{"rule\_weight"}, \code{"adaption"}, or \code{"nvidia"}). All confirmatory \textbf{H1--H2} grounding metrics are computed strictly on pure \code{rule\_weight} canonical runs, with hybrid LLM-Sovereign runs analyzed in a separate comparative stratum. Strictly zero Vercel, zero Cloud Run, and zero Vertex/Gemini calls are permitted.
+\end{itemize}
+
+\subsection{Tiered Three.js Capability Proxy and Contract Economy}
+All world-building actions pass through \code{CapabilityProxy(agent, action, target\_plot)}, which deterministically verifies (a) agent tier $\ge$ required tier, (b) plot ownership or valid active contract authorization, and (c) sufficient resource inventory:
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{>{\bfseries}l p{3.8cm} X}
+\toprule
+Tier & Unlock Criterion & Permitted Three.js Action Primitives \\
+\midrule
+Tier 0: Novice & Spawn state & \code{moveTo(x,z)}, \code{harvest(node)}, \code{placePrimitive("box")} on public staging plots. \\
+Tier 1: Artisan & $\ge 3$ verified ping-ack exchanges \& $\text{MVR} \ge 0.75$ & \code{claimPlot(plotId, validUtterance)}, \code{placePrimitive("cylinder"|"extrude")}, \code{applyMaterial(palette)}. \\
+Tier 2: Architect & Spatial reference accuracy $\ge 60\%$ \& $\ge 2$ builds & \code{placeCustomBufferGeometry(spec)}, \code{addPointLight(plotId)}, \code{issueContract(plotId, blueprint, escrow)}. \\
+Tier 3: Sovereign & $\ge 3$ fulfilled delegated contracts & \code{broadcastRegionalDirective(radiusBoost)}, \code{delegateSubTask(workers, contract)}, \code{composeCompoundStructure(group)}. \\
+\bottomrule
+\end{tabularx}
+\caption{Tiered Three.js capability gating enforced by \code{CapabilityProxy}.}
+\end{table}
+
+% ============================================================================
+\section{Formal Metrics and Finite-Sample Bias Controls}
+
+Every epoch ($25$ ticks) records the following estimators over the sliding window of $W = 200$ recent utterances (and cumulative episode totals):
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=4pt]
+  \item \textbf{Morphotactic Validity Rate (\code{MVR})}: $\text{MVR}_t = N_{\text{valid}, t} / \max(1, N_{\text{attempted}, t})$.
+  \item \textbf{Utterance Entropy \& Effective Vocabulary}:
+    \[
+      H(M) = -\sum_{m \in \mathcal{M}} \hat{p}(m) \log_2 \hat{p}(m), \qquad |V_{\text{eff}}| = 2^{H(M)}.
+    \]
+  \item \textbf{Miller--Madow Bias-Corrected Referential Mutual Information $I_{\text{MM}}(M; R)$}: To prevent finite-sample upward bias in sparse contingency tables, we apply the Miller--Madow correction~\cite{miller1955} over the joint empirical distribution of valid utterance $m$ and grounded referent/outcome $r \in \mathcal{R}$:
+    \[
+      I_{\text{MM}}(M; R) = \max\!\left(0,\; \sum_{m,r} \hat{p}(m,r)\log_2 \frac{\hat{p}(m,r)}{\hat{p}(m)\hat{p}(r)} - \frac{(|\mathcal{M}_+| - 1)(|\mathcal{R}_+| - 1)}{2 N \ln 2}\right),
+    \]
+    where $|\mathcal{M}_+|$ and $|\mathcal{R}_+|$ count non-zero marginal bins. Significance is evaluated against $B=1{,}000$ within-epoch label permutations. Following Paninski~\cite{paninski2003}, because Miller--Madow remains biased in severely undersampled regimes, every epoch additionally logs the sample-to-bin ratio $\gamma_t = N / (|\mathcal{M}_+||\mathcal{R}_+|)$ and flags windows with $\gamma_t < 5$ as undersampled.
+  \item \textbf{Mantel Topographic Similarity $\rho_{\text{top}}$}: Spearman rank correlation~\cite{mantel1967,brighton2006} between pairwise normalized Levenshtein distance $d_{\text{morph}}(m_a, m_b)$ on morpheme ID sequences and pairwise environmental/action feature distance $d_{\text{env}}(r_a, r_b)$ across all utterances with frequency $\ge 3$. Because standard Mantel tests can inflate Type I error when both compared matrices exhibit spatial autocorrelation~\cite{guillot2013,legendre2015}, we pair unrestricted permutations ($B=1{,}000$) with \emph{quadrant-block permutation controls} that permute labels strictly within each $8\times 8$ terrain quadrant.
+  \item \textbf{Socio-Economic Stratification}: Plot/Wealth Gini coefficient $G = \frac{\sum_i \sum_j |w_i - w_j|}{2 N^2 \bar{w}}$, Tier occupancy vector $(f_{T0}, f_{T1}, f_{T2}, f_{T3})$, and Contract Fulfillment Rate $\text{CFR} = N_{\text{fulfilled}} / \max(1, N_{\text{issued}})$.
+  \item \textbf{Spatial Dialect Divergence $D_{\text{JS}}$}: Mean pairwise Jensen--Shannon divergence~\cite{lin1991} (bounded in $[0, 1]$ bits under $\log_2$) between utterance distributions $P_q(m)$ across the four $8\times 8$ terrain quadrants ($q \in \{1,2,3,4\}$):
+    \[
+      D_{\text{JS}}(P_a \| P_b) = \frac{1}{2} D_{\text{KL}}\!\left(P_a \,\middle\|\, \tfrac{P_a + P_b}{2}\right) + \frac{1}{2} D_{\text{KL}}\!\left(P_b \,\middle\|\, \tfrac{P_a + P_b}{2}\right).
+    \]
+  \item \textbf{Multi-Seed Aggregation \& Uncertainty (\code{rliable})}: Following MARL evaluation standards~\cite{henderson2018,agarwal2021,gorsane2022}, every arm-by-language comparison reports Interquartile Mean (IQM) and stratified bootstrap $95\%$ CIs ($2{,}000$ resamples) alongside Mann--Whitney $U$~\cite{mann1947}, Cliff's $\delta$~\cite{cliff1993}, BH-FDR $q_{\text{BH}}$~\cite{benjamini1995}, and BY-FDR $q_{\text{BY}}$~\cite{benjamini2001}.
+\end{enumerate}
+
+% ============================================================================
+\section{Stateful Railway Runtime, Telemetry, and Reproducibility}
+
+Deployment patterns are adapted directly from the proven stateful Railway architecture in \code{/home/seb/prima/oversight} (\code{Dockerfile}, \code{railway.toml}, bounded \code{EventBroadcaster}, \code{/data} volume isolation, and atomic HF offload):
+
+\begin{itemize}[leftmargin=1.6em, itemsep=3pt]
+  \item \textbf{Container \& Keepalive}: \code{python:3.11-slim-bookworm} with \code{railway.toml} (\code{builder = "DOCKERFILE"}, \code{healthcheckPath = "/api/swarm-sebeni/health"}, \code{healthcheckTimeout = 30}, \code{restartPolicyType = "ON\_FAILURE"}, max 5 retries). \code{uvicorn} binds \code{0.0.0.0:\$\{PORT:-8080\}} with \code{--ws-ping-interval 15 --ws-ping-timeout 30} so Railway's proxy preserves long-lived WebSockets.
+  \item \textbf{Persistent \code{/data} Volume \& Read-Only Stream Isolation}:
+    \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+      \item \code{/data/runs/run1\_validation/} and \code{/data/runs/run2\_extended/}: written \emph{exclusively} by Bearer-authenticated \code{POST /api/swarm-sebeni/campaign/start|resume|stop} (\code{SWARM\_ADMIN\_TOKEN}). No public write or sandbox triggers exist.
+      \item Public viewers connect strictly in \emph{read-only stream visualization mode} during active runs and replay sealed campaign snapshots post-run via a Web UI \textbf{Campaign Selector} (\code{Run 1: Validation · 105 eps} vs.\ \code{Run 2: Extended Conclusive · 765 eps}).
+    \end{itemize}
+  \item \textbf{Bounded Real-Time Telemetry (\code{EventBroadcaster})}: Every event receives a monotonic \code{event\_seq}, flushes immediately to \code{.events.jsonl}, and fans out into per-subscriber bounded \code{asyncio.Queue(maxsize=512)}. Slow clients trigger a drain + \code{resync\_required} frame and reconnect cleanly via \code{?since\_seq=N} or SSE \code{Last-Event-ID}. On \code{SIGTERM}, active tick buffers flush and \code{.active\_campaign.json} checkpoints cleanly after every completed episode (and every 500 ticks during Stage 2).
+  \item \textbf{Railway-Safe Rolling Hugging Face Archival}: Sets \code{HF\_XET\_CHUNK\_CACHE\_SIZE\_BYTES=0} and \code{HF\_HUB\_DISABLE\_PROGRESS\_BARS=1} to protect Railway container disk; archives via atomic \code{.part} + \code{os.replace} with SHA-256 verification and retry backoff $(5\text{s}, 20\text{s}, 60\text{s})$ every $10$ episodes to \code{s7d11/chronicles-vol1-ed7-swarm-sebeni}.
+  \item \textbf{Static-First Chronicle Frontend (Stream-Only + Post-Run Replay)}: Zero-build ES Modules under \code{site/assets/swarm\_sebeni/} (Light Newsprint default + Evening Edition toggle), replaying sealed Run 1 and Run 2 static snapshots at $\$0$ backend cost with opt-in read-only \textbf{Connect Live Stream} (\code{?live=1}).
+\end{itemize}
+
+% ============================================================================
+\section{Threats to Validity, Negative-Result Criteria, and Review Checklist}
+
+\subsection{Threats to Validity and Mitigations}
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Construct Validity (Pre-Trained LLM Priors)}: Remote Adaption/NVIDIA models possess partial Bambara/Arabic priors. \emph{Mitigation}: Confirmatory \textbf{H1--H2} grounding tests execute strictly on zero-prior Layer 1 associative runs; LLM-assisted turns are logged separately via \code{compute\_mode}.
+  \item \textbf{Internal Validity (Grammar Footprint Asymmetry)}: \code{bam} ($2.63\text{ MB}$) is $\sim 7\times$ larger than \code{ful} ($364\text{ KB}$), \code{mey} ($351\text{ KB}$), \code{bmq} ($379\text{ KB}$), and \code{ses} ($399\text{ KB}$). \emph{Mitigation}: \code{ful}, \code{mey}, \code{bmq}, and \code{ses} form a 4-way size-controlled planned quartet ($\pm 6\%$ dict band), and all cross-language regressions control for FST branching factor $\bar{b}_G$.
+  \item \textbf{Statistical Conclusion Validity (Finite-Sample MI, Spatial Autocorrelation, \& Correlated Metrics)}: Naive plug-in MI overestimates grounding in undersampled windows~\cite{paninski2003}, standard Mantel tests can yield anticonservative $p$-values under spatial autocorrelation~\cite{guillot2013,legendre2015}, and co-measured metrics share rollout seeds. \emph{Mitigation}: Miller--Madow correction with logged sample-to-bin ratio $\gamma_t = N / (|\mathcal{M}_+||\mathcal{R}_+|)$ flagging $\gamma_t < 5$; quadrant-block permutation controls for $\rho_{\text{top}}$; BH-FDR ($q_{\text{BH}} < 0.05$) paired with BY-FDR sensitivity~\cite{benjamini2001}; and \code{rliable} IQM + stratified bootstrap $95\%$ CIs~\cite{agarwal2021,gorsane2022}.
+  \item \textbf{Operational Validity (API Throttling)}: Adaption Labs or NVIDIA Build \code{HTTP 429} events could distort tick timing. \emph{Mitigation}: Token-bucket pacing, automatic Adaption $\to$ NVIDIA failover, and non-blocking Layer 1 fallback.
+\end{enumerate}
+
+\subsection{Negative-Result Reporting Commitment}
+Any of the following outcomes will be reported transparently as a falsification rather than tuned away post-hoc:
+\begin{itemize}[leftmargin=1.6em, itemsep=1pt]
+  \item If Arm A fails to outperform Arm B on $I_{\text{MM}}(M; R)$ or $\rho_{\text{top}}$ ($q_{\text{BH}} \ge 0.05$), \textbf{H2} is falsified.
+  \item If Arm A shows no significant delegation/Gini lift over Arm C ($q_{\text{BH}} \ge 0.05$), \textbf{H3} is falsified.
+  \item If \code{ful}, \code{mey}, \code{bmq}, and \code{ses} show indistinguishable convergence and compositionality under identical seeds, \textbf{H5} is falsified for the size-controlled quartet.
+  \item If Arm A shows no recovery advantage over Arm B after Tick 5{,}000 novice turnover or Tick 7{,}500 resource shock ($q_{\text{BY}} \ge 0.05$), \textbf{H6} is falsified.
+\end{itemize}
+
+\subsection{Pre-Implementation Review Sign-Off Checklist}
+Prior to initiating Phase 1 (\code{swarm\_sebeni/} compiler, headless ablation engine, Railway service, and future \code{vol-01-no-07} Three.js observatory), please confirm:
+\begin{itemize}[leftmargin=1.6em, itemsep=1pt]
+  \item[$\square$] Hypotheses \textbf{H1--H7}, 4-arm ablation matrix, and Two-Run Ladder (Run 1: 105-ep Validation + Run 2: 765-ep Extended Conclusive) are approved.
+  \item[$\square$] Five-language Malian quintet (\code{bam}, \code{ful}, \code{mey}, \code{bmq}, \code{ses}) and \code{DabaX} $\ge 99.5\%$ parity gate are approved.
+  \item[$\square$] Option A Hybrid architecture (zero-GPU associative Layer 1 + paced Adaption Labs $\to$ NVIDIA Build Layer 2 on Railway) and read-only stream visualization + permanent post-run replay UI are approved.
+  \item[$\square$] Negative-result reporting criteria, statistical safeguards (Paninski ratio, quadrant-block Mantel, BY-FDR, \code{rliable} IQM), and static-first GitHub Pages integration (\code{Vol.\ I, No.\ 7}) are approved.
+\end{itemize}
+
+% ============================================================================
+\appendix
+\section{Prioritized Reading and Review List}
+
+\subsection{Tier A --- Essential Core Reading (Review Before Phase 1 Coding)}
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Kottur et al.\ (2017)}~\cite{kottur2017} --- Why unconstrained MARL protocols degenerate into non-compositional hash codes without structural constraints (\textbf{H1}).
+  \item \textbf{Chaabouni et al.\ (2020)}~\cite{chaabouni2020} --- Separating raw task reward from true compositionality and cross-agent learnability (\textbf{H2}).
+  \item \textbf{Peters et al.\ (2025)}~\cite{peters2025} --- Contemporary 181-paper emergent-language taxonomy and pitfalls of relying on \code{topsim} alone.
+  \item \textbf{Baronchelli et al.\ (2006b)}~\cite{baronchelli2006b} \& \textbf{Lu, Korniss, and Szymanski (2008)}~\cite{lu2008} --- Finite-radius geographic dialects and sparse small-world relays (\textbf{H4}).
+  \item \textbf{Ashery, Aiello, and Baronchelli (2025)}~\cite{ashery2025} --- Naming-Game social conventions and collective bias in LLM populations; justifies Layer 1 vs.\ Layer 2 isolation.
+  \item \textbf{Zheng et al.\ (2022)}~\cite{zheng2022} \& \textbf{Christoffersen, Haupt, and Hadfield-Menell (2023)}~\cite{christoffersen2023} --- Capability-gated economies and formal escrow contracts (\textbf{H3}).
+  \item \textbf{Cotterell et al.\ (2019)}~\cite{cotterell2019} --- Information-theoretic E/I-complexity framework for \code{bam} vs.\ \code{ful} vs.\ \code{mey} (\textbf{H5}).
+  \item \textbf{Maslinsky (2014)}~\cite{maslinsky2014}, \textbf{Breedveld (1995)}~\cite{breedveld1995}, \& \textbf{Taine-Cheikh (2007)}~\cite{tainecheikh2007} --- Primary grammatical anchors for Bambara, Maasina Fulfulde, and Hassaniya Arabic.
+  \item \textbf{Paninski (2003)}~\cite{paninski2003}, \textbf{Guillot and Rousset (2013)}~\cite{guillot2013}, \& \textbf{Agarwal et al.\ (2021)}~\cite{agarwal2021} --- Essential finite-sample MI, spatial Mantel, and multi-seed \code{rliable} guardrails.
+\end{enumerate}
+
+\subsection{Tier B --- Foundational and Comparative Reference Library}
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Emergent Communication}:~\cite{foerster2016,lazaridou2017,lazaridou2018,mordatch2018,brighton2006,lee2019,lu2020,resnick2020,vanderwal2020,rita2022,boldt2024}.
+  \item \textbf{Spatial Worlds \& Agent Societies}:~\cite{steels1995,steels2011,baronchelli2006a,baronchelli2018,smith1980,leibo2017,leibo2021,suarez2021,park2023,altera2024}.
+  \item \textbf{Morphology \& African NLP}:~\cite{koskenniemi1983,beesley2003,hulden2009,vydrin2014,arnott1970,mcintosh1984,paradis1992,cohen1963,bentz2016,adelani2022,dione2023}.
+  \item \textbf{Statistics \& MARL Evaluation}:~\cite{miller1955,mann1947,mantel1967,lin1991,cliff1993,benjamini1995,benjamini2001,legendre2015,henderson2018,gorsane2022}.
+\end{itemize}
+
+% ============================================================================
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{1.8pt}
+
+% --- Track 1: Emergent Communication & Grammatical Constraints ---
+\bibitem{foerster2016}
+J.~Foerster, I.~A.~Assael, N.~de~Freitas, and S.~Whiteson, ``Learning to Communicate with Deep Multi-Agent Reinforcement Learning,'' \emph{NeurIPS}, 2016. \href{https://arxiv.org/abs/1605.06676}{arXiv:1605.06676}.
+
+\bibitem{lazaridou2017}
+A.~Lazaridou, A.~Peysakhovich, and M.~Baroni, ``Multi-Agent Cooperation and the Emergence of (Natural) Language,'' \emph{ICLR}, 2017. \href{https://arxiv.org/abs/1612.07182}{arXiv:1612.07182}.
+
+\bibitem{mordatch2018}
+I.~Mordatch and P.~Abbeel, ``Emergence of Grounded Compositional Language in Multi-Agent Populations,'' \emph{AAAI}, 2018. \href{https://arxiv.org/abs/1703.04908}{arXiv:1703.04908}.
+
+\bibitem{kottur2017}
+S.~Kottur, J.~M.~F.~Moura, S.~Lee, and D.~Batra, ``Natural Language Does Not Emerge `Naturally' in Multi-Agent Dialog,'' \emph{EMNLP}, 2017. \href{https://arxiv.org/abs/1706.08502}{arXiv:1706.08502}.
+
+\bibitem{brighton2006}
+H.~Brighton and S.~Kirby, ``Understanding Linguistic Evolution by Visualizing the Emergence of Topographic Mappings,'' \emph{Artificial Life}, 12(2):229--242, 2006. \href{https://doi.org/10.1162/106454606776073323}{doi:10.1162/106454606776073323}.
+
+\bibitem{lazaridou2018}
+A.~Lazaridou, K.~M.~Hermann, K.~Tuyls, and S.~Clark, ``Emergence of Linguistic Communication from Referential Games with Symbolic and Pixel Input,'' \emph{ICLR}, 2018. \href{https://arxiv.org/abs/1804.03984}{arXiv:1804.03984}.
+
+\bibitem{lee2019}
+J.~Lee, K.~Cho, and D.~Kiela, ``Countering Language Drift via Grounding,'' \emph{EMNLP-IJCNLP}, pp.~4385--4395, 2019. \href{https://aclanthology.org/D19-1447/}{aclanthology.org/D19-1447}.
+
+\bibitem{resnick2020}
+C.~Resnick, A.~Gupta, J.~Foerster, A.~M.~Dai, and K.~Cho, ``Capacity, Bandwidth, and Compositionality in Emergent Language Learning,'' \emph{AAMAS}, 2020. \href{https://arxiv.org/abs/1910.11424}{arXiv:1910.11424}.
+
+\bibitem{lu2020}
+Y.~Lu, S.~Singhal, F.~Strub, A.~Courville, and O.~Pietquin, ``Countering Language Drift with Seeded Iterated Learning,'' \emph{ICML}, 2020. \href{https://arxiv.org/abs/2003.12694}{arXiv:2003.12694}.
+
+\bibitem{chaabouni2020}
+R.~Chaabouni, E.~Kharitonov, D.~Bouchacourt, E.~Dupoux, and M.~Baroni, ``Compositionality and Generalization in Emergent Languages,'' \emph{ACL}, 2020. \href{https://arxiv.org/abs/2004.09124}{arXiv:2004.09124}.
+
+\bibitem{vanderwal2020}
+O.~van~der~Wal, S.~de~Boer, E.~Bruni, and D.~Hupkes, ``The Grammar of Emergent Languages,'' \emph{EMNLP}, 2020. \href{https://arxiv.org/abs/2010.02069}{arXiv:2010.02069}.
+
+\bibitem{rita2022}
+M.~Rita, F.~Strub, J.-B.~Grill, O.~Pietquin, and E.~Dupoux, ``On the Role of Population Heterogeneity in Emergent Communication,'' \emph{ICLR}, 2022. \href{https://arxiv.org/abs/2209.15342}{arXiv:2209.15342}.
+
+\bibitem{boldt2024}
+B.~Boldt and D.~Mortensen, ``A Review of the Applications for Deep Learning-Based Emergent Communication,'' \emph{TMLR}, 2024. \href{https://arxiv.org/abs/2407.03302}{arXiv:2407.03302}.
+
+\bibitem{peters2025}
+J.~Peters, C.~Lankhorst, and A.~Now\'e, ``Emergent Language: A Survey and Taxonomy,'' \emph{JAAMAS}, 2025. \href{https://arxiv.org/abs/2409.02645}{arXiv:2409.02645}.
+
+% --- Track 2: Spatial Worlds, Economies & Dialects ---
+\bibitem{steels1995}
+L.~Steels, ``A Self-Organizing Spatial Vocabulary,'' \emph{Artificial Life}, 2(3):319--332, 1995. \href{https://doi.org/10.1162/artl.1995.2.3.319}{doi:10.1162/artl.1995.2.3.319}.
+
+\bibitem{steels2011}
+L.~Steels, ``Modeling the Cultural Evolution of Language,'' \emph{Physics of Life Reviews}, 8(4):339--356, 2011. \href{https://doi.org/10.1016/j.plrev.2011.10.014}{doi:10.1016/j.plrev.2011.10.014}.
+
+\bibitem{baronchelli2006a}
+A.~Baronchelli, M.~Felici, V.~Loreto, E.~Caglioti, and L.~Steels, ``Sharp Transition Towards Shared Vocabularies in Multi-Agent Systems,'' \emph{J.\ Stat.\ Mech.}, P06014, 2006. \href{https://doi.org/10.1088/1742-5468/2006/06/P06014}{doi:10.1088/1742-5468/2006/06/P06014}.
+
+\bibitem{baronchelli2006b}
+A.~Baronchelli, L.~Dall'Asta, A.~Barrat, and V.~Loreto, ``Topology-Induced Coarsening in Language Games,'' \emph{Phys.\ Rev.\ E}, 73(1):015102, 2006. \href{https://doi.org/10.1103/PhysRevE.73.015102}{doi:10.1103/PhysRevE.73.015102}.
+
+\bibitem{lu2008}
+Q.~Lu, G.~Korniss, and B.~K.~Szymanski, ``Naming Games in Two-Dimensional and Small-World-Connected Random Geometric Networks,'' \emph{Phys.\ Rev.\ E}, 77(1):016111, 2008. \href{https://doi.org/10.1103/PhysRevE.77.016111}{doi:10.1103/PhysRevE.77.016111}.
+
+\bibitem{baronchelli2018}
+A.~Baronchelli, ``The Emergence of Consensus: A Primer,'' \emph{Royal Society Open Science}, 5(2):172189, 2018. \href{https://doi.org/10.1098/rsos.172189}{doi:10.1098/rsos.172189}.
+
+\bibitem{ashery2025}
+A.~F.~Ashery, L.~M.~Aiello, and A.~Baronchelli, ``Emergent Social Conventions and Collective Bias in LLM Populations,'' \emph{Science Advances}, 11(20):eadu9368, 2025. \href{https://doi.org/10.1126/sciadv.adu9368}{doi:10.1126/sciadv.adu9368}.
+
+\bibitem{smith1980}
+R.~G.~Smith, ``The Contract Net Protocol: High-Level Communication and Control in a Distributed Problem Solver,'' \emph{IEEE Trans.\ Computers}, C-29(12):1104--1113, 1980. \href{https://doi.org/10.1109/TC.1980.1675516}{doi:10.1109/TC.1980.1675516}.
+
+\bibitem{leibo2017}
+J.~Z.~Leibo, V.~Zambaldi, M.~Lanctot, J.~Marecki, and T.~Graepel, ``Multi-Agent Reinforcement Learning in Sequential Social Dilemmas,'' \emph{AAMAS}, 2017. \href{https://arxiv.org/abs/1702.03037}{arXiv:1702.03037}.
+
+\bibitem{leibo2021}
+J.~Z.~Leibo et al., ``Scalable Evaluation of Multi-Agent Reinforcement Learning with Melting Pot,'' \emph{ICML}, 2021. \href{https://arxiv.org/abs/2107.06857}{arXiv:2107.06857}.
+
+\bibitem{suarez2021}
+J.~Suarez, Y.~Du, C.~Zhu, I.~Mordatch, and P.~Isola, ``The Neural MMO Platform for Massively Multiagent Research,'' \emph{NeurIPS Datasets \& Benchmarks}, 2021. \href{https://arxiv.org/abs/2110.07594}{arXiv:2110.07594}.
+
+\bibitem{zheng2022}
+S.~Zheng, A.~Trott, S.~Srinivasa, D.~C.~Parkes, and R.~Socher, ``The AI Economist: Taxation Policy Design via Two-Level Deep Multiagent Reinforcement Learning,'' \emph{Science Advances}, 8(18):eabk2607, 2022. \href{https://doi.org/10.1126/sciadv.abk2607}{doi:10.1126/sciadv.abk2607}.
+
+\bibitem{christoffersen2023}
+P.~J.~K.~Christoffersen, A.~A.~Haupt, and D.~Hadfield-Menell, ``Get It in Writing: Formal Contracts Mitigate Social Dilemmas in Multi-Agent RL,'' \emph{AAMAS}, 2023. \href{https://arxiv.org/abs/2208.10469}{arXiv:2208.10469}.
+
+\bibitem{park2023}
+J.~S.~Park, J.~C.~O'Brien, C.~J.~Cai, M.~R.~Morris, P.~Liang, and M.~S.~Bernstein, ``Generative Agents: Interactive Simulacra of Human Behavior,'' \emph{UIST}, 2023. \href{https://arxiv.org/abs/2304.03442}{arXiv:2304.03442}.
+
+\bibitem{altera2024}
+Altera.AL, ``Project Sid: Many-Agent Simulations Toward AI Civilization,'' 2024. \href{https://arxiv.org/abs/2411.00114}{arXiv:2411.00114}.
+
+% --- Track 3: Finite-State Morphology & Malian Triad ---
+\bibitem{koskenniemi1983}
+K.~Koskenniemi, \emph{Two-Level Morphology: A General Computational Model for Word-Form Recognition and Production}, Publ.\ No.~11, Dept.\ of General Linguistics, Univ.\ of Helsinki, 1983.
+
+\bibitem{beesley2003}
+K.~R.~Beesley and L.~Karttunen, \emph{Finite State Morphology}, CSLI Publications, Stanford, 2003.
+
+\bibitem{hulden2009}
+M.~Hulden, ``Foma: A Finite-State Compiler and Library,'' \emph{EACL Demonstrations}, pp.~29--32, 2009.
+
+\bibitem{maslinsky2014}
+K.~Maslinsky, ``Daba: A Model and Tools for Manding Corpora,'' \emph{TALAf / LREC Workshop}, 2014.
+
+\bibitem{vydrin2014}
+V.~Vydrin, ``Corpus Bambara de R\'ef\'erence: A Morphological Corpus for Bambara,'' \emph{Mandenkan}, 2014.
+
+\bibitem{arnott1970}
+D.~W.~Arnott, \emph{The Nominal and Verbal Systems of Fula}, Oxford University Press, 1970.
+
+\bibitem{mcintosh1984}
+M.~McIntosh, \emph{Fulfulde Syntax and Verbal Morphology}, KPI / University of Port Harcourt Press, 1984.
+
+\bibitem{paradis1992}
+C.~Paradis, \emph{Lexical Phonology and Morphology: The Nominal Classes in Fula}, Garland Publishing, 1992.
+
+\bibitem{breedveld1995}
+J.~O.~Breedveld, \emph{Form and Meaning in Fulfulde: A Morphophonological Study of Maasinankoore}, CNWS Publications, Leiden University, 1995. \href{https://hdl.handle.net/1887/68663}{hdl.handle.net/1887/68663}.
+
+\bibitem{cohen1963}
+D.~Cohen, \emph{Le dialecte arabe \d{h}ass\=aniyya de Mauritanie}, Klincksieck, Paris, 1963.
+
+\bibitem{tainecheikh2007}
+C.~Taine-Cheikh, ``\d{H}ass\=aniyya Arabic,'' in \emph{Encyclopedia of Arabic Language and Linguistics}, Vol.~2, Brill, pp.~240--250, 2007.
+
+\bibitem{bentz2016}
+C.~Bentz, T.~Ruzsics, A.~Koplenig, and T.~Samard\v{z}i\'c, ``A Comparison Between Morphological Complexity Measures: Typological Data vs.\ Language Corpora,'' \emph{CL4LC Workshop (COLING)}, pp.~142--153, 2016. \href{https://aclanthology.org/W16-4117/}{aclanthology.org/W16-4117}.
+
+\bibitem{cotterell2019}
+R.~Cotterell, C.~Kirov, M.~Hulden, and J.~Eisner, ``On the Complexity and Typology of Inflectional Morphological Systems,'' \emph{TACL}, 7:327--342, 2019. \href{https://doi.org/10.1162/tacl_a_00271}{doi:10.1162/tacl\_a\_00271}.
+
+\bibitem{adelani2022}
+D.~I.~Adelani et al., ``A Few Thousand Translations Go a Long Way! Leveraging Pre-trained Models for African News Translation,'' \emph{NAACL}, pp.~3053--3070, 2022. \href{https://aclanthology.org/2022.naacl-main.223/}{aclanthology.org/2022.naacl-main.223}.
+
+\bibitem{dione2023}
+C.~M.~B.~Dione, D.~I.~Adelani et al., ``MasakhaPOS: Part-of-Speech Tagging for Typologically Diverse African Languages,'' \emph{ACL}, pp.~10883--10900, 2023. \href{https://aclanthology.org/2023.acl-long.609/}{aclanthology.org/2023.acl-long.609}.
+
+% --- Track 4: Information-Theoretic Estimators & Statistical Rigor ---
+\bibitem{miller1955}
+G.~A.~Miller, ``Note on the Bias of Information Estimates,'' in \emph{Information Theory in Psychology: Problems and Methods}, Free Press, pp.~95--100, 1955.
+
+\bibitem{paninski2003}
+L.~Paninski, ``Estimation of Entropy and Mutual Information,'' \emph{Neural Computation}, 15(6):1191--1253, 2003. \href{https://doi.org/10.1162/089976603321780272}{doi:10.1162/089976603321780272}.
+
+\bibitem{mantel1967}
+N.~Mantel, ``The Detection of Disease Clustering and a Generalized Regression Approach,'' \emph{Cancer Research}, 27(2):209--220, 1967. \href{https://pubmed.ncbi.nlm.nih.gov/6018555/}{PMID:6018555}.
+
+\bibitem{guillot2013}
+G.~Guillot and F.~Rousset, ``Dismantling the Mantel Tests,'' \emph{Methods in Ecology and Evolution}, 4(4):336--344, 2013. \href{https://doi.org/10.1111/2041-210x.12018}{doi:10.1111/2041-210x.12018}.
+
+\bibitem{legendre2015}
+P.~Legendre, M.-J.~Fortin, and D.~Borcard, ``Should the Mantel Test Be Used in Spatial Analysis?,'' \emph{Methods in Ecology and Evolution}, 6(11):1239--1247, 2015. \href{https://doi.org/10.1111/2041-210X.12425}{doi:10.1111/2041-210X.12425}.
+
+\bibitem{lin1991}
+J.~Lin, ``Divergence Measures Based on the Shannon Entropy,'' \emph{IEEE Trans.\ Information Theory}, 37(1):145--151, 1991. \href{https://doi.org/10.1109/18.61115}{doi:10.1109/18.61115}.
+
+\bibitem{mann1947}
+H.~B.~Mann and D.~R.~Whitney, ``On a Test of Whether One of Two Random Variables Is Stochastically Larger than the Other,'' \emph{Annals of Mathematical Statistics}, 18(1):50--60, 1947. \href{https://doi.org/10.1214/aoms/1177730491}{doi:10.1214/aoms/1177730491}.
+
+\bibitem{cliff1993}
+N.~Cliff, ``Dominance Statistics: Ordinal Analyses to Answer Ordinal Questions,'' \emph{Psychological Bulletin}, 114(3):494--509, 1993. \href{https://doi.org/10.1037/0033-2909.114.3.494}{doi:10.1037/0033-2909.114.3.494}.
+
+\bibitem{benjamini1995}
+Y.~Benjamini and Y.~Hochberg, ``Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing,'' \emph{J.\ R.\ Stat.\ Soc.\ B}, 57(1):289--300, 1995. \href{https://doi.org/10.1111/j.2517-6161.1995.tb02031.x}{doi:10.1111/j.2517-6161.1995.tb02031.x}.
+
+\bibitem{benjamini2001}
+Y.~Benjamini and D.~Yekutieli, ``The Control of the False Discovery Rate in Multiple Testing Under Dependency,'' \emph{Annals of Statistics}, 29(4):1165--1188, 2001. \href{https://doi.org/10.1214/aos/1013699998}{doi:10.1214/aos/1013699998}.
+
+\bibitem{henderson2018}
+P.~Henderson, R.~Islam, P.~Bachman, J.~Pineau, D.~Precup, and D.~Meger, ``Deep Reinforcement Learning That Matters,'' \emph{AAAI}, 32(1), 2018. \href{https://doi.org/10.1609/aaai.v32i1.11694}{doi:10.1609/aaai.v32i1.11694}.
+
+\bibitem{agarwal2021}
+R.~Agarwal, M.~Schwarzer, P.~S.~Castro, A.~C.~Courville, and M.~G.~Bellemare, ``Deep Reinforcement Learning at the Edge of the Statistical Precipice,'' \emph{NeurIPS}, 2021. \href{https://arxiv.org/abs/2108.13264}{arXiv:2108.13264}.
+
+\bibitem{gorsane2022}
+R.~Gorsane, O.~Mahjoub, R.~de~Kock, R.~Dubb, S.~Singh, and A.~Pretorius, ``Towards a Standardised Performance Evaluation Protocol for Cooperative MARL,'' \emph{NeurIPS}, 2022. \href{https://arxiv.org/abs/2209.10485}{arXiv:2209.10485}.
+
+\end{thebibliography}
+
+\end{document}

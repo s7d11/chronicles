@@ -1,0 +1,245 @@
+/* Swarm-Sebeni Read-Only Stream & Post-Run Replay Observatory Styles
+ * Strictly Light Newsprint default (#f5f1e6) + Evening Edition (#161412). */
+
+.ss-shell {
+  margin: 14px 0 22px;
+  border: 1px solid var(--rule-hair, #cbc2af);
+  background: var(--paper-card, #fbf8f0);
+  color: var(--ink, #181613);
+}
+
+.ss-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule-hair, #cbc2af);
+  background: var(--paper-tint, #f2ecdc);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.82rem;
+}
+
+.ss-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ss-btn,
+.ss-select,
+.ss-input {
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border: 1px solid var(--rule-strong, #8a7f6d);
+  background: var(--paper-card, #fbf8f0);
+  color: var(--ink, #181613);
+  border-radius: 2px;
+}
+
+.ss-btn {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ss-btn.primary {
+  background: #1e5c3a;
+  color: #fbf8f0;
+  border-color: #1e5c3a;
+}
+
+.ss-btn.live-on {
+  background: #8c1d24;
+  color: #fbf8f0;
+  border-color: #8c1d24;
+}
+
+.ss-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+
+.ss-badge.replay {
+  color: #1b4d6e;
+}
+
+.ss-badge.live {
+  color: #8c1d24;
+}
+
+.ss-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 0;
+}
+
+@media (max-width: 960px) {
+  .ss-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ss-stage-wrap {
+  position: relative;
+  border-right: 1px solid var(--rule-hair, #cbc2af);
+  padding: 12px;
+  background: var(--paper-bg, #f5f1e6);
+}
+
+.ss-canvas {
+  display: block;
+  width: 100%;
+  height: 500px;
+  border: 1px solid var(--rule-hair, #cbc2af);
+  background: var(--paper-bg, #f5f1e6);
+}
+
+.ss-scrubber {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.78rem;
+}
+
+.ss-scrubber input[type="range"] {
+  flex: 1;
+}
+
+.ss-sidebar {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 580px;
+  overflow-y: auto;
+}
+
+.ss-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ss-kpi {
+  border: 1px solid var(--rule-hair, #cbc2af);
+  padding: 7px 9px;
+  background: var(--paper-bg, #f5f1e6);
+}
+
+.ss-kpi .k-lbl {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted, #554f47);
+}
+
+.ss-kpi .k-val {
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.ss-kpi .k-sub {
+  font-size: 0.68rem;
+  color: var(--ink-muted, #554f47);
+}
+
+.ss-panel-title {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted, #554f47);
+  border-bottom: 1px solid var(--rule-hair, #cbc2af);
+  padding-bottom: 4px;
+  margin: 0 0 6px;
+}
+
+.ss-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+
+.ss-table th,
+.ss-table td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--rule-hair, #cbc2af);
+}
+
+.ss-verdict-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.ss-verdict-pill.CONFIRMED {
+  background: #1e5c3a;
+  color: #fbf8f0;
+}
+
+.ss-verdict-pill.FALSIFIED {
+  background: #8c1d24;
+  color: #fbf8f0;
+}
+
+.ss-verdict-pill.UNDERPOWERED,
+.ss-verdict-pill.PENDING {
+  background: #9a6314;
+  color: #fbf8f0;
+}
+
+.ss-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 0.74rem;
+  color: var(--ink-muted, #554f47);
+}
+
+.ss-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+[data-theme="evening"] .ss-shell,
+[data-theme="evening"] .ss-btn,
+[data-theme="evening"] .ss-select,
+[data-theme="evening"] .ss-input {
+  background: #1d1a16;
+  color: #ede6d6;
+  border-color: #3d372f;
+}
+
+[data-theme="evening"] .ss-toolbar {
+  background: #25211c;
+}
+
+[data-theme="evening"] .ss-stage-wrap,
+[data-theme="evening"] .ss-canvas,
+[data-theme="evening"] .ss-kpi {
+  background: #161412;
+}

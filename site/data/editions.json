@@ -1,5 +1,57 @@
 [
   {
+    "id": "vol-01-no-07",
+    "short_title": "Edition No. 7",
+    "issue_num": 9,
+    "is_edition": true,
+    "parent_edition": null,
+    "vol_issue": "VOL. I · NO. 7",
+    "date": "2026-12-06",
+    "title": "Edition No. 7: Swarm-Sebeni — Emergent Semantics, Dialects & Labor Contracts Across 5 Malian Grammars",
+    "summary": "48-agent spatial simulation communicating strictly through immutable mlsftwrs/sebeni morphotactic FSTs (100% DabaX parity across bam, ful, mey, bmq, ses) with tiered capability gating (Tier 0 -> Tier 3), two-run resumable Railway campaigns (Run 1: 105-ep Validation; Run 2: 765-ep Extended Conclusive with turnover/shock probes), Adaption Labs -> NVIDIA Build Layer 2 Sovereigns, and read-only stream + post-run replay visualization.",
+    "url": "editions/vol-01-no-07/index.html",
+    "kind": "Lead Edition",
+    "tagCls": "sebeni",
+    "builds_on": [
+      {
+        "id": "vol-01-no-06",
+        "note": "Transitions from Edition No. 6's supervised bilingual rulebook induction to ungrounded emergent semantics constrained purely by immutable mlsftwrs/sebeni morphotactic FSTs."
+      },
+      {
+        "id": "vol-01-no-04",
+        "note": "Reimagines Edition No. 4's spatial Sahelian village into a capability-gated 4-arm ablation observatory across five Malian languages."
+      },
+      {
+        "id": "vol-01-no-03",
+        "note": "Enforces 100% strict DabaX(strict_parse=True) morphotactic parity across bam, ful, mey, bmq, and ses."
+      },
+      {
+        "id": "vol-01-no-02",
+        "note": "Extends Edition No. 2's polyglot multi-agent swarm dynamics with Miller-Madow MI, Paninski ratios, quadrant-block Mantel rho_top, and BY-FDR verification."
+      }
+    ]
+  },
+  {
+    "id": "ed7-arena",
+    "short_title": "Swarm Observatory",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-01-no-07",
+    "vol_issue": "SWARM OBSERVATORY",
+    "date": "2026-12-06",
+    "title": "Edition No. 7 Read-Only Live Stream & Post-Run Replay Swarm Observatory",
+    "summary": "Fullscreen Light Newsprint / Evening Edition read-only stream & post-run replay observatory switching between Run 1 (Validation, 105 eps) and Run 2 (Extended Conclusive, 765 eps) across bam, ful, mey, bmq, and ses.",
+    "url": "editions/vol-01-no-07/arena.html",
+    "kind": "Live Observatory",
+    "tagCls": "api",
+    "builds_on": [
+      {
+        "id": "vol-01-no-07",
+        "note": "Fullscreen read-only live stream & post-run replay observatory companion for Vol. I · Edition No. 7."
+      }
+    ]
+  },
+  {
     "id": "vol-01-no-06",
     "short_title": "Edition No. 6",
     "issue_num": 8,
@@ -10,7 +62,7 @@
     "title": "Edition No. 6: Forward Linguistic Grounding on YazoPi/bible-pairs Across 9 Malian Languages",
     "summary": "Live two-agent Forward Grounding (fra_v1 + eng_v1 -> target) across all 9 overlapping Malian sebeni x YazoPi/bible-pairs languages (bam, bmq, dts, ffm, kao, mwk, myk, spp, taq) on Vercel: Adaption Labs (Agent 1) + NVIDIA Build (Agent 2) induce, critique, and sign off on explicit translation rulebooks (strictly zero Vertex/Gemini), evaluated on 10 held-out verses via BLEU-4, Smoothed BLEU, BLEU-1, chrF, chrF++, and TER into s7d11/chronicles-vol1-ed6-rules.",
     "url": "editions/vol-01-no-06/index.html",
-    "kind": "Lead Edition",
+    "kind": "Archive Edition",
     "tagCls": "sebeni",
     "builds_on": [
       {
