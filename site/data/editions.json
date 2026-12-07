@@ -545,5 +545,25 @@
     "kind": "Technical Supplement",
     "tagCls": "slm",
     "builds_on": []
+  },
+  {
+    "id": "chronicle-philosophy",
+    "short_title": "Philosophy",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-01-no-01",
+    "vol_issue": "ABOUT & RATIONALE",
+    "date": "2026-12-07",
+    "title": "Philosophy & Rationale: Why The Sebeni Chronicle Exists",
+    "summary": "The motivation behind The Sebeni Chronicle: assessing Google Antigravity for Science through out-of-reach What-If investigations, ~98% AI-generated research with minimal oversight by design, deterministic Malian linguistic grounding, and open archives for humans and their agents.",
+    "url": "philosophy.html",
+    "kind": "Editorial Note",
+    "tagCls": "sebeni",
+    "builds_on": [
+      {
+        "id": "vol-01-no-01",
+        "note": "Explains the founding motivation and transparent AI-assisted methodology behind Edition No. 1 and the entire Chronicle series."
+      }
+    ]
   }
 ]

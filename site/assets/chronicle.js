@@ -248,10 +248,22 @@
      ======================================================================== */
 
   const BrandRenderer = {
-    init() {
+    init(pageId) {
       const crestUrl = resolveSiteUrl("assets/chronicles_crest.png");
       const homeUrl = resolveSiteUrl("index.html");
       const masthead = document.querySelector(".masthead");
+
+      // Always keep a visible Front Page / Home link on the left of the folio bar on subpages
+      if (pageId && pageId !== "front") {
+        const folio = document.querySelector(".folio-bar");
+        if (folio && !folio.querySelector(".folio-home-link")) {
+          const homeLink = document.createElement("a");
+          homeLink.className = "folio-home-link";
+          homeLink.href = homeUrl;
+          homeLink.textContent = "\u2190 Front Page";
+          folio.insertBefore(homeLink, folio.firstChild);
+        }
+      }
 
       if (masthead) {
         const h1 = masthead.querySelector("h1");
@@ -541,15 +553,37 @@
     },
   };
 
+  const FooterRenderer = {
+    init(pageId) {
+      const colophon = document.querySelector("footer.colophon");
+      if (!colophon || colophon.querySelector(".colophon-links")) return;
+
+      const homeUrl = resolveSiteUrl("index.html");
+      const philUrl = resolveSiteUrl("philosophy.html");
+      const archiveUrl = resolveSiteUrl("index.html#archive");
+
+      const nav = document.createElement("div");
+      nav.className = "colophon-links";
+      nav.innerHTML = [
+        pageId === "front" ? "" : `<a href="${esc(homeUrl)}">Front Page</a>`,
+        `<a href="${esc(philUrl)}"${pageId === "chronicle-philosophy" ? ' aria-current="page"' : ""}>Philosophy &amp; Rationale</a>`,
+        `<a href="${esc(archiveUrl)}">Editions Archive</a>`,
+      ]
+        .filter(Boolean)
+        .join("");
+      colophon.appendChild(nav);
+    },
+  };
+
   /* ========================================================================
      4. BOOTSTRAP & PUBLIC EXPORTS
      ======================================================================== */
 
   async function bootstrap() {
-    ThemeStore.init();
-    BrandRenderer.init();
-
     const pageId = (document.body && document.body.dataset && document.body.dataset.pageId) || "";
+    ThemeStore.init();
+    BrandRenderer.init(pageId);
+    FooterRenderer.init(pageId);
     let editions = [];
     try {
       editions = await ManifestStore.load();

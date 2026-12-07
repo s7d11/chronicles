@@ -137,6 +137,15 @@ body[data-fullscreen="1"] .sheet {
   padding: 6px 0 10px;
   border-bottom: 1px solid var(--rule-hair);
 }
+.folio-home-link {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 10px;
+  white-space: nowrap;
+}
+.folio-home-link:hover {
+  color: var(--crimson);
+}
 .folio-bar > span:nth-child(2) {
   color: var(--ink-soft);
   font-weight: 400;
@@ -266,10 +275,10 @@ body[data-fullscreen="1"] .sheet {
 nav.ed-nav {
   display: flex;
   flex-wrap: nowrap;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 6px 20px;
-  padding: 10px 0;
+  padding: 10px 4px;
   font-family: var(--sans);
   font-size: var(--text-sm);
   font-weight: 500;
@@ -277,6 +286,8 @@ nav.ed-nav {
   scrollbar-width: none;
   white-space: nowrap;
 }
+nav.ed-nav > a:first-child { margin-left: auto; }
+nav.ed-nav > a:last-child { margin-right: auto; }
 /* Fallback border when nav is not wrapped yet */
 nav.ed-nav:not(.is-wrapped) {
   border-bottom: 1px solid var(--rule-heavy);
@@ -1028,6 +1039,20 @@ footer.colophon {
   border-top: 1px solid var(--rule-hair);
   line-height: 1.6;
 }
+.colophon-links {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+}
+.colophon-links a {
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.colophon-links a:hover {
+  color: var(--crimson);
+}
 
 /* ==========================================================================
    Responsive & Mobile-First Transferability
@@ -1085,6 +1110,8 @@ footer.colophon {
     min-height: 44px;
     border-bottom: 1px solid var(--rule-hair);
     justify-content: space-between;
+    margin-left: 0;
+    margin-right: 0;
   }
   .ed-nav-wrap nav.ed-nav a:last-child { border-bottom: none; }
   .ed-nav-wrap nav.ed-nav a.active {
