@@ -225,10 +225,11 @@ def test_editions_manifest_graph_integrity() -> None:
     front_html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
     assert latest["url"] in front_html
     assert latest["short_title"] in front_html or latest["vol_issue"] in front_html
+    assert "editions/vol-01-no-07/index.html" in front_html
     assert "editions/vol-02-no-02/index.html" in front_html
-    assert "liveEd6Factbox" in front_html
-    assert "liveVol2Ed2Factbox" in front_html
-    assert "liveEd5Factbox" in front_html
+    assert "editionsArchiveBody" in front_html
+    assert "archiveFilter" in front_html
+    assert "live-ribbon" not in front_html
 
 
 def test_all_html_pages_wire_cross_edition_nav() -> None:

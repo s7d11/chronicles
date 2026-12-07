@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Sebeni Chronicle | Vol. I No. 8 (Mande Karato: Playable Bambara Immersion in Babylon.js)</title>
+  <title>The Sebeni Chronicle | Vol. I, No. 8 (Mande Karato)</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.png" />
   <link rel="shortcut icon" href="favicon.ico" />
@@ -14,312 +14,119 @@
   <link rel="stylesheet" href="assets/chronicle.css" />
 </head>
 <body data-root="." data-page-id="front">
-  <div class="live-ribbon">
-    <span class="dot"></span>
-    <span id="liveRunMeta">THE SEBENI CHRONICLE &bull; VOL. I, NO. 6 &bull; LOADING LIVE FORWARD GROUNDING, VOL. II NO. 2, EDITION NO. 5, VOL. II NO. 1 &amp; MALI13 TELEMETRY...</span>
-  </div>
-
   <div class="sheet">
     <div class="folio-bar">
-      <span>VOL. I &bull; NO. 8 &bull; DECEMBER 6, 2026 &bull; EDITION TEN</span>
-      <span>ANTIGRAVITY TEAM &bull; ADAPTION LABS &times; NVIDIA BUILD (STATIC-FIRST &middot; BABYLON.JS &middot; DJELIA DEMO) &bull; BY S7D11</span>
+      <span>Vol. I, No. 8 &middot; December 6, 2026</span>
+      <span>Antigravity Team &middot; Adaption Labs &times; NVIDIA Build &middot; by s7d11</span>
       <div class="folio-controls">
-        <button id="themeToggle" type="button">Evening Edition</button>
-        <button type="button" onclick="window.print()">Print Edition</button>
+        <button id="themeToggle" type="button" aria-pressed="false">Evening</button>
+        <button type="button" onclick="window.print()">Print</button>
       </div>
     </div>
 
     <header class="masthead">
-      <div class="kicker">Out-of-Reach Investigations &bull; Forward Linguistic Grounding, AI Governance &amp; Computational Linguistics &bull; ~98% AI-Generated</div>
       <h1><a href="index.html">The Sebeni Chronicle</a></h1>
-      <p class="subtitle">Field Notes, Live Two-Agent Rulebook Grounding, Zero-Inference Tokenizer Audits &amp; Multi-Agent Worlds Built with Antigravity: Vol. I No. 6 Induces &amp; Tests Explicit Translation Rules Across 9 Malian Languages Live on Vercel</p>
+      <p class="subtitle">Field notes, morphological benchmarks, and interactive observatories for Mali&rsquo;s national languages.</p>
     </header>
 
-    <nav class="ed-nav" data-chronicle-nav="1">
+    <nav class="ed-nav" data-chronicle-nav="1" aria-label="Chronicle Editions">
       <a class="active" href="index.html">Front Page</a>
-      <a href="editions/vol-01-no-08/index.html">Edition No. 8 <span class="nav-badge">New</span></a>
-      <a href="editions/vol-01-no-08/play.html">Mande Karato (3D)</a>
-      <a href="editions/vol-01-no-08/bible.html">Karato Story Bible</a>
+      <a href="editions/vol-01-no-08/index.html">Edition No. 8</a>
       <a href="editions/vol-01-no-07/index.html">Edition No. 7</a>
-      <a href="editions/vol-01-no-07/arena.html">Swarm Observatory</a>
       <a href="editions/vol-01-no-06/index.html">Edition No. 6</a>
-      <a href="editions/vol-02-no-02/index.html">Vol. II · No. 2</a>
-      <a href="editions/vol-01-no-05/index.html">Edition No. 5</a>
-      <a href="editions/vol-01-no-04/index.html">Edition No. 4</a>
+      <a href="editions/vol-02-no-02/index.html">Vol. II &middot; No. 2</a>
       <a href="leaderboard.html">MALI13 Leaderboard</a>
     </nav>
 
-    <!-- LEAD FRONT SPREAD (VOL. I NO. 8 PROMOTED + PRIOR EDITIONS) -->
-    <div class="front-spread">
-      <article class="lead-story">
-        <div class="section-kicker">Lead Dispatch &bull; Vol. I, Edition No. 8 &bull; Mande Karato (Babylon.js &times; mlsftwrs/sebeni &times; Djelia)</div>
-        <h2 class="lead-headline">Edition No. 8 Deploys <em>Mande Karato</em>: Playable Bambara Immersion Across a Reimagined Sudano-Sahelian Bamako Underground</h2>
-        <p class="deck">From immutable agent FSTs to human-playable architecture: early-20s courier <strong>Nsan &ldquo;Karato&rdquo;</strong> navigates traditional <em>banco</em> &amp; <em>toron</em> underground quarters powered offline by <code>mlsftwrs/sebeni</code> (13,530-entry open <code>bam</code> MDF + 19 attested suffixes), <strong>Option A stylized 3D skeletal rigs</strong>, embedded in-engine 3D cinematics (<code>CinematicDirector</code>), offline <strong>Djelia</strong> speech stems, a post-first-<em>bùlon</em> Knotted Memory-Cord, and a 3-beat Proverbial Duel&mdash;deployed 100% static-first on GitHub Pages.</p>
-        <div class="byline">Sebeni Interactive Linguistics Desk &bull; <a href="editions/vol-01-no-08/index.html">Read Edition No. 8 &rarr;</a> &bull; <a href="editions/vol-01-no-08/play.html">Wolfenstein 3D + Zork &rarr;</a> &bull; <a href="editions/vol-01-no-08/dos.html">1989 MS-DOS PoP &rarr;</a> &bull; <a href="editions/vol-01-no-08/bible.html">Draft 1.0 Story Bible &rarr;</a></div>
-
-        <div class="news-cols-2">
-          <p class="dropcap"><strong>Volume I &middot; Edition No. 6</strong> (<a href="editions/vol-01-no-06/index.html">full dispatch</a> &amp; <a href="editions/vol-01-no-06/grounding.html">fullscreen Grounding Lab</a>) tests <em>Forward Linguistic Grounding</em> (<code>fra_v1 + eng_v1 &rarr; target</code>) across the nine overlapping languages linking Sebeni&rsquo;s <code>MULTI13</code> lexicon to <code>YazoPi/bible-pairs</code>: <code>bam</code>, <code>bmq</code>, <code>dts</code> (<code>dtm</code>), <code>ffm</code> (<code>ful</code>), <code>kao</code>, <code>mwk</code> (<code>mku</code>), <code>myk</code>, <code>spp</code>, and <code>taq</code>. In seven live Vercel steps per language, two agents inspect disjoint 18-verse training halves, exchange critiques, pass a mutual <code>READY FOR ASSESSMENT</code> gate, and re-translate ten strictly held-out test verses into <code>s7d11/chronicles-vol1-ed6-rules</code>.</p>
-          <p>Right below in the Chronicle&rsquo;s twin-volume wire, <a href="editions/vol-02-no-02/index.html"><strong>Vol. II &middot; No. 2 (Mali AI Social Impact Village)</strong></a> (<a href="editions/vol-02-no-02/village.html">3D Village</a>) convenes ten articulated Sahelian agents across seven hubs and ten Vercel episodes to score linguistic equity, offline access, trader agency, data sovereignty, and safety. Foundational investigations also remain open: <a href="editions/vol-01-no-05/index.html"><strong>Edition No. 5</strong></a> (<a href="editions/vol-01-no-05/observatory.html">Byte Observatory</a>), <a href="editions/vol-02-no-01/index.html"><strong>Vol. II &middot; No. 1</strong></a> (<a href="editions/vol-02-no-01/map.html">Live Mali Map</a>), and <a href="editions/vol-01-no-04/index.html"><strong>Edition No. 4</strong></a> (<a href="editions/vol-01-no-04/world.html">3D Lexicon World</a>).</p>
-        </div>
-
-        <blockquote class="pull-quote">
-          &ldquo;When two independent model families inspect disjoint bilingual evidence, argue over morphology and orthography, and co-sign a rulebook before touching held-out test verses, every gain or regression becomes auditable line by line.&rdquo;
-          <cite>Vol. I &middot; No. 6 Dispatch &bull; <a href="editions/vol-01-no-06/index.html">Read Edition No. 6</a> &bull; <a href="editions/vol-01-no-06/grounding.html">Open Live Grounding Lab</a> &bull; <a href="editions/vol-02-no-02/index.html">Vol. II &middot; No. 2 Mali AI Village</a></cite>
-        </blockquote>
-      </article>
-
-      <aside class="factbox">
-        <h3>Forward Grounding Telemetry (Vol. I, No. 6)</h3>
-        <div id="liveEd6Factbox">
-          <div class="spec-item">
-            <div class="lbl">9-Language Forward Grounding</div>
-            <div class="val">9 / 9 Languages Staged</div>
-            <div class="sub"><code>bam bmq dts ffm kao mwk myk spp taq</code> &bull; <a href="editions/vol-01-no-06/grounding.html">Open Live Lab &rarr;</a></div>
+    <main>
+      <section class="front-spread" aria-label="Lead Dispatch and Recent Editions">
+        <article class="lead-story">
+          <h2 class="lead-headline">Playable Bambara immersion through finite-state morphology in Mande Karato</h2>
+          <p class="deck">Edition No. 8 turns <code>mlsftwrs/sebeni</code> Bambara morphotactics, open 13,530-entry MDF lexicons, and pre-rendered Bambara speech into two static-first interactive observatories set beneath Bamako.</p>
+          <div class="byline">Vol. I, Edition No. 8 &middot; Sebeni Interactive Linguistics Desk &middot; Static-First on GitHub Pages</div>
+          <p>Players guide courier Nsan &ldquo;Karato&rdquo; through Sudano-Sahelian vaults where real Bambara morphology drives the architecture: <code>-w</code> plural bridges, <code>-tɔ</code> and <code>-bali</code> gates, call-and-answer greetings, a browser-persisted Knotted Memory-Cord, and a three-beat Proverbial Duel with rival courier Dusu.</p>
+          <p>Every spoken clause and morpheme breakdown compiles offline from the open <code>bam/baseline.dict</code> lexicon and strict <code>DabaX</code> grammar rules, running at zero backend cost across both desktop and mobile browsers.</p>
+          <div class="lead-actions">
+            <a class="btn-link btn-primary" href="editions/vol-01-no-08/index.html">Read Edition No. 8</a>
+            <div class="lead-secondary-links">
+              <a href="editions/vol-01-no-08/play.html">3D Stage</a>
+              <a href="editions/vol-01-no-08/dos.html">1989 PoP Observatory</a>
+              <a href="editions/vol-01-no-08/bible.html">Story Bible</a>
+            </div>
           </div>
-        </div>
-        <h3 style="margin-top:16px">Mali AI Village Telemetry (Vol. II, No. 2)</h3>
-        <div id="liveVol2Ed2Factbox">
-          <div class="spec-item">
-            <div class="lbl">Awaiting Vol. II &middot; No. 2 Telemetry...</div>
-            <div class="val">Fetching <code>data/vol2_ed2.json</code></div>
-          </div>
-        </div>
-        <h3 style="margin-top:16px">Byte &amp; Patch Telemetry (Vol. I, No. 5)</h3>
-        <div id="liveEd5Factbox">
-          <div class="spec-item">
-            <div class="lbl">Loading Edition No. 5 Telemetry...</div>
-            <div class="val">Fetching <code>data/edition5.json</code></div>
-          </div>
-        </div>
-        <h3 style="margin-top:16px">Mali OSINT Proofs (Vol. II, No. 1)</h3>
-        <div id="liveVol2Factbox">
-          <div class="spec-item">
-            <div class="lbl">Loading Vol. II Observatory...</div>
-            <div class="val">Fetching <code>data/vol2_meta.json</code></div>
-          </div>
-        </div>
-        <h3 style="margin-top:16px">Village Telemetry (Vol. I, No. 4)</h3>
-        <div id="liveEd4Factbox">
-          <div class="spec-item">
-            <div class="lbl">Loading Village Telemetry...</div>
-            <div class="val">Fetching <code>data/edition4.json</code></div>
-          </div>
-        </div>
-        <div class="invariants-note">
-          <strong>Direct Observatories &amp; Archive</strong>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
-            <a class="btn-link" href="editions/vol-01-no-08/play.html">Mande Karato (3D)</a>
-            <a class="btn-link" href="editions/vol-01-no-08/bible.html">Karato Story Bible</a>
-            <a class="btn-link" href="editions/vol-01-no-07/arena.html">Swarm Observatory</a>
-            <a class="btn-link" href="editions/vol-01-no-06/grounding.html">Live Grounding Lab</a>
-            <a class="btn-link" href="editions/vol-02-no-02/village.html">3D Mali AI Village</a>
-            <a class="btn-link" href="editions/vol-01-no-05/observatory.html">Byte Observatory</a>
-            <a class="btn-link" href="editions/vol-02-no-01/map.html">Live Mali Map</a>
-            <a class="btn-link" href="editions/vol-01-no-04/world.html">3D Lexicon World</a>
-            <a class="btn-link" href="leaderboard.html">MALI13 Standings</a>
-            <a class="btn-link" href="#archive">All 17 Dispatches &darr;</a>
-          </div>
-        </div>
-      </aside>
-    </div>
+        </article>
 
-    <!-- VOL. II NO. 2 FRONT WIRE CALLOUT -->
-    <section class="broadsheet-sec" aria-label="Vol. II Edition No. 2 Front Wire">
-      <div class="sec-head">
-        <div>
-          <div class="section-kicker">Vol. II Wire &bull; Edition No. 2 &bull; Mali AI Social Impact Village (10 Agents &times; 10 Episodes)</div>
-          <h2>Vol. II &middot; No. 2: Ten-Agent Sahelian Deliberation on the Social Impact of AI in Mali</h2>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <a class="btn-link" href="editions/vol-02-no-02/index.html">Read Vol. II &middot; No. 2 &rarr;</a>
-          <a class="btn-link" href="editions/vol-02-no-02/village.html">Open 3D Mali AI Village &rarr;</a>
-        </div>
-      </div>
-      <p class="sec-intro">Companion Volume II dispatch convening ten articulated Sahelian roles across seven architectural hubs on NVIDIA Build, Adaption Labs (<code>gemma-4-31b-it</code>, <code>qwen3.8-27b</code>, <code>glm-5.3-flash</code>), and OpenRouter <code>:free</code> (strictly zero Vertex/Gemini), scoring Linguistic Equity, Offline Accessibility, Economic Agency, Data Sovereignty, and Information Safety across ten live Vercel episodes.</p>
-    </section>
+        <aside class="dispatch-rail" aria-label="Recent Dispatches">
+          <h2>Recent Dispatches</h2>
+          <ul class="dispatch-list">
+            <li class="dispatch-item">
+              <div class="dispatch-meta">Vol. I, No. 7 &middot; Dec 6, 2026</div>
+              <a class="dispatch-title" href="editions/vol-01-no-07/index.html">Swarm-Sebeni across five Malian grammars</a>
+              <p class="dispatch-desc">870 multi-era civilization episodes testing immutable Sebeni FSTs across <code>bam</code>, <code>ful</code>, <code>mey</code>, <code>bmq</code>, and <code>ses</code>. Run 2 sealed (765/765 episodes).</p>
+              <div class="dispatch-sublinks">
+                <a href="editions/vol-01-no-07/arena.html">Civilization Atlas</a>
+                <a href="editions/vol-01-no-07/swarm_sebeni_empirical_report.pdf" target="_blank" rel="noopener">Empirical Report (PDF)</a>
+              </div>
+            </li>
+            <li class="dispatch-item">
+              <div class="dispatch-meta">Vol. I, No. 6 &middot; Dec 1, 2026</div>
+              <a class="dispatch-title" href="editions/vol-01-no-06/index.html">Forward linguistic grounding across nine languages</a>
+              <p class="dispatch-desc">Two-agent translation rulebook induction and held-out evaluation on <code>YazoPi/bible-pairs</code>.</p>
+              <div class="dispatch-sublinks">
+                <a href="editions/vol-01-no-06/grounding.html">Grounding Lab</a>
+              </div>
+            </li>
+            <li class="dispatch-item">
+              <div class="dispatch-meta">Vol. II, No. 2 &middot; Dec 1, 2026</div>
+              <a class="dispatch-title" href="editions/vol-02-no-02/index.html">Mali AI social impact village</a>
+              <p class="dispatch-desc">Ten Sahelian agents deliberating linguistic equity, offline access, agency, sovereignty, and safety.</p>
+              <div class="dispatch-sublinks">
+                <a href="editions/vol-02-no-02/village.html">3D Village</a>
+              </div>
+            </li>
+            <li class="dispatch-item">
+              <div class="dispatch-meta">Live Benchmark &middot; 13 Languages</div>
+              <a class="dispatch-title" href="leaderboard.html">MALI13 model efficiency leaderboard</a>
+              <p class="dispatch-desc">Multi-axis standings across morphology, generation, LID, cloze, fertility, and diacritic penalty.</p>
+            </li>
+          </ul>
+        </aside>
+      </section>
 
-    <!-- EDITION NO. 3 NVIDIA BUILD DEDUCTION STANDINGS -->
-    <section class="broadsheet-sec">
-      <div class="sec-head">
-        <div>
-          <div class="section-kicker">Edition No. 3 Wire &bull; 4,200 Sentences (14 Codes) &times; 4 NVIDIA Build Models</div>
-          <h2>SebeniProofs Direct-Deduction &amp; Oracle Panel Standings</h2>
-        </div>
-        <a class="btn-link" href="editions/vol-01-no-03/index.html">Inspect DP Matrices, Lean 4 Proofs &amp; Deductions &rarr;</a>
-      </div>
-      <div id="liveEd3Factbox" class="spec-strip"></div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="num">#</th>
-              <th>NVIDIA Build Model</th>
-              <th>Architecture</th>
-              <th class="num">Codes</th>
-              <th class="num">Live Oracle Verified</th>
-              <th class="num">Latency (R1/R2)</th>
-              <th>Dominant Verdict</th>
-              <th class="num">Score</th>
-            </tr>
-          </thead>
-          <tbody id="frontEd3Body">
-            <tr><td colspan="8">Loading Edition No. 3 standings...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- EDITION NO. 2 SWARM STANDINGS -->
-    <section class="broadsheet-sec">
-      <div class="sec-head">
-        <div>
-          <div class="section-kicker">Edition No. 2 Wire &bull; 13 Malian Languages (117 Sessions &bull; 1,831 Events)</div>
-          <h2>Self-Organizing Swarm Standings Across MULTI13</h2>
-        </div>
-        <a class="btn-link" href="editions/vol-01-no-02/index.html">Inspect Topologies, Shadow Patches &amp; 3D Theater &rarr;</a>
-      </div>
-      <div id="liveEd2Factbox" class="spec-strip"></div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="num">#</th>
-              <th>Cluster Model</th>
-              <th class="num">Mean Agents</th>
-              <th>Dominant Topo</th>
-              <th class="num">Unanimity (Rounds)</th>
-              <th class="num">Shadow Dict</th>
-              <th class="num">Test &Delta;%</th>
-              <th class="num">Native DabaX</th>
-              <th class="num">Coord Score</th>
-            </tr>
-          </thead>
-          <tbody id="frontEd2Body">
-            <tr><td colspan="9">Loading Edition No. 2 standings...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- LIVE LEADERBOARD SNAPSHOT -->
-    <section class="broadsheet-sec">
-      <div class="sec-head">
-        <div>
-          <div class="section-kicker">Live Wire &bull; Edition No. 1 MALI13 dev-mini (728 Frozen Samples)</div>
-          <h2>MALI13 Single-Model Leaderboard Snapshot</h2>
-        </div>
-        <a class="btn-link" href="leaderboard.html">Open Full Interactive Leaderboard &rarr;</a>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="num">#</th>
-              <th>Model</th>
-              <th>Track</th>
-              <th class="num">MALI13-Q</th>
-              <th class="num">Q_min3</th>
-              <th class="num">Morph (M)</th>
-              <th class="num">Gen (G)</th>
-              <th class="num">LID (L)</th>
-              <th class="num">Cloze (C)</th>
-              <th class="num">Fertility</th>
-              <th class="num">Diacritic Pen.</th>
-            </tr>
-          </thead>
-          <tbody id="frontTeaserBody">
-            <tr><td colspan="11">Loading live standings...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- THREE COLUMN DIGEST -->
-    <section class="broadsheet-sec">
-      <div class="sec-head">
-        <div>
-          <div class="section-kicker">Inside Edition No. 2 &bull; Three-Column Briefing</div>
-          <h2>Autonomous Topologies, Shadow Verification &amp; 3D Newsprint Replay</h2>
-        </div>
-      </div>
-      <div class="cols-3">
-        <div class="col-pane">
-          <h3>I. Self-Selected Cluster Topologies</h3>
-          <div class="flow-card note">
-            <strong>117 Autonomous Sessions:</strong> Models chose <strong>3 agents (64)</strong>, <strong>4 agents (52)</strong>, or <strong>5 agents (1)</strong> across <code>mesh</code> (43), <code>pipeline</code> (34), <code>star</code> (27), and <code>hierarchical</code> (13).
-          </div>
-          <p>Under <code>nemotron-3-ultra-550b-a55b</code>, decentralized <code>mesh</code> and structured <code>pipeline</code> clusters repeatedly reached 100% unanimity (led by <code>glm-5.3-flash</code> at <strong>95.9</strong> and <code>qwen3.8-27b</code> at <strong>92.1</strong>), while <code>star</code>-heavy <code>qwen3.5-397b</code> struggled at <strong>0% unanimity</strong>. <a href="editions/vol-01-no-02/index.html">Inspect per-cluster exchanges &rarr;</a></p>
-        </div>
-
-        <div class="col-pane">
-          <h3>II. Isolated Shadow DabaX Verification</h3>
-          <div class="flow-card good">
-            <strong>117/117 Clean Compiles &amp; +96 Lexicon Entries:</strong> Every cluster&rsquo;s MDF patch passed strict parsing in an isolated Shadow copy with <strong>0.0% phantom inflation</strong>.
-          </div>
-          <p>Inspecting held-out <code>test.json</code> texts one by one against <code>baseline.gram</code> and <code>baseline.dict</code>, <code>glm-5.3-flash</code> contributed <strong>+33 verified entries</strong> (+0.77% mean parse lift; +2.4% on Tamasheq) and <code>nemotron-SEA-LION-v4.8-120b</code> added <strong>+21</strong> (+0.49%). <a href="supplements/morphotactics-comparison.html">View Edition No. 1 lexicon baseline &rarr;</a></p>
-        </div>
-
-        <div class="col-pane">
-          <h3>III. Native Commands &amp; 3D Swarm Theater</h3>
-          <div class="flow-card note">
-            <strong>Newsprint Three.js Stage (1,831 Events):</strong> Every lookup, agent deliberation message, consensus vote, Shadow patch, and <code>prompt_native.csv</code> generation replays interactively.
-          </div>
-          <p>All 13 languages replay at zero runtime cost from static GitHub Pages JSON, with an on-demand <strong>Connect Live</strong> button backed by Hugging Face Datasets persistence and a scale-to-zero Cloud Run SSE server. <a href="editions/vol-01-no-02/theater.html">Open fullscreen 3D Swarm Theater &rarr;</a></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDITIONS ARCHIVE -->
-    <section id="archive" class="broadsheet-sec" style="border-bottom:none;margin-bottom:0">
-      <div class="sec-head">
-        <div>
-          <div class="section-kicker">Chronicle Index &bull; Published Issues &amp; Supplements</div>
+      <section id="archive" class="broadsheet-sec" style="border-bottom:none;margin-bottom:0" aria-label="Editions Archive">
+        <div class="sec-head">
           <h2>Editions Archive</h2>
+          <div id="archiveFilter" class="segmented-control" role="group" aria-label="Filter editions">
+            <button type="button" class="active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="vol1" aria-pressed="false">Vol. I</button>
+            <button type="button" data-filter="vol2" aria-pressed="false">Vol. II</button>
+            <button type="button" data-filter="observatories" aria-pressed="false">Observatories</button>
+          </div>
         </div>
-      </div>
-      <div class="table-wrap" style="margin-bottom:0">
-        <table>
-          <thead>
-            <tr>
-              <th>Issue</th>
-              <th>Date</th>
-              <th>Headline &amp; Dispatch Summary</th>
-              <th>Section</th>
-            </tr>
-          </thead>
-          <tbody id="editionsArchiveBody">
-            <tr><td colspan="4">Loading archive...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+        <div class="table-wrap" style="margin-bottom:0">
+          <table>
+            <thead>
+              <tr>
+                <th>Issue</th>
+                <th class="num">Date</th>
+                <th>Dispatch</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody id="editionsArchiveBody">
+              <tr><td colspan="4">Loading archive...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
 
-    <!-- ACKNOWLEDGMENTS & RESOURCE CREDITS -->
-    <section class="broadsheet-sec" style="border-bottom:none;margin-bottom:0;padding-top:18px;border-top:2px solid var(--rule-heavy)">
-      <div class="sec-head">
-        <div>
-          <div class="section-kicker">Masthead Acknowledgments &bull; Compute, Tooling &amp; Orchestration</div>
-          <h2>Organizations &amp; Resources Behind The Sebeni Chronicle</h2>
-        </div>
-      </div>
-      <div class="cols-3">
-        <div class="flow-card note">
-          <strong>Antigravity Team &amp; Generation Models</strong><br/>
-          Research workspace and agentic orchestration provided via <a href="https://antigravity.google/use-cases/science/" target="_blank" rel="noopener">Google Antigravity for Science</a> (Antigravity Team). Lead Vol. I &middot; No. 6, Vol. II &middot; No. 2, and Vol. I &middot; No. 5 generated with <strong><code>Gemini 4 Hydrogen (High)</code></strong> (earlier Vol. I No. 1&ndash;4 and Vol. II No. 1 with <code>Gemini 4 Neon-High-Orchestrator</code>).
-        </div>
-        <div class="flow-card good">
-          <strong>Adaption Labs</strong><br/>
-          Inference resources hosted via <a href="https://docs.adaptionlabs.ai/" target="_blank" rel="noopener">Adaption Labs</a> power open-weight models (<code>gemma-4-31b-it</code>, <code>qwen3.8-27b</code>, <code>glm-5.3-flash</code>) across MALI13, Edition No. 2, Edition No. 4, Vol. II &middot; No. 2, and Edition No. 6&rsquo;s Agent 1 rulebook grounding.
-        </div>
-        <div class="flow-card">
-          <strong>NVIDIA Build</strong><br/>
-          Inference endpoints on <a href="https://build.nvidia.com/" target="_blank" rel="noopener">NVIDIA Build</a> (NIM) power <code>mistral-large-4-1t-a52b</code>, <code>nemotron-3.5-super-vl-120b-a12b</code>, <code>nemotron-3-ultra-550b-a55b</code>, Edition No. 3 deductions, and Edition No. 6&rsquo;s Agent 2 rule critique.
-        </div>
-      </div>
+    <section class="credits-note" aria-label="Acknowledgments">
+      <strong>Acknowledgments:</strong> Built by s7d11 with Antigravity Team and <code>Gemini 4 Neon-High-Orchestrator</code>, powered by Adaption Labs and NVIDIA Build inference, and grounded read-only in <a href="https://github.com/mlsftwrs/sebeni" target="_blank" rel="noopener">mlsftwrs/sebeni</a>.
     </section>
 
     <footer class="colophon">
-      THE SEBENI CHRONICLE &bull; VOL. I, NO. 6 &bull; GENERATED WITH GEMINI 4 HYDROGEN (HIGH) &bull; CREDITS: ANTIGRAVITY TEAM, ADAPTION LABS, NVIDIA BUILD &bull; ALL COMMITS BY S7D11
+      <div><strong>The Sebeni Chronicle</strong> &middot; Light Newsprint default with optional Evening Edition &middot; Static-First GitHub Pages</div>
     </footer>
   </div>
 
