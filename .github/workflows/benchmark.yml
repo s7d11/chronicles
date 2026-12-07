@@ -11,8 +11,6 @@ on:
         description: "Tasks to run"
         required: false
         default: "all"
-  schedule:
-    - cron: "0 6 * * 1"
 
 permissions:
   contents: write

@@ -9,11 +9,5 @@
     { "source": "/", "destination": "/api/router?__route=/" },
     { "source": "/api/vol2-refresh", "destination": "/api/vol2-refresh" },
     { "source": "/api/(.*)", "destination": "/api/router?__route=/api/$1" }
-  ],
-  "crons": [
-    {
-      "path": "/api/vol2-refresh",
-      "schedule": "0 12 * * *"
-    }
   ]
 }

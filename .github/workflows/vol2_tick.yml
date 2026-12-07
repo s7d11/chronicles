@@ -1,8 +1,6 @@
 name: Vol. II Continuous NVIDIA 120B Exchange Tick
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 jobs:

@@ -362,7 +362,7 @@ class LivingVillageWorld {
     this._bindCanvasClick();
     if (new URLSearchParams(window.location.search).get("live") === "sse" && this.liveOrigin) {
       this._connectLiveSse();
-    } else if (new URLSearchParams(window.location.search).get("replay") !== "1") {
+    } else if (new URLSearchParams(window.location.search).get("live") === "firestore") {
       this._connectLiveFirestore();
     }
     this._lastFrame = performance.now();
