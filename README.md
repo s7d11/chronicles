@@ -4,30 +4,35 @@
 
 **Live Publication:** [`https://s7d11.github.io/chronicles/`](https://s7d11.github.io/chronicles/)
 
-## Published Editions & Datasets
+## Published Editions, Companions & Datasets
 
-| Edition / Resource | Chronicle Dispatch | Interactive View | Hugging Face Dataset |
-| --- | --- | --- | --- |
-| **Front Page & Archive** | [`chronicles/`](https://s7d11.github.io/chronicles/) | — | — |
-| **Edition No. 1** · *MALI13 Benchmark* | [`vol-01-no-01/`](https://s7d11.github.io/chronicles/editions/vol-01-no-01/) | [Leaderboard](https://s7d11.github.io/chronicles/leaderboard.html) | — |
-| **Edition No. 2** · *Swarm Linguistics Lab* | [`vol-01-no-02/`](https://s7d11.github.io/chronicles/editions/vol-01-no-02/) | [Swarm Theater](https://s7d11.github.io/chronicles/editions/vol-01-no-02/theater.html) | [`s7d11/chronicles-edition2-state`](https://huggingface.co/datasets/s7d11/chronicles-edition2-state) |
-| **Edition No. 3** · *SebeniProofs Metric Stress Test* | [`vol-01-no-03/`](https://s7d11.github.io/chronicles/editions/vol-01-no-03/) | [Proof Observatory](https://s7d11.github.io/chronicles/editions/vol-01-no-03/observatory.html) | [`s7d11/chronicles-edition3-state`](https://huggingface.co/datasets/s7d11/chronicles-edition3-state) |
-| **Edition No. 4** · *Living Lexicon Village (50k)* | [`vol-01-no-04/`](https://s7d11.github.io/chronicles/editions/vol-01-no-04/) | [3D Sahelian World](https://s7d11.github.io/chronicles/editions/vol-01-no-04/world.html) | [`s7d11/chronicles-edition4-state`](https://huggingface.co/datasets/s7d11/chronicles-edition4-state) |
-| **Vol. II · No. 1** · *Mali OSINT & Live Proofs* | [`vol-02-no-01/`](https://s7d11.github.io/chronicles/editions/vol-02-no-01/) | [Live Mali Map](https://s7d11.github.io/chronicles/editions/vol-02-no-01/map.html) | [`s7d11/chronicles-vol2-mali`](https://huggingface.co/datasets/s7d11/chronicles-vol2-mali) |
-| **Edition No. 5** · *Bolmo Byte-Level vs. Subword Study* | [`vol-01-no-05/`](https://s7d11.github.io/chronicles/editions/vol-01-no-05/) | [Byte Observatory](https://s7d11.github.io/chronicles/editions/vol-01-no-05/observatory.html) | `site/data/edition5.json` |
-| **Vol. II · No. 2** · *Mali AI Social Impact Village* | [`vol-02-no-02/`](https://s7d11.github.io/chronicles/editions/vol-02-no-02/) | [3D Mali AI Village](https://s7d11.github.io/chronicles/editions/vol-02-no-02/village.html) · [Post-Run Report](reports/vol2_ed2_mali_ai_impact_report.md) | [`s7d11/chronicles-vol2-ed2`](https://huggingface.co/datasets/s7d11/chronicles-vol2-ed2) |
-| **Edition No. 9** · *MALI13-First Narrative Game Engine* | [`vol-01-no-09/`](https://s7d11.github.io/chronicles/editions/vol-01-no-09/) | [Karato Engine Studio](https://s7d11.github.io/chronicles/editions/vol-01-no-09/play.html) · [Architecture Spec](docs/vol-01-no-09-engine-architecture.md) | `site/editions/vol-01-no-09/karato/world.ir.json` |
+| Issue / Resource | Date | Chronicle Dispatch | Interactive Companions & Supplements | Data / Artifacts |
+| --- | --- | --- | --- | --- |
+| **Front Page & Archive** | — | [`chronicles/`](https://s7d11.github.io/chronicles/) | [Philosophy & Rationale](https://s7d11.github.io/chronicles/philosophy.html) | `site/data/editions.json` |
+| **Vol. I · No. 1** · *MALI13 Benchmark* | 2026-11-24 | [`vol-01-no-01/`](https://s7d11.github.io/chronicles/editions/vol-01-no-01/) | [MALI13 Leaderboard](https://s7d11.github.io/chronicles/leaderboard.html) · [Morphotactics Supplement](https://s7d11.github.io/chronicles/supplements/morphotactics-comparison.html) | `site/data/leaderboard.json` |
+| **Vol. I · No. 2** · *Swarm Linguistics Lab* | 2026-11-25 | [`vol-01-no-02/`](https://s7d11.github.io/chronicles/editions/vol-01-no-02/) | [3D Swarm Theater](https://s7d11.github.io/chronicles/editions/vol-01-no-02/theater.html) | [`s7d11/chronicles-edition2-state`](https://huggingface.co/datasets/s7d11/chronicles-edition2-state) |
+| **Vol. I · No. 3** · *SebeniProofs Metric Stress Test* | 2026-11-26 | [`vol-01-no-03/`](https://s7d11.github.io/chronicles/editions/vol-01-no-03/) | [Proof Observatory](https://s7d11.github.io/chronicles/editions/vol-01-no-03/observatory.html) | [`s7d11/chronicles-edition3-state`](https://huggingface.co/datasets/s7d11/chronicles-edition3-state) |
+| **Vol. I · No. 4** · *Living Lexicon Village (50k)* | 2026-11-26 | [`vol-01-no-04/`](https://s7d11.github.io/chronicles/editions/vol-01-no-04/) | [Living Village (3D)](https://s7d11.github.io/chronicles/editions/vol-01-no-04/world.html) | [`s7d11/chronicles-edition4-state`](https://huggingface.co/datasets/s7d11/chronicles-edition4-state) |
+| **Vol. II · No. 1** · *Mali OSINT & Live Proofs* | 2026-11-27 | [`vol-02-no-01/`](https://s7d11.github.io/chronicles/editions/vol-02-no-01/) | [Live Mali Map](https://s7d11.github.io/chronicles/editions/vol-02-no-01/map.html) | [`s7d11/chronicles-vol2-mali`](https://huggingface.co/datasets/s7d11/chronicles-vol2-mali) |
+| **Vol. I · No. 5** · *Bolmo Byte-Level vs. Subword Study* | 2026-11-30 | [`vol-01-no-05/`](https://s7d11.github.io/chronicles/editions/vol-01-no-05/) | [Byte Observatory](https://s7d11.github.io/chronicles/editions/vol-01-no-05/observatory.html) | `site/data/edition5.json` |
+| **Vol. II · No. 2** · *Mali AI Social Impact Village* | 2026-12-01 | [`vol-02-no-02/`](https://s7d11.github.io/chronicles/editions/vol-02-no-02/) | [Mali AI Village (3D)](https://s7d11.github.io/chronicles/editions/vol-02-no-02/village.html) · [Post-Run Report](reports/vol2_ed2_mali_ai_impact_report.md) | [`s7d11/chronicles-vol2-ed2`](https://huggingface.co/datasets/s7d11/chronicles-vol2-ed2) |
+| **Vol. I · No. 6** · *Forward Linguistic Grounding (9 Languages)* | 2026-12-01 | [`vol-01-no-06/`](https://s7d11.github.io/chronicles/editions/vol-01-no-06/) | [Grounding Lab](https://s7d11.github.io/chronicles/editions/vol-01-no-06/grounding.html) | `YazoPi/bible-pairs` (9/9 sealed runs) |
+| **Vol. I · No. 7** · *Swarm-Sebeni Civilization (5 Grammars)* | 2026-12-06 | [`vol-01-no-07/`](https://s7d11.github.io/chronicles/editions/vol-01-no-07/) | [Civilization Atlas](https://s7d11.github.io/chronicles/editions/vol-01-no-07/arena.html) · [Empirical Report (PDF)](https://s7d11.github.io/chronicles/editions/vol-01-no-07/swarm_sebeni_empirical_report.pdf) | 870 episodes (`bam`, `ful`, `mey`, `bmq`, `ses`) |
+| **Vol. I · No. 8** · *Mande Karato (Playable Bambara Immersion)* | 2026-12-06 | [`vol-01-no-08/`](https://s7d11.github.io/chronicles/editions/vol-01-no-08/) | [Mande Karato (3D)](https://s7d11.github.io/chronicles/editions/vol-01-no-08/play.html) · [MS-DOS PoP (1989)](https://s7d11.github.io/chronicles/editions/vol-01-no-08/dos.html) · [Karato Story Bible](https://s7d11.github.io/chronicles/editions/vol-01-no-08/bible.html) | 14 `mms-tts-bam` `.ogg` stems · `site/assets/mande_karato/` |
+| **Vol. I · No. 9** · *MALI13-First Narrative Game Engine* | 2026-12-08 | [`vol-01-no-09/`](https://s7d11.github.io/chronicles/editions/vol-01-no-09/) | [Karato Engine Studio](https://s7d11.github.io/chronicles/editions/vol-01-no-09/play.html) · [Architecture Spec](docs/vol-01-no-09-engine-architecture.md) | `site/editions/vol-01-no-09/karato/world.ir.json` |
 
-## Edition No. 9: MALI13-First Natural-Language Game Engine
+### Recent Editions Summary (Vol. I · No. 6 – No. 9)
 
-Vol. I · Edition No. 9 (`vol-01-no-09`) introduces a lightweight, zero-dependency ES-module interactive-narrative game engine driven by **MALI13-first (Bambara-first) natural-language instructions**, validated by cleanly re-developing *Mande Karato* (reusing Edition No. 8's 14 pre-rendered `facebook/mms-tts-bam` `.ogg` stems and sculpted RGBA sprites):
-
-- **Broadsheet Dispatch:** [`site/editions/vol-01-no-09/index.html`](site/editions/vol-01-no-09/index.html)
-- **Fullscreen Playable Stage & Live MALI13 Studio:** [`site/editions/vol-01-no-09/play.html`](site/editions/vol-01-no-09/play.html)
-- **Architecture Specification:** [`docs/vol-01-no-09-engine-architecture.md`](docs/vol-01-no-09-engine-architecture.md)
-- **Zero-Dependency Web Engine (`site/editions/vol-01-no-09/engine/`):** `ir-schema.js` (`WorldIR v1.0.0`), `plugin-registry.js` (MALI13 language packs + custom verbs/compilers/renderers), `compiler.js` (`DeterministicMali13Compiler` + opt-in `CodingAgentCompilerAdapter`), `runtime.js` (pure zero-DOM `GameRuntime` with Sundial Rewind & Knotted Memory-Cord), `renderers/` (`newsprint-stage.js`, `canvas-stage.js`), and `adapters/` (`audio.js`, `storage.js`).
-- **Mande Karato Declarative Spec (`site/editions/vol-01-no-09/karato/`):** `mande-karato.mali13.md`, `world.ir.json`, and `lang-packs.json` (`bam`, `ful`, `ses`, `mey`, `bmq`).
-- **Automated Verification:** [`tests/test_ed9_engine.py`](tests/test_ed9_engine.py) (JS syntax, schema invariants, compiler round-trip, full 10-scene playthrough, and `PluginRegistry` extensibility).
+- **Edition No. 6 (`vol-01-no-06`):** Sealed 9/9 completed Forward Linguistic Grounding runs across overlapping Malian `sebeni` × `YazoPi/bible-pairs` languages (Adaption Labs + NVIDIA Build): induced rulebooks cut TER on 9/9 languages (mean `-12.14`) and raised chrF++ on 8/9 (`myk +11.84`, `spp +9.67`, `mwk +9.00`, `taq +7.52`), paired with the interactive [Grounding Lab](https://s7d11.github.io/chronicles/editions/vol-01-no-06/grounding.html).
+- **Edition No. 7 (`vol-01-no-07`):** Sealed 870-episode multi-era civilization benchmark (Run 1: 105 eps; Run 2: 765 eps) testing immutable `mlsftwrs/sebeni` FSTs across `bam`, `ful`, `mey`, `bmq`, and `ses`, confirming anti-drift stability (`H1`) and spatial dialects (`H4`, 4.3× `D_JS` lift) while falsifying `H2`, `H3`, `H5`, `H6`, and `H7` under BY-FDR, paired with the 2D parchment [Civilization Atlas](https://s7d11.github.io/chronicles/editions/vol-01-no-07/arena.html).
+- **Edition No. 8 (`vol-01-no-08`):** Turns `mlsftwrs/sebeni` Bambara (`bam`) morphotactics and open 13,530-entry MDF lexicons into two static-first interactive observatories beneath Bamako ([Three.js Wolfenstein 3D + Zork](https://s7d11.github.io/chronicles/editions/vol-01-no-08/play.html) and [1989 MS-DOS Prince of Persia](https://s7d11.github.io/chronicles/editions/vol-01-no-08/dos.html)) with 14 pre-rendered Bambara `.ogg` speech stems (`facebook/mms-tts-bam`), Manding Kora audio, IndexedDB Knotted Memory-Cord, and the [Draft 1.0 Story Bible](https://s7d11.github.io/chronicles/editions/vol-01-no-08/bible.html).
+- **Edition No. 9 (`vol-01-no-09`):** Extracts a lightweight, zero-dependency ES-module interactive-narrative game engine driven by **MALI13-first (Bambara-first) natural-language instructions** (`.mali13.md`), validated by cleanly re-developing *Mande Karato* (reusing Edition No. 8's 14 `.ogg` stems and sculpted RGBA sprites):
+  - **Broadsheet Dispatch:** [`site/editions/vol-01-no-09/index.html`](site/editions/vol-01-no-09/index.html)
+  - **Fullscreen Playable Stage & Live MALI13 Studio:** [`site/editions/vol-01-no-09/play.html`](site/editions/vol-01-no-09/play.html)
+  - **Architecture Specification:** [`docs/vol-01-no-09-engine-architecture.md`](docs/vol-01-no-09-engine-architecture.md)
+  - **Zero-Dependency Web Engine (`site/editions/vol-01-no-09/engine/`):** `ir-schema.js` (`WorldIR v1.0.0`), `plugin-registry.js` (MALI13 language packs + custom verbs/compilers/renderers), `compiler.js` (`DeterministicMali13Compiler` + opt-in `CodingAgentCompilerAdapter`), `runtime.js` (pure zero-DOM `GameRuntime` with Sundial Rewind & Knotted Memory-Cord), `renderers/` (`newsprint-stage.js`, `canvas-stage.js`), and `adapters/` (`audio.js`, `storage.js`).
+  - **Mande Karato Declarative Spec (`site/editions/vol-01-no-09/karato/`):** `mande-karato.mali13.md`, `world.ir.json`, and `lang-packs.json` (`bam`, `ful`, `ses`, `mey`, `bmq`).
+  - **Automated Verification:** [`tests/test_ed9_engine.py`](tests/test_ed9_engine.py) (JS syntax, schema invariants, compiler round-trip, full 10-scene playthrough, and `PluginRegistry` extensibility).
 
 ## Local Preview
 
@@ -122,6 +127,30 @@ If you use *The Sebeni Chronicle* benchmarks, swarm dispatches, or `SebeniProofs
   year         = {2026},
   howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-02-no-02/}},
   note         = {3D Village: \url{https://s7d11.github.io/chronicles/editions/vol-02-no-02/village.html}; Dataset: \url{https://huggingface.co/datasets/s7d11/chronicles-vol2-ed2}}
+}
+
+@misc{s7d11_sebeni_chronicle_ed6_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle, Edition No. 6: Forward Linguistic Grounding on YazoPi/bible-pairs Across 9 Malian Languages},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-01-no-06/}},
+  note         = {Grounding Lab: \url{https://s7d11.github.io/chronicles/editions/vol-01-no-06/grounding.html}}
+}
+
+@misc{s7d11_sebeni_chronicle_ed7_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle, Edition No. 7: Swarm-Sebeni — Multi-Era Civilization Society Across 5 Malian Grammars},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-01-no-07/}},
+  note         = {Civilization Atlas: \url{https://s7d11.github.io/chronicles/editions/vol-01-no-07/arena.html}}
+}
+
+@misc{s7d11_sebeni_chronicle_ed8_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle, Edition No. 8: Mande Karato — Playable Bambara Immersion via Sebeni Morphotactics \& MMS-TTS Speech},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-01-no-08/}},
+  note         = {3D Stage: \url{https://s7d11.github.io/chronicles/editions/vol-01-no-08/play.html}; MS-DOS PoP: \url{https://s7d11.github.io/chronicles/editions/vol-01-no-08/dos.html}; Story Bible: \url{https://s7d11.github.io/chronicles/editions/vol-01-no-08/bible.html}}
 }
 
 @misc{s7d11_sebeni_chronicle_ed9_2026,
