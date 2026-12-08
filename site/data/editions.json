@@ -1,5 +1,57 @@
 [
   {
+    "id": "vol-01-no-09",
+    "short_title": "Edition No. 9",
+    "issue_num": 11,
+    "is_edition": true,
+    "parent_edition": null,
+    "vol_issue": "VOL. I · NO. 9",
+    "date": "2026-12-08",
+    "title": "Edition No. 9: MALI13-First Natural-Language Game Engine — Re-Developing Mande Karato Declaratively",
+    "summary": "Extracts a lightweight, zero-dependency ES-module interactive-narrative game engine driven by Bambara-first (.mali13.md) natural-language instructions, a deterministic + opt-in Coding-Agent Compiler Core emitting validated WorldIR v1.0.0, a pure zero-DOM GameRuntime with PluginRegistry extensibility (bam, ful, ses, mey, bmq), and a clean 10-scene re-development of Mande Karato reusing all 14 MMS-TTS Bambara audio stems.",
+    "url": "editions/vol-01-no-09/index.html",
+    "kind": "Lead Edition",
+    "tagCls": "sebeni",
+    "builds_on": [
+      {
+        "id": "vol-01-no-08",
+        "note": "Refactors Edition No. 8's hardcoded Mande Karato observatories into a clean, declarative MALI13-first natural-language engine while reusing all 14 pre-rendered MMS-TTS Bambara .ogg stems and sculpted RGBA sprites."
+      },
+      {
+        "id": "vol-01-no-07",
+        "note": "Carries Edition No. 7's 5-language MALI13 discipline (bam, ful, ses, mey, bmq) into a pluggable PluginRegistry language-pack contract."
+      },
+      {
+        "id": "vol-01-no-03",
+        "note": "Grounds every compiled morpheme breakdown and Knotted Memory-Cord entry in Edition No. 3's strict DabaX morphotactic validation."
+      }
+    ]
+  },
+  {
+    "id": "ed9-karato-engine",
+    "short_title": "Karato Engine Studio",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-01-no-09",
+    "vol_issue": "MALI13 ENGINE STUDIO",
+    "date": "2026-12-08",
+    "title": "Edition No. 9 Fullscreen Playable Stage & Live MALI13 Natural-Language Studio",
+    "summary": "Fullscreen Light Newsprint / Evening Edition playable Mande Karato stage (2D Sudano-Sahelian canvas + broadsheet narrative renderer, 14 MMS-TTS .ogg stems, Sundial Rewind, Knotted Memory-Cord) paired with a live browser-side .mali13.md re-compiler, Coding-Agent prompt inspector, and PluginRegistry viewer.",
+    "url": "editions/vol-01-no-09/play.html",
+    "kind": "Engine Studio",
+    "tagCls": "slm",
+    "builds_on": [
+      {
+        "id": "vol-01-no-09",
+        "note": "Fullscreen playable stage and live MALI13 natural-language instruction studio companion for Vol. I · Edition No. 9."
+      },
+      {
+        "id": "ed8-karato-stage",
+        "note": "Re-implements Edition No. 8's Mande Karato vertical slice on the new declarative WorldIR v1.0.0 runtime while reusing its 14 Bambara audio stems and sculpted sprites."
+      }
+    ]
+  },
+  {
     "id": "vol-01-no-08",
     "short_title": "Edition No. 8",
     "issue_num": 10,
@@ -10,7 +62,7 @@
     "title": "Edition No. 8: Mande Karato — Playable Bambara Immersion via Sebeni Morphotactics & MMS-TTS Speech",
     "summary": "Turns mlsftwrs/sebeni Bambara (bam) morphotactics and open 13,530-entry MDF lexicons into two static-first interactive observatories beneath Bamako (Three.js Wolfenstein 3D + Zork and 1989 MS-DOS Prince of Persia) with 14 pre-rendered Bambara .ogg speech stems (facebook/mms-tts-bam), Manding Kora audio, IndexedDB Knotted Memory-Cord, and Draft 1.0 Story Bible.",
     "url": "editions/vol-01-no-08/index.html",
-    "kind": "Lead Edition",
+    "kind": "Archive Edition",
     "tagCls": "sebeni",
     "builds_on": [
       {

@@ -16,6 +16,18 @@
 | **Vol. II · No. 1** · *Mali OSINT & Live Proofs* | [`vol-02-no-01/`](https://s7d11.github.io/chronicles/editions/vol-02-no-01/) | [Live Mali Map](https://s7d11.github.io/chronicles/editions/vol-02-no-01/map.html) | [`s7d11/chronicles-vol2-mali`](https://huggingface.co/datasets/s7d11/chronicles-vol2-mali) |
 | **Edition No. 5** · *Bolmo Byte-Level vs. Subword Study* | [`vol-01-no-05/`](https://s7d11.github.io/chronicles/editions/vol-01-no-05/) | [Byte Observatory](https://s7d11.github.io/chronicles/editions/vol-01-no-05/observatory.html) | `site/data/edition5.json` |
 | **Vol. II · No. 2** · *Mali AI Social Impact Village* | [`vol-02-no-02/`](https://s7d11.github.io/chronicles/editions/vol-02-no-02/) | [3D Mali AI Village](https://s7d11.github.io/chronicles/editions/vol-02-no-02/village.html) · [Post-Run Report](reports/vol2_ed2_mali_ai_impact_report.md) | [`s7d11/chronicles-vol2-ed2`](https://huggingface.co/datasets/s7d11/chronicles-vol2-ed2) |
+| **Edition No. 9** · *MALI13-First Narrative Game Engine* | [`vol-01-no-09/`](https://s7d11.github.io/chronicles/editions/vol-01-no-09/) | [Karato Engine Studio](https://s7d11.github.io/chronicles/editions/vol-01-no-09/play.html) · [Architecture Spec](docs/vol-01-no-09-engine-architecture.md) | `site/editions/vol-01-no-09/karato/world.ir.json` |
+
+## Edition No. 9: MALI13-First Natural-Language Game Engine
+
+Vol. I · Edition No. 9 (`vol-01-no-09`) introduces a lightweight, zero-dependency ES-module interactive-narrative game engine driven by **MALI13-first (Bambara-first) natural-language instructions**, validated by cleanly re-developing *Mande Karato* (reusing Edition No. 8's 14 pre-rendered `facebook/mms-tts-bam` `.ogg` stems and sculpted RGBA sprites):
+
+- **Broadsheet Dispatch:** [`site/editions/vol-01-no-09/index.html`](site/editions/vol-01-no-09/index.html)
+- **Fullscreen Playable Stage & Live MALI13 Studio:** [`site/editions/vol-01-no-09/play.html`](site/editions/vol-01-no-09/play.html)
+- **Architecture Specification:** [`docs/vol-01-no-09-engine-architecture.md`](docs/vol-01-no-09-engine-architecture.md)
+- **Zero-Dependency Web Engine (`site/editions/vol-01-no-09/engine/`):** `ir-schema.js` (`WorldIR v1.0.0`), `plugin-registry.js` (MALI13 language packs + custom verbs/compilers/renderers), `compiler.js` (`DeterministicMali13Compiler` + opt-in `CodingAgentCompilerAdapter`), `runtime.js` (pure zero-DOM `GameRuntime` with Sundial Rewind & Knotted Memory-Cord), `renderers/` (`newsprint-stage.js`, `canvas-stage.js`), and `adapters/` (`audio.js`, `storage.js`).
+- **Mande Karato Declarative Spec (`site/editions/vol-01-no-09/karato/`):** `mande-karato.mali13.md`, `world.ir.json`, and `lang-packs.json` (`bam`, `ful`, `ses`, `mey`, `bmq`).
+- **Automated Verification:** [`tests/test_ed9_engine.py`](tests/test_ed9_engine.py) (JS syntax, schema invariants, compiler round-trip, full 10-scene playthrough, and `PluginRegistry` extensibility).
 
 ## Local Preview
 
@@ -110,6 +122,14 @@ If you use *The Sebeni Chronicle* benchmarks, swarm dispatches, or `SebeniProofs
   year         = {2026},
   howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-02-no-02/}},
   note         = {3D Village: \url{https://s7d11.github.io/chronicles/editions/vol-02-no-02/village.html}; Dataset: \url{https://huggingface.co/datasets/s7d11/chronicles-vol2-ed2}}
+}
+
+@misc{s7d11_sebeni_chronicle_ed9_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle, Edition No. 9: MALI13-First Natural-Language Game Engine and Declarative Mande Karato},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-01-no-09/}},
+  note         = {Karato Engine Studio: \url{https://s7d11.github.io/chronicles/editions/vol-01-no-09/play.html}}
 }
 ```
 

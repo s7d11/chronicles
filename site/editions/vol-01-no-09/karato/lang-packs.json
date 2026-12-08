@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0.0",
+  "registry": "MALI13",
+  "defaultLang": "bam",
+  "packs": [
+    {
+      "code": "bam",
+      "name": "Bamanankan (Bambara)",
+      "family": "Manding / Niger-Congo",
+      "orthography": "DNAFLA (ɛ, ɔ, ɲ, ŋ)",
+      "direction": "ltr",
+      "status": "flagship",
+      "keywords": {
+        "world": ["DUNIYA", "WORLD"],
+        "lang": ["Kan", "Lang"],
+        "start": ["Daminɛ", "Start"],
+        "subtitle": ["Sɛbɛn", "Subtitle"],
+        "stats": ["Jate", "Stats"],
+        "flags": ["Taamasyɛn", "Flags"],
+        "characters": ["MƆGƆW", "CHARACTERS"],
+        "scene": ["YƆRƆ", "SCENE"],
+        "gate": ["DA", "GATE"],
+        "duel": ["KƐLƐ", "DUEL"],
+        "district": ["@sigiyɔrɔ", "@district"],
+        "speaker": ["@mɔgɔ", "@speaker"],
+        "audio": ["@kan", "@audio"],
+        "palette": ["@kɔlɔ", "@palette"],
+        "morph": ["@sebeni", "@morph"],
+        "condition": ["@ni", "@if"],
+        "effect": ["@kɛ", "@do"]
+      },
+      "morphology": {
+        "pluralSuffix": "-w",
+        "stativeSuffix": "-tɔ",
+        "privativeSuffix": "-bali",
+        "attestedSuffixes": ["w", "tɔ", "bali", "la", "len", "nen", "ma", "na", "ta"]
+      },
+      "greetings": {
+        "morningCall": "I ni sɔgɔma!",
+        "morningReply": "Nba! Hɛɛrɛ sira?",
+        "farewell": "An bɛ taa ɲɔgɔn fɛ!"
+      },
+      "ui": {
+        "rewind": "Tile-Kɔlɔsi Segin (Sundial Rewind)",
+        "memoryCord": "Kuma-Kɔrɔ Juru (Memory-Cord)",
+        "dusu": "Dusu (Composure)",
+        "knots": "Kuma-Kɔrɔ Knots",
+        "glossToggle": "Bamanankan / Gloss"
+      }
+    },
+    {
+      "code": "ful",
+      "name": "Fulfulde Maasina (Fula)",
+      "family": "Atlantic / Niger-Congo",
+      "orthography": "DNAFLA (ɓ, ɗ, ƴ, ŋ, ɲ)",
+      "direction": "ltr",
+      "status": "extension",
+      "keywords": {
+        "world": ["ADUNA", "DUNIYA", "WORLD"],
+        "lang": ["Ɗemngal", "Kan", "Lang"],
+        "start": ["Fuɗɗoode", "Daminɛ", "Start"],
+        "scene": ["NOKKU", "YƆRƆ", "SCENE"],
+        "gate": ["DAMMUGAL", "DA", "GATE"],
+        "duel": ["KONU-HAALA", "KƐLƐ", "DUEL"]
+      },
+      "morphology": {
+        "nounClasses": ["o", "ɓe", "ngel", "ngol", "nde", "ɗe"],
+        "notes": "Initial consonant mutation & noun-class concord"
+      },
+      "greetings": {
+        "morningCall": "Jam waali!",
+        "morningReply": "Jam tan!",
+        "farewell": "En njahdaa!"
+      },
+      "ui": {
+        "rewind": "Rutto (Sundial Rewind)",
+        "memoryCord": "Ɓoggol Haala (Memory-Cord)",
+        "dusu": "Ɓernde (Composure)",
+        "knots": "Fiɓnde Haala",
+        "glossToggle": "Fulfulde / Gloss"
+      }
+    },
+    {
+      "code": "ses",
+      "name": "Koyraboro Senni (Eastern Songhay)",
+      "family": "Songhay",
+      "orthography": "DNAFLA (ŋ, ɲ)",
+      "direction": "ltr",
+      "status": "extension",
+      "keywords": {
+        "world": ["ADDUɲA", "DUNIYA", "WORLD"],
+        "lang": ["Šenni", "Kan", "Lang"],
+        "start": ["Šintin", "Daminɛ", "Start"],
+        "scene": ["NANGU", "YƆRƆ", "SCENE"],
+        "gate": ["HUGOO-ME", "DA", "GATE"],
+        "duel": ["ŠENNI-WANGU", "KƐLƐ", "DUEL"]
+      },
+      "morphology": {
+        "pluralDefinite": "-ey",
+        "singularDefinite": "-oo",
+        "notes": "Postpositional & TAM-marker Songhay structure"
+      },
+      "greetings": {
+        "morningCall": "Mate ni kani?",
+        "morningReply": "Baani sami!",
+        "farewell": "Ir ma koy!"
+      },
+      "ui": {
+        "rewind": "Yee banda (Sundial Rewind)",
+        "memoryCord": "Šenni Korfo (Memory-Cord)",
+        "dusu": "Bine (Composure)",
+        "knots": "Šenni Kori",
+        "glossToggle": "Koyraboro Senni / Gloss"
+      }
+    },
+    {
+      "code": "mey",
+      "name": "Hassaniyya",
+      "family": "Afroasiatic / Semitic",
+      "orthography": "Latin / Arabic",
+      "direction": "ltr",
+      "status": "stub",
+      "greetings": {
+        "morningCall": "Ṣbāḥ el-xeyr!",
+        "morningReply": "El-ḥamdu lillāh, lā bās!",
+        "farewell": "Fī amān illāh!"
+      }
+    },
+    {
+      "code": "bmq",
+      "name": "Bomu",
+      "family": "Gur / Niger-Congo",
+      "orthography": "DNAFLA",
+      "direction": "ltr",
+      "status": "stub",
+      "greetings": {
+        "morningCall": "A ni sɔgɔma / Bomu greeting hook",
+        "morningReply": "MALI13 extension slot ready",
+        "farewell": "MALI13 extension slot ready"
+      }
+    }
+  ]
+}

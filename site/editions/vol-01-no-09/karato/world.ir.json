@@ -1,0 +1,773 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mande-karato-ed9",
+  "title": "Mande Karato — Kuma-Kɔrɔ min tugu la",
+  "subtitle": "Bamako Dugukolo-Jukɔrɔ · Bamanankan Fɔlɔ Kalan-Tulon (MALI13 Engine Flagship)",
+  "lang": "bam",
+  "startSceneId": "niarela_dawn",
+  "assetBase": "../../assets/mande_karato",
+  "initialState": {
+    "stats": {
+      "dusu": 100,
+      "knots": 0
+    },
+    "flags": {
+      "cord_unlocked": false,
+      "hidden": false,
+      "gate_open": false,
+      "bridge_active": false,
+      "parts_open": false,
+      "duel_won": false,
+      "polyglot_visited": false
+    }
+  },
+  "characters": [
+    {
+      "id": "nsan",
+      "name": "Nsan \"Kárato\"",
+      "role": "Niaréla Courier (~22) · nsàn + kárankarantɔ",
+      "sprite": "sprites/nsan-pop-idle.png",
+      "portrait": "sprites/nsan-portrait.png"
+    },
+    {
+      "id": "mama_koro",
+      "name": "Màma Kɔrɔ",
+      "role": "Elder Jeli & Charter Keeper (~64)",
+      "sprite": "sprites/mama-koro-sprite.png"
+    },
+    {
+      "id": "sentry",
+      "name": "Seal-Keeper Sentry",
+      "role": "Sɛrɛ's Lantern Patrol",
+      "sprite": "sprites/sentry-sprite.png"
+    },
+    {
+      "id": "gate_keeper",
+      "name": "Bùlon Gate-Keeper",
+      "role": "Niaréla Vestibule Watcher",
+      "sprite": "sprites/mama-koro-sprite.png"
+    },
+    {
+      "id": "kono",
+      "name": "Kɔnɔ",
+      "role": "Sahelian Kestrel Scout · kɔ̀nɔ",
+      "sprite": "sprites/kono-sprite.png"
+    },
+    {
+      "id": "dusu",
+      "name": "Dusu",
+      "role": "Grand Marché Rival Courier (~23) · dùsu",
+      "sprite": "sprites/dusu-sprite.png"
+    },
+    {
+      "id": "sere",
+      "name": "Sɛrɛ",
+      "role": "Chief Redactor of the Seal-Keepers (~42) · sɛ́rɛ",
+      "sprite": "sprites/sentry-sprite.png"
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "bam-ch1-01-title",
+      "form": "Kárato",
+      "morphs": ["kára", "-tɔ"],
+      "gloss": "reckless / daredevil (ST)",
+      "speaker": "Niaréla Elder",
+      "text": "Nsan! Kárato!",
+      "audio": "audio/bam/djelia_ch1_01_title.ogg",
+      "mdfRef": "\\lx kárankarantɔ — téméraire"
+    },
+    {
+      "id": "bam-ch1-02-clause1",
+      "form": "bùlon",
+      "morphs": ["bùlon"],
+      "gloss": "vestibule / gatehouse",
+      "speaker": "Màma Kɔrɔ",
+      "text": "I ni sɔgɔma, Nsan. Kuma-kɔrɔ minɛ ka taa bùlon fɛ.",
+      "audio": "audio/bam/djelia_ch1_02_clause1.ogg",
+      "mdfRef": "\\lx bùlon — antichambre"
+    },
+    {
+      "id": "bam-ch1-03-blon-gate",
+      "form": "Nba",
+      "morphs": ["nba"],
+      "gloss": "respectful greeting reply",
+      "speaker": "Bùlon Gate-Keeper",
+      "text": "I ni sɔgɔma! Jɔn bɛ bùlon da la? — Nba! Nsan bɛ yan.",
+      "audio": "audio/bam/djelia_ch1_03_ans_ok.ogg",
+      "mdfRef": "\\lx kɛ́nɛ — clarté"
+    },
+    {
+      "id": "bam-ch1-04-plural-bridge",
+      "form": "kabaw",
+      "morphs": ["kaba", "-w"],
+      "gloss": "stones (stone + PL)",
+      "speaker": "Kɔnɔ / Joliba Cistern",
+      "text": "kaba → kabaw",
+      "audio": "audio/bam/djelia_ch1_04_kabaw.ogg",
+      "mdfRef": "\\lx kàba — pierre"
+    },
+    {
+      "id": "bam-ch2-01-gates-of-parts",
+      "form": "kárato",
+      "morphs": ["kára", "-tɔ"],
+      "gloss": "stative derivation (-tɔ vs privative -bali)",
+      "speaker": "Grand Marché Vault Gate",
+      "text": "kára + -tɔ → kárato",
+      "audio": "audio/bam/djelia_ch2_01_ok.ogg",
+      "mdfRef": "\\lx dùsu — coeur"
+    },
+    {
+      "id": "bam-ch2-02-proverbial-duel",
+      "form": "kɛ́nɛ kàn",
+      "morphs": ["kɛ́nɛ", "kàn"],
+      "gloss": "openly / in public",
+      "speaker": "Dusu (Rival Courier)",
+      "text": "Kuma bɛ taa, nka kuma-kɔrɔ bɛ to kɛ́nɛ kàn.",
+      "audio": "audio/bam/djelia_ch2_02_duel.ogg",
+      "mdfRef": "\\lx sɛ́rɛ — groupe"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "niarela_dawn",
+      "title": "Niaréla Sɔgɔma-Lu (Niaréla Dawn Courtyard)",
+      "district": "Niaréla",
+      "milestoneIndex": 0,
+      "speakerId": "nsan",
+      "audio": "audio/bam/djelia_ch1_01_title.ogg",
+      "stage": {
+        "sky": ["#1F2A5C", "#273268", "#B9801F"],
+        "actors": [
+          { "characterId": "nsan", "x": 0.32, "y": 0.72 }
+        ],
+        "props": ["banco_wall", "toron_poles", "dawn_arch"]
+      },
+      "paragraphs": [
+        {
+          "text": "« Nsan! Kárato! » Sigidamɔgɔ dɔ ka kan bɛ mankan Niaréla banco kɔgɔw sanfɛ.",
+          "gloss": "\"Nsan! Karato!\" A neighbor's voice echoes over the sculpted banco parapets of Niaréla at dawn.",
+          "audio": "audio/bam/djelia_ch1_01_title.ogg"
+        },
+        {
+          "text": "Toron jiriw bɛ bɔ mud-brick kɔgɔw la. Kɔrɔn fɛ, Màma Kɔrɔ bɛ i kɔnɔ a ka bùlon kɔnɔ ni Kuma-Kɔrɔ juru ye.",
+          "gloss": "Projecting toron timber poles jut from the earthen walls. To the east, Màma Kɔrɔ waits inside her vestibule with the Knotted Memory-Cord."
+        }
+      ],
+      "morphemes": [
+        { "form": "Nsan", "morphs": ["nsàn"], "gloss": "2nd son" },
+        { "form": "Kárato", "morphs": ["kára", "-tɔ"], "gloss": "reckless + ST" }
+      ],
+      "choices": [
+        {
+          "id": "ch_to_mama_bulon",
+          "label": "Taa kɔrɔn fɛ, Màma Kɔrɔ ka bùlon na",
+          "gloss": "Head east to Màma Kɔrɔ's vestibule",
+          "targetSceneId": "mama_bulon",
+          "conditions": [],
+          "effects": [
+            { "verb": "knot", "args": { "lexiconId": "bam-ch1-01-title" } },
+            { "verb": "log", "args": { "text": "Nsan bɛ pan banco kɔgɔ kan ka taa Màma Kɔrɔ fɛ." } }
+          ]
+        },
+        {
+          "id": "ch_survey_niarela",
+          "label": "Sɛgɛsɛgɛ toron jiriw ani Niaréla lu",
+          "gloss": "Survey the toron beams and Niaréla courtyard (+5 Dusu)",
+          "targetSceneId": "niarela_dawn",
+          "conditions": [],
+          "effects": [
+            { "verb": "addStat", "args": { "key": "dusu", "delta": 5 } },
+            { "verb": "log", "args": { "text": "I bɛ toron jiriw ani sɔgɔma yelen lajɛ. Dusu +5%." } }
+          ]
+        }
+      ],
+      "gate": null,
+      "duel": null,
+      "ending": false
+    },
+    {
+      "id": "mama_bulon",
+      "title": "Màma Kɔrɔ ka Bùlon (Màma Kɔrɔ's Vestibule)",
+      "district": "Niaréla",
+      "milestoneIndex": 1,
+      "speakerId": "mama_koro",
+      "audio": "audio/bam/djelia_ch1_02_clause1.ogg",
+      "stage": {
+        "sky": ["#273268", "#8C3F27", "#D99B32"],
+        "actors": [
+          { "characterId": "nsan", "x": 0.28, "y": 0.72 },
+          { "characterId": "mama_koro", "x": 0.68, "y": 0.7 }
+        ],
+        "props": ["banco_arch", "lantern", "memory_cord"]
+      },
+      "paragraphs": [
+        {
+          "text": "« I ni sɔgɔma, Nsan. Kuma-kɔrɔ minɛ ka taa bùlon fɛ. »",
+          "gloss": "\"Good morning, Nsan. Take the Elder Testimony and carry it through the vestibule.\"",
+          "audio": "audio/bam/djelia_ch1_02_clause1.ogg"
+        },
+        {
+          "text": "Màma Kɔrɔ bɛ Kuma-Kɔrɔ juru (Knotted Memory-Cord) di i ma. Sɛrɛ ka kɔlɔsilikɛlaw bɛ Niaréla da tugu — i ka kan ka jigin dugukolo jukɔrɔ.",
+          "gloss": "Màma Kɔrɔ hands you the glowing ochre Knotted Memory-Cord. Sɛrɛ's Seal-Keepers are closing Niaréla's gates — you must slip underground."
+        }
+      ],
+      "morphemes": [
+        { "form": "I ni sɔgɔma", "morphs": ["i", "ni", "sɔgɔma"], "gloss": "2SG + and + morning" },
+        { "form": "bùlon", "morphs": ["bùlon"], "gloss": "vestibule / gatehouse" }
+      ],
+      "choices": [
+        {
+          "id": "ch_take_cord",
+          "label": "Kuma-kɔrɔ juru minɛ ka jigin dugukolo jukɔrɔ",
+          "gloss": "Take the Knotted Memory-Cord and descend underground (Knot 1)",
+          "targetSceneId": "sentry_vault",
+          "audio": "audio/bam/djelia_ch1_02_clause1.ogg",
+          "conditions": [],
+          "effects": [
+            { "verb": "knot", "args": { "lexiconId": "bam-ch1-02-clause1" } },
+            { "verb": "addStat", "args": { "key": "knots", "delta": 1 } },
+            { "verb": "log", "args": { "text": "Kuma-kɔrɔ juru kelen siri la i cɛ la — Knot 1/4!" } }
+          ]
+        }
+      ],
+      "gate": null,
+      "duel": null,
+      "ending": false
+    },
+    {
+      "id": "sentry_vault",
+      "title": "Dugukolo-Jukɔrɔ Sira (Subterranean Seal-Keeper Corridor)",
+      "district": "Niaréla Vault",
+      "milestoneIndex": 2,
+      "speakerId": "sentry",
+      "stage": {
+        "sky": ["#161A31", "#1F2A5C", "#D99B32"],
+        "actors": [
+          { "characterId": "nsan", "x": 0.25, "y": 0.74 },
+          { "characterId": "sentry", "x": 0.72, "y": 0.7 }
+        ],
+        "props": ["shadow_alcove", "lantern_cone", "banco_pillars"]
+      },
+      "paragraphs": [
+        {
+          "text": "Dugukolo suma ani gala kasa bɛ bɔ Bamako jukɔrɔ sira la. Sɛrɛ ka kɔlɔsilikɛla fitinɛ bɛ yaala dɔɔni-dɔɔni.",
+          "gloss": "Cool earth and indigo dye scent the sunken passages beneath Bamako. A Seal-Keeper lantern sweeps slowly down the corridor."
+        },
+        {
+          "text": "Dibi-yɔrɔw bɛ kɔgɔ la: i bɛ se ka i dogo yen sani i ka tɛmɛ ka taa Bùlon Fɔlɔ la.",
+          "gloss": "Recessed shadow alcoves line the banco wall: hide there until the sentry passes before slipping to the First Bùlon Gate."
+        }
+      ],
+      "morphemes": [
+        { "form": "sira", "morphs": ["sira"], "gloss": "path / passage" },
+        { "form": "dibi", "morphs": ["dibi"], "gloss": "shadow / darkness" }
+      ],
+      "choices": [
+        {
+          "id": "ch_hide_alcove",
+          "label": "Dogo dibi-yɔrɔ kɔnɔ (Hide in Shadow Alcove)",
+          "gloss": "Crouch inside the recessed shadow alcove",
+          "targetSceneId": "sentry_vault",
+          "conditions": [
+            { "verb": "notFlag", "args": { "key": "hidden" } }
+          ],
+          "effects": [
+            { "verb": "setFlag", "args": { "key": "hidden", "value": true } },
+            { "verb": "log", "args": { "text": "I bɛ i dogo banco dibi kɔnɔ. Kɔlɔsilikɛla fitinɛ bɛ tɛmɛ i kɔfɛ." } }
+          ]
+        },
+        {
+          "id": "ch_slip_past_sentry",
+          "label": "Tɛmɛ kɔlɔsilikɛla kɔfɛ ka taa Bùlon Fɔlɔ la",
+          "gloss": "Slip past the patrolling sentry to the First Bùlon Gate",
+          "targetSceneId": "first_bulon",
+          "conditions": [
+            { "verb": "hasFlag", "args": { "key": "hidden" } }
+          ],
+          "effects": [
+            { "verb": "setFlag", "args": { "key": "hidden", "value": false } },
+            { "verb": "log", "args": { "text": "I bɛ tɛmɛ dɔɔni-dɔɔni ka se Bùlon Fɔlɔ da la." } }
+          ]
+        },
+        {
+          "id": "ch_dash_risky",
+          "label": "Boli joona fitinɛ ɲɛfɛ (Dash past lantern — Risky!)",
+          "gloss": "Try to sprint past the lantern without hiding (-25 Dusu)",
+          "targetSceneId": "sentry_caught",
+          "conditions": [
+            { "verb": "notFlag", "args": { "key": "hidden" } }
+          ],
+          "effects": [
+            { "verb": "addStat", "args": { "key": "dusu", "delta": -25 } },
+            { "verb": "log", "args": { "text": "Kɔlɔsilikɛla fitinɛ ye i ye! Dusu -25%." } }
+          ]
+        }
+      ],
+      "gate": null,
+      "duel": null,
+      "ending": false
+    },
+    {
+      "id": "sentry_caught",
+      "title": "Fitinɛ Ye I Ye! (Spotted — Sundial Rewind)",
+      "district": "Niaréla Vault",
+      "milestoneIndex": 2,
+      "speakerId": "sentry",
+      "stage": {
+        "sky": ["#8C3F27", "#161A31", "#D99B32"],
+        "actors": [
+          { "characterId": "nsan", "x": 0.42, "y": 0.74 },
+          { "characterId": "sentry", "x": 0.62, "y": 0.7 }
+        ],
+        "props": ["lantern_alert", "sundial"]
+      },
+      "paragraphs": [
+        {
+          "text": "Kɔlɔsilikɛla fitinɛ bɛ i minɛ! I ka dusu bɛ dɔgɔya. I bɛ se ka Tile-Kɔlɔsi Segin (Sundial Rewind) baara walima ka segin dibi-yɔrɔ la.",
+          "gloss": "A Seal-Keeper lantern sweeps across you! Use Sundial Rewind or step back to the corridor shadows and hide before crossing."
+        }
+      ],
+      "morphemes": [
+        { "form": "segin", "morphs": ["segin"], "gloss": "return / rewind" }
+      ],
+      "choices": [
+        {
+          "id": "ch_recover_corridor",
+          "label": "Segin kɔfɛ dugukolo sira la (Step back to corridor)",
+          "gloss": "Retreat to the subterranean corridor and regroup",
+          "targetSceneId": "sentry_vault",
+          "conditions": [],
+          "effects": [
+            { "verb": "setFlag", "args": { "key": "hidden", "value": false } },
+            { "verb": "log", "args": { "text": "I bɛ segin kɔfɛ ka labɛn kura kɛ." } }
+          ]
+        }
+      ],
+      "gate": null,
+      "duel": null,
+      "ending": false
+    },
+    {
+      "id": "first_bulon",
+      "title": "Bùlon Fɔlɔ Da (First Bùlon Call-and-Answer Gate)",
+      "district": "Niaréla",
+      "milestoneIndex": 3,
+      "speakerId": "gate_keeper",
+      "audio": "audio/bam/djelia_ch1_03_prompt.ogg",
+      "stage": {
+        "sky": ["#1F2A5C", "#B9801F", "#B98D52"],
+        "actors": [
+          { "characterId": "nsan", "x": 0.28, "y": 0.72 },
+          { "characterId": "gate_keeper", "x": 0.72, "y": 0.68 }
+        ],
+        "props": ["bogolan_gate", "lattice"]
+      },
+      "paragraphs": [
+        {
+          "text": "Bògòlanfini da belebele bɛ kɔrɔn sira tugu. Bùlon da-kɔlɔsilikɛla bɛ i wele Bamanankan na kɔgɔ kɔfɛ.",
+          "gloss": "A carved ochre bògòlanfini gate bars the eastern passage. Behind the lattice, the Bùlon Gate-Keeper calls out in Bamanankan."
+        }
+      ],
+      "morphemes": [
+        { "form": "Nba", "morphs": ["nba"], "gloss": "respectful reply" },
+        { "form": "kuma", "morphs": ["kuma"], "gloss": "word / testimony" }
+      ],
+      "choices": [],
+      "gate": {
+        "id": "bam-ch1-03-blon-gate",
+        "mechanic": "call-and-answer",
+        "title": "Bùlon Fɔlɔ — Fɔli ni Jaabi (Call & Answer)",
+        "prompt": "I ni sɔgɔma! Jɔn bɛ bùlon da la?",
+        "promptGloss": "Good morning! Who is at the vestibule gate?",
+        "audio": "audio/bam/djelia_ch1_03_prompt.ogg",
+        "successSceneId": "cistern_bridge",
+        "options": [
+          {
+            "id": "ans-correct",
+            "label": "Nba! Nsan bɛ yan — Màma Kɔrɔ ka kuma bɛ n bolo.",
+            "gloss": "Nba! Nsan is here — I carry Màma Kɔrɔ's testimony.",
+            "audio": "audio/bam/djelia_ch1_03_ans_ok.ogg",
+            "correct": true,
+            "feedback": "The heavy banco bar lifts; the Knotted Memory-Cord awakens!",
+            "effects": [
+              { "verb": "setFlag", "args": { "key": "gate_open", "value": true } },
+              { "verb": "setFlag", "args": { "key": "cord_unlocked", "value": true } },
+              { "verb": "knot", "args": { "lexiconId": "bam-ch1-03-blon-gate" } },
+              { "verb": "addStat", "args": { "key": "knots", "delta": 1 } },
+              { "verb": "addStat", "args": { "key": "dusu", "delta": 15 } }
+            ]
+          },
+          {
+            "id": "ans-wrong-1",
+            "label": "Ayi, kaba kelen dɔrɔn.",
+            "gloss": "No, only a single stone.",
+            "audio": "audio/bam/djelia_ch1_03_ans_w1.ogg",
+            "correct": false,
+            "feedback": "The keeper chuckles behind the lattice — a pebble rolls out instead of the bolt.",
+            "effects": [
+              { "verb": "addStat", "args": { "key": "dusu", "delta": -10 } }
+            ]
+          },
+          {
+            "id": "ans-wrong-2",
+            "label": "Sɛrɛ ka sira bɛ tugu.",
+            "gloss": "Sɛrɛ's road is sealed.",
+            "audio": "audio/bam/djelia_ch1_03_ans_w2.ogg",
+            "correct": false,
+            "feedback": "The shutter slams briefly — invoking Sɛrɛ's seal tightens the bar.",
+            "effects": [
+              { "verb": "addStat", "args": { "key": "dusu", "delta": -10 } }
+            ]
+          }
+        ]
+      },
+      "duel": null,
+      "ending": false
+    },
+    {
+      "id": "cistern_bridge",
+      "title": "Joliba Ji-Dinga ni Kabaw Sɛnɛ (Joliba Cistern & Plural Bridge)",
+      "district": "Bozola & Joliba",
+      "milestoneIndex": 4,
+      "speakerId": "kono",
+      "audio": "audio/bam/djelia_ch1_04_kabaw.ogg",
+      "stage": {
+        "sky": ["#3F7A5A", "#1F2A5C", "#B9801F"],
+        "actors": [
+          { "characterId": "nsan", "x": 0.24, "y": 0.72 },
+          { "characterId": "kono", "x": 0.65, "y": 0.36 }
+        ],
+        "props": ["emerald_cistern", "kaba_stone", "plural_slabs"]
+      },
+      "paragraphs": [
+        {
+          "text": "Joliba ji bɛɛ bɛɛ bɛ tɛmɛ dugukolo dinga kɔnɔ. Kaba kelen dɔrɔn bɛ ji kan, Kɔnɔ bɛ toron jiri kan sanfɛ.",
+          "gloss": "Emerald Niger water gleams across a flooded culvert. A single stepping stone (kaba) sits short of the far ledge while Kɔnɔ perches overhead."
+        }
+      ],
+      "morphemes": [
+        { "form": "kaba", "morphs": ["kaba"], "gloss": "stone" },
+        { "form": "kabaw", "morphs": ["kaba", "-w"], "gloss": "stone + PL" }
+      ],
+      "choices": [],
+      "gate": {
+        "id": "bam-ch1-04-plural-bridge",
+        "mechanic": "plural-bridge",
+        "title": "Kabaw Sɛnɛ — Plural Bridge (-w)",
+        "prompt": "kaba → kabaw",
+        "promptGloss": "Attach the Bambara plural suffix -w to multiply the single stone into a bridge across the cistern.",
+        "audio": "audio/bam/djelia_ch1_04_kabaw.ogg",
+        "successSceneId": "gates_of_parts",
+        "options": [
+          {
+            "id": "bridge-ok",
+            "label": "kaba + -w → kabaw",
+            "gloss": "Invoke plural -w: stones rise into a bridge",
+            "audio": "audio/bam/djelia_ch1_04_kabaw.ogg",
+            "correct": true,
+            "feedback": "« kaba → kabaw! » Plural ochre stepping slabs rise across the emerald Joliba cistern.",
+            "effects": [
+              { "verb": "setFlag", "args": { "key": "bridge_active", "value": true } },
+              { "verb": "knot", "args": { "lexiconId": "bam-ch1-04-plural-bridge" } },
+              { "verb": "addStat", "args": { "key": "knots", "delta": 1 } },
+              { "verb": "addStat", "args": { "key": "dusu", "delta": 15 } }
+            ]
+          },
+          {
+            "id": "bridge-w1",
+            "label": "kaba kelen (singular stone)",
+            "gloss": "Leave the stone singular",
+            "audio": "audio/bam/djelia_ch1_03_ans_w1.ogg",
+            "correct": false,
+            "feedback": "One stone is too short to cross — invoke the plural suffix -w!",
+            "effects": [
+              { "verb": "addStat", "args": { "key": "dusu", "delta": -10 } }
+            ]
+          }
+        ]
+      },
+      "duel": null,
+      "ending": false
+    },
+    {
+      "id": "gates_of_parts",
+      "title": "Grand Marché — Kuma-Yɔrɔw Da (Gates of Parts)",
+      "district": "Grand Marché",
+      "milestoneIndex": 4,
+      "speakerId": "nsan",
+      "audio": "audio/bam/djelia_ch2_01_parts.ogg",
+      "stage": {
+        "sky": ["#B9801F", "#8C3F27", "#1F2A5C"],
+        "actors": [
+          { "characterId": "nsan", "x": 0.3, "y": 0.72 }
+        ],
+        "props": ["morpheme_arch", "bogolan_relief", "skywell_beam"]
+      },
+      "paragraphs": [
+        {
+          "text": "Grand Marché yelen bɛ jigin sanfɛ ka da kaba sɛbɛnnenw kan. Dusu bɛ i kɔnɔ da kɔfɛ.",
+          "gloss": "Ochre bazaar light spills down a sky-well onto carved Sebeni morpheme stones. Beyond the arch awaits Dusu."
+        }
+      ],
+      "morphemes": [
+        { "form": "kárato", "morphs": ["kára", "-tɔ"], "gloss": "reckless + ST" },
+        { "form": "kárabali", "morphs": ["kára", "-bali"], "gloss": "root + PRIV" }
+      ],
+      "choices": [],
+      "gate": {
+        "id": "bam-ch2-01-gates-of-parts",
+        "mechanic": "gates-of-parts",
+        "title": "Grand Marché — Gates of Parts (-tɔ)",
+        "prompt": "kára + -tɔ → kárato",
+        "promptGloss": "Slot the stative suffix (-tɔ) onto the daredevil root to open the Grand Marché arch.",
+        "audio": "audio/bam/djelia_ch2_01_parts.ogg",
+        "successSceneId": "dusu_duel",
+        "options": [
+          {
+            "id": "parts-ok",
+            "label": "kára + -tɔ (stative → kárato)",
+            "gloss": "Attach stative suffix -tɔ",
+            "audio": "audio/bam/djelia_ch2_01_ok.ogg",
+            "correct": true,
+            "feedback": "Bògòlanfini relief ignites in ochre — the Grand Marché vault opens!",
+            "effects": [
+              { "verb": "setFlag", "args": { "key": "parts_open", "value": true } },
+              { "verb": "knot", "args": { "lexiconId": "bam-ch2-01-gates-of-parts" } },
+              { "verb": "addStat", "args": { "key": "dusu", "delta": 15 } }
+            ]
+          },
+          {
+            "id": "parts-w1",
+            "label": "kára + -bali (privative → without)",
+            "gloss": "Attach privative suffix -bali",
+            "audio": "audio/bam/djelia_ch2_01_w1.ogg",
+            "correct": false,
+            "feedback": "Privative -bali locks the stone tight — try the stative suffix -tɔ.",
+            "effects": [
+              { "verb": "addStat", "args": { "key": "dusu", "delta": -10 } }
+            ]
+          }
+        ]
+      },
+      "duel": null,
+      "ending": false
+    },
+    {
+      "id": "dusu_duel",
+      "title": "Dusu ka Ntalen-Kɛlɛ (Grand Marché Proverbial Duel)",
+      "district": "Grand Marché",
+      "milestoneIndex": 5,
+      "speakerId": "dusu",
+      "audio": "audio/bam/djelia_ch2_02_duel.ogg",
+      "stage": {
+        "sky": ["#8C3F27", "#B9801F", "#19224D"],
+        "actors": [
+          { "characterId": "nsan", "x": 0.28, "y": 0.72 },
+          { "characterId": "dusu", "x": 0.72, "y": 0.72 }
+        ],
+        "props": ["marche_arena", "dusk_lanterns", "woven_awnings"]
+      },
+      "paragraphs": [
+        {
+          "text": "« Kuma bɛ taa, nka kuma-kɔrɔ bɛ to kɛ́nɛ kàn. » Dusu bɛ jɔ i ɲɛfɛ ni a ka dulɔki bilenman ye.",
+          "gloss": "\"Words pass, yet the Elder Testimony endures in the open square.\" Dusu stands before you in a red-laterite tunic, ready for a 3-beat Proverbial Duel.",
+          "audio": "audio/bam/djelia_ch2_02_duel.ogg"
+        }
+      ],
+      "morphemes": [
+        { "form": "dusu", "morphs": ["dùsu"], "gloss": "heart / courage" },
+        { "form": "kɛ́nɛ kàn", "morphs": ["kɛ́nɛ", "kàn"], "gloss": "openly / in public" }
+      ],
+      "choices": [],
+      "gate": null,
+      "duel": {
+        "id": "bam-ch2-02-proverbial-duel",
+        "opponentId": "dusu",
+        "title": "Dusu ka Ntalen-Kɛlɛ (3-Beat Proverbial Duel)",
+        "intro": "Kuma bɛ taa, nka kuma-kɔrɔ bɛ to kɛ́nɛ kàn.",
+        "audio": "audio/bam/djelia_ch2_02_duel.ogg",
+        "victorySceneId": "great_kene_victory",
+        "victoryEffects": [
+          { "verb": "setFlag", "args": { "key": "duel_won", "value": true } },
+          { "verb": "knot", "args": { "lexiconId": "bam-ch2-02-proverbial-duel" } },
+          { "verb": "addStat", "args": { "key": "knots", "delta": 1 } },
+          { "verb": "setStat", "args": { "key": "dusu", "value": 100 } }
+        ],
+        "rounds": [
+          {
+            "call": "Dusu: « Kárato! I bɛ teliya, nka i tɛ kuma mɛn! »",
+            "callGloss": "Dusu: \"Karato! You move fast, yet you do not listen to the word!\"",
+            "audio": "audio/bam/djelia_duel_r1.ogg",
+            "options": [
+              {
+                "id": "r1_ok",
+                "text": "N bɛ teliya, nka Màma Kɔrɔ ka kuma bɛ n dusu la.",
+                "gloss": "I move fast, yet Màma Kɔrɔ's testimony lives in my heart.",
+                "correct": true,
+                "feedback": "Clean counter! Dusu steps back in respect."
+              },
+              {
+                "id": "r1_w1",
+                "text": "Kaba kelen tɛ jɔ.",
+                "gloss": "A single stone does not stand.",
+                "correct": false,
+                "feedback": "Dusu catches the slip — steady your breath and answer with Màma Kɔrɔ's word."
+              },
+              {
+                "id": "r1_w2",
+                "text": "Sɛrɛ ka sira ka di.",
+                "gloss": "Sɛrɛ's road is pleasant.",
+                "correct": false,
+                "feedback": "Praising Sɛrɛ's sealed road weakens your stance — answer cleanly."
+              }
+            ]
+          },
+          {
+            "call": "Dusu: « Bùlon tugu la! Jɔn bɛna sira da yɛlɛ? »",
+            "callGloss": "Dusu: \"The vestibule is shut! Who will open the mouth of the road?\"",
+            "audio": "audio/bam/djelia_duel_r2.ogg",
+            "options": [
+              {
+                "id": "r2_ok",
+                "text": "Kuma-kɔrɔ bɛ bùlon yɛlɛ, kɛ́nɛ kàn!",
+                "gloss": "The Elder Testimony opens the vestibule, openly in public!",
+                "correct": true,
+                "feedback": "Your voice rings across the vault — Dusu nods sharply."
+              },
+              {
+                "id": "r2_w1",
+                "text": "Ayi, an bɛ segin kɔfɛ.",
+                "gloss": "No, we will turn back.",
+                "correct": false,
+                "feedback": "Retreating surrenders the Testimony — hold your ground."
+              },
+              {
+                "id": "r2_w2",
+                "text": "Kɔnɔ tɛ pan.",
+                "gloss": "The bird does not fly.",
+                "correct": false,
+                "feedback": "Kɔnɔ flutters overhead in protest — speak of Kuma-kɔrɔ!"
+              }
+            ]
+          },
+          {
+            "call": "Dusu: « Nba, Nsan... an bɛ taa ɲɔgɔn fɛ? »",
+            "callGloss": "Dusu: \"Well met, Nsan... shall we go together?\"",
+            "audio": "audio/bam/djelia_duel_r3.ogg",
+            "options": [
+              {
+                "id": "r3_ok",
+                "text": "Awɔ! An bɛ taa ɲɔgɔn fɛ fo Great Kɛ́nɛ!",
+                "gloss": "Yes! We go together all the way to the Great Kɛ́nɛ!",
+                "correct": true,
+                "feedback": "Alliance forged! Dusu steps beside you for the Dusk Assembly."
+              },
+              {
+                "id": "r3_w1",
+                "text": "N kelen bɛ taa.",
+                "gloss": "I go alone.",
+                "correct": false,
+                "feedback": "Going alone leaves the guilds divided — invite Dusu along."
+              },
+              {
+                "id": "r3_w2",
+                "text": "Taa kɔfɛ!",
+                "gloss": "Go back!",
+                "correct": false,
+                "feedback": "Pushing Dusu away breaks the charter's spirit — answer in fellowship."
+              }
+            ]
+          }
+        ]
+      },
+      "ending": false
+    },
+    {
+      "id": "great_kene_victory",
+      "title": "Kɛ́nɛ Ba — Kuma-Kɔrɔ Sebagiya (The Great Kɛ́nɛ Dusk Triumph)",
+      "district": "Great Kɛ́nɛ",
+      "milestoneIndex": 5,
+      "speakerId": "mama_koro",
+      "audio": "audio/bam/djelia_ch2_02_duel.ogg",
+      "stage": {
+        "sky": ["#19224D", "#B9801F", "#F4F2EC"],
+        "actors": [
+          { "characterId": "nsan", "x": 0.34, "y": 0.72 },
+          { "characterId": "dusu", "x": 0.5, "y": 0.72 },
+          { "characterId": "mama_koro", "x": 0.68, "y": 0.7 }
+        ],
+        "props": ["baobab_roots", "council_lanterns", "glowing_cord"]
+      },
+      "paragraphs": [
+        {
+          "text": "Kuma-Kɔrɔ juru kɔnɔna naani bɛɛ bɛ mɛnɛ wula fɛ Kɛ́nɛ Ba kɔnɔ! Nsan ani Dusu bɛ Màma Kɔrɔ ka kuma fɔ kɛ́nɛ kàn, ka Sɛrɛ ka tugu-sɛbɛn tiɲɛ.",
+          "gloss": "All 4 Testimony Knots glow at twilight in the Great Kɛ́nɛ! Nsan and Dusu deliver Màma Kɔrɔ's living charter openly, breaking Sɛrɛ's silent decree."
+        },
+        {
+          "text": "I bɛ se ka Kuma-Kɔrɔ Juru (Knotted Memory-Cord) dayɛlɛ walasa ka Bamanankan kuma bɛɛ lajɛ, walima ka MALI13 kan wɛrɛw fo.",
+          "gloss": "Open the Knotted Memory-Cord to review every Sebeni morpheme, or step into the MALI13 Polyglot Courtyard to greet sister Malian languages."
+        }
+      ],
+      "morphemes": [
+        { "form": "kɛ́nɛ", "morphs": ["kɛ́nɛ"], "gloss": "clarity / open square" }
+      ],
+      "choices": [
+        {
+          "id": "ch_visit_mali13",
+          "label": "Foli kɛ MALI13 tɔnw ye (Visit MALI13 Polyglot Courtyard: ful & ses)",
+          "gloss": "Greet sister MALI13 language packs (Fulfulde & Koyraboro Senni)",
+          "targetSceneId": "mali13_courtyard",
+          "conditions": [],
+          "effects": [
+            { "verb": "setFlag", "args": { "key": "polyglot_visited", "value": true } },
+            { "verb": "log", "args": { "text": "MALI13 kanw bɛ ɲɔgɔn fo Kɛ́nɛ Ba kɔnɔ!" } }
+          ]
+        }
+      ],
+      "gate": null,
+      "duel": null,
+      "ending": true
+    },
+    {
+      "id": "mali13_courtyard",
+      "title": "MALI13 Kanw Kɛ́nɛ (MALI13 Polyglot Courtyard)",
+      "district": "Great Kɛ́nɛ",
+      "milestoneIndex": 5,
+      "speakerId": "nsan",
+      "stage": {
+        "sky": ["#1F2A5C", "#3F7A5A", "#B9801F"],
+        "actors": [
+          { "characterId": "nsan", "x": 0.32, "y": 0.72 },
+          { "characterId": "kono", "x": 0.68, "y": 0.36 }
+        ],
+        "props": ["mali13_stele", "council_lanterns"]
+      },
+      "paragraphs": [
+        {
+          "text": "Bamanankan (bam): « I ni sɔgɔma! » — Fulfulde Maasina (ful): « Jam waali! Jam tan! » — Koyraboro Senni (ses): « Mate ni kani? Baani sami! »",
+          "gloss": "One lightweight engine, thirteen Malian languages: register any MALI13 language pack in PluginRegistry without touching the core runtime."
+        }
+      ],
+      "morphemes": [
+        { "form": "Jam waali (ful)", "morphs": ["jam", "waali"], "gloss": "peace + spend-night" },
+        { "form": "Mate ni kani (ses)", "morphs": ["mate", "ni", "kani"], "gloss": "how + 2SG + sleep" }
+      ],
+      "choices": [
+        {
+          "id": "ch_return_kene",
+          "label": "Segin Kɛ́nɛ Ba la (Return to Great Kɛ́nɛ)",
+          "gloss": "Return to the Great Kɛ́nɛ Dusk Triumph",
+          "targetSceneId": "great_kene_victory",
+          "conditions": [],
+          "effects": [
+            { "verb": "log", "args": { "text": "I bɛ segin Kɛ́nɛ Ba la." } }
+          ]
+        }
+      ],
+      "gate": null,
+      "duel": null,
+      "ending": true
+    }
+  ]
+}

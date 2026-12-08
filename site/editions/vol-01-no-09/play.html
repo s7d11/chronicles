@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="newsprint">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mande Karato Engine &amp; MALI13 Studio | Vol. I No. 9 · The Sebeni Chronicle</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="shortcut icon" href="../../favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../../assets/chronicle.css" />
+  <style>
+    .studio-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .studio-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      background: var(--paper-card);
+      border: 1px solid var(--rule-hair);
+      border-top: 3px solid var(--crimson);
+      padding: 10px 14px;
+      font-family: var(--sans);
+      font-size: var(--text-sm);
+    }
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--paper-alt);
+      border: 1px solid var(--rule-hair);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .hud-pill span.k {
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .studio-btn {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border: 1px solid var(--rule-hair);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .studio-btn:hover:not(:disabled) {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+    .studio-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .studio-btn.active,
+    .studio-btn.primary {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+    .studio-btn.primary:hover:not(:disabled) {
+      opacity: 0.92;
+      color: #fff;
+    }
+
+    .studio-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--rule-heavy);
+      padding-bottom: 8px;
+      font-family: var(--sans);
+    }
+    .studio-tab {
+      font-family: var(--sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 6px 14px;
+      border: 1px solid var(--rule-hair);
+      background: var(--paper-card);
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+    }
+    .studio-tab.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .studio-panel {
+      display: none;
+    }
+    .studio-panel.active {
+      display: block;
+    }
+
+    /* Play Stage Layout */
+    .play-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 290px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1180px) {
+      .play-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .cord-panel {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 780px) {
+      .play-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .canvas-card,
+    .narrative-card,
+    .cord-panel,
+    .editor-card {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-hair);
+      padding: 14px;
+    }
+    .m13-scene-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--rule-hair);
+      border-radius: var(--radius-sm);
+    }
+    .canvas-caption {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* NewsprintStageRenderer styles */
+    .m13-stage-header {
+      border-bottom: 1px solid var(--rule-hair);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .m13-district-kicker {
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--crimson);
+    }
+    .m13-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+    .m13-scene-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .m13-speaker-line {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+    .m13-feedback {
+      font-family: var(--sans);
+      font-size: var(--text-sm);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      border-left: 3px solid var(--slate);
+      background: var(--paper-alt);
+    }
+    .m13-feedback-ok {
+      border-left-color: var(--forest);
+      color: var(--forest);
+    }
+    .m13-feedback-err {
+      border-left-color: var(--crimson);
+      color: var(--crimson);
+    }
+    .m13-para-block {
+      margin-bottom: 12px;
+    }
+    .m13-para-text {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+    .m13-para-gloss {
+      margin: 3px 0 0;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+    .m13-inline-audio,
+    .m13-btn {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border: 1px solid var(--rule-hair);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .m13-btn-audio:hover,
+    .m13-inline-audio:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+    .m13-morphemes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0;
+      padding-top: 8px;
+      border-top: 1px dashed var(--rule-hair);
+    }
+    .m13-morph-pill {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      background: var(--paper-alt);
+      border: 1px solid var(--rule-hair);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+    }
+    .m13-morph-parts {
+      font-family: var(--mono);
+      color: var(--slate);
+    }
+    .m13-morph-gloss {
+      color: var(--ink-soft);
+    }
+    .m13-gate,
+    .m13-duel {
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--paper);
+      border: 1px solid var(--rule-hair);
+      border-left: 3px solid var(--ochre);
+    }
+    .m13-gate-title,
+    .m13-duel-title {
+      margin: 0 0 6px;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      color: var(--ochre);
+    }
+    .m13-gate-prompt,
+    .m13-duel-intro {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-weight: 600;
+    }
+    .m13-choices,
+    .m13-gate-options,
+    .m13-duel-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .m13-choice-btn {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 12px;
+      background: var(--paper);
+      border: 1px solid var(--rule-hair);
+      border-left: 3px solid var(--crimson);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--ink);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .m13-choice-btn:hover {
+      background: var(--paper-alt);
+      border-color: var(--crimson);
+    }
+    .m13-choice-label {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .m13-choice-gloss {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+    .m13-ending-banner {
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--paper-alt);
+      border: 1px solid var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--sans);
+      color: var(--forest);
+    }
+
+    /* Memory-Cord Panel */
+    .cord-panel h3 {
+      margin: 0 0 8px;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--rule-hair);
+      padding-bottom: 6px;
+    }
+    .cord-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cord-item {
+      background: var(--paper);
+      border: 1px solid var(--rule-hair);
+      padding: 8px 10px;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+    }
+    .cord-item .form {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cord-item .morphs {
+      font-family: var(--mono);
+      color: var(--slate);
+      font-size: 0.78rem;
+    }
+    .cord-item .gloss {
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    /* MALI13 Studio Split */
+    .studio-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .studio-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .mali13-textarea {
+      width: 100%;
+      min-height: 460px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      padding: 12px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule-hair);
+      border-radius: var(--radius-sm);
+      resize: vertical;
+    }
+    .inspector-pre {
+      background: var(--paper);
+      border: 1px solid var(--rule-hair);
+      padding: 12px;
+      max-height: 420px;
+      overflow: auto;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 8px 0 0;
+    }
+    .diag-status {
+      font-family: var(--sans);
+      font-size: var(--text-sm);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      background: var(--paper-alt);
+      border-left: 3px solid var(--forest);
+    }
+    .diag-status.err {
+      border-left-color: var(--crimson);
+      color: var(--crimson);
+    }
+  </style>
+</head>
+<body data-root="../.." data-page-id="ed9-karato-engine" data-fullscreen="1">
+  <div class="sheet">
+    <div class="folio-bar">
+      <span>Vol. I, No. 9 &middot; Mande Karato Engine &amp; Live MALI13 Natural-Language Studio</span>
+      <span>Static-First ES Modules &middot; Bambara (<code>bam</code>) + 14 MMS-TTS Stems &middot; Zero Auto Backend Calls</span>
+      <div class="folio-controls">
+        <button id="themeToggle" type="button" aria-pressed="false">Evening</button>
+      </div>
+    </div>
+
+    <nav class="ed-nav" data-chronicle-nav="1" aria-label="Chronicle Editions">
+      <a href="../../index.html">Front Page</a>
+      <a href="index.html">Edition No. 9</a>
+      <a href="play.html" class="active">Karato Engine Studio</a>
+      <a href="../vol-01-no-08/index.html">Edition No. 8</a>
+      <a href="../../leaderboard.html">MALI13 Leaderboard</a>
+    </nav>
+
+    <main class="studio-shell">
+      <div class="studio-toolbar" aria-label="Game Telemetry and Controls">
+        <div class="hud-stats">
+          <div class="hud-pill"><span class="k">Dusu:</span> <span id="hudDusu">100</span></div>
+          <div class="hud-pill"><span class="k">Knots:</span> <span id="hudKnots">0</span></div>
+          <div class="hud-pill"><span class="k">Scene:</span> <span id="hudScene">Loading...</span></div>
+          <div class="hud-pill"><span class="k">Source:</span> <span id="hudSource">world.ir.json</span></div>
+        </div>
+        <div class="hud-controls">
+          <button id="btnRewind" class="studio-btn" type="button" disabled>↺ Sundial Rewind</button>
+          <button id="btnGloss" class="studio-btn active" type="button" aria-pressed="true">Glosses: On</button>
+          <button id="btnSlow" class="studio-btn" type="button" aria-pressed="false">Slow 0.78&times;</button>
+          <button id="btnKora" class="studio-btn" type="button" aria-pressed="false">Kora: Off</button>
+          <button id="btnMute" class="studio-btn" type="button" aria-pressed="false">Audio: On</button>
+          <button id="btnReset" class="studio-btn" type="button">Reset Run</button>
+        </div>
+      </div>
+
+      <div class="studio-tabs" role="tablist" aria-label="Stage and Studio Views">
+        <button class="studio-tab active" role="tab" aria-selected="true" data-tab="stage" type="button">Play Mande Karato</button>
+        <button class="studio-tab" role="tab" aria-selected="false" data-tab="studio" type="button">MALI13 Natural-Language Studio</button>
+        <button class="studio-tab" role="tab" aria-selected="false" data-tab="extensibility" type="button">Coding-Agent Bridge &amp; Extensibility</button>
+      </div>
+
+      <!-- TAB 1: Playable Stage -->
+      <section id="panel-stage" class="studio-panel active" aria-label="Playable Mande Karato Stage">
+        <div class="play-grid">
+          <div class="canvas-card">
+            <div id="canvasMount"></div>
+            <div class="canvas-caption">
+              <span id="canvasCaptionText">Sudano-Sahelian 2D Stage &middot; Reusing Edition No. 8 Sculpted Sprites</span>
+              <span>Static-First &middot; LocalStorage Persistence</span>
+            </div>
+          </div>
+
+          <div class="narrative-card">
+            <div id="newsprintMount">Loading Mande Karato WorldIR...</div>
+          </div>
+
+          <aside class="cord-panel" aria-label="Knotted Memory-Cord">
+            <h3>Kuma-Kɔrɔ Juru (Memory-Cord)</h3>
+            <p id="cordStatus" style="font-family:var(--sans);font-size:0.8rem;color:var(--ink-soft);margin:0 0 10px;">
+              Collect Sebeni Bambara knots as you clear gates and duels.
+            </p>
+            <ul id="cordList" class="cord-list"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: MALI13 Natural-Language Studio -->
+      <section id="panel-studio" class="studio-panel" aria-label="MALI13 Natural-Language Instruction Editor">
+        <div class="studio-split">
+          <div class="editor-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+              <strong style="font-family:var(--sans);">Editable <code>karato/mande-karato.mali13.md</code> (Bambara-First Source)</strong>
+              <div style="display:flex;gap:6px;">
+                <button id="btnCompileRun" class="studio-btn primary" type="button">Compile &amp; Hot-Reload Game</button>
+                <button id="btnReloadCanonical" class="studio-btn" type="button">Restore Canonical Script</button>
+              </div>
+            </div>
+            <textarea id="mali13Editor" class="mali13-textarea" spellcheck="false" aria-label="MALI13 natural language source editor"></textarea>
+            <div id="compileDiag" class="diag-status">Ready. Edit any Bambara scene, choice, or gate and click Compile &amp; Hot-Reload.</div>
+          </div>
+
+          <div class="editor-card">
+            <strong style="font-family:var(--sans);">Live Compiled <code>WorldIR v1.0.0</code> Preview</strong>
+            <p style="font-family:var(--sans);font-size:0.8rem;color:var(--ink-soft);margin:4px 0 8px;">
+              Every compile passes <code>assertValidWorldIR()</code> before replacing the active <code>GameRuntime</code>.
+            </p>
+            <pre id="irPreview" class="inspector-pre">Loading WorldIR...</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Coding-Agent Compiler Bridge & Extensibility Inspector -->
+      <section id="panel-extensibility" class="studio-panel" aria-label="Coding-Agent Compiler Bridge and Extensibility">
+        <div class="studio-split">
+          <div class="editor-card">
+            <strong style="font-family:var(--sans);">Coding-Agent Compiler Bridge (<code>CodingAgentCompilerAdapter.buildPromptPayload</code>)</strong>
+            <p style="font-family:var(--sans);font-size:0.82rem;color:var(--ink-soft);margin:4px 0 10px;">
+              Zero automatic remote calls on GitHub Pages. This read-only inspector shows the exact schema-constrained prompt payload emitted for an external coding agent (bounded by <code>AbortController</code> timeout + <code>validateWorldIR</code> gate).
+            </p>
+            <button id="btnRefreshPrompt" class="studio-btn" type="button">Refresh Prompt Payload From Editor</button>
+            <pre id="agentPromptPreview" class="inspector-pre"></pre>
+          </div>
+
+          <div class="editor-card">
+            <strong style="font-family:var(--sans);"><code>PluginRegistry</code> Live Extensibility Inspector</strong>
+            <p style="font-family:var(--sans);font-size:0.82rem;color:var(--ink-soft);margin:4px 0 10px;">
+              Registered MALI13 language packs (loaded from <code>karato/lang-packs.json</code>), condition/effect verbs, renderers, and compilers.
+            </p>
+            <pre id="registryPreview" class="inspector-pre"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <div><strong>The Sebeni Chronicle</strong> &middot; Edition No. 9 Fullscreen Engine &amp; MALI13 Studio &middot; Crediting Antigravity Team, Adaption Labs, NVIDIA Build, and <code>Gemini 4 Neon-High-Orchestrator</code>.</div>
+      <div><a href="index.html">&larr; Back to Edition No. 9 Dispatch</a> &middot; <a href="../vol-01-no-08/index.html">Edition No. 8 Origin &rarr;</a></div>
+    </footer>
+  </div>
+
+  <script src="../../assets/chronicle.js"></script>
+  <script type="module">
+    import { validateWorldIR } from "./engine/ir-schema.js";
+    import { createDefaultRegistry } from "./engine/plugin-registry.js";
+    import { DeterministicMali13Compiler, CodingAgentCompilerAdapter } from "./engine/compiler.js";
+    import { GameRuntime } from "./engine/runtime.js";
+    import { NewsprintStageRenderer } from "./engine/renderers/newsprint-stage.js";
+    import { CanvasStageRenderer } from "./engine/renderers/canvas-stage.js";
+    import { BrowserAudioAdapter } from "./engine/adapters/audio.js";
+    import { BrowserStorageAdapter } from "./engine/adapters/storage.js";
+
+    const STORAGE_SLOT = "mande-karato-v1";
+    const registry = createDefaultRegistry();
+    const detCompiler = new DeterministicMali13Compiler(registry);
+    registry.registerCompiler("deterministic-mali13", detCompiler);
+
+    const agentBridge = new CodingAgentCompilerAdapter({
+      model: "coding-agent-mali13",
+    });
+    registry.registerCompiler("coding-agent-preview", agentBridge);
+
+    const audio = new BrowserAudioAdapter({ assetBase: "../../assets/mande_karato" });
+    const storage = new BrowserStorageAdapter({ namespace: "chronicle.ed9.karato" });
+
+    let showGlosses = true;
+    let slowMode = false;
+    let koraOn = false;
+    let muted = false;
+    let canonicalSource = "";
+    let runtime = null;
+    let unsubHud = null;
+
+    const newsprintRenderer = new NewsprintStageRenderer({ showGlosses, audio });
+    const canvasRenderer = new CanvasStageRenderer({ width: 640, height: 320 });
+    registry.registerRenderer("newsprint-stage", () => newsprintRenderer);
+    registry.registerRenderer("canvas-stage", () => canvasRenderer);
+
+    const els = {
+      hudDusu: document.getElementById("hudDusu"),
+      hudKnots: document.getElementById("hudKnots"),
+      hudScene: document.getElementById("hudScene"),
+      hudSource: document.getElementById("hudSource"),
+      btnRewind: document.getElementById("btnRewind"),
+      btnGloss: document.getElementById("btnGloss"),
+      btnSlow: document.getElementById("btnSlow"),
+      btnKora: document.getElementById("btnKora"),
+      btnMute: document.getElementById("btnMute"),
+      btnReset: document.getElementById("btnReset"),
+      canvasMount: document.getElementById("canvasMount"),
+      newsprintMount: document.getElementById("newsprintMount"),
+      cordList: document.getElementById("cordList"),
+      cordStatus: document.getElementById("cordStatus"),
+      editor: document.getElementById("mali13Editor"),
+      compileDiag: document.getElementById("compileDiag"),
+      irPreview: document.getElementById("irPreview"),
+      agentPromptPreview: document.getElementById("agentPromptPreview"),
+      registryPreview: document.getElementById("registryPreview"),
+      btnCompileRun: document.getElementById("btnCompileRun"),
+      btnReloadCanonical: document.getElementById("btnReloadCanonical"),
+      btnRefreshPrompt: document.getElementById("btnRefreshPrompt"),
+    };
+
+    function renderCord(rt) {
+      const knots = rt.getMemoryCord();
+      els.cordList.replaceChildren();
+      if (!knots.length) {
+        els.cordStatus.textContent = "No knots tied yet. Answer the First Bùlon gate or receive Màma Kɔrɔ's testimony.";
+        return;
+      }
+      els.cordStatus.textContent = `${knots.length} Sebeni Bambara knot${knots.length === 1 ? "" : "s"} recorded on your cord:`;
+      for (const entry of knots) {
+        const li = document.createElement("li");
+        li.className = "cord-item";
+        const form = document.createElement("div");
+        form.className = "form";
+        form.textContent = entry.form || entry.id;
+        li.appendChild(form);
+        if (Array.isArray(entry.morphs) && entry.morphs.length) {
+          const m = document.createElement("div");
+          m.className = "morphs";
+          m.textContent = entry.morphs.join(" + ");
+          li.appendChild(m);
+        }
+        if (entry.gloss) {
+          const g = document.createElement("div");
+          g.className = "gloss";
+          g.textContent = entry.gloss;
+          li.appendChild(g);
+        }
+        if (entry.audio) {
+          const play = document.createElement("button");
+          play.type = "button";
+          play.className = "m13-btn";
+          play.style.marginTop = "6px";
+          play.textContent = "▶ Lamɛn";
+          play.addEventListener("click", () => audio.playStem(entry.audio));
+          li.appendChild(play);
+        }
+        els.cordList.appendChild(li);
+      }
+    }
+
+    function updateHud(rt, snapshot) {
+      const scene = rt.getCurrentScene();
+      els.hudDusu.textContent = String(snapshot.stats?.dusu ?? 100);
+      els.hudKnots.textContent = String(snapshot.memoryCord?.length ?? snapshot.stats?.knots ?? 0);
+      els.hudScene.textContent = scene ? scene.title : snapshot.sceneId;
+      els.btnRewind.disabled = !rt.canRewind();
+      renderCord(rt);
+    }
+
+    function mountWorld(worldIR, sourceLabel, restoreSave = false) {
+      if (unsubHud) {
+        unsubHud();
+        unsubHud = null;
+      }
+      runtime = new GameRuntime(worldIR, { registry, maxHistory: 32 });
+      runtime.start();
+
+      if (restoreSave) {
+        const saved = storage.load(STORAGE_SLOT);
+        if (saved && saved.worldId === worldIR.id) {
+          try {
+            runtime.loadSnapshot(saved);
+          } catch (_err) {
+            storage.clear(STORAGE_SLOT);
+          }
+        }
+      }
+
+      canvasRenderer.mount(els.canvasMount, runtime);
+      newsprintRenderer.mount(els.newsprintMount, runtime);
+
+      unsubHud = runtime.subscribe((evt) => {
+        if (!evt || !evt.snapshot) return;
+        updateHud(runtime, evt.snapshot);
+        storage.save(STORAGE_SLOT, evt.snapshot);
+      });
+
+      els.hudSource.textContent = sourceLabel;
+      els.irPreview.textContent = JSON.stringify(worldIR, null, 2);
+      updateHud(runtime, runtime.getSnapshot());
+    }
+
+    function refreshPromptPreview() {
+      const payload = agentBridge.buildPromptPayload(els.editor.value || canonicalSource, {
+        lang: "bam",
+        assetBase: "../../assets/mande_karato",
+      });
+      els.agentPromptPreview.textContent = JSON.stringify(payload, null, 2);
+    }
+
+    function renderRegistryInspector() {
+      const summary = {
+        languagePacks: registry.listLanguagePacks().map((p) => ({
+          code: p.code,
+          name: p.name,
+          status: p.status || "registered",
+          orthography: p.orthography || "DNAFLA",
+        })),
+        compilers: registry.listCompilers(),
+        renderers: registry.listRenderers(),
+        coreConditions: ["hasFlag", "notFlag", "statAtLeast", "statAtMost", "hasKnot"],
+        coreEffects: ["setFlag", "addStat", "setStat", "knot", "log"],
+      };
+      els.registryPreview.textContent = JSON.stringify(summary, null, 2);
+    }
+
+    // Tab switching
+    document.querySelectorAll(".studio-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll(".studio-tab").forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle("active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        document.querySelectorAll(".studio-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `panel-${target}`);
+        });
+      });
+    });
+
+    // Controls
+    els.btnRewind.addEventListener("click", () => {
+      if (runtime && runtime.canRewind()) {
+        runtime.rewind();
+        audio.playRewind();
+      }
+    });
+    els.btnGloss.addEventListener("click", () => {
+      showGlosses = !showGlosses;
+      newsprintRenderer.setShowGlosses(showGlosses);
+      els.btnGloss.classList.toggle("active", showGlosses);
+      els.btnGloss.setAttribute("aria-pressed", String(showGlosses));
+      els.btnGloss.textContent = showGlosses ? "Glosses: On" : "Glosses: Off";
+    });
+    els.btnSlow.addEventListener("click", () => {
+      slowMode = !slowMode;
+      audio.setSlowMode(slowMode);
+      els.btnSlow.classList.toggle("active", slowMode);
+      els.btnSlow.setAttribute("aria-pressed", String(slowMode));
+    });
+    els.btnKora.addEventListener("click", () => {
+      koraOn = !koraOn;
+      if (koraOn) audio.startAmbientKora();
+      else audio.stopAmbientKora();
+      els.btnKora.classList.toggle("active", koraOn);
+      els.btnKora.setAttribute("aria-pressed", String(koraOn));
+      els.btnKora.textContent = koraOn ? "Kora: On" : "Kora: Off";
+    });
+    els.btnMute.addEventListener("click", () => {
+      muted = !muted;
+      audio.setMuted(muted);
+      if (muted) {
+        koraOn = false;
+        els.btnKora.classList.remove("active");
+        els.btnKora.textContent = "Kora: Off";
+      }
+      els.btnMute.textContent = muted ? "Audio: Muted" : "Audio: On";
+      els.btnMute.setAttribute("aria-pressed", String(muted));
+    });
+    els.btnReset.addEventListener("click", () => {
+      storage.clear(STORAGE_SLOT);
+      if (runtime) {
+        runtime.reset();
+        runtime.start();
+      }
+    });
+
+    // Live compile & hot-reload
+    els.btnCompileRun.addEventListener("click", () => {
+      try {
+        const compiledIR = detCompiler.compile(els.editor.value, {
+          lang: "bam",
+          assetBase: "../../assets/mande_karato",
+        });
+        const check = validateWorldIR(compiledIR);
+        if (!check.valid) {
+          const msg = (check.issues || []).map((i) => `${i.path}: ${i.message}`).join("; ") || "Compilation failed.";
+          els.compileDiag.className = "diag-status err";
+          els.compileDiag.textContent = `Validation failed: ${msg}`;
+          return;
+        }
+        storage.clear(STORAGE_SLOT);
+        mountWorld(compiledIR, "live .mali13.md", false);
+        refreshPromptPreview();
+        els.compileDiag.className = "diag-status";
+        els.compileDiag.textContent = `Compiled ${compiledIR.scenes.length} scenes cleanly (WorldIR v${compiledIR.schemaVersion}) and hot-reloaded the active stage.`;
+      } catch (err) {
+        els.compileDiag.className = "diag-status err";
+        els.compileDiag.textContent = `CompileError: ${err.message}`;
+      }
+    });
+
+    els.btnReloadCanonical.addEventListener("click", () => {
+      els.editor.value = canonicalSource;
+      els.compileDiag.className = "diag-status";
+      els.compileDiag.textContent = "Restored canonical karato/mande-karato.mali13.md.";
+    });
+    els.btnRefreshPrompt.addEventListener("click", refreshPromptPreview);
+
+    // Re-render canvas when Evening/Newsprint theme toggles
+    const themeBtn = document.getElementById("themeToggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        setTimeout(() => {
+          if (runtime) canvasRenderer.render(runtime.getSnapshot());
+        }, 0);
+      });
+    }
+
+    // Static-first boot (0 remote calls)
+    async function boot() {
+      const [worldRes, mdRes, packsRes] = await Promise.all([
+        fetch("./karato/world.ir.json"),
+        fetch("./karato/mande-karato.mali13.md"),
+        fetch("./karato/lang-packs.json"),
+      ]);
+      const worldIR = await worldRes.json();
+      canonicalSource = await mdRes.text();
+      const packsJson = await packsRes.json();
+
+      if (Array.isArray(packsJson.packs)) {
+        for (const pack of packsJson.packs) {
+          registry.registerLanguagePack(pack);
+        }
+      }
+
+      els.editor.value = canonicalSource;
+      mountWorld(worldIR, "world.ir.json", true);
+      refreshPromptPreview();
+      renderRegistryInspector();
+    }
+
+    boot().catch((err) => {
+      els.newsprintMount.textContent = `Failed to load Mande Karato WorldIR: ${err.message}`;
+    });
+  </script>
+</body>
+</html>

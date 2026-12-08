@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="newsprint">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edition No. 9 | The Sebeni Chronicle (MALI13-First Interactive Narrative Game Engine)</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon-192x192.png" />
+  <link rel="shortcut icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../../assets/chronicle.css" />
+  <style>
+    .ed9-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+    .ed9-kpi {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-hair);
+      border-top: 3px solid var(--crimson);
+      padding: 12px 14px;
+    }
+    .ed9-kpi-val {
+      font-family: var(--sans);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .ed9-kpi-label {
+      font-family: var(--sans);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+    .ed9-layer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 18px 0 26px;
+    }
+    .ed9-layer-card {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-hair);
+      padding: 14px 16px;
+    }
+    .ed9-layer-tag {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+    .ed9-layer-card h4 {
+      margin: 0 0 8px;
+      font-family: var(--sans);
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .ed9-layer-card p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .ed9-code-block {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-hair);
+      border-left: 3px solid var(--slate);
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 14px 0 22px;
+      white-space: pre;
+    }
+    .ed9-cta-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--paper-card);
+      border: 1px solid var(--rule-heavy);
+      padding: 16px 20px;
+      margin: 22px 0;
+    }
+    .ed9-cta-banner h3 {
+      margin: 0 0 4px;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+    }
+    .ed9-cta-banner p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    .ed9-lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 16px 0 24px;
+    }
+    .ed9-lang-card {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-hair);
+      padding: 12px 14px;
+      font-family: var(--sans);
+      font-size: var(--text-sm);
+    }
+    .ed9-lang-card strong {
+      color: var(--ink);
+    }
+    .ed9-lang-card .meta {
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+    .ed9-lang-card .greet {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body data-root="../.." data-page-id="vol-01-no-09">
+  <div class="sheet">
+    <div class="folio-bar">
+      <span>Vol. I, No. 9 &middot; December 8, 2026 &middot; Issue 11</span>
+      <span>Antigravity Team &middot; Adaption Labs &times; NVIDIA Build &middot; by s7d11</span>
+      <div class="folio-controls">
+        <button id="themeToggle" type="button" aria-pressed="false">Evening</button>
+        <button type="button" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <h1><a href="../../index.html">The Sebeni Chronicle</a></h1>
+      <p class="subtitle">A lightweight, web-deployable, extensible interactive-narrative game engine built on MALI13-first natural-language instructions and validated by cleanly re-developing <em>Mande Karato</em>.</p>
+    </header>
+
+    <nav class="ed-nav" data-chronicle-nav="1" aria-label="Chronicle Editions">
+      <a href="../../index.html">Front Page</a>
+      <a href="index.html" class="active">Edition No. 9</a>
+      <a href="play.html">Karato Engine Studio</a>
+      <a href="../vol-01-no-08/index.html">Edition No. 8</a>
+      <a href="../vol-01-no-07/index.html">Edition No. 7</a>
+      <a href="../../leaderboard.html">MALI13 Leaderboard</a>
+    </nav>
+
+    <article class="article-body">
+      <h2 class="lead-headline">MALI13-First Natural-Language Game Engine: Authoring <em>Mande Karato</em> as Declarative Bambara Instructions</h2>
+      <p class="deck"><strong>Objective &amp; Shipped Result:</strong> Edition No. 8 proved that finite-state Bambara morphology can power playable immersion, but its worlds were hardcoded in imperative scripts. <strong>Edition No. 9</strong> extracts a zero-dependency, browser-native ES-module game engine where authors write worlds directly in <strong>Bambara-first natural-language instructions</strong> (<code>.mali13.md</code>), compile them into a strictly validated <strong>WorldIR v1.0.0</strong> via either a deterministic client-side compiler or a pluggable <strong>Coding-Agent Compiler Adapter</strong>, and execute them on a pure, headless-testable runtime.</p>
+      <div class="byline">Vol. I, Edition No. 9 &middot; Sebeni Interactive Engine Desk &middot; Built with Antigravity Team &amp; <code>Gemini 4 Neon-High-Orchestrator</code> &middot; <a href="play.html">Launch Playable Stage &amp; Live MALI13 Studio &rarr;</a></div>
+
+      <div class="ed9-kpi-grid" aria-label="Engine Summary Metrics">
+        <div class="ed9-kpi">
+          <div class="ed9-kpi-val">8 ES Modules</div>
+          <div class="ed9-kpi-label">Zero npm dependencies, zero build step, native browser &amp; Node.js</div>
+        </div>
+        <div class="ed9-kpi">
+          <div class="ed9-kpi-val">10 Scenes &middot; 14 Stems</div>
+          <div class="ed9-kpi-label">Full <em>Mande Karato</em> vertical slice compiled from <code>.mali13.md</code></div>
+        </div>
+        <div class="ed9-kpi">
+          <div class="ed9-kpi-val">0 Auto Calls</div>
+          <div class="ed9-kpi-label">100% static-first on GitHub Pages; Coding-Agent compiler opt-in</div>
+        </div>
+        <div class="ed9-kpi">
+          <div class="ed9-kpi-val">5 MALI13 Packs</div>
+          <div class="ed9-kpi-label">Flagship <code>bam</code> + extensible <code>ful</code>, <code>ses</code>, <code>mey</code>, <code>bmq</code> hooks</div>
+        </div>
+      </div>
+
+      <div class="ed9-cta-banner">
+        <div>
+          <h3>Play <em>Mande Karato</em> &amp; Edit Its Bambara Source Live</h3>
+          <p>Explore the 2D Sudano-Sahelian canvas stage, Light Newsprint narrative prose, 14 MMS-TTS Bambara audio stems, Sundial Rewind, Knotted Memory-Cord, and live <code>.mali13.md</code> re-compiler.</p>
+        </div>
+        <a class="btn-link btn-primary" href="play.html">Open Karato Engine Studio &rarr;</a>
+      </div>
+
+      <div class="news-cols-2">
+        <p class="dropcap"><strong>Why Separate Authoring From Engine Code?</strong> In <a href="../vol-01-no-08/index.html">Edition No. 8</a>, <em>Mande Karato</em> demonstrated how Bambara morphotactics&mdash;<code>-w</code> plural bridges, <code>-tɔ</code> statives, and <code>bùlon</code> call-and-answer greetings&mdash;can act as game mechanics. Yet every scene, sprite coordinate, gate check, and DOM node was intertwined inside imperative observatory scripts. A linguist or storyteller who wanted to add a Fulfulde courtyard or revise a Bambara proverb had to edit JavaScript state handlers by hand.</p>
+        <p><strong>The Edition No. 9 Paradigm:</strong> Edition No. 9 inverts that relationship. The game is authored as plain, human-readable <strong>MALI13-first natural-language instructions</strong> (<code>karato/mande-karato.mali13.md</code>) using Bambara structural headings (<code># DUNIYA:</code>, <code>## MƆGƆW</code>, <code>## YƆRƆ</code>, <code>### DA</code>, <code>### KƐLƐ</code>) with DNAFLA orthography (<code>ɛ, ɔ, ɲ, ŋ</code>) and optional bilingual glosses. A layered compiler pipeline transforms those instructions into a strict, versioned <strong>WorldIR v1.0.0</strong> contract consumed by a pure, zero-DOM deterministic runtime.</p>
+      </div>
+
+      <h3>1. Layered Software-Craftsmanship Architecture</h3>
+      <p>Following strict dependency inversion (System Context &rarr; Logical &rarr; Runtime &rarr; Deployment), dependencies point strictly inward toward the domain core. Core modules (<code>ir-schema.js</code>, <code>plugin-registry.js</code>, <code>compiler.js</code>, <code>runtime.js</code>) never touch <code>window</code>, <code>document</code>, <code>Audio</code>, or <code>localStorage</code>, allowing identical deterministic execution in both desktop/mobile browsers and headless Node.js/pytest verification.</p>
+
+      <div class="ed9-layer-grid">
+        <div class="ed9-layer-card">
+          <div class="ed9-layer-tag">Layer 1 &middot; Authoring Spec</div>
+          <h4>MALI13-First <code>.mali13.md</code></h4>
+          <p>Bambara-first natural-language script declaring world stats, flags, cast, scenes, Sebeni morpheme tags (<code>@sebeni:</code>), conditional choices (<code>@ni:</code> / <code>@kɛ:</code>), morphotactic gates (<code>### DA</code>), and multi-round duels (<code>### KƐLƐ</code>).</p>
+        </div>
+        <div class="ed9-layer-card">
+          <div class="ed9-layer-tag">Layer 2 &middot; Compiler Core</div>
+          <h4>Deterministic + Coding-Agent</h4>
+          <p><code>DeterministicMali13Compiler</code> compiles <code>.mali13.md</code> instantly offline in browser or Node. <code>CodingAgentCompilerAdapter</code> wraps opt-in LLM/agent compilation with <code>AbortController</code> timeouts, bounded retries, and mandatory <code>validateWorldIR</code> gating.</p>
+        </div>
+        <div class="ed9-layer-card">
+          <div class="ed9-layer-tag">Layer 3 &middot; Pure Runtime</div>
+          <h4><code>GameRuntime</code> &amp; <code>PluginRegistry</code></h4>
+          <p>Command-Query Separated state machine with immutable snapshots, bounded 32-step Sundial Rewind history, Knotted Memory-Cord tracking, gate/duel resolution, and an open registry for MALI13 language packs, verbs, compilers, and renderers.</p>
+        </div>
+        <div class="ed9-layer-card">
+          <div class="ed9-layer-tag">Layer 4 &middot; Delivery Adapters</div>
+          <h4>Newsprint, Canvas, Audio, Save</h4>
+          <p><code>NewsprintStageRenderer</code> and <code>CanvasStageRenderer</code> subscribe to the exact same runtime event bus, paired with <code>BrowserAudioAdapter</code> (reusing Edition No. 8&rsquo;s 14 <code>.ogg</code> stems + synthesized Kora) and <code>BrowserStorageAdapter</code>.</p>
+        </div>
+      </div>
+
+      <h3>2. Bambara-First Natural-Language Instruction Excerpt</h3>
+      <p>Below is an actual excerpt from <code>karato/mande-karato.mali13.md</code>. Both the deterministic browser compiler and the pluggable coding-agent compiler target the identical <code>WorldIR v1.0.0</code> schema:</p>
+      <div class="ed9-code-block"># DUNIYA: Mande Karato — Kuma-Kɔrɔ Sira
+Kan: bam
+Daminɛ: niarela_dawn
+Jate: dusu=100, knots=0
+Taamasyɛn: cord_unlocked=false, hidden=false, gate_open=false, bridge_active=false, parts_open=false, duel_won=false
+
+## YƆRƆ first_bulon: Bùlon Fɔlɔ (First Gatehouse)
+@sigiyɔrɔ: Niaréla Gatehouse · Act 1
+@mɔgɔ: sentry
+@kan: audio/bam/djelia_ch1_03_prompt.ogg
+@sebeni: bùlon = bùlon (N: traditional entrance vestibule)
+
+### DA gate_first_bulon: Bùlon Fɔlɔ Da (Call-and-Answer Gate)
+@mechanic: call-and-answer
+@prompt: I ni sɔgɔma! Jɔn bɛ bùlon da la? [en: Good morning! Who stands at the gatehouse?]
+@success: cistern_bridge
+ok: Nba! Nsan bɛ yan — Màma Kɔrɔ ka kuma bɛ n bolo. | @kan: audio/bam/djelia_ch1_03_ans_ok.ogg | @kɛ: setFlag(gate_open,true); setFlag(cord_unlocked,true); addStat(dusu,15); knot(bam-ch1-03-blon-gate)</div>
+
+      <h3>3. Clean Re-Development Benchmark: Edition No. 8 vs. Edition No. 9</h3>
+      <p>To prove the engine is not a toy abstraction, we re-developed the full <em>Mande Karato</em> vertical slice&mdash;all 10 scenes, 7 characters, 14 <code>facebook/mms-tts-bam</code> audio stems, shadow-alcove stealth &amp; Sundial Rewind, First Bùlon Call-and-Answer, Plural Bridge (<code>kaba &rarr; kabaw</code>), Gates of Parts (<code>kára + -tɔ &rarr; kárato</code>), 3-beat Dusu Proverbial Duel, and a new MALI13 Polyglot Courtyard&mdash;strictly through Layer 1 instructions.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Architectural Axis</th>
+              <th>Edition No. 8 (Imperative Observatories)</th>
+              <th>Edition No. 9 (MALI13-First Engine)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Game Authoring Format</strong></td>
+              <td>Hardcoded JavaScript scene &amp; room handlers inside <code>mount.js</code> and <code>dos_pop.js</code></td>
+              <td>Declarative Bambara-first natural-language script (<code>karato/mande-karato.mali13.md</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Compiler &amp; Validation</strong></td>
+              <td>Offline Python JSON prep only; no schema-gated live authoring loop</td>
+              <td><code>DeterministicMali13Compiler</code> + opt-in <code>CodingAgentCompilerAdapter</code> gated by <code>validateWorldIR</code> v1.0.0</td>
+            </tr>
+            <tr>
+              <td><strong>Core / DOM Separation</strong></td>
+              <td>Game logic coupled directly to Three.js / Canvas / DOM elements</td>
+              <td>Zero-DOM pure ES-module <code>GameRuntime</code>; identical snapshots in browser &amp; headless Node.js</td>
+            </tr>
+            <tr>
+              <td><strong>Multi-Language Extensibility</strong></td>
+              <td>Bambara (<code>bam</code>) hardcoded throughout UI and mechanics</td>
+              <td><code>PluginRegistry</code> with hot-pluggable MALI13 packs (<code>bam</code>, <code>ful</code>, <code>ses</code>, <code>mey</code>, <code>bmq</code>) &amp; custom verbs</td>
+            </tr>
+            <tr>
+              <td><strong>Live Authoring &amp; Hot-Reload</strong></td>
+              <td>Requires editing JS source and refreshing</td>
+              <td>Browser-side MALI13 Studio compiles &amp; hot-reloads edited Bambara instructions in &lt;10 ms</td>
+            </tr>
+            <tr>
+              <td><strong>Audio &amp; Visual Continuity</strong></td>
+              <td>14 <code>mms-tts-bam</code> <code>.ogg</code> stems + sculpted RGBA sprites</td>
+              <td>100% reused read-only via <code>assetBase: "../../assets/mande_karato"</code> (zero duplication)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4. MALI13 Extensibility: Beyond Bambara Without Touching Core Code</h3>
+      <p>The <code>PluginRegistry</code> decouples language keywords, orthographic normalization, condition/effect verbs, renderers, and compiler backends from <code>GameRuntime</code>. Loading <code>karato/lang-packs.json</code> registers native structural keywords and UI labels across five Malian national languages with zero edits to <code>runtime.js</code> or <code>ir-schema.js</code>:</p>
+
+      <div class="ed9-lang-grid" id="ed9LangGrid">
+        <div class="ed9-lang-card">
+          <strong>Bamanankan (<code>bam</code>)</strong>
+          <div class="meta">Flagship &middot; DNAFLA (ɛ, ɔ, ɲ, ŋ) &middot; <code>DUNIYA / YƆRƆ / DA / KƐLƐ</code></div>
+          <div class="greet">&ldquo;I ni sɔgɔma! &rarr; Nba! Hɛɛrɛ sira?&rdquo;</div>
+        </div>
+        <div class="ed9-lang-card">
+          <strong>Fulfulde Maasina (<code>ful</code>)</strong>
+          <div class="meta">Extension &middot; DNAFLA (ɓ, ɗ, ƴ, ŋ, ɲ) &middot; <code>ADUNA / NOKKU / DAMMUGAL</code></div>
+          <div class="greet">&ldquo;Jam waali! &rarr; Jam tan!&rdquo;</div>
+        </div>
+        <div class="ed9-lang-card">
+          <strong>Koyraboro Senni (<code>ses</code>)</strong>
+          <div class="meta">Extension &middot; DNAFLA (ŋ, ɲ) &middot; <code>ADDUɲA / NANGU / HUGOO-ME</code></div>
+          <div class="greet">&ldquo;Mate ni kani? &rarr; Baani sami!&rdquo;</div>
+        </div>
+        <div class="ed9-lang-card">
+          <strong>Hassaniyya (<code>mey</code>) &amp; Bomu (<code>bmq</code>)</strong>
+          <div class="meta">Registry Stubs &middot; Ready for MALI13 community packs</div>
+          <div class="greet">Pluggable via <code>registry.registerLanguagePack(pack)</code></div>
+        </div>
+      </div>
+
+      <h3>5. Coding-Agent Compiler Bridge (Opt-In, Schema-Gated)</h3>
+      <p>While the default static GitHub Pages runtime runs <code>DeterministicMali13Compiler</code> offline at zero cost, <code>CodingAgentCompilerAdapter</code> formalizes how an external coding agent (such as an Antigravity or NVIDIA Build / Adaption Labs agent) can compile freeform MALI13 natural-language prose into the exact same <code>WorldIR v1.0.0</code> format. Every agent response is bounded by an <code>AbortController</code> timeout (15 s default, max 1 retry) and rejected cleanly with typed <code>IRValidationError</code> diagnostics if any scene link, speaker ID, or gate invariant fails validation. You can inspect the exact live prompt payload inside the <a href="play.html"><strong>Karato Engine Studio &rarr;</strong></a>.</p>
+    </article>
+
+    <footer class="colophon">
+      <div><strong>The Sebeni Chronicle</strong> &middot; Vol. I, No. 9 &middot; Built by s7d11 with Antigravity Team, Adaption Labs, NVIDIA Build, and <code>Gemini 4 Neon-High-Orchestrator</code>.</div>
+      <div>Morphotactics &amp; Bambara audio stems reused read-only from <a href="https://github.com/mlsftwrs/sebeni" target="_blank" rel="noopener">mlsftwrs/sebeni</a> &amp; Edition No. 8 &middot; 100% Static-First GitHub Pages.</div>
+    </footer>
+  </div>
+
+  <script src="../../assets/chronicle.js"></script>
+</body>
+</html>
