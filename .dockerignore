@@ -7,7 +7,7 @@ __pycache__
 data/
 reports/
 tests/
-bench/
+bench/data/
 api/
 scripts/
 docs/
@@ -17,6 +17,9 @@ site/supplements/
 site/*.html
 site/data/*.json
 !site/data/sebeni_grammar_*.json
+!site/data/leaderboard.json
+!site/data/edition5.json
+!site/data/vol1_ed6.json
 *.pdf
 *.webp
 *.png
