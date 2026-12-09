@@ -460,6 +460,42 @@
         const modeEl = document.getElementById("ed10ModeLabel");
         if (modeEl) modeEl.textContent = `Could not load edition10_empirical.json (${err.message})`;
       }
+
+      // Auto-hydrate live read-only telemetry from Railway (falls back silently to static baseline if stopped)
+      const RAILWAY_LIVE_STATE = "https://bulon-ed10-api-production.up.railway.app/api/ed10/state";
+      async function refreshLiveLandingTelemetry() {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4500);
+        try {
+          const r = await fetch(RAILWAY_LIVE_STATE, { signal: ctrl.signal, cache: "no-store" });
+          if (!r.ok) return;
+          const live = await r.json();
+          const p = live.progress || {};
+          const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+          const modeEl = document.getElementById("ed10ModeLabel");
+          if (modeEl) {
+            const activeCount = Array.isArray(p.active_desks) ? p.active_desks.length : Number(p.active_desks || 0);
+            const stateTag = live.status === "sealed_on_hf"
+              ? "Sealed on Hugging Face"
+              : (live.status === "running" ? `LIVE · ${activeCount} Active Desk${activeCount === 1 ? "" : "s"}` : (live.mode_label || live.status || "Live"));
+            modeEl.textContent = `${stateTag} (${p.total_pages ?? 0} / ${p.target_pages ?? 2600} pp)`;
+          }
+          if (typeof p.total_pages === "number") {
+            setTxt("kpiSealed", `${p.total_pages} / ${p.target_pages ?? 2600}`);
+          }
+          if (p.total_pages > 0) {
+            setTxt("kpiAttested", pct(p.mean_attested_ratio));
+            setTxt("kpiDeduced", pct(p.mean_deduced_ratio));
+            setTxt("kpiHallucination", pct(p.ungrounded_hallucination_rate));
+          }
+        } catch (_offline) {
+          // Railway stopped or unreachable: keep static baseline cleanly
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      refreshLiveLandingTelemetry();
+      setInterval(refreshLiveLandingTelemetry, 15000);
     })();
   </script>
 </body>

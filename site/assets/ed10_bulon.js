@@ -457,9 +457,10 @@ class GreatBulonObservatory {
     this._bindThemeObserver();
     this._bindCanvasClick();
 
-    // Opt-in live connection ONLY if ?live=1 is explicitly present
+    // Auto-connect to the uninterruptible Railway read-only stream unless ?static=1 is set;
+    // falls back seamlessly to the already-loaded static snapshot if Railway is stopped/offline.
     const qs = new URLSearchParams(window.location.search);
-    if (qs.get("live") === "1" && this.liveOrigin) {
+    if (qs.get("static") !== "1" && this.liveOrigin) {
       this._connectLive();
     }
 
