@@ -20,8 +20,9 @@
 | **Vol. I · No. 7** · *Swarm-Sebeni Civilization (5 Grammars)* | 2026-12-06 | [`vol-01-no-07/`](https://s7d11.github.io/chronicles/editions/vol-01-no-07/) | [Civilization Atlas](https://s7d11.github.io/chronicles/editions/vol-01-no-07/arena.html) · [Empirical Report (PDF)](https://s7d11.github.io/chronicles/editions/vol-01-no-07/swarm_sebeni_empirical_report.pdf) | 870 episodes (`bam`, `ful`, `mey`, `bmq`, `ses`) |
 | **Vol. I · No. 8** · *Mande Karato (Playable Bambara Immersion)* | 2026-12-06 | [`vol-01-no-08/`](https://s7d11.github.io/chronicles/editions/vol-01-no-08/) | [Mande Karato (3D)](https://s7d11.github.io/chronicles/editions/vol-01-no-08/play.html) · [MS-DOS PoP (1989)](https://s7d11.github.io/chronicles/editions/vol-01-no-08/dos.html) · [Karato Story Bible](https://s7d11.github.io/chronicles/editions/vol-01-no-08/bible.html) | 14 `mms-tts-bam` `.ogg` stems · `site/assets/mande_karato/` |
 | **Vol. I · No. 9** · *MALI13-First Narrative Game Engine* | 2026-12-08 | [`vol-01-no-09/`](https://s7d11.github.io/chronicles/editions/vol-01-no-09/) | [Karato Engine Studio](https://s7d11.github.io/chronicles/editions/vol-01-no-09/play.html) · [Architecture Spec](docs/vol-01-no-09-engine-architecture.md) | `site/editions/vol-01-no-09/karato/world.ir.json` |
+| **Vol. I · No. 10 (Finale)** · *The Great Bùlon Scriptorium* | 2026-12-08 | [`vol-01-no-10/`](https://s7d11.github.io/chronicles/editions/vol-01-no-10/) | [Great Bùlon (3D Hall)](https://s7d11.github.io/chronicles/editions/vol-01-no-10/bulon.html) · [Empirical Report](reports/vol1_ed10_empirical_analysis.md) | [`s7d11/chronicles-edition10-library`](https://huggingface.co/datasets/s7d11/chronicles-edition10-library) |
 
-### Recent Editions Summary (Vol. I · No. 6 – No. 9)
+### Recent Editions Summary (Vol. I · No. 6 – No. 10 Finale)
 
 - **Edition No. 6 (`vol-01-no-06`):** Sealed 9/9 completed Forward Linguistic Grounding runs across overlapping Malian `sebeni` × `YazoPi/bible-pairs` languages (Adaption Labs + NVIDIA Build): induced rulebooks cut TER on 9/9 languages (mean `-12.14`) and raised chrF++ on 8/9 (`myk +11.84`, `spp +9.67`, `mwk +9.00`, `taq +7.52`), paired with the interactive [Grounding Lab](https://s7d11.github.io/chronicles/editions/vol-01-no-06/grounding.html).
 - **Edition No. 7 (`vol-01-no-07`):** Sealed 870-episode multi-era civilization benchmark (Run 1: 105 eps; Run 2: 765 eps) testing immutable `mlsftwrs/sebeni` FSTs across `bam`, `ful`, `mey`, `bmq`, and `ses`, confirming anti-drift stability (`H1`) and spatial dialects (`H4`, 4.3× `D_JS` lift) while falsifying `H2`, `H3`, `H5`, `H6`, and `H7` under BY-FDR, paired with the 2D parchment [Civilization Atlas](https://s7d11.github.io/chronicles/editions/vol-01-no-07/arena.html).
@@ -33,6 +34,7 @@
   - **Zero-Dependency Web Engine (`site/editions/vol-01-no-09/engine/`):** `ir-schema.js` (`WorldIR v1.0.0`), `plugin-registry.js` (MALI13 language packs + custom verbs/compilers/renderers), `compiler.js` (`DeterministicMali13Compiler` + opt-in `CodingAgentCompilerAdapter`), `runtime.js` (pure zero-DOM `GameRuntime` with Sundial Rewind & Knotted Memory-Cord), `renderers/` (`newsprint-stage.js`, `canvas-stage.js`), and `adapters/` (`audio.js`, `storage.js`).
   - **Mande Karato Declarative Spec (`site/editions/vol-01-no-09/karato/`):** `mande-karato.mali13.md`, `world.ir.json`, and `lang-packs.json` (`bam`, `ful`, `ses`, `mey`, `bmq`).
   - **Automated Verification:** [`tests/test_ed9_engine.py`](tests/test_ed9_engine.py) (JS syntax, schema invariants, compiler round-trip, full 10-scene playthrough, and `PluginRegistry` extensibility).
+- **Edition No. 10 — Vol. I Closing Finale (`vol-01-no-10`):** *The Great Bùlon Scriptorium* synthesizes Volume I (Editions No. 1–9) into an uninterruptible multi-agent writing swarm (`bulon_lab/`, Adaption Labs primary + NVIDIA Build NIM fallback, zero Vertex/Gemini) authoring 13 standalone 200-page books (2,600 verified pages; 40% Sahelian Speculative Sci-Fi + 4 × 15% non-fiction domains) across all 13 MALI13 languages under a 6-gate deterministic `sebeni` harness (`>=90%` strict `DabaX` attested, `<10%` `[DEDUCED]` pattern coinage cap, `0%` ungrounded hallucinations, SHA-256 page chain), archived permanently to [`s7d11/chronicles-edition10-library`](https://huggingface.co/datasets/s7d11/chronicles-edition10-library) and visualized in the sunlit Three.js [Great Bùlon Hall](https://s7d11.github.io/chronicles/editions/vol-01-no-10/bulon.html).
 
 ## Local Preview
 
@@ -159,6 +161,14 @@ If you use *The Sebeni Chronicle* benchmarks, swarm dispatches, or `SebeniProofs
   year         = {2026},
   howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-01-no-09/}},
   note         = {Karato Engine Studio: \url{https://s7d11.github.io/chronicles/editions/vol-01-no-09/play.html}}
+}
+
+@misc{s7d11_sebeni_chronicle_ed10_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle, Edition No. 10 (Vol. I Closing Finale): The Great Bùlon Scriptorium — 13 × 200-Page Multi-Domain Books Under a Deterministic Sebeni Harness},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-01-no-10/}},
+  note         = {3D Great Bùlon Hall: \url{https://s7d11.github.io/chronicles/editions/vol-01-no-10/bulon.html}; Dataset: \url{https://huggingface.co/datasets/s7d11/chronicles-edition10-library}}
 }
 ```
 

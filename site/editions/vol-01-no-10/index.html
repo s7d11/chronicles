@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="newsprint">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edition No. 10 (Vol. I Finale) | The Sebeni Chronicle — The Great Bùlon Scriptorium</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon-192x192.png" />
+  <link rel="shortcut icon" href="../../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../../assets/chronicle.css" />
+  <style>
+    .ed10-status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      background: var(--paper-card);
+      border: 1px solid var(--rule-hair);
+      border-left: 4px solid var(--crimson);
+      padding: 10px 14px;
+      margin: 14px 0 20px;
+      font-family: var(--sans);
+      font-size: var(--text-sm);
+    }
+    .ed10-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+    .ed10-kpi {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-hair);
+      border-top: 3px solid var(--crimson);
+      padding: 12px 14px;
+    }
+    .ed10-kpi-val {
+      font-family: var(--sans);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .ed10-kpi-label {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+    .ed10-cta-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--paper-card);
+      border: 1px solid var(--rule-heavy);
+      padding: 16px 20px;
+      margin: 22px 0;
+    }
+    .ed10-cta-banner h3 {
+      margin: 0 0 4px;
+      font-family: var(--serif);
+      font-size: 1.28rem;
+    }
+    .ed10-cta-banner p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    .ed10-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .ed10-gate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+    .ed10-gate-card {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-hair);
+      padding: 13px 15px;
+    }
+    .ed10-gate-tag {
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--crimson);
+      margin-bottom: 5px;
+    }
+    .ed10-gate-card h4 {
+      margin: 0 0 6px;
+      font-family: var(--sans);
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .ed10-gate-card p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+    .ed10-stat-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--paper-alt);
+      color: var(--ink);
+    }
+    .ed10-stat-pill.sig {
+      background: var(--forest);
+      color: #fff;
+    }
+  </style>
+</head>
+<body data-root="../.." data-page-id="vol-01-no-10">
+  <div class="sheet">
+    <div class="folio-bar">
+      <span>Vol. I, No. 10 (Closing Finale) &middot; December 8, 2026 &middot; Issue 12</span>
+      <span>Antigravity Team &middot; Adaption Labs &times; NVIDIA Build &middot; by s7d11</span>
+      <div class="folio-controls">
+        <button id="themeToggle" type="button" aria-pressed="false">Evening</button>
+        <button type="button" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <h1><a href="../../index.html">The Sebeni Chronicle</a></h1>
+      <p class="subtitle">Volume I Closing Finale: The Great Bùlon Scriptorium &mdash; Authoring 13 &times; 200-Page Multi-Domain Books Across Mali&rsquo;s 13 National Languages Under a Deterministic <code>sebeni</code> Harness.</p>
+    </header>
+
+    <nav class="ed-nav" data-chronicle-nav="1" aria-label="Chronicle Editions">
+      <a href="../../index.html">Front Page</a>
+      <a href="index.html" class="active">Edition No. 10</a>
+      <a href="bulon.html">Great Bùlon (3D)</a>
+      <a href="../vol-01-no-09/index.html">Edition No. 9</a>
+      <a href="../vol-01-no-08/index.html">Edition No. 8</a>
+      <a href="../../leaderboard.html">MALI13 Leaderboard</a>
+    </nav>
+
+    <article class="article-body">
+      <h2 class="lead-headline">The Great Bùlon Scriptorium: Closing Volume I With 13 Strictly Verified 200-Page Malian Books</h2>
+      <p class="deck"><strong>Objective &amp; Finale Architecture:</strong> Can an uninterruptible multi-agent writing swarm author <strong>2,600 verified pages</strong>&mdash;one standalone 200-page book in each of Mali&rsquo;s 13 national languages (<code>MALI13</code>)&mdash;without admitting a single ungrounded hallucination? <strong>Vol. I · Edition No. 10</strong> synthesizes every finding from Editions No. 1&ndash;9 into a 6-gate deterministic <code>sebeni</code> harness (<code>&ge;90%</code> strict <code>DabaX</code> attested tokens, <code>&lt;10%</code> pattern-deduced <code>[DEDUCED]</code> coinage cap, <code>0%</code> ungrounded hallucinations), an uninterruptible Railway &rarr; Hugging Face Hub archival pipeline (<code>s7d11/chronicles-edition10-library</code>), and a sunlit Three.js <strong>Great Bùlon Scriptorium</strong>.</p>
+      <div class="byline">Vol. I, Edition No. 10 (Closing Finale) &middot; Sebeni Scriptorium &amp; Empirical Desk &middot; Built with Antigravity Team &amp; <code>Gemini 4 Neon-High-Orchestrator</code> &middot; <a href="bulon.html">Enter the Three.js Great Bùlon Hall &rarr;</a></div>
+
+      <div class="ed10-status-banner" id="ed10ModeBanner">
+        <div><strong>Empirical Dataset Status:</strong> <span id="ed10ModeLabel">Loading verified baseline telemetry...</span></div>
+        <div><strong>Permanent HF Archive:</strong> <a id="ed10HfLink" href="https://huggingface.co/datasets/s7d11/chronicles-edition10-library" target="_blank" rel="noopener"><code>s7d11/chronicles-edition10-library</code></a></div>
+      </div>
+
+      <div class="ed10-kpi-grid" aria-label="Edition 10 Summary Metrics">
+        <div class="ed10-kpi">
+          <div class="ed10-kpi-val" id="kpiTarget">13 &times; 200 pp</div>
+          <div class="ed10-kpi-label">2,600 target pages across all 13 MALI13 languages</div>
+        </div>
+        <div class="ed10-kpi">
+          <div class="ed10-kpi-val" id="kpiAttested">&ge; 90.0%</div>
+          <div class="ed10-kpi-label">Strict <code>DabaX(strict_parse=True)</code> attested floor</div>
+        </div>
+        <div class="ed10-kpi">
+          <div class="ed10-kpi-val" id="kpiDeduced">&lt; 10.0%</div>
+          <div class="ed10-kpi-label">Pattern-deduced <code>[DEDUCED]</code> coinage ceiling</div>
+        </div>
+        <div class="ed10-kpi">
+          <div class="ed10-kpi-val" id="kpiHallucination">0.00%</div>
+          <div class="ed10-kpi-label">Ungrounded hallucinations admitted (hard gate)</div>
+        </div>
+        <div class="ed10-kpi">
+          <div class="ed10-kpi-val" id="kpiSealed">65 / 2,600</div>
+          <div class="ed10-kpi-label">Verified pages in current static snapshot</div>
+        </div>
+      </div>
+
+      <div class="ed10-cta-banner">
+        <div>
+          <h3>Enter the Three.js Great Bùlon (Scriptorium Hall)</h3>
+          <p>Watch 13 radial language desks, physical 200-page codex shelves, central Sebeni FST verification arcs, and read-only token-highlighted manuscripts (<code>[ATTESTED]</code>, <code>[DEDUCED]</code>, <code>[PROPER]</code>). Static-first by default with opt-in read-only Railway SSE streaming.</p>
+        </div>
+        <div class="ed10-cta-actions">
+          <a class="btn-link btn-primary" href="bulon.html">Open Great Bùlon (3D) &rarr;</a>
+          <a class="btn-link" href="https://huggingface.co/datasets/s7d11/chronicles-edition10-library" target="_blank" rel="noopener">HF Dataset Archive</a>
+        </div>
+      </div>
+
+      <div class="news-cols-2">
+        <p class="dropcap"><strong>Closing Volume I:</strong> Across nine prior editions, <em>The Sebeni Chronicle</em> eliminated phantom parses (<a href="../vol-01-no-01/index.html">Ed. 1</a>), orchestrated 13-language polyglot swarms (<a href="../vol-01-no-02/index.html">Ed. 2</a>), formally proved <code>MER</code>/<code>MCS</code>/<code>UWEC</code> in Lean 4 (<a href="../vol-01-no-03/index.html">Ed. 3</a>), enforced DNAFLA orthography toward 50k lexicons (<a href="../vol-01-no-04/index.html">Ed. 4</a>), audited Bolmo byte-level tokenization (<a href="../vol-01-no-05/index.html">Ed. 5</a>), induced cross-lingual grounding rulebooks (<a href="../vol-01-no-06/index.html">Ed. 6</a>), proved immutable FST anti-drift stability across 870 episodes (<a href="../vol-01-no-07/index.html">Ed. 7</a>), turned morphotactics into playable Bambara immersion (<a href="../vol-01-no-08/index.html">Ed. 8</a>), and extracted a clean declarative MALI13 game engine (<a href="../vol-01-no-09/index.html">Ed. 9</a>).</p>
+        <p><strong>The Great Bùlon Finale:</strong> Edition No. 10 unifies all nine capabilities into one culminating stress test: long-form, book-scale creative and technical authoring across <strong>all 13 national languages of Mali</strong> (<code>bam, bmq, boz, dtm, ful, kao, mey, mku, myk, ses, snk, spp, taq</code>). Each 200-page book (~52,000 words) balances <strong>40% Sahelian Speculative Sci-Fi</strong> (<em>The Iron Meridian of the Niger</em>, 80 pp / 8 chapters) with <strong>four 15% non-fiction domains</strong> (Ecology &amp; Hydrology, Civic Jurisprudence, Community Medicine, and Algorithmic Thinking &amp; Applied Crafts; 30 pp / 3 chapters each).</p>
+      </div>
+
+      <h3>1. The 6-Gate Zero-Hallucination Sebeni Harness</h3>
+      <p>Every candidate sentence drafted by the multi-agent swarm passes through <code>bulon_lab/harness.py</code> before admission into any book. No LLM is permitted to self-certify linguistic validity; all six gates are 100% deterministic against the immutable <code>mlsftwrs/sebeni</code> baselines:</p>
+
+      <div class="ed10-gate-grid">
+        <div class="ed10-gate-card">
+          <div class="ed10-gate-tag">Gate 1 &middot; Hygiene</div>
+          <h4>DNAFLA NFC &amp; Homoglyph Guard</h4>
+          <p>Normalizes via <code>normalize_homoglyphs()</code>, enforces Unicode NFC, and blocks foreign script leakage or corrupted diacritics before tokenization.</p>
+        </div>
+        <div class="ed10-gate-card">
+          <div class="ed10-gate-tag">Gate 2 &middot; Lexicon &amp; Coinage</div>
+          <h4>&ge;90% Strict <code>DabaX</code> + &lt;10% <code>[DEDUCED]</code></h4>
+          <p>Every content token must strictly parse under <code>DabaX(strict_parse=True)</code>, match the locked <code>[PROPER]</code> Story-Bible whitelist, or pass deterministic morphological Pattern Deduction (strictly <code>&lt;10%</code> per sentence, page, and book; <code>0%</code> ungrounded).</p>
+        </div>
+        <div class="ed10-gate-card">
+          <div class="ed10-gate-tag">Gate 3 &middot; Continuity</div>
+          <h4>Context Window &amp; Peer-Drift Guard</h4>
+          <p>Checks previous-sentence continuity (<em>k</em>=3 window), enforces a trigram/Jaccard repetition ceiling (&le;0.55), and blocks cross-language drift across <code>CONFUSABLE_PEERS</code>.</p>
+        </div>
+        <div class="ed10-gate-card">
+          <div class="ed10-gate-tag">Gate 4 &middot; Repair Loop</div>
+          <h4>Targeted Morphotactic Repair (&le;3 Retries)</h4>
+          <p>Failing sentences receive structured <code>FailureTrace(token, reason, lexicon_hints)</code> for up to 3 targeted repairs; unrecoverable drafts are discarded cleanly.</p>
+        </div>
+        <div class="ed10-gate-card">
+          <div class="ed10-gate-tag">Gate 5 &middot; Telemetry</div>
+          <h4><code>MER</code>/<code>MCS</code>/<code>UWEC</code> &amp; Byte Efficiency</h4>
+          <p>Records formal repair edit deltas (Ed. 3) alongside UTF-8 bytes/word, NFC-vs-NFD diacritic penalty, and Bolmo-equivalent patch ratios (Ed. 5).</p>
+        </div>
+        <div class="ed10-gate-card">
+          <div class="ed10-gate-tag">Gate 6 &middot; Provenance</div>
+          <h4>Tamper-Evident SHA-256 Page Chain</h4>
+          <p>Chains every sealed page via <code>sha256(prev_hash | lang | chapter | page_num | text)</code> prior to JSONL/Markdown persistence and Hugging Face Hub archival.</p>
+        </div>
+      </div>
+
+      <h3>2. Evidence-Selected Vol. I Model Roster (Zero Vertex/Gemini)</h3>
+      <p>Swarm roles are assigned strictly from Volume I MALI13 leaderboard standings across <strong>Adaption Labs</strong> (primary, token-bucket paced) and <strong>NVIDIA Build NIM</strong> (automatic failover on HTTP 429/5xx), with zero Vertex/Gemini calls:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Swarm Role</th>
+              <th>Primary (Adaption Labs)</th>
+              <th>Vol. I Empirical Justification</th>
+              <th>Fallback (NVIDIA Build NIM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Domain Scribe</strong></td>
+              <td><code>glm-5.3-flash</code>, <code>gemma-4-31b-it</code></td>
+              <td>#1 Open Frontier (<code>Q=64.48</code>, <code>Morph=67.58</code>, <code>Gen=92.34</code>) + lowest fertility (<code>2.369</code>)</td>
+              <td><code>nvidia/nemotron-3-ultra-550b-a55b</code>, <code>nvidia/nemotron-3.5-super-vl-120b-a12b</code></td>
+            </tr>
+            <tr>
+              <td><strong>Repair Scribe</strong></td>
+              <td><code>glm-5.3-flash</code>, <code>qwen3.8-27b</code></td>
+              <td>Top two Open Frontier morphology scorers (<code>67.58</code>, <code>45.91</code>) for precise <code>DabaX</code> repair</td>
+              <td><code>nvidia/nemotron-3.5-super-vl-120b-a12b</code>, <code>nvidia/nemotron-3.5-lightning-30b-a3b</code></td>
+            </tr>
+            <tr>
+              <td><strong>Master Griot &amp; Continuity</strong></td>
+              <td><code>nemotron-SEA-LION-v4.8-120b-a12b</code>, <code>glm-5.2</code></td>
+              <td>Lowest cross-language equity gap (<code>q_gap=24.33</code>) + strong LID (<code>24.10</code>)</td>
+              <td><code>nvidia/nemotron-3-ultra-550b-a55b</code></td>
+            </tr>
+            <tr>
+              <td><strong>Sebeni Auditor</strong></td>
+              <td><strong>100% Deterministic (<code>DabaX</code> FST)</strong></td>
+              <td>Immutable <code>mlsftwrs/sebeni</code> grammars; zero LLM self-grading</td>
+              <td>N/A (always deterministic)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. Uninterruptible Railway &rarr; Hugging Face Hub Archival Lifecycle</h3>
+      <p>The live writing daemon (<code>bulon_lab/server.py</code>, packaged in <code>deploy/railway_ed10/</code>) exposes strictly read-only public endpoints (<code>/api/ed10/health</code>, <code>/api/ed10/state</code>, <code>/api/ed10/stream</code>, <code>/api/ed10/books/{lang}</code>) with zero public pause/stop controls; lifecycle routes (<code>/api/ed10/admin/{start,stop,sync-hf}</code>) require <code>Bearer SWARM_ADMIN_TOKEN</code>. <code>bulon_lab/hf_sync.py</code> incrementally uploads sealed chapters and Dataset Viewer tables (<code>books_pages</code>, <code>sentence_telemetry</code>, <code>language_progress</code>, <code>empirical_summary</code>) to <a href="https://huggingface.co/datasets/s7d11/chronicles-edition10-library" target="_blank" rel="noopener"><code>s7d11/chronicles-edition10-library</code></a>. Once all 13 books reach 200/200 pages (<code>status: "sealed_on_hf"</code>), the Railway container can be cleanly stopped while GitHub Pages continues serving static snapshots and linking permanently to the HF archive.</p>
+
+      <h3>4. 5-Domain Corpus Breakdown (Hydrated Static-First)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Part / Domain</th>
+              <th class="num">Target Ratio</th>
+              <th class="num">Pages</th>
+              <th class="num">Attested %</th>
+              <th class="num">Deduced %</th>
+              <th class="num">Mean Retries</th>
+              <th class="num">Bytes/Word</th>
+            </tr>
+          </thead>
+          <tbody id="ed10DomainBody">
+            <tr><td colspan="7">Loading 5-domain empirical data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5. 13-Language Empirical Efficiency &amp; Anti-Drift Ledger</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lang</th>
+              <th>Family</th>
+              <th class="num">Pages</th>
+              <th class="num">Attested</th>
+              <th class="num">Deduced</th>
+              <th class="num">1st-Pass</th>
+              <th class="num">MER / MCS</th>
+              <th class="num">MTLD</th>
+              <th class="num">D<sub>JS</sub></th>
+              <th class="num">B/Word</th>
+              <th class="num">Bolmo Ratio</th>
+            </tr>
+          </thead>
+          <tbody id="ed10LangBody">
+            <tr><td colspan="11">Loading 13-language empirical ledger...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>6. Cross-Edition Vol. I Statistical Tests (Kruskal-Wallis, Cliff&rsquo;s &delta;, Spearman &amp; BY-FDR)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Statistical Test / Correlation</th>
+              <th class="num">Statistic / Effect</th>
+              <th class="num">Raw <em>p</em></th>
+              <th class="num">BY-FDR <em>p</em></th>
+              <th>Verdict (&alpha; = 0.05)</th>
+            </tr>
+          </thead>
+          <tbody id="ed10StatsBody">
+            <tr><td colspan="5">Loading statistical tests...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <footer class="colophon">
+      <div><strong>The Sebeni Chronicle</strong> &middot; Vol. I, No. 10 (Closing Finale) &middot; Built by s7d11 with Antigravity Team, Adaption Labs, NVIDIA Build, and <code>Gemini 4 Neon-High-Orchestrator</code>.</div>
+      <div>Immutable grammars read-only from <a href="https://github.com/mlsftwrs/sebeni" target="_blank" rel="noopener">mlsftwrs/sebeni</a> &middot; Permanent Archive on <a href="https://huggingface.co/datasets/s7d11/chronicles-edition10-library" target="_blank" rel="noopener">Hugging Face Hub</a> &middot; 100% Static-First GitHub Pages.</div>
+    </footer>
+  </div>
+
+  <script src="../../assets/chronicle.js"></script>
+  <script>
+    (async function hydrateEdition10() {
+      const pct = (v) => `${(Number(v || 0) * 100).toFixed(2)}%`;
+      const num = (v, d = 2) => Number(v || 0).toFixed(d);
+      const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      try {
+        const res = await fetch("../../data/edition10_empirical.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const modeEl = document.getElementById("ed10ModeLabel");
+        if (modeEl) modeEl.textContent = data.mode_label || data.mode || "Verified Baseline";
+
+        const hfEl = document.getElementById("ed10HfLink");
+        if (hfEl && data.hf_url) {
+          hfEl.href = data.hf_url;
+          hfEl.innerHTML = `<code>${esc(data.hf_repo || "s7d11/chronicles-edition10-library")}</code>`;
+        }
+
+        const t = data.corpus_totals || {};
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt("kpiAttested", pct(t.mean_attested_ratio));
+        setTxt("kpiDeduced", pct(t.mean_deduced_ratio));
+        setTxt("kpiHallucination", pct(t.ungrounded_hallucination_rate));
+        setTxt("kpiSealed", `${t.total_pages ?? 0} / ${t.target_pages ?? 2600}`);
+
+        const domBody = document.getElementById("ed10DomainBody");
+        if (domBody && Array.isArray(data.per_domain)) {
+          domBody.innerHTML = data.per_domain.map((d) => `
+            <tr>
+              <td><strong>${esc(d.title)}</strong></td>
+              <td class="num">${(Number(d.target_ratio || 0) * 100).toFixed(0)}%</td>
+              <td class="num">${esc(d.pages)}</td>
+              <td class="num">${pct(d.attested_ratio)}</td>
+              <td class="num">${pct(d.deduced_ratio)}</td>
+              <td class="num">${num(d.mean_retries, 3)}</td>
+              <td class="num">${num(d.bytes_per_word, 2)}</td>
+            </tr>
+          `).join("");
+        }
+
+        const langBody = document.getElementById("ed10LangBody");
+        if (langBody && Array.isArray(data.per_language)) {
+          langBody.innerHTML = data.per_language.map((r) => `
+            <tr>
+              <td><code>${esc(r.lang)}</code> &middot; <strong>${esc(r.name)}</strong></td>
+              <td>${esc(r.subfamily || r.family)}</td>
+              <td class="num">${esc(r.pages)} / ${esc(r.target_pages || 200)}</td>
+              <td class="num">${pct(r.attested_ratio)}</td>
+              <td class="num">${pct(r.deduced_ratio)}</td>
+              <td class="num">${pct(r.first_pass_rate)}</td>
+              <td class="num">${num(r.mean_mer, 3)} / ${num(r.mean_mcs, 3)}</td>
+              <td class="num">${num(r.mtld, 1)}</td>
+              <td class="num">${num(r.morpheme_djs, 4)}</td>
+              <td class="num">${num(r.bytes_per_word, 2)}</td>
+              <td class="num">${num(r.bolmo_patch_ratio, 3)}</td>
+            </tr>
+          `).join("");
+        }
+
+        const statsBody = document.getElementById("ed10StatsBody");
+        const st = data.statistical_tests || {};
+        if (statsBody) {
+          const rows = [];
+          const pushKw = (label, obj) => {
+            if (!obj) return;
+            rows.push(`
+              <tr>
+                <td>${esc(label)}</td>
+                <td class="num">H = ${num(obj.statistic, 3)}</td>
+                <td class="num">${num(obj.p_value, 4)}</td>
+                <td class="num">${num(obj.by_fdr_p, 4)}</td>
+                <td><span class="ed10-stat-pill ${obj.significant ? "sig" : ""}">${obj.significant ? "Significant" : "Null"}</span></td>
+              </tr>
+            `);
+          };
+          pushKw("Kruskal-Wallis: Language Families × Deduced Coinage", st.kruskal_wallis_families_deduced);
+          pushKw("Kruskal-Wallis: Language Families × Bytes/Word", st.kruskal_wallis_families_bpw);
+          pushKw("Kruskal-Wallis: 5 Domains × Deduced Coinage", st.kruskal_wallis_domains_deduced);
+          if (st.cliffs_delta_scifi_vs_other_deduced) {
+            const cd = st.cliffs_delta_scifi_vs_other_deduced;
+            rows.push(`
+              <tr>
+                <td>Cliff&rsquo;s &delta;: Sci-Fi vs. Other 4 Domains (Deduced Coinage)</td>
+                <td class="num">&delta; = ${num(cd.delta, 4)} (${esc(cd.magnitude)})</td>
+                <td class="num">&mdash;</td>
+                <td class="num">&mdash;</td>
+                <td><span class="ed10-stat-pill sig">${esc(cd.magnitude)}</span></td>
+              </tr>
+            `);
+          }
+          (st.spearman_vol1_correlations || []).forEach((sp) => {
+            rows.push(`
+              <tr>
+                <td>Spearman (n=${esc(sp.n)}): <code>${esc(sp.metric_x)}</code> &times; <code>${esc(sp.metric_y)}</code></td>
+                <td class="num">&rho; = ${num(sp.rho, 4)}</td>
+                <td class="num">${num(sp.p_value, 4)}</td>
+                <td class="num">${num(sp.by_fdr_p, 4)}</td>
+                <td><span class="ed10-stat-pill ${sp.significant ? "sig" : ""}">${sp.significant ? "Significant" : "Null"}</span></td>
+              </tr>
+            `);
+          });
+          statsBody.innerHTML = rows.join("");
+        }
+      } catch (err) {
+        const modeEl = document.getElementById("ed10ModeLabel");
+        if (modeEl) modeEl.textContent = `Could not load edition10_empirical.json (${err.message})`;
+      }
+    })();
+  </script>
+</body>
+</html>

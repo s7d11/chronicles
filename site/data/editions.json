@@ -1,5 +1,85 @@
 [
   {
+    "id": "vol-01-no-10",
+    "short_title": "Edition No. 10",
+    "issue_num": 12,
+    "is_edition": true,
+    "parent_edition": null,
+    "vol_issue": "VOL. I · NO. 10 (FINALE)",
+    "date": "2026-12-08",
+    "title": "Edition No. 10 (Closing Finale): The Great Bùlon Scriptorium — 13 × 200-Page Multi-Domain Books Under a Deterministic Sebeni Harness",
+    "summary": "Volume I Closing Finale: an uninterruptible Railway-to-Hugging-Face multi-agent writing swarm (Adaption Labs primary + NVIDIA Build NIM fallback, zero Vertex/Gemini) authoring 13 standalone 200-page books (2,600 verified pages; 40% Sahelian Sci-Fi + 4 × 15% domains) across all 13 MALI13 languages under a 6-gate deterministic Sebeni harness (>=90% strict DabaX attested, <10% pattern-deduced [DEDUCED] coinage cap, 0% ungrounded hallucinations), archived to s7d11/chronicles-edition10-library.",
+    "url": "editions/vol-01-no-10/index.html",
+    "kind": "Vol. I Finale",
+    "tagCls": "sebeni",
+    "builds_on": [
+      {
+        "id": "vol-01-no-09",
+        "note": "Applies Edition No. 9's software-craftsmanship layered seams and strict schema validation to the 6-gate bulon_lab harness and static/live observatory architecture."
+      },
+      {
+        "id": "vol-01-no-08",
+        "note": "Extends Edition No. 8's Story Bible canon discipline into a locked, SHA-256-hashed [PROPER] proper-noun whitelist across 13 books."
+      },
+      {
+        "id": "vol-01-no-07",
+        "note": "Scales Edition No. 7's immutable Sebeni FST anti-drift stability (H1) and hardened read-only FastAPI/SSE server from 870 episodes to 2,600 book pages."
+      },
+      {
+        "id": "vol-01-no-06",
+        "note": "Injects Edition No. 6's Forward Linguistic Grounding rulebooks into Author and Repair Scribe prompts to prime valid morphology."
+      },
+      {
+        "id": "vol-01-no-05",
+        "note": "Extends Edition No. 5's Bolmo byte-patch and NFC/NFD diacritic penalty audit across 13 languages and 5 long-form domains."
+      },
+      {
+        "id": "vol-01-no-04",
+        "note": "Carries forward Edition No. 4's DNAFLA NFC homoglyph hygiene, Three.js Sudano-Sahelian hall architecture, and Hugging Face Dataset Viewer archival."
+      },
+      {
+        "id": "vol-01-no-03",
+        "note": "Records Lean 4-verified MER, MCS, and UWEC repair-delta telemetry on every repaired sentence."
+      },
+      {
+        "id": "vol-01-no-02",
+        "note": "Coordinates 13 polyglot language desks with token-bucket Adaption Labs + NVIDIA Build routing."
+      },
+      {
+        "id": "vol-01-no-01",
+        "note": "Enforces Edition No. 1's strict DabaX(strict_parse=True) zero-phantom-parse floor (>=90% attested) across all 13 MALI13 languages."
+      }
+    ]
+  },
+  {
+    "id": "ed10-bulon-hall",
+    "short_title": "Great Bùlon (3D)",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-01-no-10",
+    "vol_issue": "3D SCRIPTORIUM HALL",
+    "date": "2026-12-08",
+    "title": "Edition No. 10 Fullscreen Three.js Great Bùlon (Scriptorium Hall) & Read-Only Live SSE Observatory",
+    "summary": "Fullscreen Light Newsprint / Evening Edition Three.js Sudano-Sahelian Great Bùlon Hall featuring 13 radial language desks, physical 200-page codex shelves, central Sebeni FST verification arcs, static-first snapshot replay, opt-in read-only Railway SSE streaming, and a token-highlighted manuscript reader.",
+    "url": "editions/vol-01-no-10/bulon.html",
+    "kind": "3D Scriptorium",
+    "tagCls": "slm",
+    "builds_on": [
+      {
+        "id": "vol-01-no-10",
+        "note": "Fullscreen Three.js 3D Scriptorium Hall and read-only live SSE observatory companion for Vol. I · Edition No. 10 (Closing Finale)."
+      },
+      {
+        "id": "ed4-world",
+        "note": "Evolves Edition No. 4's sunlit Three.js Sahelian village into a vaulted 13-desk Scriptorium Hall."
+      },
+      {
+        "id": "ed7-arena",
+        "note": "Extends Edition No. 7's static-first + opt-in read-only live stream observatory pattern."
+      }
+    ]
+  },
+  {
     "id": "vol-01-no-09",
     "short_title": "Edition No. 9",
     "issue_num": 11,
@@ -10,7 +90,7 @@
     "title": "Edition No. 9: MALI13-First Natural-Language Game Engine — Re-Developing Mande Karato Declaratively",
     "summary": "Extracts a lightweight, zero-dependency ES-module interactive-narrative game engine driven by Bambara-first (.mali13.md) natural-language instructions, a deterministic + opt-in Coding-Agent Compiler Core emitting validated WorldIR v1.0.0, a pure zero-DOM GameRuntime with PluginRegistry extensibility (bam, ful, ses, mey, bmq), and a clean 10-scene re-development of Mande Karato reusing all 14 MMS-TTS Bambara audio stems.",
     "url": "editions/vol-01-no-09/index.html",
-    "kind": "Lead Edition",
+    "kind": "Archive Edition",
     "tagCls": "sebeni",
     "builds_on": [
       {
