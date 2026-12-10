@@ -19,8 +19,11 @@ Six Gates:
 
 from __future__ import annotations
 
+from collections import OrderedDict
 import difflib
+import gc
 import hashlib
+import os
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -437,27 +440,50 @@ class _LanguageLexiconIndex:
 
 
 class SebeniBackend:
-    """Bounded adapter isolating all third-party `sebeni` / `DabaX` interactions."""
+    """Bounded adapter isolating all third-party `sebeni` / `DabaX` interactions.
 
-    def __init__(self, runtime_dir: Optional[Path] = None) -> None:
+    Uses a bounded LRU cache (`BULON_MAX_DABAX_CACHE`, default 1) so peak RAM
+    stays safely inside Railway's 512 MB container budget across all 13 MALI13
+    languages instead of holding 13 full DabaX FSTs in memory simultaneously.
+    """
+
+    def __init__(
+        self,
+        runtime_dir: Optional[Path] = None,
+        max_dabax_cached: Optional[int] = None,
+    ) -> None:
         self._runtime_dir = runtime_dir
-        self._dabax_cache: Dict[str, DabaX] = {}
+        raw_cap = (
+            max_dabax_cached
+            if max_dabax_cached is not None
+            else int(os.environ.get("BULON_MAX_DABAX_CACHE", "1"))
+        )
+        self._max_dabax_cached = max(1, int(raw_cap))
+        self._dabax_cache: "OrderedDict[str, DabaX]" = OrderedDict()
         self._lexicon_cache: Dict[str, _LanguageLexiconIndex] = {}
         self._scorer = MorphologyScorer()
 
     def get_dabax(self, lang: str) -> DabaX:
         spec = get_language_spec(lang)
-        if spec.code not in self._dabax_cache:
-            self._dabax_cache[spec.code] = DabaX(
-                lang=spec.code,
-                gram=spec.gram_path,
-                ldict=spec.dict_path,
-                runtime_dir=self._runtime_dir,
-                process=False,
-                strict_parse=True,
-                normalize_homoglyphs=True,
-            )
-        return self._dabax_cache[spec.code]
+        if spec.code in self._dabax_cache:
+            self._dabax_cache.move_to_end(spec.code)
+            return self._dabax_cache[spec.code]
+
+        while len(self._dabax_cache) >= self._max_dabax_cached:
+            self._dabax_cache.popitem(last=False)
+            gc.collect()
+
+        dx = DabaX(
+            lang=spec.code,
+            gram=spec.gram_path,
+            ldict=spec.dict_path,
+            runtime_dir=self._runtime_dir,
+            process=False,
+            strict_parse=True,
+            normalize_homoglyphs=True,
+        )
+        self._dabax_cache[spec.code] = dx
+        return dx
 
     def get_lexicon_index(self, lang: str) -> _LanguageLexiconIndex:
         spec = get_language_spec(lang)

@@ -199,7 +199,15 @@ def create_app(
             finally:
                 broadcaster.unsubscribe(q)
 
-        return StreamingResponse(_gen(), media_type="text/event-stream")
+        return StreamingResponse(
+            _gen(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "Connection": "keep-alive",
+                "X-Accel-Buffering": "no",
+            },
+        )
 
     @app.get("/api/ed10/books/{lang}")
     async def get_book_pages(

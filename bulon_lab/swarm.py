@@ -205,8 +205,11 @@ class BulonSwarmOrchestrator:
         """Run Domain Scribe -> Sebeni Auditor -> Repair Scribe (`<=2` + hint safety net) for one page."""
         ch_spec = get_chapter_for_page(page_num)
         rulebook = load_ed6_rulebook(lang)
-        lexicon_bank = self.harness.sample_chapter_lexicon_bank(
-            lang, ch_spec.chapter_num, count=96
+        lexicon_bank = await asyncio.to_thread(
+            self.harness.sample_chapter_lexicon_bank,
+            lang,
+            ch_spec.chapter_num,
+            96,
         )
         beats = await self._ensure_chapter_beats(
             ckpt, lang, ch_spec.chapter_num, page_num, rulebook.rules_summary
@@ -233,8 +236,11 @@ class BulonSwarmOrchestrator:
             if self._stop_requested:
                 return None
 
-            lexicon_bank = self.harness.sample_chapter_lexicon_bank(
-                lang, ch_spec.chapter_num + _attempt * 23, count=96
+            lexicon_bank = await asyncio.to_thread(
+                self.harness.sample_chapter_lexicon_bank,
+                lang,
+                ch_spec.chapter_num + _attempt * 23,
+                96,
             )
             self._update_desk_status(
                 ckpt,
