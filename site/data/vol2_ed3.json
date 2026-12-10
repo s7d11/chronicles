@@ -1,0 +1,3309 @@
+{
+  "schema_version": "vol2-ed3.v1",
+  "edition_id": "vol-02-no-03",
+  "companion_id": "vol2-ed3-observatory",
+  "vol_issue": "VOL. II · NO. 3",
+  "title": "Sovereign Ledger: Proper Governance, Live Public Debt, Employment, Extractive Resources & Development in Mali",
+  "hf_dataset_repo": "s7d11/chronicles-vol2-ed3-governance",
+  "generated_at_unix": 1796911366.13,
+  "zero_local_disk_crawl": true,
+  "hf_commit_receipt": {
+    "uploaded": true,
+    "repo_id": "s7d11/chronicles-vol2-ed3-governance",
+    "commit_url": "https://huggingface.co/datasets/s7d11/chronicles-vol2-ed3-governance/commit/3bb53ac132ec72bbbf3ac298b1e0d39a4e67dd7b",
+    "oid": "3bb53ac132ec72bbbf3ac298b1e0d39a4e67dd7b",
+    "files_committed": [
+      "viewer_data/delphi_rounds.jsonl"
+    ],
+    "total_bytes": 7307
+  },
+  "sources_catalog": [
+    {
+      "source_id": "bvg_mali",
+      "name": "Bureau du Vérificateur Général (BVG Mali)",
+      "category": "mali_official",
+      "homepage_url": "https://www.bvg-mali.org/",
+      "discovery_url": "https://www.bvg-mali.org/wp-json/wp/v2/wpdmpro?per_page=40&_fields=id,date,slug,title,link",
+      "protocol": "wp_json",
+      "domain_focus": "Public financial & performance audits, detected irregularities, recoveries, judicial referrals"
+    },
+    {
+      "source_id": "sgg_mali",
+      "name": "Secrétariat Général du Gouvernement / Journal Officiel (SGG Mali)",
+      "category": "mali_official",
+      "homepage_url": "https://sgg-mali.ml/fr/accueil.html",
+      "discovery_url": "https://sgg-mali.ml/fr/journal-officiel/le-journal-officiel.html",
+      "protocol": "html_pdf",
+      "domain_focus": "Laws, decrees, 2023 Mining Code & Local Content acts, mining permits, Council of Ministers communiqués"
+    },
+    {
+      "source_id": "itie_mali",
+      "name": "ITIE Mali (Extractive Industries Transparency Initiative)",
+      "category": "mali_official",
+      "homepage_url": "https://itie.ml/",
+      "discovery_url": "https://itie.ml/wp-json/wp/v2/media?per_page=40&_fields=id,date,slug,title,mime_type,source_url",
+      "protocol": "wp_json",
+      "domain_focus": "Mine-by-mine gold/lithium output, reconciled DGI/DGD/DNGM revenues, commune transfers, national jobs"
+    },
+    {
+      "source_id": "armds_mali",
+      "name": "Autorité de Régulation des Marchés Publics et des DSP (ARMDS)",
+      "category": "mali_official",
+      "homepage_url": "https://www.armds.ml/",
+      "discovery_url": "https://www.armds.ml/wp-json/wp/v2/media?per_page=40&_fields=id,date,slug,title,mime_type,source_url",
+      "protocol": "wp_json",
+      "domain_focus": "Public procurement bulletins, open-tender vs gré-à-gré ratios, CRD dispute decisions, vendor exclusions"
+    },
+    {
+      "source_id": "oclei_mali",
+      "name": "Office Central de Lutte contre l'Enrichissement Illicite (OCLEI)",
+      "category": "mali_official",
+      "homepage_url": "https://www.oclei.ml/",
+      "discovery_url": "https://www.oclei.ml/wp-json/wp/v2/posts?per_page=30&_fields=id,date,slug,title,link",
+      "protocol": "wp_json",
+      "domain_focus": "Asset declarations, illicit-enrichment investigations, asset freezes, judicial transmissions"
+    },
+    {
+      "source_id": "instat_mali",
+      "name": "Institut National de la Statistique (INSTAT Mali & NADA Catalog)",
+      "category": "mali_official",
+      "homepage_url": "https://www.instat-mali.org/fr",
+      "discovery_url": "https://microdata.instat.ml/index.php/api/catalog/search?ps=40",
+      "protocol": "nada_json",
+      "domain_focus": "RGPH5 2022 census (22.40M pop.), EMOP 2025 household poverty & employment, quarterly GDP, monthly CPI"
+    },
+    {
+      "source_id": "dgb_budget_mali",
+      "name": "Direction Générale du Budget (DGB Open Budget Portal)",
+      "category": "mali_official",
+      "homepage_url": "https://budget.gouv.ml/",
+      "discovery_url": "https://budget.gouv.ml/?q=Bibliotheque",
+      "protocol": "html_pdf",
+      "domain_focus": "Lois de Finances (LFI/LFR), credit-opening decrees, ministry budget execution, Budget Citoyen"
+    },
+    {
+      "source_id": "mef_dndp_mali",
+      "name": "Ministère de l'Économie et des Finances / DNDP Dette Publique",
+      "category": "mali_official",
+      "homepage_url": "https://finances.ml/",
+      "discovery_url": "https://finances.ml/dette-publique",
+      "protocol": "html_pdf",
+      "domain_focus": "Public debt bulletins (external & domestic UEMOA BAT/OAT securities), budget execution reports"
+    },
+    {
+      "source_id": "bceao_uemoa",
+      "name": "Banque Centrale des États de l'Afrique de l'Ouest (BCEAO)",
+      "category": "mali_official",
+      "homepage_url": "https://www.bceao.int/fr",
+      "discovery_url": "https://www.bceao.int/index.php/fr/publications/annuaires",
+      "protocol": "html_pdf",
+      "domain_focus": "Mali TOFE fiscal operations, monetary aggregates, external reserves, regional UMOA bond yields"
+    },
+    {
+      "source_id": "onef_mali",
+      "name": "Observatoire National de l'Emploi et de la Formation (ONEF Mali)",
+      "category": "mali_official",
+      "homepage_url": "https://onef.ml/",
+      "discovery_url": "https://onef.ml/wp-json/wp/v2/media?per_page=35&_fields=id,date,slug,title,mime_type,source_url",
+      "protocol": "wp_json",
+      "domain_focus": "Labor-market bulletins, graduate employment insertion, underemployment & skills mismatch analytics"
+    },
+    {
+      "source_id": "anpe_menefp_mali",
+      "name": "Agence Nationale pour l'Emploi (ANPE) & MENEFP",
+      "category": "mali_official",
+      "homepage_url": "https://anpe-mali.org/",
+      "discovery_url": "https://anpe-mali.org/wp-json/wp/v2/media?per_page=35&_fields=id,date,slug,title,mime_type,source_url",
+      "protocol": "wp_json",
+      "domain_focus": "Formal job-offer flows, youth placement programs, HIMO labor-intensive employment series"
+    },
+    {
+      "source_id": "world_bank_mli",
+      "name": "World Bank Open Data v2 (WGI 2026 GOV_WGI_*, WDI, IDS Debt & ILO Labor)",
+      "category": "multilateral",
+      "homepage_url": "https://data.worldbank.org/country/mali",
+      "discovery_url": "https://api.worldbank.org/v2/country/MLI/indicator/",
+      "protocol": "wb_rest",
+      "domain_focus": "6 WGI governance scores, external debt & debt service, ILO employment/NEET/informality, macro & social series"
+    },
+    {
+      "source_id": "imf_weo_dbnomics",
+      "name": "IMF World Economic Outlook (via DBnomics Open REST Mirror)",
+      "category": "multilateral",
+      "homepage_url": "https://db.nomics.world/IMF/WEO:2025-04",
+      "discovery_url": "https://api.db.nomics.world/v22/series/IMF/WEO:2025-04/",
+      "protocol": "dbnomics_rest",
+      "domain_focus": "General government gross debt (% GDP), revenue, fiscal balance, nominal GDP (FCFA & USD), CPI (1980-2030)"
+    },
+    {
+      "source_id": "undp_hdr25",
+      "name": "UNDP Human Development Report 2025 Time Series",
+      "category": "multilateral",
+      "homepage_url": "https://hdr.undp.org/",
+      "discovery_url": "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_complete_time_series.csv",
+      "protocol": "undp_csv",
+      "domain_focus": "HDI (0.419), Inequality-adjusted HDI (0.281), GII (0.612), expected & mean schooling, GNI PPP (1990-2023)"
+    }
+  ],
+  "source_receipts": [
+    {
+      "source_id": "bvg_mali",
+      "name": "Bureau du Vérificateur Général (BVG Mali)",
+      "category": "mali_official",
+      "discovery_url": "https://www.bvg-mali.org/wp-json/wp/v2/wpdmpro?per_page=40&_fields=id,date,slug,title,link",
+      "http_status": 200,
+      "total_assets_discovered": 326,
+      "records_streamed": 25,
+      "latency_ms": 740.1,
+      "error": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "name": "Secrétariat Général du Gouvernement / Journal Officiel (SGG Mali)",
+      "category": "mali_official",
+      "discovery_url": "https://sgg-mali.ml/fr/journal-officiel/le-journal-officiel.html",
+      "http_status": 200,
+      "total_assets_discovered": 1539,
+      "records_streamed": 25,
+      "latency_ms": 3378.8,
+      "error": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "name": "ITIE Mali (Extractive Industries Transparency Initiative)",
+      "category": "mali_official",
+      "discovery_url": "https://itie.ml/wp-json/wp/v2/media?per_page=40&_fields=id,date,slug,title,mime_type,source_url",
+      "http_status": 200,
+      "total_assets_discovered": 1895,
+      "records_streamed": 25,
+      "latency_ms": 21833.8,
+      "error": ""
+    },
+    {
+      "source_id": "armds_mali",
+      "name": "Autorité de Régulation des Marchés Publics et des DSP (ARMDS)",
+      "category": "mali_official",
+      "discovery_url": "https://www.armds.ml/wp-json/wp/v2/media?per_page=40&_fields=id,date,slug,title,mime_type,source_url",
+      "http_status": 200,
+      "total_assets_discovered": 1952,
+      "records_streamed": 25,
+      "latency_ms": 4472.5,
+      "error": ""
+    },
+    {
+      "source_id": "oclei_mali",
+      "name": "Office Central de Lutte contre l'Enrichissement Illicite (OCLEI)",
+      "category": "mali_official",
+      "discovery_url": "https://www.oclei.ml/wp-json/wp/v2/posts?per_page=30&_fields=id,date,slug,title,link",
+      "http_status": 200,
+      "total_assets_discovered": 119,
+      "records_streamed": 25,
+      "latency_ms": 1331.0,
+      "error": ""
+    },
+    {
+      "source_id": "instat_mali",
+      "name": "Institut National de la Statistique (INSTAT Mali & NADA Catalog)",
+      "category": "mali_official",
+      "discovery_url": "https://microdata.instat.ml/index.php/api/catalog/search?ps=40",
+      "http_status": 200,
+      "total_assets_discovered": 121,
+      "records_streamed": 25,
+      "latency_ms": 1629.7,
+      "error": ""
+    },
+    {
+      "source_id": "dgb_budget_mali",
+      "name": "Direction Générale du Budget (DGB Open Budget Portal)",
+      "category": "mali_official",
+      "discovery_url": "https://budget.gouv.ml/?q=Bibliotheque",
+      "http_status": 200,
+      "total_assets_discovered": 50,
+      "records_streamed": 25,
+      "latency_ms": 34387.7,
+      "error": ""
+    },
+    {
+      "source_id": "mef_dndp_mali",
+      "name": "Ministère de l'Économie et des Finances / DNDP Dette Publique",
+      "category": "mali_official",
+      "discovery_url": "https://finances.ml/dette-publique",
+      "http_status": 200,
+      "total_assets_discovered": 0,
+      "records_streamed": 0,
+      "latency_ms": 1823.2,
+      "error": ""
+    },
+    {
+      "source_id": "bceao_uemoa",
+      "name": "Banque Centrale des États de l'Afrique de l'Ouest (BCEAO)",
+      "category": "mali_official",
+      "discovery_url": "https://www.bceao.int/index.php/fr/publications/annuaires",
+      "http_status": 200,
+      "total_assets_discovered": 13,
+      "records_streamed": 13,
+      "latency_ms": 14654.7,
+      "error": ""
+    },
+    {
+      "source_id": "onef_mali",
+      "name": "Observatoire National de l'Emploi et de la Formation (ONEF Mali)",
+      "category": "mali_official",
+      "discovery_url": "https://onef.ml/wp-json/wp/v2/media?per_page=35&_fields=id,date,slug,title,mime_type,source_url",
+      "http_status": 200,
+      "total_assets_discovered": 352,
+      "records_streamed": 25,
+      "latency_ms": 1346.8,
+      "error": ""
+    },
+    {
+      "source_id": "anpe_menefp_mali",
+      "name": "Agence Nationale pour l'Emploi (ANPE) & MENEFP",
+      "category": "mali_official",
+      "discovery_url": "https://anpe-mali.org/wp-json/wp/v2/media?per_page=35&_fields=id,date,slug,title,mime_type,source_url",
+      "http_status": 200,
+      "total_assets_discovered": 547,
+      "records_streamed": 25,
+      "latency_ms": 1213.8,
+      "error": ""
+    },
+    {
+      "source_id": "world_bank_mli",
+      "name": "World Bank Open Data v2 (GOV_WGI_*, WDI, IDS Debt & ILO Labor)",
+      "category": "multilateral",
+      "discovery_url": "https://api.worldbank.org/v2/country/MLI/indicator/",
+      "http_status": 200,
+      "total_assets_discovered": 33,
+      "records_streamed": 1402,
+      "latency_ms": 25118.1,
+      "error": ""
+    },
+    {
+      "source_id": "imf_weo_dbnomics",
+      "name": "IMF WEO 2025-04 via DBnomics Open REST API",
+      "category": "multilateral",
+      "discovery_url": "https://api.db.nomics.world/v22/series/IMF/WEO:2025-04/",
+      "http_status": 200,
+      "total_assets_discovered": 7,
+      "records_streamed": 297,
+      "latency_ms": 3141.8,
+      "error": ""
+    },
+    {
+      "source_id": "undp_hdr25",
+      "name": "UNDP Human Development Report 2025 Time Series CSV",
+      "category": "multilateral",
+      "discovery_url": "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_complete_time_series.csv",
+      "http_status": 200,
+      "total_assets_discovered": 3,
+      "records_streamed": 67,
+      "latency_ms": 220.1,
+      "error": ""
+    }
+  ],
+  "official_documents_sample": [
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3379",
+      "date": "2026-11-05",
+      "title": "Vérification financière : Gestion du Fonds de Garantie Hypothécaire du Mali",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/verification-financiere-gestion-du-fonds-de-garantie-hypothecaire-du-mali/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3375",
+      "date": "2026-11-03",
+      "title": "Suivi des recommandations : Gestion de la Commune Urbaine de Kati",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/suivi-des-recommandations-gestion-de-la-commune-urbaine-de-kati/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3362",
+      "date": "2026-10-22",
+      "title": "Rapport Annuel 2025",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/rapport-annuel-2025/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3360",
+      "date": "2026-10-22",
+      "title": "Rapport Annuel 2024",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/rapport-annuel-2024/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3338",
+      "date": "2026-10-15",
+      "title": "Vérification de conformité : des dépenses payées sur les lignes budgétaires identifiées de la Direction des Finances et du Matériel du Ministère de l’Education Nationale – Tranche 2026",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/verification-de-conformite-des-depenses-payees-sur-les-lignes-budgetaires-identifiees-de-la-direction-des-finances-et-du-materiel-du-ministere-de-leducation-nationale-tranche-2026/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3331",
+      "date": "2026-10-15",
+      "title": "Vérification de conformité : Des dépenses payées sur les lignes budgétaires identifiées de la Direction des Finances et du Matériel du Ministère de la Santé et du Développement Social – Tranche 2026",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/verification-de-conformite-direction-des-finances-et-du-materiel-ministere-de-la-sante-et-du-developpement-social-depenses-payees-sur-les-lignes-budgetaires-identifiees-tranche-2026/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3276",
+      "date": "2026-10-08",
+      "title": "Vérification de performance : Gestion de l’Institut National de Prévoyance Sociale",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/verification-de-performance/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3267",
+      "date": "2026-10-02",
+      "title": "Vérification de performance : Gestion de l’Office Central de Lutte contre l’Enrichissement Illicite",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/verification-de-performance-gestion-de-loffice-central-de-lutte-contre-lenrichissement-illicite/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3263",
+      "date": "2026-10-02",
+      "title": "Suivi des recommandations : Gestion de la Commune Urbaine de Koulikoro",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/suivi-des-recommandations-gestion-de-la-commune-urbaine-de-koulikoro/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3258",
+      "date": "2026-10-02",
+      "title": "Rapport d’évaluation : Évaluation de la Politique Nationale de Développement de l’Économie Numérique du Mali. Plan d’actions 2015-2020",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/rapport-devaluation-evaluation-de-la-politique-nationale-de-developpement-de-leconomie-numerique-du-mali-plan-dactions-2015-2020/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3254",
+      "date": "2026-09-25",
+      "title": "Vérification financière : Gestion de l’Ambassade du Mali au Caire (République Arabe d’Égypte)",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/verification-financiere-gestion-de-lambassade-du-mali-au-caire-republique-arabe-degypte/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3244",
+      "date": "2026-09-14",
+      "title": "Vérification financière : Gestion de l’Institut National de Prévoyance Sociale",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/verification-financiere-gestion-de-linstitut-national-de-prevoyance-sociale/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3239",
+      "date": "2026-09-11",
+      "title": "Suivi des recommandations : Gestion de la Direction des Finances et du Matériel du Ministère de l’Artisanat, de la Culture, de l’Industrie Hôtelière et du Tourisme",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/suivi-des-recommandations-gestion-de-la-direction-des-finances-et-du-materiel-du-ministere-de-lartisanat-de-la-culture-de-lindustrie-hoteliere-et-du-tourisme/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3236",
+      "date": "2026-09-09",
+      "title": "Suivi des recommandations : Gestion de la Direction des Finances et du Matériel du Ministère de la Jeunesse et des Sports, chargé de l’Instruction Civique et de la Construction Citoyenne",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/suivi-des-recommandations-gestion-de-la-direction-des-finances-et-du-materiel-du-ministere-de-la-jeunesse-et-des-sports-charge-de-linstruction-civique-et-de-la-construction-citoyenne-2/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3231",
+      "date": "2026-09-09",
+      "title": "Suivi des recommandations : Gestion de la Direction des Finances et du Matériel du Ministère de la Jeunesse et des Sports, chargé de l’Instruction Civique et de la Construction Citoyenne",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/suivi-des-recommandations-gestion-de-la-direction-des-finances-et-du-materiel-du-ministere-de-la-jeunesse-et-des-sports-charge-de-linstruction-civique-et-de-la-construction-citoyenne/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3227",
+      "date": "2026-09-03",
+      "title": "Vérification financière : Gestion du Bureau Malien du Droit d’Auteur",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/verification-financiere-gestion-du-bureau-malien-du-droit-dauteur/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3223",
+      "date": "2026-08-27",
+      "title": "TDR – Recrutement Assistant Archiviste",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/tdr-recrutement-assistant-archiviste/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3217",
+      "date": "2026-08-27",
+      "title": "Avis de recrutement Assistant Archiviste",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/avis-de-recrutement-assistant-archiviste/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3210",
+      "date": "2026-08-18",
+      "title": "Suivi des recommandations Gestion de l’AGEFAU",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/verification-de-suivi-des-recommandations-gestion-de-lagefau/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3188",
+      "date": "2026-08-05",
+      "title": "GESTION DE L’HÔPITAL DU MALI",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/gestion-de-lhopital-du-mali-2/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3184",
+      "date": "2026-08-05",
+      "title": "GESTION DE L’HÔPITAL DU MALI",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/gestion-de-lhopital-du-mali/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3177",
+      "date": "2026-08-04",
+      "title": "GESTION DE L’OFFICE CENTRAL DE LUTTE CONTRE L’ENRICHISSEMENT ILLICITE",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/gestion-de-loffice-central-de-lutte-contre-lenrichissement-illicite/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3172",
+      "date": "2026-07-21",
+      "title": "Vérification de performance : Gestion de l’Institut National de Santé Publique",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/verification-de-performance-gestion-de-linstitut-national-de-sante-publique/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3168",
+      "date": "2026-07-21",
+      "title": "Vérification financière : Gestion de l’Institut National de Santé Publique",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/verification-financiere-gestion-de-linstitut-national-de-sante-publique/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "bvg_mali",
+      "doc_id": "bvg_mali_3140",
+      "date": "2026-07-03",
+      "title": "Vérification de conformité : L’Utilisation des Ressources de la Facilité de Crédit Rapide – Ministère de l’Economie et des Finances",
+      "mime_type": "application/pdf",
+      "url": "https://www.bvg-mali.org/download/verification-de-conformite-lutilisation-des-ressources-de-la-facilite-de-credit-rapide-ministere-de-leconomie-et-des-finances/",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_0",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-11-sp.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-11-sp.pdf",
+      "sha256": "57d097d25bfaa03c8400723d9f0f9f405b5951292c3b7d75e63bf8e0a80108a2",
+      "excerpt": "Soixante-septième Année SPECIAL N°11 08 Décembre 2026 JOURNAL OFFICIEL DE LA REPUBLIQUE DU MALI SECRETARIAT GENERAL DU GOUVERNEMENT 08 décembre 2026 Décret n°2026-0776/PT-RM portant attribution de distinction honorifique.............................p.2 Décret n°2026-0777/PT-RM portant attribution de distinction honorifique...................................."
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_1",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-27-2.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-27-2.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_2",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-26-2.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-26-2.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_3",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-10-sp.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-10-sp.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_4",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-25.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-25.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_5",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-24-2.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-24-2.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_6",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-23-2.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-23-2.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_7",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-22.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-22.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_8",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-21.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-21.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_9",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-20.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-20.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_10",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-09-sp.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-09-sp.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_11",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-19.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-19.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_12",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-08-sp.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-08-sp.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_13",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-18.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-18.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_14",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-17-2.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-17-2.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_15",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-16-2.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-16-2.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_16",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-15.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-15.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_17",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-14-2.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-14-2.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_18",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-13.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-13.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_19",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-12.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-12.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_20",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-07-sp.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-07-sp.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_21",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-11.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-11.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_22",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-06-sp.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-06-sp.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_23",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-10-3.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-10-3.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "sgg_mali",
+      "doc_id": "sgg_mali_pdf_24",
+      "date": "2026-01-01",
+      "title": "mali-jo-2026-09-2.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://sgg-mali.ml/JO/2026/mali-jo-2026-09-2.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6602",
+      "date": "2026-12-10",
+      "title": "liste de présence session extraordinaire CP 28-11-2024",
+      "mime_type": "application/pdf",
+      "url": "https://itie.ml/wp-content/uploads/2026/12/liste-de-presence-session-extraordinaire-CP-28-11-2024.pdf",
+      "sha256": "c7a0abb469da5b516a3147d362b8b2038ae2a440447119f86b58e57c80db079e",
+      "excerpt": "MINISTERE DES MINES., SECRETARIAT GENERAL COMITE DE PILOTAGE ITIE-MALI ~a:Bamako REPlJBLIQUE DU MALI UN PEUPLE- UN BlJT-UNE FOi Deuxieme Session Extraordinaire du Comite de Pilotage de l'ITIE-Mali. J),da: Jeudi, 28 Novembre 2024 A 09830 . .--: La salle de conference du departement des Mines (Rez-de-chaussee). Prenom et Nom Contact Structure E-mail Emargement"
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6598",
+      "date": "2026-11-25",
+      "title": "Avis de réunion Session du 14-01-2024 ITIE MALI",
+      "mime_type": "application/pdf",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/Avis-de-reunion-Session-du-14-01-2024-ITIE-MALI.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6597",
+      "date": "2026-11-25",
+      "title": "Avis de réunion Session du 13-05-2024 ITIE MALI",
+      "mime_type": "application/pdf",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/Avis-de-reunion-Session-du-13-05-2024-ITIE-MALI.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6596",
+      "date": "2026-11-25",
+      "title": "Avis de réunion Session du 06-06-2024 ITIE MALI",
+      "mime_type": "application/pdf",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/Avis-de-reunion-Session-du-06-06-2024-ITIE-MALI.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6595",
+      "date": "2026-11-25",
+      "title": "Avis de réunion Session du 28-11-2024 ITIE MALI",
+      "mime_type": "application/pdf",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/Avis-de-reunion-Session-du-28-11-2024-ITIE-MALI.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6589",
+      "date": "2026-11-17",
+      "title": "DECRET-N°2024-0399-PT-RM-DU-09-JUILLET-2024",
+      "mime_type": "application/pdf",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/DECRET-N%C2%B02024-0399-PT-RM-DU-09-JUILLET-2024.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6588",
+      "date": "2026-11-17",
+      "title": "Décret N°2024-0398 PT-RM du 09 Juil. 2024 approbation de la Convention type – recherche",
+      "mime_type": "application/pdf",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/Decret-N%C2%B02024-0398-PT-RM-du-09-Juil.-2024-approbation-de-la-Convention-type-recherche.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6585",
+      "date": "2026-11-06",
+      "title": "WhatsApp Image 2026-11-06 at 12.02.56",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-12.02.56.jpeg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6584",
+      "date": "2026-11-06",
+      "title": "WhatsApp Image 2026-11-06 at 12.02.58 (1)",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-12.02.58-1.jpeg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6583",
+      "date": "2026-11-06",
+      "title": "WhatsApp Image 2026-11-06 at 12.02.57 (1)",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-12.02.57-1.jpeg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6582",
+      "date": "2026-11-06",
+      "title": "WhatsApp Image 2026-11-06 at 12.02.56 (1)",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-12.02.56-1.jpeg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6581",
+      "date": "2026-11-06",
+      "title": "WhatsApp Image 2026-11-06 at 12.02.55",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-12.02.55.jpeg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6580",
+      "date": "2026-11-06",
+      "title": "WhatsApp Image 2026-11-06 at 12.02.55 (1)",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-12.02.55-1.jpeg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6579",
+      "date": "2026-11-06",
+      "title": "WhatsApp Image 2026-11-06 at 12.02.56 (2)",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-12.02.56-2.jpeg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6575",
+      "date": "2026-10-28",
+      "title": "Appel-a-candidature",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/10/Appel-a-candidature.jpg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6574",
+      "date": "2026-10-28",
+      "title": "Avis appel à candidature chargé Collecte des données et audit itie mali 2026",
+      "mime_type": "application/pdf",
+      "url": "https://itie.ml/wp-content/uploads/2026/10/Avis-appel-a-candidature-charge-Collecte-des-donnees-et-audit-itie-mali-2026.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6571",
+      "date": "2026-10-26",
+      "title": "cropped-icone-site.jpg",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/10/cropped-icone-site.jpg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6570",
+      "date": "2026-10-26",
+      "title": "icone site",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/10/icone-site.jpg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6564",
+      "date": "2026-10-26",
+      "title": "Capture d’écran 2026-10-26 085142",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/10/Capture-decran-2026-10-26-085142.jpg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6559",
+      "date": "2026-10-20",
+      "title": "Liste présence AG collège enterprises extractives CP ITIE 10-09-2026",
+      "mime_type": "application/pdf",
+      "url": "https://itie.ml/wp-content/uploads/2026/10/Liste-presence-AG-college-enterprises-extractives-CP-ITIE-10-09-2026.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6556",
+      "date": "2026-10-09",
+      "title": "WhatsApp Image 2026-10-08 at 13.22.41 (1)",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-08-at-13.22.41-1.jpg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6553",
+      "date": "2026-10-09",
+      "title": "REUNION_DE_REMEMBREMENT_DE_LITIE",
+      "mime_type": "image/jpeg",
+      "url": "https://itie.ml/wp-content/uploads/2026/10/REUNION_DE_REMEMBREMENT_DE_LITIE.jpg",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6551",
+      "date": "2026-10-09",
+      "title": "Compte Rendu AG collège enterprises extractives CP ITIE 10-09-2026",
+      "mime_type": "application/pdf",
+      "url": "https://itie.ml/wp-content/uploads/2026/10/Compte-Rendu-AG-college-enterprises-extractives-CP-ITIE-10-09-2026.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6550",
+      "date": "2026-10-09",
+      "title": "règlement intérieur collège entreprises extractives CP ITIE 2026",
+      "mime_type": "application/pdf",
+      "url": "https://itie.ml/wp-content/uploads/2026/10/reglement-interieur-college-entreprises-extractives-CP-ITIE-2026.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "itie_mali",
+      "doc_id": "itie_mali_6549",
+      "date": "2026-10-09",
+      "title": "liste memebres college entreprises extractives CP ITIE",
+      "mime_type": "application/pdf",
+      "url": "https://itie.ml/wp-content/uploads/2026/10/liste-memebres-college-entreprises-extractives-CP-ITIE.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "armds_mali",
+      "doc_id": "armds_mali_18942",
+      "date": "2026-12-01",
+      "title": "BQIMP N°497 DU 1er DECEMBRE 2026",
+      "mime_type": "application/pdf",
+      "url": "https://www.armds.ml/wp-content/uploads/2026/12/BQIMP-N%C2%B0497-DU-1er-DECEMBRE-2026.pdf",
+      "sha256": "738ecc9212514626900ff0b2150effa3f147b88e4c09bf557c37df56b7383ab8",
+      "excerpt": "1 ARMDS / BULLETIN D’INFORMATION SUR LA COMMANDE PUBLIQUE / N°497 DU 1ER DECEMBRE 2026 AVIS D’ATTRIBUTION PROVISOIRE AUTORITE CONTRACTANTE MINISTERE DE L’ENTREPRENEURIAT NATIONAL, DE L’EMPLOI ET DE LA FORMATION PROFESSIONNELLE. OBJET DU MARCHE ACQUISITION DES EQUIPEMENTS AU COMPTE DU PFIP REFERENCE DE L’APPEL D’OFFRES DRPCO N°005-F/MENEFP-DFM-2025 du 01/10/2"
+    },
+    {
+      "source_id": "armds_mali",
+      "doc_id": "armds_mali_18929",
+      "date": "2026-11-23",
+      "title": "BQIMP N°496 DU 23 NOVEMBRE 2026",
+      "mime_type": "application/pdf",
+      "url": "https://www.armds.ml/wp-content/uploads/2026/11/BQIMP-N%C2%B0496-DU-23-NOVEMBRE-2026.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "armds_mali",
+      "doc_id": "armds_mali_18927",
+      "date": "2026-11-20",
+      "title": "BQIMP N°495 DU 20 NOVEMBRE 2026",
+      "mime_type": "application/pdf",
+      "url": "https://www.armds.ml/wp-content/uploads/2026/11/BQIMP-N%C2%B0495-DU-20-NOVEMBRE-2026.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "armds_mali",
+      "doc_id": "armds_mali_18925",
+      "date": "2026-11-19",
+      "title": "BQIMP N°494 DU 19 NOVEMBRE 2026",
+      "mime_type": "application/pdf",
+      "url": "https://www.armds.ml/wp-content/uploads/2026/11/BQIMP-N%C2%B0494-DU-19-NOVEMBRE-2026.pdf",
+      "sha256": "",
+      "excerpt": ""
+    },
+    {
+      "source_id": "armds_mali",
+      "doc_id": "armds_mali_18922",
+      "date": "2026-11-11",
+      "title": "BQIMP N°493 DU 11 NOVEMBRE 2026",
+      "mime_type": "application/pdf",
+      "url": "https://www.armds.ml/wp-content/uploads/2026/11/BQIMP-N%C2%B0493-DU-11-NOVEMBRE-2026.pdf",
+      "sha256": "",
+      "excerpt": ""
+    }
+  ],
+  "debt_clock": {
+    "anchor_year": 2025,
+    "anchor_iso_timestamp": "2026-01-01T00:00:00Z",
+    "total_debt_fcfa_bn": 7624.86,
+    "total_debt_usd_bn": 12.006,
+    "external_debt_usd_bn": 7.332,
+    "domestic_umoa_debt_usd_bn": 4.673,
+    "domestic_umoa_share_pct": 38.93,
+    "debt_to_gdp_pct": 51.73,
+    "uemoa_ceiling_pct": 70.0,
+    "annual_borrowing_fcfa_bn": 460.9,
+    "accrual_fcfa_per_second": 14605.11,
+    "accrual_usd_per_second": 23.0,
+    "population_anchor": 24472156,
+    "debt_per_citizen_fcfa": 311573.0,
+    "debt_per_citizen_usd": 490.59,
+    "annual_debt_service_usd_mn": 440.85,
+    "bvg_recoverable_leakage_usd_mn": 336.52
+  },
+  "dual_labor": {
+    "headline_unemployment_pct": 2.831,
+    "youth_unemployment_pct": 3.877,
+    "youth_neet_pct": 30.122,
+    "neet_vs_youth_uem_multiplier": 7.77,
+    "labor_force_participation_pct": 67.036,
+    "vulnerable_informal_pct_of_employed": 75.76,
+    "formal_wage_pct_of_employed": 24.24,
+    "headline_employment_rate": 0.97169,
+    "quality_adjusted_employment_index": 0.45638,
+    "informality_illusion_gap": 0.51531,
+    "sector_agriculture_pct": 63.01,
+    "sector_industry_mining_pct": 8.59,
+    "sector_services_pct": 28.4,
+    "mining_national_workforce_pct": 93.4
+  },
+  "msgdi": {
+    "pillar_names": {
+      "P1_GOVERNANCE": "Institutional Audit, Anti-Corruption & Rule of Law",
+      "P2_RESOURCES_GROWTH": "Extractive Resources, Productive Energy & Macro Growth",
+      "P3_DEBT_SOVEREIGNTY": "Live Sovereign Debt, Fiscal & Monetary Autonomy",
+      "P4_LABOR_HUMAN_DEV": "Employment Quality, Youth Inclusion & Human Development"
+    },
+    "entropy_weights": {
+      "P1_GOVERNANCE": 0.09218,
+      "P2_RESOURCES_GROWTH": 0.40701,
+      "P3_DEBT_SOVEREIGNTY": 0.03262,
+      "P4_LABOR_HUMAN_DEV": 0.46819
+    },
+    "equal_weights": {
+      "P1_GOVERNANCE": 0.25,
+      "P2_RESOURCES_GROWTH": 0.25,
+      "P3_DEBT_SOVEREIGNTY": 0.25,
+      "P4_LABOR_HUMAN_DEV": 0.25
+    },
+    "annual_series": [
+      {
+        "year": 2010,
+        "pillars": {
+          "P1_GOVERNANCE": 0.47216,
+          "P2_RESOURCES_GROWTH": 0.2593,
+          "P3_DEBT_SOVEREIGNTY": 0.55515,
+          "P4_LABOR_HUMAN_DEV": 0.21441
+        },
+        "subdomains": {
+          "D1": 0.47216,
+          "D2": 0.22516,
+          "D3": 0.29863,
+          "D4": 0.88351,
+          "D5": 0.34883,
+          "D6": 0.41057,
+          "D7": 0.25936,
+          "D8": 0.09256
+        },
+        "msgdi_geometric": 0.347447,
+        "msgdi_linear": 0.375257,
+        "msgdi_entropy_weighted": 0.257,
+        "msgdi_dea_bod": 0.93068,
+        "bottleneck_penalty": 0.027809,
+        "cf_lower_bound": 0.018254,
+        "cf_upper_bound": 0.047263,
+        "mc_p05": 0.30421,
+        "mc_p95": 0.39565
+      },
+      {
+        "year": 2011,
+        "pillars": {
+          "P1_GOVERNANCE": 0.46659,
+          "P2_RESOURCES_GROWTH": 0.29096,
+          "P3_DEBT_SOVEREIGNTY": 0.61373,
+          "P4_LABOR_HUMAN_DEV": 0.25426
+        },
+        "subdomains": {
+          "D1": 0.46659,
+          "D2": 0.24259,
+          "D3": 0.34899,
+          "D4": 0.88048,
+          "D5": 0.42779,
+          "D6": 0.41574,
+          "D7": 0.26438,
+          "D8": 0.14956
+        },
+        "msgdi_geometric": 0.381512,
+        "msgdi_linear": 0.406386,
+        "msgdi_entropy_weighted": 0.29235,
+        "msgdi_dea_bod": 0.99629,
+        "bottleneck_penalty": 0.024874,
+        "cf_lower_bound": 0.016921,
+        "cf_upper_bound": 0.040843,
+        "mc_p05": 0.33915,
+        "mc_p95": 0.43019
+      },
+      {
+        "year": 2012,
+        "pillars": {
+          "P1_GOVERNANCE": 0.40653,
+          "P2_RESOURCES_GROWTH": 0.27598,
+          "P3_DEBT_SOVEREIGNTY": 0.62925,
+          "P4_LABOR_HUMAN_DEV": 0.25559
+        },
+        "subdomains": {
+          "D1": 0.40653,
+          "D2": 0.25742,
+          "D3": 0.29588,
+          "D4": 0.87252,
+          "D5": 0.4538,
+          "D6": 0.41176,
+          "D7": 0.27202,
+          "D8": 0.14907
+        },
+        "msgdi_geometric": 0.366509,
+        "msgdi_linear": 0.391838,
+        "msgdi_entropy_weighted": 0.28343,
+        "msgdi_dea_bod": 0.93553,
+        "bottleneck_penalty": 0.025329,
+        "cf_lower_bound": 0.017594,
+        "cf_upper_bound": 0.043314,
+        "mc_p05": 0.32682,
+        "mc_p95": 0.4131
+      },
+      {
+        "year": 2013,
+        "pillars": {
+          "P1_GOVERNANCE": 0.42248,
+          "P2_RESOURCES_GROWTH": 0.29521,
+          "P3_DEBT_SOVEREIGNTY": 0.63045,
+          "P4_LABOR_HUMAN_DEV": 0.26492
+        },
+        "subdomains": {
+          "D1": 0.42248,
+          "D2": 0.23975,
+          "D3": 0.36348,
+          "D4": 0.85147,
+          "D5": 0.46681,
+          "D6": 0.41581,
+          "D7": 0.27058,
+          "D8": 0.16525
+        },
+        "msgdi_geometric": 0.379904,
+        "msgdi_linear": 0.403264,
+        "msgdi_entropy_weighted": 0.29731,
+        "msgdi_dea_bod": 0.96341,
+        "bottleneck_penalty": 0.02336,
+        "cf_lower_bound": 0.016417,
+        "cf_upper_bound": 0.039069,
+        "mc_p05": 0.34037,
+        "mc_p95": 0.42626
+      },
+      {
+        "year": 2014,
+        "pillars": {
+          "P1_GOVERNANCE": 0.42492,
+          "P2_RESOURCES_GROWTH": 0.28842,
+          "P3_DEBT_SOVEREIGNTY": 0.62497,
+          "P4_LABOR_HUMAN_DEV": 0.28451
+        },
+        "subdomains": {
+          "D1": 0.42492,
+          "D2": 0.22887,
+          "D3": 0.36345,
+          "D4": 0.84883,
+          "D5": 0.46014,
+          "D6": 0.41718,
+          "D7": 0.27658,
+          "D8": 0.19959
+        },
+        "msgdi_geometric": 0.384211,
+        "msgdi_linear": 0.405702,
+        "msgdi_entropy_weighted": 0.30459,
+        "msgdi_dea_bod": 0.9685,
+        "bottleneck_penalty": 0.021492,
+        "cf_lower_bound": 0.015379,
+        "cf_upper_bound": 0.033782,
+        "mc_p05": 0.34627,
+        "mc_p95": 0.42869
+      },
+      {
+        "year": 2015,
+        "pillars": {
+          "P1_GOVERNANCE": 0.43347,
+          "P2_RESOURCES_GROWTH": 0.29288,
+          "P3_DEBT_SOVEREIGNTY": 0.6362,
+          "P4_LABOR_HUMAN_DEV": 0.32918
+        },
+        "subdomains": {
+          "D1": 0.43347,
+          "D2": 0.22883,
+          "D3": 0.37485,
+          "D4": 0.8222,
+          "D5": 0.49228,
+          "D6": 0.4301,
+          "D7": 0.29626,
+          "D8": 0.27994
+        },
+        "msgdi_geometric": 0.403804,
+        "msgdi_linear": 0.422934,
+        "msgdi_entropy_weighted": 0.32895,
+        "msgdi_dea_bod": 1.0,
+        "bottleneck_penalty": 0.01913,
+        "cf_lower_bound": 0.014009,
+        "cf_upper_bound": 0.03043,
+        "mc_p05": 0.36628,
+        "mc_p95": 0.44642
+      },
+      {
+        "year": 2016,
+        "pillars": {
+          "P1_GOVERNANCE": 0.43457,
+          "P2_RESOURCES_GROWTH": 0.31242,
+          "P3_DEBT_SOVEREIGNTY": 0.58229,
+          "P4_LABOR_HUMAN_DEV": 0.34772
+        },
+        "subdomains": {
+          "D1": 0.43457,
+          "D2": 0.24901,
+          "D3": 0.39198,
+          "D4": 0.77865,
+          "D5": 0.43545,
+          "D6": 0.40211,
+          "D7": 0.28756,
+          "D8": 0.36359
+        },
+        "msgdi_geometric": 0.407186,
+        "msgdi_linear": 0.419251,
+        "msgdi_entropy_weighted": 0.34557,
+        "msgdi_dea_bod": 0.99223,
+        "bottleneck_penalty": 0.012065,
+        "cf_lower_bound": 0.009305,
+        "cf_upper_bound": 0.017343,
+        "mc_p05": 0.37639,
+        "mc_p95": 0.44078
+      },
+      {
+        "year": 2017,
+        "pillars": {
+          "P1_GOVERNANCE": 0.43025,
+          "P2_RESOURCES_GROWTH": 0.30712,
+          "P3_DEBT_SOVEREIGNTY": 0.59605,
+          "P4_LABOR_HUMAN_DEV": 0.37684
+        },
+        "subdomains": {
+          "D1": 0.43025,
+          "D2": 0.23315,
+          "D3": 0.40456,
+          "D4": 0.75456,
+          "D5": 0.47084,
+          "D6": 0.43751,
+          "D7": 0.3023,
+          "D8": 0.40463
+        },
+        "msgdi_geometric": 0.415067,
+        "msgdi_linear": 0.427566,
+        "msgdi_entropy_weighted": 0.35629,
+        "msgdi_dea_bod": 1.0,
+        "bottleneck_penalty": 0.012498,
+        "cf_lower_bound": 0.009536,
+        "cf_upper_bound": 0.018507,
+        "mc_p05": 0.38275,
+        "mc_p95": 0.44997
+      },
+      {
+        "year": 2018,
+        "pillars": {
+          "P1_GOVERNANCE": 0.41921,
+          "P2_RESOURCES_GROWTH": 0.33235,
+          "P3_DEBT_SOVEREIGNTY": 0.55709,
+          "P4_LABOR_HUMAN_DEV": 0.38752
+        },
+        "subdomains": {
+          "D1": 0.41921,
+          "D2": 0.25987,
+          "D3": 0.42506,
+          "D4": 0.75132,
+          "D5": 0.41307,
+          "D6": 0.433,
+          "D7": 0.29689,
+          "D8": 0.45268
+        },
+        "msgdi_geometric": 0.416451,
+        "msgdi_linear": 0.424044,
+        "msgdi_entropy_weighted": 0.37105,
+        "msgdi_dea_bod": 0.99309,
+        "bottleneck_penalty": 0.007594,
+        "cf_lower_bound": 0.006163,
+        "cf_upper_bound": 0.01033,
+        "mc_p05": 0.39114,
+        "mc_p95": 0.44386
+      },
+      {
+        "year": 2019,
+        "pillars": {
+          "P1_GOVERNANCE": 0.40817,
+          "P2_RESOURCES_GROWTH": 0.35054,
+          "P3_DEBT_SOVEREIGNTY": 0.58958,
+          "P4_LABOR_HUMAN_DEV": 0.39497
+        },
+        "subdomains": {
+          "D1": 0.40817,
+          "D2": 0.26285,
+          "D3": 0.46748,
+          "D4": 0.71208,
+          "D5": 0.48814,
+          "D6": 0.42257,
+          "D7": 0.30039,
+          "D8": 0.48542
+        },
+        "msgdi_geometric": 0.427238,
+        "msgdi_linear": 0.435813,
+        "msgdi_entropy_weighted": 0.38235,
+        "msgdi_dea_bod": 0.99486,
+        "bottleneck_penalty": 0.008575,
+        "cf_lower_bound": 0.00707,
+        "cf_upper_bound": 0.011891,
+        "mc_p05": 0.40197,
+        "mc_p95": 0.45699
+      },
+      {
+        "year": 2020,
+        "pillars": {
+          "P1_GOVERNANCE": 0.39872,
+          "P2_RESOURCES_GROWTH": 0.33059,
+          "P3_DEBT_SOVEREIGNTY": 0.5641,
+          "P4_LABOR_HUMAN_DEV": 0.39884
+        },
+        "subdomains": {
+          "D1": 0.39872,
+          "D2": 0.29065,
+          "D3": 0.37603,
+          "D4": 0.65007,
+          "D5": 0.48951,
+          "D6": 0.36783,
+          "D7": 0.32352,
+          "D8": 0.53314
+        },
+        "msgdi_geometric": 0.414982,
+        "msgdi_linear": 0.423064,
+        "msgdi_entropy_weighted": 0.3737,
+        "msgdi_dea_bod": 0.97469,
+        "bottleneck_penalty": 0.008082,
+        "cf_lower_bound": 0.006564,
+        "cf_upper_bound": 0.011201,
+        "mc_p05": 0.38937,
+        "mc_p95": 0.44309
+      },
+      {
+        "year": 2021,
+        "pillars": {
+          "P1_GOVERNANCE": 0.37733,
+          "P2_RESOURCES_GROWTH": 0.39254,
+          "P3_DEBT_SOVEREIGNTY": 0.53002,
+          "P4_LABOR_HUMAN_DEV": 0.41717
+        },
+        "subdomains": {
+          "D1": 0.37733,
+          "D2": 0.35502,
+          "D3": 0.43403,
+          "D4": 0.60067,
+          "D5": 0.46768,
+          "D6": 0.41208,
+          "D7": 0.33032,
+          "D8": 0.53339
+        },
+        "msgdi_geometric": 0.425406,
+        "msgdi_linear": 0.429266,
+        "msgdi_entropy_weighted": 0.40638,
+        "msgdi_dea_bod": 0.97206,
+        "bottleneck_penalty": 0.00386,
+        "cf_lower_bound": 0.003383,
+        "cf_upper_bound": 0.004752,
+        "mc_p05": 0.40828,
+        "mc_p95": 0.44625
+      },
+      {
+        "year": 2022,
+        "pillars": {
+          "P1_GOVERNANCE": 0.36143,
+          "P2_RESOURCES_GROWTH": 0.38205,
+          "P3_DEBT_SOVEREIGNTY": 0.52843,
+          "P4_LABOR_HUMAN_DEV": 0.44362
+        },
+        "subdomains": {
+          "D1": 0.36143,
+          "D2": 0.35803,
+          "D3": 0.40767,
+          "D4": 0.60542,
+          "D5": 0.46123,
+          "D6": 0.45261,
+          "D7": 0.33853,
+          "D8": 0.5698
+        },
+        "msgdi_geometric": 0.424167,
+        "msgdi_linear": 0.428883,
+        "msgdi_entropy_weighted": 0.41198,
+        "msgdi_dea_bod": 0.96795,
+        "bottleneck_penalty": 0.004717,
+        "cf_lower_bound": 0.003991,
+        "cf_upper_bound": 0.005834,
+        "mc_p05": 0.40463,
+        "mc_p95": 0.44671
+      },
+      {
+        "year": 2023,
+        "pillars": {
+          "P1_GOVERNANCE": 0.3505,
+          "P2_RESOURCES_GROWTH": 0.42867,
+          "P3_DEBT_SOVEREIGNTY": 0.54201,
+          "P4_LABOR_HUMAN_DEV": 0.44922
+        },
+        "subdomains": {
+          "D1": 0.3505,
+          "D2": 0.39447,
+          "D3": 0.46582,
+          "D4": 0.58163,
+          "D5": 0.50508,
+          "D6": 0.45481,
+          "D7": 0.34356,
+          "D8": 0.58015
+        },
+        "msgdi_geometric": 0.43734,
+        "msgdi_linear": 0.4426,
+        "msgdi_entropy_weighted": 0.43342,
+        "msgdi_dea_bod": 0.97451,
+        "bottleneck_penalty": 0.005259,
+        "cf_lower_bound": 0.00429,
+        "cf_upper_bound": 0.006634,
+        "mc_p05": 0.4157,
+        "mc_p95": 0.46113
+      },
+      {
+        "year": 2024,
+        "pillars": {
+          "P1_GOVERNANCE": 0.35086,
+          "P2_RESOURCES_GROWTH": 0.45619,
+          "P3_DEBT_SOVEREIGNTY": 0.56476,
+          "P4_LABOR_HUMAN_DEV": 0.45491
+        },
+        "subdomains": {
+          "D1": 0.35086,
+          "D2": 0.44997,
+          "D3": 0.4625,
+          "D4": 0.5713,
+          "D5": 0.5583,
+          "D6": 0.46241,
+          "D7": 0.34503,
+          "D8": 0.59005
+        },
+        "msgdi_geometric": 0.450317,
+        "msgdi_linear": 0.456681,
+        "msgdi_entropy_weighted": 0.44781,
+        "msgdi_dea_bod": 0.99029,
+        "bottleneck_penalty": 0.006365,
+        "cf_lower_bound": 0.005065,
+        "cf_upper_bound": 0.008153,
+        "mc_p05": 0.42535,
+        "mc_p95": 0.47618
+      },
+      {
+        "year": 2025,
+        "pillars": {
+          "P1_GOVERNANCE": 0.34426,
+          "P2_RESOURCES_GROWTH": 0.48297,
+          "P3_DEBT_SOVEREIGNTY": 0.56036,
+          "P4_LABOR_HUMAN_DEV": 0.45605
+        },
+        "subdomains": {
+          "D1": 0.34426,
+          "D2": 0.50274,
+          "D3": 0.46397,
+          "D4": 0.54611,
+          "D5": 0.57499,
+          "D6": 0.46883,
+          "D7": 0.34503,
+          "D8": 0.58635
+        },
+        "msgdi_geometric": 0.454015,
+        "msgdi_linear": 0.460909,
+        "msgdi_entropy_weighted": 0.45794,
+        "msgdi_dea_bod": 0.98934,
+        "bottleneck_penalty": 0.006894,
+        "cf_lower_bound": 0.005356,
+        "cf_upper_bound": 0.008718,
+        "mc_p05": 0.42717,
+        "mc_p95": 0.48152
+      },
+      {
+        "year": 2026,
+        "pillars": {
+          "P1_GOVERNANCE": 0.34577,
+          "P2_RESOURCES_GROWTH": 0.51651,
+          "P3_DEBT_SOVEREIGNTY": 0.57719,
+          "P4_LABOR_HUMAN_DEV": 0.45582
+        },
+        "subdomains": {
+          "D1": 0.34577,
+          "D2": 0.5591,
+          "D3": 0.47716,
+          "D4": 0.54576,
+          "D5": 0.61043,
+          "D6": 0.47116,
+          "D7": 0.34503,
+          "D8": 0.58257
+        },
+        "msgdi_geometric": 0.46558,
+        "msgdi_linear": 0.473822,
+        "msgdi_entropy_weighted": 0.47116,
+        "msgdi_dea_bod": 1.0,
+        "bottleneck_penalty": 0.008242,
+        "cf_lower_bound": 0.00633,
+        "cf_upper_bound": 0.010566,
+        "mc_p05": 0.43599,
+        "mc_p95": 0.49579
+      }
+    ],
+    "latest_normalized_60": {
+      "WGI_CC": 0.40237,
+      "WGI_GE": 0.29722,
+      "WGI_RL": 0.34186,
+      "WGI_RQ": 0.43447,
+      "WGI_PV": 0.09765,
+      "WGI_VA": 0.32569,
+      "BVG_COVERAGE": 0.39768,
+      "BVG_RECOVERY": 0.34718,
+      "BVG_REC_IMPL": 0.49099,
+      "ARMDS_OPEN_TENDER": 0.63795,
+      "GOLD_IND_TONNES": 0.46477,
+      "LITHIUM_SPOD_KT": 0.49218,
+      "RES_RENTS_GDP": 0.71955,
+      "MIN_RENTS_GDP": 0.72855,
+      "MINING_SOV_CAPTURE": 0.825,
+      "ITIE_COMMUNE_XFER": 0.42069,
+      "ELEC_ACCESS": 0.4708,
+      "IND_VA_GDP": 0.48729,
+      "REAL_GDP_GROWTH": 0.78614,
+      "GDP_PCAP_CONST": 0.38347,
+      "NOMINAL_GDP_USD": 0.60098,
+      "CPI_INFLATION": 0.89111,
+      "EXPORTS_GDP": 0.37269,
+      "FDI_NET_GDP": 0.43443,
+      "REMITTANCES_GDP": 0.21544,
+      "PUB_DEBT_GDP": 0.4571,
+      "PUB_DEBT_FCFA_BN": 0.43525,
+      "EXT_DEBT_USD_BN": 0.5015,
+      "EXT_DEBT_GNI": 0.8021,
+      "DOM_UMOA_DEBT_SHARE": 0.46707,
+      "EXT_DEBT_SERVICE_USD_M": 0.58246,
+      "DEBT_SVC_EXPORTS": 0.78841,
+      "DEBT_SVC_REVENUE": 0.56099,
+      "DEBT_PER_CAPITA_USD": 0.54663,
+      "UEMOA_HEADROOM": 0.44534,
+      "GOV_REV_GDP": 0.5645,
+      "DOM_TAX_GDP": 0.46327,
+      "FISCAL_BALANCE_GDP": 0.59647,
+      "ODA_GNI": 0.71132,
+      "CURRENT_ACCOUNT_GDP": 0.74779,
+      "FISCAL_SOV_INDEX": 0.62355,
+      "UEM_ILO_TOTAL": 0.92095,
+      "UEM_YOUTH_15_24": 0.92925,
+      "YOUTH_NEET_RATE": 0.45801,
+      "VULNERABLE_EMPL": 0.25754,
+      "WAGE_SALARIED_EMPL": 0.29921,
+      "LF_PARTICIPATION": 0.64184,
+      "EMPL_IND_SHARE": 0.2342,
+      "EMPL_SRV_SHARE": 0.34821,
+      "ONEF_ANPE_PLACEMENT": 0.39218,
+      "MINING_LOCAL_WORKFORCE": 0.86951,
+      "UNDP_HDI": 0.35124,
+      "UNDP_IHDI": 0.2306,
+      "LIFE_EXPECTANCY": 0.43846,
+      "PRIMARY_ENROLL": 0.47402,
+      "GENDER_INEQ_GII": 0.29048,
+      "NATIONAL_POVERTY": 0.34631,
+      "FOOD_PROD_INDEX": 0.93773,
+      "BASIC_WATER_ACCESS": 0.76242,
+      "INTERNET_USERS": 0.46522
+    }
+  },
+  "indicator_ledger_60": [
+    {
+      "code": "WGI_CC",
+      "name": "Control of Corruption (WGI)",
+      "pillar_id": "P1_GOVERNANCE",
+      "subdomain_id": "D1",
+      "subdomain_name": "Audit, Anti-Corruption & Procurement Integrity",
+      "unit": "score [-2.5,2.5]",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "GOV_WGI_CC.EST",
+      "value_2015": -0.6207,
+      "value_2025": -0.9393,
+      "normalized_2025": 0.4024
+    },
+    {
+      "code": "WGI_GE",
+      "name": "Government Effectiveness (WGI)",
+      "pillar_id": "P1_GOVERNANCE",
+      "subdomain_id": "D1",
+      "subdomain_name": "Audit, Anti-Corruption & Procurement Integrity",
+      "unit": "score [-2.5,2.5]",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "GOV_WGI_GE.EST",
+      "value_2015": -0.8416,
+      "value_2025": -1.3685,
+      "normalized_2025": 0.2972
+    },
+    {
+      "code": "WGI_RL",
+      "name": "Rule of Law (WGI)",
+      "pillar_id": "P1_GOVERNANCE",
+      "subdomain_id": "D1",
+      "subdomain_name": "Audit, Anti-Corruption & Procurement Integrity",
+      "unit": "score [-2.5,2.5]",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "GOV_WGI_RL.EST",
+      "value_2015": -0.746,
+      "value_2025": -1.1863,
+      "normalized_2025": 0.3419
+    },
+    {
+      "code": "WGI_RQ",
+      "name": "Regulatory Quality (WGI)",
+      "pillar_id": "P1_GOVERNANCE",
+      "subdomain_id": "D1",
+      "subdomain_name": "Audit, Anti-Corruption & Procurement Integrity",
+      "unit": "score [-2.5,2.5]",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "GOV_WGI_RQ.EST",
+      "value_2015": -0.5143,
+      "value_2025": -0.8083,
+      "normalized_2025": 0.4345
+    },
+    {
+      "code": "WGI_PV",
+      "name": "Political Stability & Absence of Violence",
+      "pillar_id": "P1_GOVERNANCE",
+      "subdomain_id": "D1",
+      "subdomain_name": "Audit, Anti-Corruption & Procurement Integrity",
+      "unit": "score [-2.5,2.5]",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "GOV_WGI_PV.EST",
+      "value_2015": -1.5533,
+      "value_2025": -2.4989,
+      "normalized_2025": 0.0977
+    },
+    {
+      "code": "WGI_VA",
+      "name": "Voice & Accountability (WGI)",
+      "pillar_id": "P1_GOVERNANCE",
+      "subdomain_id": "D1",
+      "subdomain_name": "Audit, Anti-Corruption & Procurement Integrity",
+      "unit": "score [-2.5,2.5]",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "GOV_WGI_VA.EST",
+      "value_2015": -0.2615,
+      "value_2025": -1.2523,
+      "normalized_2025": 0.3257
+    },
+    {
+      "code": "BVG_COVERAGE",
+      "name": "BVG Audited Budget Share",
+      "pillar_id": "P1_GOVERNANCE",
+      "subdomain_id": "D1",
+      "subdomain_name": "Audit, Anti-Corruption & Procurement Integrity",
+      "unit": "% state budget",
+      "polarity": 1,
+      "primary_source": "bvg_mali",
+      "external_series_id": "BVG.AUDIT.COV",
+      "value_2015": 16.6827,
+      "value_2025": 18.4,
+      "normalized_2025": 0.3977
+    },
+    {
+      "code": "BVG_RECOVERY",
+      "name": "BVG Detected Irregularity Recovery Rate",
+      "pillar_id": "P1_GOVERNANCE",
+      "subdomain_id": "D1",
+      "subdomain_name": "Audit, Anti-Corruption & Procurement Integrity",
+      "unit": "% recovered",
+      "polarity": 1,
+      "primary_source": "bvg_mali",
+      "external_series_id": "BVG.REC.RATE",
+      "value_2015": 19.4933,
+      "value_2025": 21.5,
+      "normalized_2025": 0.3472
+    },
+    {
+      "code": "BVG_REC_IMPL",
+      "name": "BVG Audit Recommendation Implementation",
+      "pillar_id": "P1_GOVERNANCE",
+      "subdomain_id": "D1",
+      "subdomain_name": "Audit, Anti-Corruption & Procurement Integrity",
+      "unit": "% implemented",
+      "polarity": 1,
+      "primary_source": "bvg_mali",
+      "external_series_id": "BVG.IMPL.RATE",
+      "value_2015": 43.52,
+      "value_2025": 48.0,
+      "normalized_2025": 0.491
+    },
+    {
+      "code": "ARMDS_OPEN_TENDER",
+      "name": "ARMDS Open Competitive Procurement Share",
+      "pillar_id": "P1_GOVERNANCE",
+      "subdomain_id": "D1",
+      "subdomain_name": "Audit, Anti-Corruption & Procurement Integrity",
+      "unit": "% contract value",
+      "polarity": 1,
+      "primary_source": "armds_mali",
+      "external_series_id": "ARMDS.OPEN.SHARE",
+      "value_2015": 62.1067,
+      "value_2025": 68.5,
+      "normalized_2025": 0.638
+    },
+    {
+      "code": "GOLD_IND_TONNES",
+      "name": "Industrial Gold Production",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D2",
+      "subdomain_name": "Mining Sovereignty, Energy & Industrial Value",
+      "unit": "tonnes/yr",
+      "polarity": 1,
+      "primary_source": "itie_mali",
+      "external_series_id": "ITIE.GOLD.T",
+      "value_2015": 61.0,
+      "value_2025": 42.2,
+      "normalized_2025": 0.4648
+    },
+    {
+      "code": "LITHIUM_SPOD_KT",
+      "name": "Hard-Rock Lithium Concentrate (Goulamina+Bougouni)",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D2",
+      "subdomain_name": "Mining Sovereignty, Energy & Industrial Value",
+      "unit": "kt/yr",
+      "polarity": 1,
+      "primary_source": "itie_mali",
+      "external_series_id": "ITIE.LI.KT",
+      "value_2015": 0.0,
+      "value_2025": 145.0,
+      "normalized_2025": 0.4922
+    },
+    {
+      "code": "RES_RENTS_GDP",
+      "name": "Total Natural Resource Rents",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D2",
+      "subdomain_name": "Mining Sovereignty, Energy & Industrial Value",
+      "unit": "% GDP",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "NY.GDP.TOTL.RT.ZS",
+      "value_2015": 7.4271,
+      "value_2025": 18.4179,
+      "normalized_2025": 0.7196
+    },
+    {
+      "code": "MIN_RENTS_GDP",
+      "name": "Mineral Rents Share of GDP",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D2",
+      "subdomain_name": "Mining Sovereignty, Energy & Industrial Value",
+      "unit": "% GDP",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "NY.GDP.MINR.RT.ZS",
+      "value_2015": 3.6996,
+      "value_2025": 16.1833,
+      "normalized_2025": 0.7286
+    },
+    {
+      "code": "MINING_SOV_CAPTURE",
+      "name": "Statutory & Effective Sovereign Mining Capture",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D2",
+      "subdomain_name": "Mining Sovereignty, Energy & Industrial Value",
+      "unit": "% equity+royalty",
+      "polarity": 1,
+      "primary_source": "sgg_mali",
+      "external_series_id": "SGG.LOI2023_040",
+      "value_2015": 20.0,
+      "value_2025": 35.0,
+      "normalized_2025": 0.825
+    },
+    {
+      "code": "ITIE_COMMUNE_XFER",
+      "name": "ITIE Subnational Mining Commune Transfers",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D2",
+      "subdomain_name": "Mining Sovereignty, Energy & Industrial Value",
+      "unit": "bn FCFA",
+      "polarity": 1,
+      "primary_source": "itie_mali",
+      "external_series_id": "ITIE.SUBNAT.FCFA",
+      "value_2015": 17.5893,
+      "value_2025": 19.4,
+      "normalized_2025": 0.4207
+    },
+    {
+      "code": "ELEC_ACCESS",
+      "name": "Electricity Access (% Population)",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D2",
+      "subdomain_name": "Mining Sovereignty, Energy & Industrial Value",
+      "unit": "% pop",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "EG.ELC.ACCS.ZS",
+      "value_2015": 37.6,
+      "value_2025": 49.5,
+      "normalized_2025": 0.4708
+    },
+    {
+      "code": "IND_VA_GDP",
+      "name": "Industry (incl. Construction/Mining) Value Added",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D2",
+      "subdomain_name": "Mining Sovereignty, Energy & Industrial Value",
+      "unit": "% GDP",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "NV.IND.TOTL.ZS",
+      "value_2015": 22.3555,
+      "value_2025": 23.3512,
+      "normalized_2025": 0.4873
+    },
+    {
+      "code": "REAL_GDP_GROWTH",
+      "name": "Real GDP Growth Rate",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D3",
+      "subdomain_name": "Macroeconomic Growth, Trade & Investment",
+      "unit": "%/yr",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "NY.GDP.MKTP.KD.ZG",
+      "value_2015": 6.2389,
+      "value_2025": 5.5995,
+      "normalized_2025": 0.7861
+    },
+    {
+      "code": "GDP_PCAP_CONST",
+      "name": "Real GDP per Capita (Constant 2015 USD)",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D3",
+      "subdomain_name": "Macroeconomic Growth, Trade & Investment",
+      "unit": "2015 USD",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "NY.GDP.PCAP.KD",
+      "value_2015": 838.1199,
+      "value_2025": 933.7975,
+      "normalized_2025": 0.3835
+    },
+    {
+      "code": "NOMINAL_GDP_USD",
+      "name": "Nominal GDP (Current USD Billions)",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D3",
+      "subdomain_name": "Macroeconomic Growth, Trade & Investment",
+      "unit": "USD bn",
+      "polarity": 1,
+      "primary_source": "imf_weo_dbnomics",
+      "external_series_id": "NGDPD.us_dollars",
+      "value_2015": 13.106,
+      "value_2025": 23.208,
+      "normalized_2025": 0.601
+    },
+    {
+      "code": "CPI_INFLATION",
+      "name": "Consumer Price Inflation (Annual %)",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D3",
+      "subdomain_name": "Macroeconomic Growth, Trade & Investment",
+      "unit": "%/yr",
+      "polarity": -1,
+      "primary_source": "imf_weo_dbnomics",
+      "external_series_id": "PCPIPCH.pcent_change",
+      "value_2015": 1.433,
+      "value_2025": 3.0,
+      "normalized_2025": 0.8911
+    },
+    {
+      "code": "EXPORTS_GDP",
+      "name": "Exports of Goods & Services",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D3",
+      "subdomain_name": "Macroeconomic Growth, Trade & Investment",
+      "unit": "% GDP",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "NE.EXP.GNFS.ZS",
+      "value_2015": 20.2239,
+      "value_2025": 22.0768,
+      "normalized_2025": 0.3727
+    },
+    {
+      "code": "FDI_NET_GDP",
+      "name": "Foreign Direct Investment Net Inflows",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D3",
+      "subdomain_name": "Macroeconomic Growth, Trade & Investment",
+      "unit": "% GDP",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "BX.KLT.DINV.WD.GD.ZS",
+      "value_2015": 1.7681,
+      "value_2025": 2.806,
+      "normalized_2025": 0.4344
+    },
+    {
+      "code": "REMITTANCES_GDP",
+      "name": "Personal Diaspora Remittances Received",
+      "pillar_id": "P2_RESOURCES_GROWTH",
+      "subdomain_id": "D3",
+      "subdomain_name": "Macroeconomic Growth, Trade & Investment",
+      "unit": "% GDP",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "BX.TRF.PWKR.DT.GD.ZS",
+      "value_2015": 5.2424,
+      "value_2025": 3.9943,
+      "normalized_2025": 0.2154
+    },
+    {
+      "code": "PUB_DEBT_GDP",
+      "name": "General Government Gross Debt (% GDP)",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D4",
+      "subdomain_name": "Live Sovereign Debt & Rollover Sustainability",
+      "unit": "% GDP",
+      "polarity": -1,
+      "primary_source": "imf_weo_dbnomics",
+      "external_series_id": "GGXWDG_NGDP.pcent_gdp",
+      "value_2015": 30.661,
+      "value_2025": 51.731,
+      "normalized_2025": 0.4571
+    },
+    {
+      "code": "PUB_DEBT_FCFA_BN",
+      "name": "Total Sovereign Debt Stock (FCFA Billions)",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D4",
+      "subdomain_name": "Live Sovereign Debt & Rollover Sustainability",
+      "unit": "bn FCFA",
+      "polarity": -1,
+      "primary_source": "mef_dndp_mali",
+      "external_series_id": "DNDP.DEBT.TOT.FCFA",
+      "value_2015": 2375.53,
+      "value_2025": 7624.86,
+      "normalized_2025": 0.4353
+    },
+    {
+      "code": "EXT_DEBT_USD_BN",
+      "name": "External Debt Stock Total (Current USD Bn)",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D4",
+      "subdomain_name": "Live Sovereign Debt & Rollover Sustainability",
+      "unit": "USD bn",
+      "polarity": -1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "DT.DOD.DECT.CD",
+      "value_2015": 3.747,
+      "value_2025": 7.3324,
+      "normalized_2025": 0.5015
+    },
+    {
+      "code": "EXT_DEBT_GNI",
+      "name": "External Debt Stocks (% of GNI)",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D4",
+      "subdomain_name": "Live Sovereign Debt & Rollover Sustainability",
+      "unit": "% GNI",
+      "polarity": -1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "DT.DOD.DECT.GN.ZS",
+      "value_2015": 24.5106,
+      "value_2025": 25.0968,
+      "normalized_2025": 0.8021
+    },
+    {
+      "code": "DOM_UMOA_DEBT_SHARE",
+      "name": "Domestic/Regional UEMOA BAT/OAT Debt Share",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D4",
+      "subdomain_name": "Live Sovereign Debt & Rollover Sustainability",
+      "unit": "% total debt",
+      "polarity": -1,
+      "primary_source": "bceao_uemoa",
+      "external_series_id": "BCEAO.UMOA.SHARE",
+      "value_2015": 37.8987,
+      "value_2025": 41.8,
+      "normalized_2025": 0.4671
+    },
+    {
+      "code": "EXT_DEBT_SERVICE_USD_M",
+      "name": "Annual External Debt Service Paid",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D4",
+      "subdomain_name": "Live Sovereign Debt & Rollover Sustainability",
+      "unit": "USD mn/yr",
+      "polarity": -1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "DT.TDS.DECT.CD",
+      "value_2015": 113.636,
+      "value_2025": 440.8483,
+      "normalized_2025": 0.5825
+    },
+    {
+      "code": "DEBT_SVC_EXPORTS",
+      "name": "External Debt Service (% of Exports)",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D4",
+      "subdomain_name": "Live Sovereign Debt & Rollover Sustainability",
+      "unit": "% exports",
+      "polarity": -1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "DT.TDS.DECT.EX.ZS",
+      "value_2015": 3.5,
+      "value_2025": 5.8864,
+      "normalized_2025": 0.7884
+    },
+    {
+      "code": "DEBT_SVC_REVENUE",
+      "name": "Total Debt Interest & Principal Burden (% Gov Rev)",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D4",
+      "subdomain_name": "Live Sovereign Debt & Rollover Sustainability",
+      "unit": "% gov rev",
+      "polarity": -1,
+      "primary_source": "mef_dndp_mali",
+      "external_series_id": "DNDP.SVC.REV",
+      "value_2015": 17.7707,
+      "value_2025": 19.6,
+      "normalized_2025": 0.561
+    },
+    {
+      "code": "DEBT_PER_CAPITA_USD",
+      "name": "Total Public Debt per Citizen",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D4",
+      "subdomain_name": "Live Sovereign Debt & Rollover Sustainability",
+      "unit": "USD/person",
+      "polarity": -1,
+      "primary_source": "mef_dndp_mali",
+      "external_series_id": "DNDP.DEBT.PCAP",
+      "value_2015": 220.68,
+      "value_2025": 490.59,
+      "normalized_2025": 0.5466
+    },
+    {
+      "code": "UEMOA_HEADROOM",
+      "name": "Safety Margin Below 70% UEMOA Debt Ceiling",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D4",
+      "subdomain_name": "Live Sovereign Debt & Rollover Sustainability",
+      "unit": "pct pts",
+      "polarity": 1,
+      "primary_source": "bceao_uemoa",
+      "external_series_id": "UEMOA.CEIL.MARGIN",
+      "value_2015": 39.339,
+      "value_2025": 18.269,
+      "normalized_2025": 0.4453
+    },
+    {
+      "code": "GOV_REV_GDP",
+      "name": "General Government Total Revenue",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D5",
+      "subdomain_name": "Fiscal Mobilization & Monetary Autonomy",
+      "unit": "% GDP",
+      "polarity": 1,
+      "primary_source": "imf_weo_dbnomics",
+      "external_series_id": "GGR_NGDP.pcent_gdp",
+      "value_2015": 19.117,
+      "value_2025": 23.057,
+      "normalized_2025": 0.5645
+    },
+    {
+      "code": "DOM_TAX_GDP",
+      "name": "Domestic Tax Revenue (% GDP vs 20% UEMOA Target)",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D5",
+      "subdomain_name": "Fiscal Mobilization & Monetary Autonomy",
+      "unit": "% GDP",
+      "polarity": 1,
+      "primary_source": "dgb_budget_mali",
+      "external_series_id": "GC.TAX.TOTL.GD.ZS",
+      "value_2015": 12.8747,
+      "value_2025": 14.2,
+      "normalized_2025": 0.4633
+    },
+    {
+      "code": "FISCAL_BALANCE_GDP",
+      "name": "General Government Net Lending/Borrowing",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D5",
+      "subdomain_name": "Fiscal Mobilization & Monetary Autonomy",
+      "unit": "% GDP",
+      "polarity": 1,
+      "primary_source": "imf_weo_dbnomics",
+      "external_series_id": "GGXCNL_NGDP.pcent_gdp",
+      "value_2015": -1.822,
+      "value_2025": -3.127,
+      "normalized_2025": 0.5965
+    },
+    {
+      "code": "ODA_GNI",
+      "name": "Net Official Development Assistance Dependency",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D5",
+      "subdomain_name": "Fiscal Mobilization & Monetary Autonomy",
+      "unit": "% GNI",
+      "polarity": -1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "DT.ODA.ODAT.GN.ZS",
+      "value_2015": 7.8603,
+      "value_2025": 5.4186,
+      "normalized_2025": 0.7113
+    },
+    {
+      "code": "CURRENT_ACCOUNT_GDP",
+      "name": "Current Account Balance (% GDP)",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D5",
+      "subdomain_name": "Fiscal Mobilization & Monetary Autonomy",
+      "unit": "% GDP",
+      "polarity": 1,
+      "primary_source": "imf_weo_dbnomics",
+      "external_series_id": "BCA_NGDPD",
+      "value_2015": -5.323,
+      "value_2025": -5.062,
+      "normalized_2025": 0.7478
+    },
+    {
+      "code": "FISCAL_SOV_INDEX",
+      "name": "Fiscal Sovereignty Self-Financing Ratio (FSI)",
+      "pillar_id": "P3_DEBT_SOVEREIGNTY",
+      "subdomain_id": "D5",
+      "subdomain_name": "Fiscal Mobilization & Monetary Autonomy",
+      "unit": "ratio [0,100]",
+      "polarity": 1,
+      "primary_source": "dgb_budget_mali",
+      "external_series_id": "MSGDI.FSI.PCT",
+      "value_2015": 66.912,
+      "value_2025": 73.8,
+      "normalized_2025": 0.6236
+    },
+    {
+      "code": "UEM_ILO_TOTAL",
+      "name": "Headline Unemployment Rate (ILO Strict)",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D6",
+      "subdomain_name": "Employment, Unemployment, Youth NEET & Labor Quality",
+      "unit": "% labor force",
+      "polarity": -1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "SL.UEM.TOTL.ZS",
+      "value_2015": 1.404,
+      "value_2025": 2.831,
+      "normalized_2025": 0.921
+    },
+    {
+      "code": "UEM_YOUTH_15_24",
+      "name": "Youth Unemployment Rate (Ages 15-24)",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D6",
+      "subdomain_name": "Employment, Unemployment, Youth NEET & Labor Quality",
+      "unit": "% youth LF",
+      "polarity": -1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "SL.UEM.1524.ZS",
+      "value_2015": 2.171,
+      "value_2025": 3.877,
+      "normalized_2025": 0.9293
+    },
+    {
+      "code": "YOUTH_NEET_RATE",
+      "name": "Youth Not in Employment, Education or Training (NEET)",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D6",
+      "subdomain_name": "Employment, Unemployment, Youth NEET & Labor Quality",
+      "unit": "% youth",
+      "polarity": -1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "SL.UEM.NEET.ZS",
+      "value_2015": 24.945,
+      "value_2025": 30.122,
+      "normalized_2025": 0.458
+    },
+    {
+      "code": "VULNERABLE_EMPL",
+      "name": "Vulnerable / Informal Subsistence Employment",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D6",
+      "subdomain_name": "Employment, Unemployment, Youth NEET & Labor Quality",
+      "unit": "% employed",
+      "polarity": -1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "SL.EMP.VULN.ZS",
+      "value_2015": 81.6734,
+      "value_2025": 75.76,
+      "normalized_2025": 0.2575
+    },
+    {
+      "code": "WAGE_SALARIED_EMPL",
+      "name": "Formal Wage & Salaried Workers Share",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D6",
+      "subdomain_name": "Employment, Unemployment, Youth NEET & Labor Quality",
+      "unit": "% employed",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "SL.EMP.WORK.ZS",
+      "value_2015": 18.327,
+      "value_2025": 24.24,
+      "normalized_2025": 0.2992
+    },
+    {
+      "code": "LF_PARTICIPATION",
+      "name": "Labor Force Participation Rate (15+)",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D6",
+      "subdomain_name": "Employment, Unemployment, Youth NEET & Labor Quality",
+      "unit": "% pop 15+",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "SL.TLF.CACT.ZS",
+      "value_2015": 70.561,
+      "value_2025": 67.036,
+      "normalized_2025": 0.6418
+    },
+    {
+      "code": "EMPL_IND_SHARE",
+      "name": "Industrial & Extractive Sector Employment Share",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D6",
+      "subdomain_name": "Employment, Unemployment, Youth NEET & Labor Quality",
+      "unit": "% employed",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "SL.IND.EMPL.ZS",
+      "value_2015": 8.2606,
+      "value_2025": 8.5899,
+      "normalized_2025": 0.2342
+    },
+    {
+      "code": "EMPL_SRV_SHARE",
+      "name": "Services Sector Employment Share",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D6",
+      "subdomain_name": "Employment, Unemployment, Youth NEET & Labor Quality",
+      "unit": "% employed",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "SL.SRV.EMPL.ZS",
+      "value_2015": 29.4735,
+      "value_2025": 28.3964,
+      "normalized_2025": 0.3482
+    },
+    {
+      "code": "ONEF_ANPE_PLACEMENT",
+      "name": "ONEF/ANPE Formal Job Placement & Vocational Absorption",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D6",
+      "subdomain_name": "Employment, Unemployment, Youth NEET & Labor Quality",
+      "unit": "index [0,100]",
+      "polarity": 1,
+      "primary_source": "onef_mali",
+      "external_series_id": "ONEF.ANPE.ABS",
+      "value_2015": 37.3547,
+      "value_2025": 41.2,
+      "normalized_2025": 0.3922
+    },
+    {
+      "code": "MINING_LOCAL_WORKFORCE",
+      "name": "National Share of Formal Mining Workforce (Loi 2023-041)",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D6",
+      "subdomain_name": "Employment, Unemployment, Youth NEET & Labor Quality",
+      "unit": "% mining jobs",
+      "polarity": 1,
+      "primary_source": "itie_mali",
+      "external_series_id": "ITIE.NAT.WORKFORCE",
+      "value_2015": 84.6827,
+      "value_2025": 93.4,
+      "normalized_2025": 0.8695
+    },
+    {
+      "code": "UNDP_HDI",
+      "name": "UNDP Human Development Index (HDI)",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D7",
+      "subdomain_name": "Human Development, Education & Health",
+      "unit": "index [0,1]",
+      "polarity": 1,
+      "primary_source": "undp_hdr25",
+      "external_series_id": "hdi",
+      "value_2015": 0.413,
+      "value_2025": 0.419,
+      "normalized_2025": 0.3512
+    },
+    {
+      "code": "UNDP_IHDI",
+      "name": "Inequality-Adjusted HDI (IHDI)",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D7",
+      "subdomain_name": "Human Development, Education & Health",
+      "unit": "index [0,1]",
+      "polarity": 1,
+      "primary_source": "undp_hdr25",
+      "external_series_id": "ihdi",
+      "value_2015": 0.271,
+      "value_2025": 0.281,
+      "normalized_2025": 0.2306
+    },
+    {
+      "code": "LIFE_EXPECTANCY",
+      "name": "Life Expectancy at Birth",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D7",
+      "subdomain_name": "Human Development, Education & Health",
+      "unit": "years",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "SP.DYN.LE00.IN",
+      "value_2015": 57.852,
+      "value_2025": 60.675,
+      "normalized_2025": 0.4385
+    },
+    {
+      "code": "PRIMARY_ENROLL",
+      "name": "Primary School Gross Enrollment Ratio",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D7",
+      "subdomain_name": "Human Development, Education & Health",
+      "unit": "% gross",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "SE.PRM.ENRR",
+      "value_2015": 70.521,
+      "value_2025": 72.7972,
+      "normalized_2025": 0.474
+    },
+    {
+      "code": "GENDER_INEQ_GII",
+      "name": "UNDP Gender Inequality Index (GII)",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D7",
+      "subdomain_name": "Human Development, Education & Health",
+      "unit": "index [0,1]",
+      "polarity": -1,
+      "primary_source": "undp_hdr25",
+      "external_series_id": "gii",
+      "value_2015": 0.646,
+      "value_2025": 0.612,
+      "normalized_2025": 0.2905
+    },
+    {
+      "code": "NATIONAL_POVERTY",
+      "name": "National Poverty Headcount (INSTAT EMOP)",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D8",
+      "subdomain_name": "Poverty Reduction, Food Security & Infrastructure",
+      "unit": "% pop",
+      "polarity": -1,
+      "primary_source": "instat_mali",
+      "external_series_id": "SI.POV.NAHC",
+      "value_2015": 40.4373,
+      "value_2025": 44.6,
+      "normalized_2025": 0.3463
+    },
+    {
+      "code": "FOOD_PROD_INDEX",
+      "name": "Food Production Index (2014-2016 = 100)",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D8",
+      "subdomain_name": "Poverty Reduction, Food Security & Infrastructure",
+      "unit": "index",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "AG.PRD.FOOD.XD",
+      "value_2015": 98.03,
+      "value_2025": 140.87,
+      "normalized_2025": 0.9377
+    },
+    {
+      "code": "BASIC_WATER_ACCESS",
+      "name": "Basic Drinking Water Service Access",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D8",
+      "subdomain_name": "Poverty Reduction, Food Security & Infrastructure",
+      "unit": "% pop",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "SH.H2O.BASW.ZS",
+      "value_2015": 73.4443,
+      "value_2025": 86.3634,
+      "normalized_2025": 0.7624
+    },
+    {
+      "code": "INTERNET_USERS",
+      "name": "Individuals Using the Internet",
+      "pillar_id": "P4_LABOR_HUMAN_DEV",
+      "subdomain_id": "D8",
+      "subdomain_name": "Poverty Reduction, Food Security & Infrastructure",
+      "unit": "% pop",
+      "polarity": 1,
+      "primary_source": "world_bank_mli",
+      "external_series_id": "IT.NET.USER.ZS",
+      "value_2015": 10.33,
+      "value_2025": 36.8015,
+      "normalized_2025": 0.4652
+    }
+  ],
+  "five_models": {
+    "model_a_state_space": {
+      "model_key": "model_a_state_space",
+      "parameters": {
+        "ar1_persistence_phi": 0.91,
+        "process_var_q": 0.08,
+        "obs_var_r": 0.22
+      },
+      "latent_trajectory": [
+        {
+          "year": 2010,
+          "latent_g": 0.6435,
+          "ci90_low": 0.3717,
+          "ci90_high": 0.9153
+        },
+        {
+          "year": 2011,
+          "latent_g": 0.655,
+          "ci90_low": 0.4073,
+          "ci90_high": 0.9027
+        },
+        {
+          "year": 2012,
+          "latent_g": 0.487,
+          "ci90_low": 0.2408,
+          "ci90_high": 0.7333
+        },
+        {
+          "year": 2013,
+          "latent_g": 0.434,
+          "ci90_low": 0.1879,
+          "ci90_high": 0.6802
+        },
+        {
+          "year": 2014,
+          "latent_g": 0.4054,
+          "ci90_low": 0.1592,
+          "ci90_high": 0.6515
+        },
+        {
+          "year": 2015,
+          "latent_g": 0.4692,
+          "ci90_low": 0.223,
+          "ci90_high": 0.7153
+        },
+        {
+          "year": 2016,
+          "latent_g": 0.4734,
+          "ci90_low": 0.2273,
+          "ci90_high": 0.7196
+        },
+        {
+          "year": 2017,
+          "latent_g": 0.4657,
+          "ci90_low": 0.2195,
+          "ci90_high": 0.7118
+        },
+        {
+          "year": 2018,
+          "latent_g": 0.4019,
+          "ci90_low": 0.1557,
+          "ci90_high": 0.648
+        },
+        {
+          "year": 2019,
+          "latent_g": 0.3123,
+          "ci90_low": 0.0661,
+          "ci90_high": 0.5584
+        },
+        {
+          "year": 2020,
+          "latent_g": 0.1979,
+          "ci90_low": -0.0482,
+          "ci90_high": 0.444
+        },
+        {
+          "year": 2021,
+          "latent_g": 0.1242,
+          "ci90_low": -0.1219,
+          "ci90_high": 0.3704
+        },
+        {
+          "year": 2022,
+          "latent_g": 0.0567,
+          "ci90_low": -0.1894,
+          "ci90_high": 0.3029
+        },
+        {
+          "year": 2023,
+          "latent_g": 0.019,
+          "ci90_low": -0.2271,
+          "ci90_high": 0.2652
+        },
+        {
+          "year": 2024,
+          "latent_g": -0.0617,
+          "ci90_low": -0.3079,
+          "ci90_high": 0.1846
+        },
+        {
+          "year": 2025,
+          "latent_g": -0.1156,
+          "ci90_low": -0.3632,
+          "ci90_high": 0.1319
+        },
+        {
+          "year": 2026,
+          "latent_g": -0.1178,
+          "ci90_low": -0.388,
+          "ci90_high": 0.1525
+        }
+      ],
+      "backcast_mae": 0.0775,
+      "pathway_2030_index_forecast": {
+        "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.6514,
+        "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.5183,
+        "P3_CONCESSIONAL_AID_RELIANCE": 0.5181,
+        "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.6203
+      }
+    },
+    "model_b_hartwick_mining": {
+      "model_key": "model_b_hartwick_mining",
+      "parameters": {
+        "statutory_state_plus_national_cap": 0.35,
+        "free_carry_state_share": 0.1,
+        "subcontractor_national_capital_floor": 0.35
+      },
+      "latest_2025": {
+        "year": 2026,
+        "gold_tonnes": 49.5,
+        "lithium_kt": 265.0,
+        "sovereign_capture_pct_gdp": 5.664,
+        "genuine_savings_pct_gdp": -6.289,
+        "hartwick_conversion_chi": 0.4189
+      },
+      "trajectory_tail": [
+        {
+          "year": 2022,
+          "gold_tonnes": 66.2,
+          "lithium_kt": 0.0,
+          "sovereign_capture_pct_gdp": 3.237,
+          "genuine_savings_pct_gdp": -8.036,
+          "hartwick_conversion_chi": 0.3934
+        },
+        {
+          "year": 2023,
+          "gold_tonnes": 66.5,
+          "lithium_kt": 0.0,
+          "sovereign_capture_pct_gdp": 4.531,
+          "genuine_savings_pct_gdp": -6.987,
+          "hartwick_conversion_chi": 0.4143
+        },
+        {
+          "year": 2024,
+          "gold_tonnes": 54.8,
+          "lithium_kt": 28.0,
+          "sovereign_capture_pct_gdp": 5.664,
+          "genuine_savings_pct_gdp": -6.289,
+          "hartwick_conversion_chi": 0.4189
+        },
+        {
+          "year": 2025,
+          "gold_tonnes": 42.2,
+          "lithium_kt": 145.0,
+          "sovereign_capture_pct_gdp": 5.664,
+          "genuine_savings_pct_gdp": -6.289,
+          "hartwick_conversion_chi": 0.4189
+        },
+        {
+          "year": 2026,
+          "gold_tonnes": 49.5,
+          "lithium_kt": 265.0,
+          "sovereign_capture_pct_gdp": 5.664,
+          "genuine_savings_pct_gdp": -6.289,
+          "hartwick_conversion_chi": 0.4189
+        }
+      ],
+      "backcast_mae": 0.1627,
+      "pathway_2030_index_forecast": {
+        "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.5737,
+        "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4172,
+        "P3_CONCESSIONAL_AID_RELIANCE": 0.257,
+        "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.5517
+      }
+    },
+    "model_c_bvg_deterrence": {
+      "model_key": "model_c_bvg_deterrence",
+      "parameters": {
+        "current_detection_prob_p": 0.2693,
+        "recovery_fraction_rho": 0.217,
+        "deterrence_multiplier_lambda": 1.867,
+        "paradox_peak_p_star": 0.2678,
+        "full_deterrence_threshold_p": 0.5356
+      },
+      "equilibrium_2025": {
+        "true_leakage_rate": 0.1554,
+        "observed_bvg_irregularity_share": 0.0418,
+        "net_retained_budget_share": 0.8537,
+        "in_rising_detection_paradox_zone": false
+      },
+      "observability_paradox_curve": [
+        {
+          "audit_prob_p": 0.08,
+          "true_leakage_rate": 0.2658,
+          "bvg_detected_irregularity_rate": 0.0213,
+          "net_treasury_retention": 0.7388
+        },
+        {
+          "audit_prob_p": 0.16,
+          "true_leakage_rate": 0.2191,
+          "bvg_detected_irregularity_rate": 0.0351,
+          "net_treasury_retention": 0.7885
+        },
+        {
+          "audit_prob_p": 0.268,
+          "true_leakage_rate": 0.1561,
+          "bvg_detected_irregularity_rate": 0.0418,
+          "net_treasury_retention": 0.8529
+        },
+        {
+          "audit_prob_p": 0.36,
+          "true_leakage_rate": 0.1025,
+          "bvg_detected_irregularity_rate": 0.0369,
+          "net_treasury_retention": 0.9055
+        },
+        {
+          "audit_prob_p": 0.536,
+          "true_leakage_rate": 0.0,
+          "bvg_detected_irregularity_rate": 0.0,
+          "net_treasury_retention": 1.0
+        },
+        {
+          "audit_prob_p": 0.65,
+          "true_leakage_rate": 0.0,
+          "bvg_detected_irregularity_rate": 0.0,
+          "net_treasury_retention": 1.0
+        }
+      ],
+      "backcast_mae": 0.118,
+      "pathway_2030_index_forecast": {
+        "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.9092,
+        "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4629,
+        "P3_CONCESSIONAL_AID_RELIANCE": 0.6042,
+        "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.805
+      }
+    },
+    "model_d_dea_labor": {
+      "model_key": "model_d_dea_labor",
+      "parameters": {
+        "frontier_dimensions": 5,
+        "min_pie_share": 0.08,
+        "max_pie_share": 0.45
+      },
+      "annual_efficiency_tail": [
+        {
+          "year": 2021,
+          "dea_frontier_theta": 0.7337
+        },
+        {
+          "year": 2022,
+          "dea_frontier_theta": 0.8767
+        },
+        {
+          "year": 2023,
+          "dea_frontier_theta": 0.8175
+        },
+        {
+          "year": 2024,
+          "dea_frontier_theta": 0.7871
+        },
+        {
+          "year": 2025,
+          "dea_frontier_theta": 0.7617
+        },
+        {
+          "year": 2026,
+          "dea_frontier_theta": 0.7982
+        }
+      ],
+      "labor_projections_2030": {
+        "P1_AUDIT_FIRST_SOVEREIGN_FUND": {
+          "projected_youth_neet_pct": 18.8,
+          "projected_formal_wage_pct": 37.48
+        },
+        "P2_EXTRACTIVE_MAX_FISCAL_PUSH": {
+          "projected_youth_neet_pct": 26.56,
+          "projected_formal_wage_pct": 29.42
+        },
+        "P3_CONCESSIONAL_AID_RELIANCE": {
+          "projected_youth_neet_pct": 24.52,
+          "projected_formal_wage_pct": 29.86
+        },
+        "P4_BALANCED_DEBT_STABILIZATION_PACT": {
+          "projected_youth_neet_pct": 20.74,
+          "projected_formal_wage_pct": 35.5
+        }
+      },
+      "backcast_mae": 0.1299,
+      "pathway_2030_index_forecast": {
+        "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.9483,
+        "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.7711,
+        "P3_CONCESSIONAL_AID_RELIANCE": 0.819,
+        "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.904
+      }
+    },
+    "model_e_bohn_debt": {
+      "model_key": "model_e_bohn_debt",
+      "parameters": {
+        "effective_real_rate_r": 0.0421,
+        "real_gdp_growth_g": 0.056,
+        "growth_adjusted_r_tilde": -0.01316,
+        "bohn_reaction_beta": 0.068,
+        "aid_crowdout_eta": 1.18,
+        "stationary_debt_star_pct_gdp": 62.33
+      },
+      "debt_projections_2030": {
+        "P1_AUDIT_FIRST_SOVEREIGN_FUND": {
+          "projected_debt_to_gdp_2030_pct": 43.87,
+          "uemoa_70_headroom_pct_pts": 26.13,
+          "projected_fsi_pct": 86.7
+        },
+        "P2_EXTRACTIVE_MAX_FISCAL_PUSH": {
+          "projected_debt_to_gdp_2030_pct": 48.57,
+          "uemoa_70_headroom_pct_pts": 21.43,
+          "projected_fsi_pct": 74.55
+        },
+        "P3_CONCESSIONAL_AID_RELIANCE": {
+          "projected_debt_to_gdp_2030_pct": 55.57,
+          "uemoa_70_headroom_pct_pts": 14.43,
+          "projected_fsi_pct": 71.65
+        },
+        "P4_BALANCED_DEBT_STABILIZATION_PACT": {
+          "projected_debt_to_gdp_2030_pct": 45.33,
+          "uemoa_70_headroom_pct_pts": 24.67,
+          "projected_fsi_pct": 83.8
+        }
+      },
+      "backcast_mae": 0.131,
+      "pathway_2030_index_forecast": {
+        "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.6896,
+        "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.581,
+        "P3_CONCESSIONAL_AID_RELIANCE": 0.4878,
+        "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.6598
+      }
+    }
+  },
+  "delphi": {
+    "cooke_weights": {
+      "analyst_1_kalman": 0.241304,
+      "analyst_2_hartwick": 0.144723,
+      "analyst_3_bvg_audit": 0.232854,
+      "analyst_4_dea_labor": 0.199692,
+      "analyst_5_debt_sovereignty": 0.181427
+    },
+    "round1_analyst_briefs": [
+      {
+        "round": 1,
+        "slot_id": "analyst_1_kalman",
+        "analyst_title": "Institutional State-Space Econometrician",
+        "math_model_key": "model_a_state_space",
+        "math_model_title": "Model A: Kaufmann-Kraay-Durbin-Koopman Dynamic State-Space Latent Governance Filter",
+        "provider_used": "adaption",
+        "model_used": "gemma-4-31b-it",
+        "live_api": true,
+        "cooke_weight": 0.241304,
+        "pathway_scores": {
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.7014,
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4783,
+          "P3_CONCESSIONAL_AID_RELIANCE": 0.4581,
+          "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.6503
+        },
+        "ranking": [
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND",
+          "P4_BALANCED_DEBT_STABILIZATION_PACT",
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH",
+          "P3_CONCESSIONAL_AID_RELIANCE"
+        ],
+        "diagnosis": "Latent governance (latent_g) has collapsed from 0.6435 (2010) to a projected -0.1178 (2026), indicating a systemic institutional decay. The high persistence (phi=0.91) suggests a deep-seated structural decline that requires aggressive corrective intervention.",
+        "key_risk": "The 'informality illusion gap' of 0.51531 combined with negative latent governance creates a high probability of fiscal leakage and sovereign debt instability.",
+        "recommended_lever": "Prioritize P1 to synchronize BVG audit deterrence with the 35% mining revenue capture to reverse the latent_g downward trajectory."
+      },
+      {
+        "round": 1,
+        "slot_id": "analyst_2_hartwick",
+        "analyst_title": "Extractive Sovereignty & Hartwick Resource Theorist",
+        "math_model_key": "model_b_hartwick_mining",
+        "math_model_title": "Model B: Sovereign Hartwick-Solow, 35% Mining Code Capture & Genuine Savings Model",
+        "provider_used": "adaption",
+        "model_used": "deepseek-v4-flash",
+        "live_api": true,
+        "cooke_weight": 0.144723,
+        "pathway_scores": {
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.6137,
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.3872,
+          "P3_CONCESSIONAL_AID_RELIANCE": 0.207,
+          "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.5817
+        },
+        "ranking": [
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND",
+          "P4_BALANCED_DEBT_STABILIZATION_PACT",
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH",
+          "P3_CONCESSIONAL_AID_RELIANCE"
+        ],
+        "diagnosis": "Model B shows genuine savings at -6.289% of GDP while sovereign capture is only 5.664% of GDP and Hartwick conversion chi is 0.4189, meaning less than half of extractive rents are being converted into productive capital. Without raising effective reinvestment above the depletion threshold, Mali remains on a negative Hartwick-Solow trajectory despite rising lithium volumes.",
+        "key_risk": "A rapid lithium/gold revenue surge without BVG audit deterrence will widen the capture-to-genuine-savings gap and accelerate debt accumulation toward the UEMOA 70% ceiling.",
+        "recommended_lever": "Prioritize P1: enforce BVG/ARMDS pre-disbursement audits above deterrence thresholds and ring-fence the full 35% Loi 2023-040 mining revenue into sovereign capital and youth vocational funds."
+      },
+      {
+        "round": 1,
+        "slot_id": "analyst_3_bvg_audit",
+        "analyst_title": "BVG Public Audit & Deterrence Strategist",
+        "math_model_key": "model_c_bvg_deterrence",
+        "math_model_title": "Model C: Becker-Olken Audit Deterrence & BVG Fiscal Leakage Recovery Model",
+        "provider_used": "adaption",
+        "model_used": "qwen3.8-27b",
+        "live_api": true,
+        "cooke_weight": 0.232854,
+        "pathway_scores": {
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.9692,
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4029,
+          "P3_CONCESSIONAL_AID_RELIANCE": 0.5742,
+          "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.845
+        },
+        "ranking": [
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND",
+          "P4_BALANCED_DEBT_STABILIZATION_PACT",
+          "P3_CONCESSIONAL_AID_RELIANCE",
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH"
+        ],
+        "diagnosis": "Model C places Mali at detection probability p=0.2693, just above paradox peak p*=0.2678, with true leakage 0.1554 and net retention 0.8537; raising p to 0.36 reduces true leakage to 0.1025 and lifts net retention to 0.9055.",
+        "key_risk": "Remaining below the 0.5356 full-deterrence threshold sustains a 0.1554 true leakage rate and weakens fiscal capacity for debt service.",
+        "recommended_lever": "Implement P1’s +0.22 audit-intensity boost to move detection probability toward 0.49 while ring-fencing 35% mining revenues for grid capacity and youth vocational training."
+      },
+      {
+        "round": 1,
+        "slot_id": "analyst_4_dea_labor",
+        "analyst_title": "Pareto Efficiency & Labor Absorption Analyst",
+        "math_model_key": "model_d_dea_labor",
+        "math_model_title": "Model D: CCR-DEA Pareto Governance Frontier & Formal Youth/NEET Absorption Model",
+        "provider_used": "nvidia",
+        "model_used": "nvidia/nemotron-3-ultra-550b-a55b",
+        "live_api": true,
+        "cooke_weight": 0.199692,
+        "pathway_scores": {
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.98,
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.7111,
+          "P3_CONCESSIONAL_AID_RELIANCE": 0.799,
+          "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.934
+        },
+        "ranking": [
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND",
+          "P4_BALANCED_DEBT_STABILIZATION_PACT",
+          "P3_CONCESSIONAL_AID_RELIANCE",
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH"
+        ],
+        "diagnosis": "DEA frontier theta declined from 0.8767 (2022) to 0.7617 (2025) with backcast MAE 0.1299; P1 achieves 2030 index 0.9483 and youth NEET 18.8% versus P2's 0.7711 and 26.56%.",
+        "key_risk": "BVG recoverable leakage of 336.52 USD mn exceeds 76% of annual debt service (440.85 USD mn) while informality illusion gap of 0.51531 masks labor quality erosion.",
+        "recommended_lever": "Scale BVG pre-disbursement audit coverage to Becker-Olken deterrence threshold and legally ring-fence Loi 2023-040 mining revenues for ONEF/ANPE vocational apprenticeships."
+      },
+      {
+        "round": 1,
+        "slot_id": "analyst_5_debt_sovereignty",
+        "analyst_title": "Sovereign Debt & Fiscal-Monetary Autonomy Specialist",
+        "math_model_key": "model_e_bohn_debt",
+        "math_model_title": "Model E: Bohn-Brautigam Sovereign Debt Dynamics, UEMOA Rollover & Aid-Crowd-Out Model",
+        "provider_used": "adaption",
+        "model_used": "glm-5.3-flash",
+        "live_api": true,
+        "cooke_weight": 0.181427,
+        "pathway_scores": {
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.7396,
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.541,
+          "P3_CONCESSIONAL_AID_RELIANCE": 0.4278,
+          "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.6998
+        },
+        "ranking": [
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND",
+          "P4_BALANCED_DEBT_STABILIZATION_PACT",
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH",
+          "P3_CONCESSIONAL_AID_RELIANCE"
+        ],
+        "diagnosis": "With growth-adjusted r̃ = -0.01316, Mali's debt dynamics are self-stabilizing, but the weak Bohn response (β = 0.068) means only audit-backed tax lifts (P1: 43.87% debt, 26.13 pts headroom; P4: 45.33%) exploit this; P3's aid reliance triggers crowd-out η = 1.18, driving debt to 55.57% toward the 62.33% stationary point with only 14.43 pts UEMOA headroom. P2's 48.57% debt is tolerable, but with audit boost of only 0.0",
+        "key_risk": "P3's aid crowd-out (η = 1.18) erodes domestic tax effort and pushes debt toward the 62.33% stationary threshold, collapsing UEMOA headroom to 14.43 pts and constraining future fiscal-monetary autonomy.",
+        "recommended_lever": "Adopt P1's audit-first sequencing (0.22 boost) paired with P4's UEMOA rollover lengthening—retiring short-term BAT bills to convert the favorable r̃ = -0.01316 window into a durable descent below 45% debt-to-GDP by 2030."
+      }
+    ],
+    "rounds_convergence": [
+      {
+        "round": 1,
+        "kendalls_w": 0.904,
+        "mean_iqr": 0.18675,
+        "max_spread": 0.592,
+        "logop_pooled_scores": {
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.80068,
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.49337,
+          "P3_CONCESSIONAL_AID_RELIANCE": 0.47504,
+          "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.74092
+        },
+        "analyst_scores": {
+          "analyst_1_kalman": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.7014,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4783,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.4581,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.6503
+          },
+          "analyst_2_hartwick": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.6137,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.3872,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.207,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.5817
+          },
+          "analyst_3_bvg_audit": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.9692,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4029,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.5742,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.845
+          },
+          "analyst_4_dea_labor": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.98,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.7111,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.799,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.934
+          },
+          "analyst_5_debt_sovereignty": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.7396,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.541,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.4278,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.6998
+          }
+        }
+      },
+      {
+        "round": 2,
+        "kendalls_w": 0.904,
+        "mean_iqr": 0.12178,
+        "max_spread": 0.42015,
+        "logop_pooled_scores": {
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.80745,
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.50182,
+          "P3_CONCESSIONAL_AID_RELIANCE": 0.49574,
+          "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.74692
+        },
+        "analyst_scores": {
+          "analyst_1_kalman": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.7396,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4875,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.4762,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.6847
+          },
+          "analyst_2_hartwick": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.6737,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4227,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.2983,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.6326
+          },
+          "analyst_3_bvg_audit": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.9132,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4398,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.5516,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.8113
+          },
+          "analyst_4_dea_labor": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.9334,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.6535,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.7185,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.8829
+          },
+          "analyst_5_debt_sovereignty": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.7633,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.5296,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.4545,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.7163
+          }
+        }
+      },
+      {
+        "round": 3,
+        "kendalls_w": 0.904,
+        "mean_iqr": 0.07213,
+        "max_spread": 0.27302,
+        "logop_pooled_scores": {
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.8111,
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.50694,
+          "P3_CONCESSIONAL_AID_RELIANCE": 0.50655,
+          "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.75037
+        },
+        "analyst_scores": {
+          "analyst_1_kalman": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.7691,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4956,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.4907,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.7116
+          },
+          "analyst_2_hartwick": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.724,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4533,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.3754,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.6756
+          },
+          "analyst_3_bvg_audit": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.8713,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4684,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.5352,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.7864
+          },
+          "analyst_4_dea_labor": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.8926,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.604,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.6484,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.8383
+          },
+          "analyst_5_debt_sovereignty": {
+            "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.7824,
+            "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.5213,
+            "P3_CONCESSIONAL_AID_RELIANCE": 0.4766,
+            "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.7298
+          }
+        }
+      }
+    ],
+    "final_logop_scores": {
+      "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.8111,
+      "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.50694,
+      "P3_CONCESSIONAL_AID_RELIANCE": 0.50655,
+      "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.75037
+    },
+    "kemeny_young_condorcet": {
+      "optimal_ranking": [
+        "P1_AUDIT_FIRST_SOVEREIGN_FUND",
+        "P4_BALANCED_DEBT_STABILIZATION_PACT",
+        "P2_EXTRACTIVE_MAX_FISCAL_PUSH",
+        "P3_CONCESSIONAL_AID_RELIANCE"
+      ],
+      "selected_winner": "P1_AUDIT_FIRST_SOVEREIGN_FUND",
+      "kemeny_tau_distance": 0.43255,
+      "is_strict_condorcet_winner": true,
+      "pairwise_support_matrix": {
+        "P1_AUDIT_FIRST_SOVEREIGN_FUND": {
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 1.0,
+          "P3_CONCESSIONAL_AID_RELIANCE": 1.0,
+          "P4_BALANCED_DEBT_STABILIZATION_PACT": 1.0
+        },
+        "P2_EXTRACTIVE_MAX_FISCAL_PUSH": {
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.0,
+          "P3_CONCESSIONAL_AID_RELIANCE": 0.5675,
+          "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.0
+        },
+        "P3_CONCESSIONAL_AID_RELIANCE": {
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.0,
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 0.4325,
+          "P4_BALANCED_DEBT_STABILIZATION_PACT": 0.0
+        },
+        "P4_BALANCED_DEBT_STABILIZATION_PACT": {
+          "P1_AUDIT_FIRST_SOVEREIGN_FUND": 0.0,
+          "P2_EXTRACTIVE_MAX_FISCAL_PUSH": 1.0,
+          "P3_CONCESSIONAL_AID_RELIANCE": 1.0
+        }
+      }
+    },
+    "chair_synthesis": {
+      "chair_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "chair_provider": "nvidia",
+      "live_api": true,
+      "selected_pathway_id": "P1_AUDIT_FIRST_SOVEREIGN_FUND",
+      "executive_verdict": "The panel converges on P1_AUDIT_FIRST_SOVEREIGN_FUND as the Condorcet winner, with all five models ranking it first and Kendall's W stabilizing at 0.904. Audit-led revenue recovery and ring-fencing of the 35% mining code capture precede debt stabilization and extractive fiscal expansion, while concessional aid reliance (P3) is rejected due to crowd-out risks.",
+      "implementation_sequence": [
+        "Deploy BVG pre-disbursement audits at Becker-Olken deterrence thresholds and legally ring-fence Loi 2023-040 mining revenues into a sovereign capital and youth vocational fund.",
+        "Use recovered leakage and audit-backed tax lifts to lengthen UEMOA rollovers, retire short-term BAT bills, and bring debt below 45% by 2030.",
+        "Scale formal youth/NEET absorption via ONEF/ANPE apprenticeships funded by the sovereign fund, then sequence the extractive fiscal push only after audit and debt anchors are established."
+      ],
+      "binding_constraints": "BVG audit coverage must reach deterrence thresholds before revenue ring-fencing to prevent fiscal leakage from undermining the sovereign fund. UEMOA short-term bond rollover exposure and concessional aid crowd-out (η=1.18) cap fiscal space until debt is stabilized below the 62.33% stationary point."
+    },
+    "candidate_pathways": [
+      {
+        "pathway_id": "P1_AUDIT_FIRST_SOVEREIGN_FUND",
+        "title": "Pathway I: BVG Enforcement Surge + Ring-Fenced Lithium/Gold Sovereign Capital & Youth Vocational Fund",
+        "summary": "Expand BVG/ARMDS pre-disbursement audit coverage above the Becker-Olken deterrence threshold while channeling Loi 2023-040 35% mining revenues into solar/grid capacity (EDM-SA turnaround) and ONEF/ANPE agro-industrial apprenticeships.",
+        "audit_intensity_boost": 0.22,
+        "mining_capture_target": 0.35,
+        "domestic_tax_lift_pct_gdp": 2.4,
+        "formal_job_reinvestment_share": 0.38
+      },
+      {
+        "pathway_id": "P2_EXTRACTIVE_MAX_FISCAL_PUSH",
+        "title": "Pathway II: Aggressive Extractive Fiscal Maximization Without Institutional Audit Reform",
+        "summary": "Maximize immediate statutory mining royalties and UEMOA domestic BAT/OAT bond issuance without expanding BVG audit deterrence, judicial recovery, or EDM-SA energy governance.",
+        "audit_intensity_boost": 0.02,
+        "mining_capture_target": 0.35,
+        "domestic_tax_lift_pct_gdp": 1.1,
+        "formal_job_reinvestment_share": 0.14
+      },
+      {
+        "pathway_id": "P3_CONCESSIONAL_AID_RELIANCE",
+        "title": "Pathway III: External Grant & Concessional Debt Reliance With Low Mining Capture",
+        "summary": "Revert toward 2019-era lower extractive capture (20%) and higher external ODA dependency to cushion fiscal deficits while deferring domestic tax base broadening.",
+        "audit_intensity_boost": 0.08,
+        "mining_capture_target": 0.2,
+        "domestic_tax_lift_pct_gdp": 0.3,
+        "formal_job_reinvestment_share": 0.2
+      },
+      {
+        "pathway_id": "P4_BALANCED_DEBT_STABILIZATION_PACT",
+        "title": "Pathway IV: Negotiated Mining Stability + Digital Tax Broadening & UEMOA Rollover Lengthening",
+        "summary": "Pair negotiated 30-35% Loi 2023-040 mining conventions (restoring gold output toward 58t alongside Goulamina/Bougouni lithium) with DGI digital tax mobilization (+2.0% GDP), BVG follow-up enforcement, and retiring costly short-term BAT bills.",
+        "audit_intensity_boost": 0.17,
+        "mining_capture_target": 0.32,
+        "domestic_tax_lift_pct_gdp": 2.1,
+        "formal_job_reinvestment_share": 0.32
+      }
+    ]
+  },
+  "lean_verification": {
+    "compiled": true,
+    "return_code": 0,
+    "elapsed_ms": 242.7,
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "zero_sorry": true,
+    "zero_custom_axioms": true,
+    "sorry_files": [],
+    "axiom_files": [],
+    "theorem_count": 8,
+    "theorems_verified": [
+      {
+        "file": "MaliGovProofs/DelphiSovereigntyLabor.lean",
+        "name": "delphi_degroot_contraction_and_logop_commutativity",
+        "signature": "(scale gamma xMax xMin consensus om1 om2 w1 w2 L11 L12 L21 L22 : Int) (hgamma_pos : 0 < gamma) (hgamma_le : gamma ≤ scale) (hspread : xMin < xMax) : degrootStepScaled scale gamma xMax consensus - degrootStepScaled scale gamma xMin consensus = (scale - gamma) * (xMax - xMin) ∧ 0 ≤ degrootStepScaled scale gamma xMax cons"
+      },
+      {
+        "file": "MaliGovProofs/DelphiSovereigntyLabor.lean",
+        "name": "bohn_sovereign_debt_and_aid_crowdout",
+        "signature": "(scale eta oda1 oda2 alpha1 alpha2 : Int) (hscale : 0 < scale) (hcrowd : scale < eta) (hoda : oda1 < oda2) (halpha : alpha1 < alpha2) : stationaryDebtNumer scale eta oda1 alpha1 < stationaryDebtNumer scale eta oda2 alpha1 ∧ stationaryDebtNumer scale eta oda1 alpha2 < stationaryDebtNumer scale eta oda1 alpha1"
+      },
+      {
+        "file": "MaliGovProofs/DelphiSovereigntyLabor.lean",
+        "name": "dual_labor_informality_illusion",
+        "signature": "(scale alpha eFormal eVuln eFormal' eVuln' u u' : Int) (halpha : alpha < scale) (hvuln : 0 < eVuln) (hlf : eFormal + eVuln + u = eFormal' + eVuln' + u') (hu_drop : u' < u) (hcollapse : alpha * (eVuln' - eVuln) < scale * (eFormal - eFormal')) : scale * (eFormal + eVuln) - qualityEmploymentNumer scale alpha eFormal eVuln"
+      },
+      {
+        "file": "MaliGovProofs/DelphiSovereigntyLabor.lean",
+        "name": "mali_2025_empirical_witness_verified",
+        "signature": ": 10 * mali2025.headlineUnempBp < mali2025.youthNeetBp ∧ 3 * (bpScale - mali2025.vulnerableEmpBp) < mali2025.vulnerableEmpBp ∧ mali2025.miningCapture2023 - mali2025.miningCapture2019 = 1500 ∧ mali2025.uemoaDebtCapBp - mali2025.publicDebtGdpBp = 1860"
+      },
+      {
+        "file": "MaliGovProofs/IndicatorAndDEA.lean",
+        "name": "msgdi_bottleneck_noncompensability",
+        "signature": "(x1 x2 : Int) (hne : x1 ≠ x2) : (x1 + x2) * (x1 + x2) - 4 * (x1 * x2) = (x1 - x2) * (x1 - x2) ∧ 0 < (x1 - x2) * (x1 - x2) ∧ (0 * x2 = 0)"
+      },
+      {
+        "file": "MaliGovProofs/IndicatorAndDEA.lean",
+        "name": "bod_dea_envelope_and_scale_invariance",
+        "signature": "(x1 x2 w1 w2 w1Alt w2Alt c1 c2 : Int) (hopt : w1Alt * x1 + w2Alt * x2 ≤ w1 * x1 + w2 * x2) : max (w1 * x1 + w2 * x2) (w1Alt * x1 + w2Alt * x2) = w1 * x1 + w2 * x2 ∧ (w1 * c2) * (c1 * x1) + (w2 * c1) * (c2 * x2) = (c1 * c2) * (w1 * x1 + w2 * x2)"
+      },
+      {
+        "file": "MaliGovProofs/ResourcesAndAudit.lean",
+        "name": "hartwick_leakage_deterrence_iff",
+        "signature": "(scale lam p rent unrec : Int) (hrent : 0 < rent) (hunrec : 0 < unrec) : unrec * leakageNumer scale lam p * rent = 0 ↔ scale ≤ lam * p"
+      },
+      {
+        "file": "MaliGovProofs/ResourcesAndAudit.lean",
+        "name": "bvg_observability_paradox",
+        "signature": "(scale lam p1 p2 : Int) (hlam : 0 < lam) (hp : p1 < p2) (hzone : lam * (p1 + p2) < scale) : scale - lam * p2 < scale - lam * p1 ∧ p1 * (scale - lam * p1) < p2 * (scale - lam * p2)"
+      }
+    ],
+    "stdout": "Build completed successfully (12 jobs).",
+    "stderr": ""
+  }
+}

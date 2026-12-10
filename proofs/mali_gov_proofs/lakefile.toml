@@ -1,0 +1,6 @@
+name = "mali_gov_proofs"
+version = "0.1.0"
+defaultTargets = ["MaliGovProofs"]
+
+[[lean_lib]]
+name = "MaliGovProofs"

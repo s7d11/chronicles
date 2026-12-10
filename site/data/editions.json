@@ -1,5 +1,57 @@
 [
   {
+    "id": "vol-02-no-03",
+    "short_title": "Vol. II · No. 3",
+    "issue_num": 13,
+    "is_edition": true,
+    "parent_edition": null,
+    "vol_issue": "VOL. II · NO. 3",
+    "date": "2026-12-10",
+    "title": "Vol. II, No. 3: Sovereign Ledger — Proper Governance, Live Public Debt, Employment, Extractive Resources & Development in Mali",
+    "summary": "Zero-local-disk direct-to-Hugging-Face aggregation across 11 official Malian portals (BVG, SGG/Journal Officiel, ITIE, ARMDS, OCLEI, INSTAT, DGB, MEF/DNDP, BCEAO, ONEF, ANPE/MENEFP) and 3 multilateral feeds into a 60-indicator composite index (MSGDI-60) with a Live Sovereign Debt Clock, Dual-Labor/Youth-NEET Observatory, 5 econometric models paired 1-to-1 across Adaption Labs & NVIDIA Build, a 3-round Cooke-DeGroot-Kemeny Delphi Panel, and 8 machine-checked Lean 4.36.0 proofs.",
+    "url": "editions/vol-02-no-03/index.html",
+    "kind": "Vol. II Lead",
+    "tagCls": "api",
+    "builds_on": [
+      {
+        "id": "vol-02-no-02",
+        "note": "Advances Vol. II's multi-provider Adaption Labs + NVIDIA Build civic governance series from deliberative village scoring to a 60-indicator econometric & Delphi decision system."
+      },
+      {
+        "id": "vol-02-no-01",
+        "note": "Extends Vol. II, No. 1's Mali quantitative proof discipline from conflict OSINT to public audit deterrence, fiscal debt sustainability, and formal labor absorption."
+      },
+      {
+        "id": "vol-01-no-10",
+        "note": "Carries forward Edition No. 10's software-craftsmanship layered architecture and zero-Vertex/zero-Gemini multi-agent verification standards."
+      },
+      {
+        "id": "vol-01-no-03",
+        "note": "Expands Edition No. 3's Lean 4.36.0 formal verification harness with 8 machine-checked theorems on non-compensatory indices, BVG audit observability, Delphi contraction, debt crowd-out, and dual-labor informality."
+      }
+    ]
+  },
+  {
+    "id": "vol2-ed3-observatory",
+    "short_title": "Sovereign Observatory",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-02-no-03",
+    "vol_issue": "SOVEREIGN LEDGER",
+    "date": "2026-12-10",
+    "title": "Vol. II, No. 3 Fullscreen Live Sovereign Debt Tracker, 60-Indicator MSGDI, Delphi & Lean 4.36.0 Workbench",
+    "summary": "Fullscreen Light Newsprint / Evening Edition workbench featuring Mali's real-time Sovereign Debt Clock & rollover stress simulator, Dual-Labor / 30.12% Youth-NEET funnel, filterable 60-indicator MSGDI explorer, 5-model Cooke-Delphi convergence matrix, and 8 compiled Lean 4.36.0 proofs.",
+    "url": "editions/vol-02-no-03/observatory.html",
+    "kind": "Sovereign Workbench",
+    "tagCls": "sebeni",
+    "builds_on": [
+      {
+        "id": "vol-02-no-03",
+        "note": "Fullscreen interactive debt clock, 60-indicator explorer, Delphi matrix, and Lean 4.36.0 proof companion to Vol. II · Edition No. 3."
+      }
+    ]
+  },
+  {
     "id": "vol-01-no-10",
     "short_title": "Edition No. 10",
     "issue_num": 12,
