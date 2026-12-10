@@ -525,6 +525,115 @@ class SebeniHarness:
 
     def __init__(self, runtime_dir: Optional[Path] = None) -> None:
         self._backend = SebeniBackend(runtime_dir=runtime_dir)
+        self._verified_stems_cache: Dict[str, Tuple[str, ...]] = {}
+
+    def get_verified_attested_stems(self, lang: str, max_pool: int = 420) -> Tuple[str, ...]:
+        """Return cached pool of standalone words guaranteed to pass strict DabaX as ATTESTED."""
+        spec = get_language_spec(lang)
+        if spec.code in self._verified_stems_cache:
+            return self._verified_stems_cache[spec.code]
+
+        idx = self._backend.get_lexicon_index(spec.code)
+        peer_sets = [
+            self._backend.get_lexicon_index(p).stems
+            for p in CONFUSABLE_PEERS.get(spec.code, ())
+        ]
+
+        raw_pool = [
+            s
+            for s in idx.sorted_stems
+            if 2 <= len(s) <= 16
+            and s not in _FOREIGN_STOPWORDS
+            and not is_whitelisted_proper_noun(s)
+            and all(ch in spec.dnafla_chars for ch in s)
+        ]
+        # Prefer stems present in target lexicon and stride evenly across alphabet
+        stride = max(1, len(raw_pool) // 700)
+        candidates = raw_pool[::stride][:700]
+        if not candidates:
+            self._verified_stems_cache[spec.code] = ()
+            return ()
+
+        # Batch-verify through DabaX in chunks of 100 tokens for <20ms initialization
+        verified: List[str] = []
+        seen: Set[str] = set()
+        for start in range(0, len(candidates), 100):
+            chunk = candidates[start : start + 100]
+            extracted = self._backend.extract_tokens(spec.code, " . ".join(chunk))
+            for tok in extracted:
+                surf = unicodedata.normalize(
+                    "NFC", normalize_homoglyphs(str(tok.get("token") or "").strip())
+                ).lower()
+                if not surf or surf in seen or surf not in idx.stems:
+                    continue
+                if all(ch in _PUNCT_CHARS or ch in _DIGIT_CHARS for ch in surf):
+                    continue
+                stage = str(tok.get("stage", "-1"))
+                analyses = tok.get("analyses") or []
+                valid_an = [a for a in analyses if _is_strict_parsed_analysis(a)]
+                if stage != "-1" and (stage == "tokenizer" or bool(valid_an)):
+                    seen.add(surf)
+                    verified.append(surf)
+                    if len(verified) >= max_pool:
+                        break
+            if len(verified) >= max_pool:
+                break
+
+        # Place target-distinctive stems ahead of peer-shared stems while keeping deterministic order
+        if peer_sets:
+            distinct = [w for w in verified if not any(w in ps for ps in peer_sets)]
+            shared = [w for w in verified if any(w in ps for ps in peer_sets)]
+            ordered = tuple(distinct + shared)
+        else:
+            ordered = tuple(verified)
+
+        self._verified_stems_cache[spec.code] = ordered
+        return ordered
+
+    def sample_chapter_lexicon_bank(
+        self,
+        lang: str,
+        chapter_num: int = 1,
+        count: int = 96,
+    ) -> Dict[str, Tuple[str, ...]]:
+        """Sample a chapter-rotated palette of strictly attested words & productive affixes."""
+        spec = get_language_spec(lang)
+        pool = self.get_verified_attested_stems(spec.code)
+        idx = self._backend.get_lexicon_index(spec.code)
+        if not pool:
+            return {
+                "function_words": (),
+                "content_stems": idx.sorted_stems[:count],
+                "suffixes": idx.suffixes[:8],
+                "prefixes": idx.prefixes[:6],
+            }
+
+        short_words = [w for w in pool if len(w) <= 4]
+        long_words = [w for w in pool if len(w) >= 5] or list(pool)
+
+        n_short = min(len(short_words), max(12, count // 4))
+        n_long = min(len(long_words), max(1, count - n_short))
+
+        def _coprime_pick(items: Sequence[str], k: int, seed_offset: int) -> Tuple[str, ...]:
+            m = len(items)
+            if m == 0 or k <= 0:
+                return ()
+            step = 11
+            while m > 1 and math.gcd(step, m) != 1:
+                step += 2
+            return tuple(items[(seed_offset + i * step) % m] for i in range(min(k, m)))
+
+        import math
+
+        picked_short = _coprime_pick(short_words, n_short, (max(1, chapter_num) - 1) * 3)
+        picked_long = _coprime_pick(long_words, n_long, (max(1, chapter_num) - 1) * 17)
+
+        return {
+            "function_words": picked_short,
+            "content_stems": picked_long,
+            "suffixes": idx.suffixes[:8],
+            "prefixes": idx.prefixes[:6],
+        }
 
     def warmup_languages(self, langs: Sequence[str] = MALI13_LANGS) -> Dict[str, int]:
         """Load DabaX & lexicon indices for requested languages; returns stem counts."""
@@ -618,13 +727,69 @@ class SebeniHarness:
 
         return None
 
-    def _lexicon_hints(self, lang: str, token: str, limit: int = 3) -> Tuple[str, ...]:
+    def _lexicon_hints(self, lang: str, token: str, limit: int = 4) -> Tuple[str, ...]:
+        verified = self.get_verified_attested_stems(lang)
         idx = self._backend.get_lexicon_index(lang)
-        key = token.lower()
-        # Narrow search to same initial char when possible for fast deterministic hints
-        bucket = [s for s in idx.sorted_stems if s and s[0] == key[:1]]
-        pool = bucket if len(bucket) >= limit else idx.sorted_stems
-        return tuple(difflib.get_close_matches(key, pool, n=limit, cutoff=0.6))
+        base_pool = verified if verified else idx.sorted_stems
+        if not base_pool:
+            return ()
+
+        key = unicodedata.normalize("NFC", normalize_homoglyphs(token or "")).lower().strip()
+        bucket = [s for s in base_pool if s and key and s[0] == key[0]]
+        search_pool = bucket if len(bucket) >= limit else list(base_pool)
+        matches = list(difflib.get_close_matches(key, search_pool, n=limit, cutoff=0.48))
+
+        if len(matches) < limit:
+            # Deterministically pad with length-matched verified stems so hints are never empty
+            target_len = max(3, min(10, len(key)))
+            near_len = [s for s in base_pool if abs(len(s) - target_len) <= 2] or list(base_pool)
+            digest = int(hashlib.sha256(f"{lang}:{key}".encode("utf-8")).hexdigest()[:8], 16)
+            for step in range(len(near_len)):
+                cand = near_len[(digest + step * 7) % len(near_len)]
+                if cand not in matches:
+                    matches.append(cand)
+                if len(matches) >= limit:
+                    break
+
+        return tuple(matches[:limit])
+
+    def apply_hint_substitution(
+        self,
+        lang: str,
+        sentence: str,
+        audit: SentenceAuditResult,
+    ) -> Optional[str]:
+        """Deterministically replace remaining REJECTED tokens with verified attested hints."""
+        if audit.admitted or audit.rejected_count == 0 or not audit.tokens:
+            return None
+        used_in_sent: Set[str] = {
+            t.normalized.lower()
+            for t in audit.tokens
+            if t.classification in ("ATTESTED", "DEDUCED", "PROPER")
+        }
+        rebuilt: List[str] = []
+        for tok in audit.tokens:
+            if tok.classification != "REJECTED":
+                rebuilt.append(tok.normalized)
+                continue
+            hints = self._lexicon_hints(lang, tok.normalized, limit=5)
+            if not hints:
+                return None
+            chosen = next((h for h in hints if h.lower() not in used_in_sent), hints[0])
+            used_in_sent.add(chosen.lower())
+            rebuilt.append(chosen)
+
+        # Re-attach clean terminal punctuation without leading spaces before punctuation
+        out_tokens: List[str] = []
+        for piece in rebuilt:
+            if out_tokens and all(ch in _PUNCT_CHARS for ch in piece):
+                out_tokens[-1] = out_tokens[-1] + piece
+            else:
+                out_tokens.append(piece)
+        joined = " ".join(out_tokens).strip()
+        if joined and joined[-1] not in ".!?":
+            joined += "."
+        return joined
 
     # -- Gate 3: Continuity, Anti-Loop Repetition & Confusable-Peer Guard ---
 

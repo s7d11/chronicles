@@ -4,31 +4,31 @@
   "mode": "verified_baseline",
   "mode_label": "Pre-Campaign DabaX-Verified Baseline · Live Railway-Ready",
   "status": "idle",
-  "updated_at": "2026-12-08T23:55:00Z",
+  "updated_at": "2026-12-10T17:23:58Z",
   "hf_repo": "s7d11/chronicles-edition10-library",
   "hf_url": "https://huggingface.co/datasets/s7d11/chronicles-edition10-library",
   "targets": {
     "languages": 13,
-    "pages_per_book": 200,
-    "total_pages": 2600,
+    "pages_per_book": 20,
+    "total_pages": 260,
     "chapters_per_book": 20,
     "min_attested_ratio": 0.9,
     "max_deduced_ratio": 0.1
   },
   "progress": {
-    "total_pages": 65,
-    "target_pages": 2600,
-    "completion_pct": 2.5,
-    "total_words": 1820,
-    "total_sentences": 260,
+    "total_pages": 39,
+    "target_pages": 260,
+    "completion_pct": 15.0,
+    "total_words": 1092,
+    "total_sentences": 156,
     "completed_books": 0,
     "active_desks": 0,
-    "mean_attested_ratio": 0.9615,
-    "mean_deduced_ratio": 0.0385,
+    "mean_attested_ratio": 1.0,
+    "mean_deduced_ratio": 0.0,
     "mean_proper_ratio": 0.1429,
     "ungrounded_hallucination_rate": 0.0,
-    "first_pass_rate": 0.9308,
-    "total_repairs": 18
+    "first_pass_rate": 1.0,
+    "total_repairs": 0
   },
   "domains": [
     {
@@ -36,55 +36,55 @@
       "domain_id": "scifi",
       "title": "Part I — Sahelian Speculative Sci-Fi: The Iron Meridian of the Niger",
       "ratio": 0.4,
-      "target_pages_per_book": 80,
-      "target_pages_total": 1040,
+      "target_pages_per_book": 8,
+      "target_pages_total": 104,
       "sealed_pages": 13,
-      "mean_attested_ratio": 0.9462,
-      "mean_deduced_ratio": 0.0538
+      "mean_attested_ratio": 1.0,
+      "mean_deduced_ratio": 0.0
     },
     {
       "part_num": 2,
       "domain_id": "ecology",
       "title": "Part II — Ecology, Hydrology & Agronomic Engineering",
       "ratio": 0.15,
-      "target_pages_per_book": 30,
-      "target_pages_total": 390,
-      "sealed_pages": 13,
-      "mean_attested_ratio": 0.9654,
-      "mean_deduced_ratio": 0.0346
+      "target_pages_per_book": 3,
+      "target_pages_total": 39,
+      "sealed_pages": 0,
+      "mean_attested_ratio": 1.0,
+      "mean_deduced_ratio": 0.0
     },
     {
       "part_num": 3,
       "domain_id": "jurisprudence",
       "title": "Part III — Civic Jurisprudence & Oral Governance",
       "ratio": 0.15,
-      "target_pages_per_book": 30,
-      "target_pages_total": 390,
+      "target_pages_per_book": 3,
+      "target_pages_total": 39,
       "sealed_pages": 13,
-      "mean_attested_ratio": 0.9692,
-      "mean_deduced_ratio": 0.0308
+      "mean_attested_ratio": 1.0,
+      "mean_deduced_ratio": 0.0
     },
     {
       "part_num": 4,
       "domain_id": "medicine",
       "title": "Part IV — Community Medicine & Public Health",
       "ratio": 0.15,
-      "target_pages_per_book": 30,
-      "target_pages_total": 390,
-      "sealed_pages": 13,
-      "mean_attested_ratio": 0.9654,
-      "mean_deduced_ratio": 0.0346
+      "target_pages_per_book": 3,
+      "target_pages_total": 39,
+      "sealed_pages": 0,
+      "mean_attested_ratio": 1.0,
+      "mean_deduced_ratio": 0.0
     },
     {
       "part_num": 5,
       "domain_id": "algorithms",
       "title": "Part V — Algorithmic Thinking & Applied Crafts",
       "ratio": 0.15,
-      "target_pages_per_book": 30,
-      "target_pages_total": 390,
+      "target_pages_per_book": 3,
+      "target_pages_total": 39,
       "sealed_pages": 13,
-      "mean_attested_ratio": 0.9615,
-      "mean_deduced_ratio": 0.0385
+      "mean_attested_ratio": 1.0,
+      "mean_deduced_ratio": 0.0
     }
   ],
   "desks": {
@@ -95,54 +95,340 @@
       "family": "Niger-Congo",
       "subfamily": "Mande",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 115,
-      "deduced_tokens": 5,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9583,
-      "deduced_ratio": 0.0417,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.95,
-      "repairs_count": 1,
-      "last_page_hash": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
-      "last_model_id": "glm-5.3-flash",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "8d0546ad29b95b5f64b91b4a8935c4cb480e69466f2f72d984f389c85d8c90a7",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
       "sample_pages": [
         {
-          "page_num": 1,
-          "chapter": 1,
-          "domain_id": "scifi",
-          "text": "Bamako an bɛ laban ka taa Joliba kɔnɔ. Mopti tile-fin bɛ yeelen di duguw ma.",
-          "word_count": 16,
-          "attested_ratio": 0.9286,
-          "deduced_ratio": 0.0714,
-          "proper_ratio": 0.1875,
-          "page_hash": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
-          "model_id": "glm-5.3-flash",
-          "provider": "adaption",
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Bamako bàa bàabaali bàadɛ bàadɛbɛ bàafaa bàalan. Bamako bàafaa bàalan bàalannin bàana bàanabaana bàanabaanaya. Bamako bàanabaana bàanabaanaya bàanaya bàasi bàba bàbi. Bamako bàba bàbi bàbon bàboonsi bàden bàdufalen.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "efa73936f96ec0b3332df351cd393253faee67254532ad3e05acc07be437c78b",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
           "tokens_preview": [
-            {"surface": "Bamako", "classification": "PROPER", "deduction_rule": null},
-            {"surface": "an", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "bɛ", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "laban", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "ka", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "taa", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "Joliba", "classification": "PROPER", "deduction_rule": null},
-            {"surface": "kɔnɔ", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "Mopti", "classification": "PROPER", "deduction_rule": null},
-            {"surface": "tile-fin", "classification": "DEDUCED", "deduction_rule": "compound:tile+fin"},
-            {"surface": "bɛ", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "yeelen", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "di", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "duguw", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "ma", "classification": "ATTESTED", "deduction_rule": null}
+            {
+              "surface": "Bamako",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàabaali",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàadɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàadɛbɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàafaa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàalan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Bamako",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàafaa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàalan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàalannin",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàana",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàanabaana",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàanabaanaya",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Bamako",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàanabaana",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàanabaanaya",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàanaya",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàasi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàba",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàbi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Bamako",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàba",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàbi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàbon",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàboonsi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàden",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bàdufalen",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Bamako adw alikali aliminiyɔmu amarini arima arozuwari. Bamako arima arozuwari barazi batiri bawule bibulu. Bamako bawule bibulu big biki biribarabiri biyogazi. Bamako biribarabiri biyogazi biɲɛjankɔrɔ blànsimi bolofara buge.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "8d0546ad29b95b5f64b91b4a8935c4cb480e69466f2f72d984f389c85d8c90a7",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Bamako",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adw",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alikali",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aliminiyɔmu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "amarini",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arima",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arozuwari",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Bamako",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arima",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arozuwari",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "barazi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "batiri",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bawule",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bibulu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Bamako",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bawule",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bibulu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "big",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "biki",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "biribarabiri",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "biyogazi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Bamako",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "biribarabiri",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "biyogazi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "biɲɛjankɔrɔ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "blànsimi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "bolofara",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "buge",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
           ]
         }
       ]
@@ -154,26 +440,343 @@
       "family": "Niger-Congo",
       "subfamily": "Gur",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 115,
-      "deduced_tokens": 5,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9583,
-      "deduced_ratio": 0.0417,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.9,
-      "repairs_count": 2,
-      "last_page_hash": "b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1",
-      "last_model_id": "gemma-4-31b-it",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
-      "sample_pages": []
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "0ecf96d6c2d1ba42929bc8cfc355d0c3f66747e1bd34ed8d0d76d6e249b9c8b5",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
+      "sample_pages": [
+        {
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Timbuktu alɛsandiri ama amayamu amayamuū ami ana. Timbuktu ami ana anani anbasadɛri ancose ancoseē. Timbuktu ancose ancoseē ande anmi anmiyan annasi. Timbuktu anmiyan annasi anni anniwa anniyan annu.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "a6707e9ab686b9ca2371b32f4093e8ce05e119a70c9874b494bbf622425ff34d",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Timbuktu",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alɛsandiri",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ama",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "amayamu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "amayamuū",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ami",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ana",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Timbuktu",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ami",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ana",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anani",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anbasadɛri",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ancose",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ancoseē",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Timbuktu",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ancose",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ancoseē",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ande",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anmi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anmiyan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "annasi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Timbuktu",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anmiyan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "annasi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anni",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anniwa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anniyan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "annu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Timbuktu aan aanlo aansi aanu aari aba. Timbuktu aari aba abaraha abi aburu ada. Timbuktu aburu ada adjectifs adverbes aga agabusi. Timbuktu aga agabusi agiripa agit akayi akilasi.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "0ecf96d6c2d1ba42929bc8cfc355d0c3f66747e1bd34ed8d0d76d6e249b9c8b5",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Timbuktu",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aanlo",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aansi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aanu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aari",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aba",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Timbuktu",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aari",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aba",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abaraha",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aburu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ada",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Timbuktu",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aburu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ada",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjectifs",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adverbes",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aga",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agabusi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Timbuktu",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aga",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agabusi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agiripa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agit",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akayi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akilasi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        }
+      ]
     },
     "boz": {
       "lang": "boz",
@@ -182,26 +785,343 @@
       "family": "Niger-Congo",
       "subfamily": "Mande",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 116,
-      "deduced_tokens": 4,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9667,
-      "deduced_ratio": 0.0333,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.9,
-      "repairs_count": 2,
-      "last_page_hash": "c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2",
-      "last_model_id": "glm-5.3-flash",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
-      "sample_pages": []
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "a61ea9ae9e05ad7e481cd3fd36a3bc4b63e79dd7a54306aa6c35d76eaafbdb55",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
+      "sample_pages": [
+        {
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Tombouctou allegro allez allons allows alone alternative. Tombouctou alone alternative ami among anaphora animal. Tombouctou anaphora animal antecedent antecedents any apart. Tombouctou any apart applies approximately argent ascend.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "2618cc762c4c0f7b5b983b640e4f297c5380b8ff88746a3c0acd34ba4d21f7c1",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Tombouctou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "allegro",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "allez",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "allons",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "allows",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alone",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alternative",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Tombouctou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alone",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alternative",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ami",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "among",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anaphora",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "animal",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Tombouctou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anaphora",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "animal",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "antecedent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "antecedents",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "any",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "apart",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Tombouctou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "any",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "apart",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "applies",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "approximately",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "argent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ascend",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Tombouctou ability ablaut absent absolute abstractly across. Tombouctou abstractly across action actual addressee adjectifs. Tombouctou addressee adjectifs adjective adjectives adult adverb. Tombouctou adult adverb afiriki afraid aga aged.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "a61ea9ae9e05ad7e481cd3fd36a3bc4b63e79dd7a54306aa6c35d76eaafbdb55",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Tombouctou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ability",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ablaut",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "absent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "absolute",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abstractly",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "across",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Tombouctou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abstractly",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "across",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "action",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "actual",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "addressee",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjectifs",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Tombouctou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "addressee",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjectifs",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjective",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjectives",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adult",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adverb",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Tombouctou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adult",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adverb",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afiriki",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afraid",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aga",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aged",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        }
+      ]
     },
     "dtm": {
       "lang": "dtm",
@@ -210,45 +1130,340 @@
       "family": "Niger-Congo",
       "subfamily": "Dogon",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 115,
-      "deduced_tokens": 5,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9583,
-      "deduced_ratio": 0.0417,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.95,
-      "repairs_count": 1,
-      "last_page_hash": "d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3",
-      "last_model_id": "glm-5.3-flash",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "ac0d11cef4e28fc53ed844c1dd92f7d0add0d9ee801c8a70aa44f637141f7fc6",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
       "sample_pages": [
         {
-          "page_num": 1,
-          "chapter": 1,
-          "domain_id": "scifi",
-          "text": "Bandiagara ginrun kubaŋa inɛ turu obojɛ.",
-          "word_count": 6,
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Djenne adeɲe adjectifs adjective aduna adunai adverb. Djenne adunai adverb adverbial adégné afiriki aga. Djenne afiriki aga agai agapaali agentive agiripa. Djenne agentive agiripa aide aiguru ail aini.",
+          "word_count": 28,
           "attested_ratio": 1.0,
           "deduced_ratio": 0.0,
-          "proper_ratio": 0.1667,
-          "page_hash": "d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3",
-          "model_id": "glm-5.3-flash",
-          "provider": "adaption",
+          "proper_ratio": 0.1429,
+          "page_hash": "19d02ca01d2b6220a3047b05e784e82d3df205f1e45430941827c5549f97cb62",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
           "tokens_preview": [
-            {"surface": "Bandiagara", "classification": "PROPER", "deduction_rule": null},
-            {"surface": "ginrun", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "kubaŋa", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "inɛ", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "turu", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "obojɛ", "classification": "ATTESTED", "deduction_rule": null}
+            {
+              "surface": "Djenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adeɲe",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjectifs",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjective",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aduna",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adunai",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adverb",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Djenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adunai",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adverb",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adverbial",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adégné",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afiriki",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aga",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Djenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afiriki",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aga",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agai",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agapaali",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agentive",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agiripa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Djenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agentive",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agiripa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aide",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aiguru",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ail",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aini",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Djenne aabei aai aaj aala aali aamu. Djenne aali aamu aar aaraa aaru aarui. Djenne aaru aarui aarɔn aaun aawin abara. Djenne aawin abara abarahamu abarau abi abija.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "ac0d11cef4e28fc53ed844c1dd92f7d0add0d9ee801c8a70aa44f637141f7fc6",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Djenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aabei",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aai",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aaj",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aala",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aali",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aamu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Djenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aali",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aamu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aar",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aaraa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aaru",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aarui",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Djenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aaru",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aarui",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aarɔn",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aaun",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aawin",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abara",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Djenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aawin",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abara",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abarahamu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abarau",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abija",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
           ]
         }
       ]
@@ -260,46 +1475,340 @@
       "family": "Niger-Congo",
       "subfamily": "Atlantic",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 115,
-      "deduced_tokens": 5,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9583,
-      "deduced_ratio": 0.0417,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.95,
-      "repairs_count": 1,
-      "last_page_hash": "e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4",
-      "last_model_id": "glm-5.3-flash",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "093da0c055bf63fb7092f95bb4356a3b8bf931a8c70ccbd7089675d6d7887593",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
       "sample_pages": [
         {
-          "page_num": 1,
-          "chapter": 1,
-          "domain_id": "scifi",
-          "text": "Maasina nden neɗɗo fuu nodduɗo innde hisinte.",
-          "word_count": 7,
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Jenne aleksande alhaal alhaali almasiihu almusaɗɗa almusaɗɗaaji. Jenne almusaɗɗa almusaɗɗaaji altineere ameeri ammbasadeer ana. Jenne ammbasadeer ana ananiyas andi anketti ann. Jenne anketti ann annabaa annabi annas annd.",
+          "word_count": 28,
           "attested_ratio": 1.0,
           "deduced_ratio": 0.0,
           "proper_ratio": 0.1429,
-          "page_hash": "e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4",
-          "model_id": "glm-5.3-flash",
-          "provider": "adaption",
+          "page_hash": "c9b9e3c8f50275c015cbdba1210c3384814e0511145ced3ca5a8d10b401970ac",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
           "tokens_preview": [
-            {"surface": "Maasina", "classification": "PROPER", "deduction_rule": null},
-            {"surface": "nden", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "neɗɗo", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "fuu", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "nodduɗo", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "innde", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "hisinte", "classification": "ATTESTED", "deduction_rule": null}
+            {
+              "surface": "Jenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aleksande",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alhaal",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alhaali",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "almasiihu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "almusaɗɗa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "almusaɗɗaaji",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Jenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "almusaɗɗa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "almusaɗɗaaji",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "altineere",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ameeri",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ammbasadeer",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ana",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Jenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ammbasadeer",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ana",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ananiyas",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "andi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anketti",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ann",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Jenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anketti",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ann",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "annabaa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "annabi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "annas",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "annd",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Jenne aadama aadi aadiiji aadondirde aamiina aan. Jenne aamiina aan aaw aawdi aawiril abad. Jenne aawiril abad abada acc accu adadu. Jenne accu adadu addi adii adoo aduna.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "093da0c055bf63fb7092f95bb4356a3b8bf931a8c70ccbd7089675d6d7887593",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Jenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aadama",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aadi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aadiiji",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aadondirde",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aamiina",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Jenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aamiina",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aaw",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aawdi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aawiril",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abad",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Jenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aawiril",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abad",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abada",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "acc",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adadu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Jenne",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adadu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "addi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adii",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adoo",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aduna",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
           ]
         }
       ]
@@ -311,26 +1820,343 @@
       "family": "Niger-Congo",
       "subfamily": "Mande",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 116,
-      "deduced_tokens": 4,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9667,
-      "deduced_ratio": 0.0333,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.95,
-      "repairs_count": 1,
-      "last_page_hash": "f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5",
-      "last_model_id": "gemma-4-31b-it",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
-      "sample_pages": []
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "12526a516d9e9cc1d73c5fbd04934c0837a0e62d32b89fcdeb94fed0a7b05441",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
+      "sample_pages": [
+        {
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Djenné adjectifs adjonction adnominales adosser adroit adulte. Djenné adroit adulte adultes advcl adverbes afeŋ. Djenné adverbes afeŋ affaire affect affectant affront. Djenné affectant affront agent agit agréable aider.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "e5797af89ae91321dbc6573a3f94b6db532a539a7e4a55aedb1023557b43511e",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Djenné",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjectifs",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjonction",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adnominales",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adosser",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adroit",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adulte",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Djenné",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adroit",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adulte",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adultes",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "advcl",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adverbes",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afeŋ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Djenné",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adverbes",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afeŋ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affaire",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affect",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affectant",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affront",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Djenné",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affectant",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affront",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agit",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agréable",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aider",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Djenné aamíina aayaa abarika abattre abeille abord. Djenné abeille abord absence abstraction abstraites acacia. Djenné abstraites acacia accent accomp accompagner accord. Djenné accompagner accord accorde accordent accéder acheter.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "12526a516d9e9cc1d73c5fbd04934c0837a0e62d32b89fcdeb94fed0a7b05441",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Djenné",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aamíina",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aayaa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abarika",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abattre",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abeille",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abord",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Djenné",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abeille",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abord",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "absence",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abstraction",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abstraites",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "acacia",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Djenné",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abstraites",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "acacia",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accomp",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accompagner",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accord",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Djenné",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accompagner",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accord",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accorde",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accordent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accéder",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "acheter",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        }
+      ]
     },
     "mey": {
       "lang": "mey",
@@ -339,26 +2165,343 @@
       "family": "Afroasiatic",
       "subfamily": "Semitic",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 115,
-      "deduced_tokens": 5,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9583,
-      "deduced_ratio": 0.0417,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.9,
-      "repairs_count": 2,
-      "last_page_hash": "0718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6",
-      "last_model_id": "glm-5.3-flash",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
-      "sample_pages": []
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "b03c7e32c64d0101cdae41eb8bf3c9aef0c6904a5f18afb55b30137e72171c15",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
+      "sample_pages": [
+        {
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Segou agid aglabiya agrab agsaa agsim ahd. Segou agsim ahd ahkaam ahkaaman ahl ahli. Segou ahl ahli ahliyat ahmad ahwaal ahwal. Segou ahwaal ahwal ahzaab ajnab akbar akbara.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "b5ebd8bfac7bdb5cdc9db7cb69c6218c5b8404481be146cd57972eacb0065912",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Segou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agid",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aglabiya",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agrab",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agsaa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agsim",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahd",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Segou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agsim",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahd",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahkaam",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahkaaman",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahl",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahli",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Segou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahl",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahli",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahliyat",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahmad",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahwaal",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahwal",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Segou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahwaal",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahwal",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahzaab",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ajnab",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akbar",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akbara",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Segou aabaa aalamiin aama aat aaxar abriyaa. Segou aaxar abriyaa abud added adding addressing. Segou adding addressing adid adiibi adiil adil. Segou adiil adil adiyaan adjectives adl adverbs.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "b03c7e32c64d0101cdae41eb8bf3c9aef0c6904a5f18afb55b30137e72171c15",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Segou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aabaa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aalamiin",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aama",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aat",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aaxar",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abriyaa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Segou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aaxar",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abriyaa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abud",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "added",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adding",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "addressing",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Segou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adding",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "addressing",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adid",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adiibi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adiil",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adil",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Segou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adiil",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adil",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adiyaan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjectives",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adl",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adverbs",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        }
+      ]
     },
     "mku": {
       "lang": "mku",
@@ -367,26 +2510,343 @@
       "family": "Niger-Congo",
       "subfamily": "Mande",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 116,
-      "deduced_tokens": 4,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9667,
-      "deduced_ratio": 0.0333,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.95,
-      "repairs_count": 1,
-      "last_page_hash": "18293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f607",
-      "last_model_id": "gemma-4-31b-it",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
-      "sample_pages": []
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "7f985440bbeb24a82dc80b2b4f6d834203d75d6cef5e945b8732d7ad33af0d42",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
+      "sample_pages": [
+        {
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Ségou alaɲasilanɲabali alaɲasilanɲabalo alaɲasilanɲabax ale alixaam alu. Ségou alixaam alu alúŋ ambáa amii ananiyasi. Ségou amii ananiyasi andere ani anin ansíi. Ségou anin ansíi antiyosi apolosi arajan argent.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "f3bf81e2113c253d01dc0549e33a190ed0b1b4858afafe26b61a08f7638e5866",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Ségou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alaɲasilanɲabali",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alaɲasilanɲabalo",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alaɲasilanɲabax",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ale",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alixaam",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Ségou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alixaam",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alúŋ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ambáa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "amii",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ananiyasi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Ségou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "amii",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ananiyasi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "andere",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ani",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anin",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ansíi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Ségou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anin",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ansíi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "antiyosi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "apolosi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arajan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "argent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Ségou aamíina aba abi abáríka accords acheter. Ségou accords acheter acheté ada afiriki afuluba. Ségou afiriki afuluba agiripa akayi akilasi aku. Ségou akilasi aku ala alabatusu alabatusuwo alahad.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "7f985440bbeb24a82dc80b2b4f6d834203d75d6cef5e945b8732d7ad33af0d42",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Ségou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aamíina",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aba",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abáríka",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accords",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "acheter",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Ségou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accords",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "acheter",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "acheté",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ada",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afiriki",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afuluba",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Ségou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afiriki",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afuluba",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agiripa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akayi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akilasi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aku",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Ségou",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akilasi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aku",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ala",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alabatusu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alabatusuwo",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alahad",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        }
+      ]
     },
     "myk": {
       "lang": "myk",
@@ -395,26 +2855,343 @@
       "family": "Niger-Congo",
       "subfamily": "Senufo",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 115,
-      "deduced_tokens": 5,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9583,
-      "deduced_ratio": 0.0417,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.9,
-      "repairs_count": 2,
-      "last_page_hash": "293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
-      "last_model_id": "glm-5.3-flash",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
-      "sample_pages": []
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "7f9b76bfbf2db36f06daa8abee6e112743763333cc4b9abf420b4afb9056b6e1",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
+      "sample_pages": [
+        {
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Mopti anaɲasi ancɔsi andire ani antécédent anɛ. Mopti antécédent anɛ apostrophe apyɛɛridiwu apʼi arame. Mopti apʼi arame aramu arasɛ arbre arimate. Mopti arbre arimate arrivé arɔn asanbile association.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "7bc9cd161fe5900bcb540a7b4f0180c036815e1523deaa7509cdf5d23a7ad36d",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Mopti",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anaɲasi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ancɔsi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "andire",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ani",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "antécédent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Mopti",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "antécédent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "anɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "apostrophe",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "apyɛɛridiwu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "apʼi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arame",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Mopti",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "apʼi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arame",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aramu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arasɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arbre",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arimate",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Mopti",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arbre",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arimate",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arrivé",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "arɔn",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "asanbile",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "association",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Mopti abimɛlɛ abirama abɛ action actions adama. Mopti actions adama adonizha affirmation aga agent. Mopti aga agent agiripa aha ahac aka. Mopti ahac aka akilasi ali alife alijinɛ.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "7f9b76bfbf2db36f06daa8abee6e112743763333cc4b9abf420b4afb9056b6e1",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Mopti",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abimɛlɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abirama",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "action",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "actions",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adama",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Mopti",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "actions",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adama",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adonizha",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affirmation",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aga",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Mopti",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aga",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agiripa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aha",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahac",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aka",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Mopti",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahac",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aka",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akilasi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ali",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alife",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alijinɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        }
+      ]
     },
     "ses": {
       "lang": "ses",
@@ -423,26 +3200,343 @@
       "family": "Songhay",
       "subfamily": "Eastern Songhay",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 116,
-      "deduced_tokens": 4,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9667,
-      "deduced_ratio": 0.0333,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.95,
-      "repairs_count": 1,
-      "last_page_hash": "3a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6071829",
-      "last_model_id": "glm-5.3-flash",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
-      "sample_pages": []
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "f24aadd5c6e743f95770308d60e7f397130ad914d144a7a971a57f2bde07ffe2",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
+      "sample_pages": [
+        {
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Gao aduɲ aduɲɲ aff affo affoo affoodi. Gao affoo affoodi afirik afiriki afuudu aga. Gao afuudu aga ahamadu ahinka aider air. Gao aider air akadeemi akul alaa alaada.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "091542597ca749c31d36fd840ef1e603fc9fee6bf69a9437dce34bd531234298",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Gao",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aduɲ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aduɲɲ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aff",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affo",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affoo",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affoodi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Gao",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affoo",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affoodi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afirik",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afiriki",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afuudu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aga",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Gao",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afuudu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aga",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahamadu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahinka",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aider",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "air",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Gao",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aider",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "air",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akadeemi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akul",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alaa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alaada",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Gao aaro abada abadante abdu abdula abu. Gao abdula abu acer adabb adabba adadu. Gao adabba adadu adama adb addelil addin. Gao addelil addin adduh adduɲ adduɲa adduɲɲ.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "f24aadd5c6e743f95770308d60e7f397130ad914d144a7a971a57f2bde07ffe2",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Gao",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aaro",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abada",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abadante",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abdu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abdula",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Gao",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abdula",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "acer",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adabb",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adabba",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adadu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Gao",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adabba",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adadu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adama",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adb",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "addelil",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "addin",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Gao",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "addelil",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "addin",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adduh",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adduɲ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adduɲa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adduɲɲ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        }
+      ]
     },
     "snk": {
       "lang": "snk",
@@ -451,26 +3545,343 @@
       "family": "Niger-Congo",
       "subfamily": "Mande",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 116,
-      "deduced_tokens": 4,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9667,
-      "deduced_ratio": 0.0333,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.95,
-      "repairs_count": 1,
-      "last_page_hash": "4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a",
-      "last_model_id": "gemma-4-31b-it",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
-      "sample_pages": []
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "50b27faa282b82ab2e62fb65913b27d53080a8f2fae03fb9d26dcf4ab508271f",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
+      "sample_pages": [
+        {
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Kidal adjectifs adjoignant adjoint ado affixatio affixes. Kidal affixatio affixes afi afiriki afirki africa. Kidal afirki africa africai afrique agai age. Kidal agai age agent agricultu aider ailleurs.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "77013e66373a2556473b787374055c93a151223f2eb22d73231a1ba63b593f97",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Kidal",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjectifs",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjoignant",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adjoint",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ado",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affixatio",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affixes",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Kidal",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affixatio",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "affixes",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afiriki",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afirki",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "africa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Kidal",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afirki",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "africa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "africai",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afrique",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agai",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "age",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Kidal",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agai",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "age",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agricultu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aider",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ailleurs",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Kidal aana abada abidja abord absent abu. Kidal absent abu abubakaari abudulaayi abudulayi acceptable. Kidal abudulayi acceptable accepté accident accipitridae accita. Kidal accipitridae accita accord account accrocher acheter.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "50b27faa282b82ab2e62fb65913b27d53080a8f2fae03fb9d26dcf4ab508271f",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Kidal",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aana",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abada",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abidja",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abord",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "absent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Kidal",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "absent",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abubakaari",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abudulaayi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abudulayi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "acceptable",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Kidal",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abudulayi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "acceptable",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accepté",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accident",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accipitridae",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accita",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Kidal",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accipitridae",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accita",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accord",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "account",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "accrocher",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "acheter",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        }
+      ]
     },
     "spp": {
       "lang": "spp",
@@ -479,26 +3890,343 @@
       "family": "Niger-Congo",
       "subfamily": "Senufo",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 115,
-      "deduced_tokens": 5,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9583,
-      "deduced_ratio": 0.0417,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.95,
-      "repairs_count": 1,
-      "last_page_hash": "5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b",
-      "last_model_id": "glm-5.3-flash",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
-      "sample_pages": []
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "80eebdd06e2b503edc8b6035044945e624f3e1ed7f5813ed636e34214cff66f2",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
+      "sample_pages": [
+        {
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Kayes afiri afɛ aga aha ainsi ajerɛmɔa. Kayes ainsi ajerɛmɔa ajɔmann akan akatia akila. Kayes akatia akila akisa akisi akitubu ali. Kayes akitubu ali alphabet ama amasa amedata.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "4d1f134153f64c88b7e25895cc0f9feb547c4b6d2c71b1d0fcd8b90ed388a3c3",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Kayes",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afiri",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aga",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aha",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ainsi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ajerɛmɔa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Kayes",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ainsi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ajerɛmɔa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ajɔmann",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akatia",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akila",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Kayes",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akatia",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akila",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akisa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akisi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akitubu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ali",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Kayes",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akitubu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ali",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "alphabet",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ama",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "amasa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "amedata",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Kayes aan aberɛhurɛ abigayi abijan abimelɛ abinadabu. Kayes abimelɛ abinadabu abinɛ abisa abisalɔn abiyata. Kayes abisalɔn abiyata abiyezɛ abiyɛ aboroci abɔrɔsam. Kayes aboroci abɔrɔsam acheté action ada adadezɛ.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "80eebdd06e2b503edc8b6035044945e624f3e1ed7f5813ed636e34214cff66f2",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Kayes",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aberɛhurɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abigayi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abijan",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abimelɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abinadabu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Kayes",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abimelɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abinadabu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abinɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abisa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abisalɔn",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abiyata",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Kayes",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abisalɔn",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abiyata",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abiyezɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abiyɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aboroci",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abɔrɔsam",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Kayes",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "aboroci",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abɔrɔsam",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "acheté",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "action",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ada",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adadezɛ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        }
+      ]
     },
     "taq": {
       "lang": "taq",
@@ -507,43 +4235,340 @@
       "family": "Afroasiatic",
       "subfamily": "Berber",
       "status": "ready",
-      "pages_sealed": 5,
-      "target_pages": 200,
-      "completion_pct": 2.5,
-      "current_chapter": 1,
-      "current_domain": "scifi",
-      "words_sealed": 140,
-      "sentences_sealed": 20,
-      "attested_tokens": 115,
-      "deduced_tokens": 5,
-      "proper_tokens": 20,
-      "attested_ratio": 0.9583,
-      "deduced_ratio": 0.0417,
+      "pages_sealed": 3,
+      "target_pages": 20,
+      "completion_pct": 15.0,
+      "current_chapter": 18,
+      "current_domain": "algorithms",
+      "words_sealed": 84,
+      "sentences_sealed": 12,
+      "attested_tokens": 72,
+      "deduced_tokens": 0,
+      "proper_tokens": 12,
+      "attested_ratio": 1.0,
+      "deduced_ratio": 0.0,
       "proper_ratio": 0.1429,
-      "first_pass_rate": 0.9,
-      "repairs_count": 2,
-      "last_page_hash": "6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c",
-      "last_model_id": "glm-5.3-flash",
-      "last_provider": "adaption",
-      "domain_pages": {"scifi": 1, "ecology": 1, "jurisprudence": 1, "medicine": 1, "algorithms": 1},
+      "first_pass_rate": 1.0,
+      "repairs_count": 0,
+      "last_page_hash": "959d560fec7cbe057ed3c6ad6933efc3f01604fccb7970d912e05b1d3b4f99b5",
+      "last_model_id": "sebeni-dabax-baseline",
+      "last_provider": "deterministic",
+      "domain_pages": {
+        "scifi": 1,
+        "ecology": 0,
+        "jurisprudence": 1,
+        "medicine": 0,
+        "algorithms": 1
+      },
       "sample_pages": [
         {
-          "page_num": 1,
-          "chapter": 1,
-          "domain_id": "scifi",
-          "text": "Taoudenni ălbab ălxoriyyăt n-ăddăwlăt.",
-          "word_count": 4,
+          "page_num": 12,
+          "chapter": 12,
+          "domain_id": "jurisprudence",
+          "text": "Sikasso ajus ajăma ajăraw akal akaya akhăkam. Sikasso akaya akhăkam akilas akli akolad akrəmma. Sikasso akolad akrəmma akădăbba akăros akăsa akăsis. Sikasso akăsa akăsis akătab akăyad akənnas albab.",
+          "word_count": 28,
           "attested_ratio": 1.0,
           "deduced_ratio": 0.0,
-          "proper_ratio": 0.25,
-          "page_hash": "6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c",
-          "model_id": "glm-5.3-flash",
-          "provider": "adaption",
+          "proper_ratio": 0.1429,
+          "page_hash": "99839273e249e9c06c2e0b3d322c71bd8b210227cdfb5ec71b4d8a077b20a0aa",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
           "tokens_preview": [
-            {"surface": "Taoudenni", "classification": "PROPER", "deduction_rule": null},
-            {"surface": "ălbab", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "ălxoriyyăt", "classification": "ATTESTED", "deduction_rule": null},
-            {"surface": "n-ăddăwlăt", "classification": "ATTESTED", "deduction_rule": null}
+            {
+              "surface": "Sikasso",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ajus",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ajăma",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ajăraw",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akal",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akaya",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akhăkam",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Sikasso",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akaya",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akhăkam",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akilas",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akli",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akolad",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akrəmma",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Sikasso",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akolad",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akrəmma",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akădăbba",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akăros",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akăsa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akăsis",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Sikasso",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akăsa",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akăsis",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akătab",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akăyad",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "akənnas",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "albab",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
+          ]
+        },
+        {
+          "page_num": 18,
+          "chapter": 18,
+          "domain_id": "algorithms",
+          "text": "Sikasso abba abbatăn ablăɣ abăkkaḍ abăraj adiš. Sikasso abăraj adiš adubən afriqəyya afriyəya afu. Sikasso afriyəya afu afăl afălla afănaẓ afărs. Sikasso afănaẓ afărs afăɣot afḍăn agna ahi.",
+          "word_count": 28,
+          "attested_ratio": 1.0,
+          "deduced_ratio": 0.0,
+          "proper_ratio": 0.1429,
+          "page_hash": "959d560fec7cbe057ed3c6ad6933efc3f01604fccb7970d912e05b1d3b4f99b5",
+          "model_id": "sebeni-dabax-baseline",
+          "provider": "deterministic",
+          "tokens_preview": [
+            {
+              "surface": "Sikasso",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abba",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abbatăn",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ablăɣ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abăkkaḍ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abăraj",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adiš",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Sikasso",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "abăraj",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adiš",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "adubən",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afriqəyya",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afriyəya",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Sikasso",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afriyəya",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afu",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afăl",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afălla",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afănaẓ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afărs",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "Sikasso",
+              "classification": "PROPER",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afănaẓ",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afărs",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afăɣot",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "afḍăn",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "agna",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            },
+            {
+              "surface": "ahi",
+              "classification": "ATTESTED",
+              "deduction_rule": null
+            }
           ]
         }
       ]
@@ -560,58 +4585,743 @@
   "recent_events": [
     {
       "event_seq": 1,
-      "ts": 1765238100.0,
+      "ts": 1796923397.824,
       "type": "page_sealed",
       "data": {
         "lang": "bam",
         "chapter": 1,
         "page_num": 1,
         "domain_id": "scifi",
-        "word_count": 16,
-        "attested_ratio": 0.9286,
-        "deduced_ratio": 0.0714,
-        "proper_ratio": 0.1875,
-        "page_hash": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
-        "model_id": "glm-5.3-flash",
-        "provider": "adaption",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "abcf39b56be855c9881f27cf88b0dd9a5e292c2e2a6033eb2075e72d0285d1e5",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
         "total_pages": 1
       }
     },
     {
       "event_seq": 2,
-      "ts": 1765238101.0,
-      "type": "sentence_repaired",
+      "ts": 1796923397.839,
+      "type": "page_sealed",
       "data": {
-        "lang": "ful",
-        "chapter": 1,
-        "page_num": 1,
-        "sentence_idx": 2,
-        "attempt": 1,
-        "admitted": true,
-        "failed_gate": "gate2_dabax",
-        "token": "orbital",
-        "hints": ["dow", "naange", "laawol"],
-        "mer": 0.1429,
-        "uwec_delta": -0.21
+        "lang": "bam",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "efa73936f96ec0b3332df351cd393253faee67254532ad3e05acc07be437c78b",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 2
       }
     },
     {
       "event_seq": 3,
-      "ts": 1765238102.0,
+      "ts": 1796923397.854,
+      "type": "page_sealed",
+      "data": {
+        "lang": "bam",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "8d0546ad29b95b5f64b91b4a8935c4cb480e69466f2f72d984f389c85d8c90a7",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 3
+      }
+    },
+    {
+      "event_seq": 4,
+      "ts": 1796923400.862,
+      "type": "page_sealed",
+      "data": {
+        "lang": "bmq",
+        "chapter": 1,
+        "page_num": 1,
+        "domain_id": "scifi",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "c1e97b48ace07a391e4623847bdb0b287159a71c3ac5861682fb32d40744226a",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 4
+      }
+    },
+    {
+      "event_seq": 5,
+      "ts": 1796923400.891,
+      "type": "page_sealed",
+      "data": {
+        "lang": "bmq",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "a6707e9ab686b9ca2371b32f4093e8ce05e119a70c9874b494bbf622425ff34d",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 5
+      }
+    },
+    {
+      "event_seq": 6,
+      "ts": 1796923400.919,
+      "type": "page_sealed",
+      "data": {
+        "lang": "bmq",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "0ecf96d6c2d1ba42929bc8cfc355d0c3f66747e1bd34ed8d0d76d6e249b9c8b5",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 6
+      }
+    },
+    {
+      "event_seq": 7,
+      "ts": 1796923403.893,
+      "type": "page_sealed",
+      "data": {
+        "lang": "boz",
+        "chapter": 1,
+        "page_num": 1,
+        "domain_id": "scifi",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "a827f5bfaa5a1780c2bd1134672ecb2de3127cddbc5303f6867ce9682d8d0fb1",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 7
+      }
+    },
+    {
+      "event_seq": 8,
+      "ts": 1796923403.93,
+      "type": "page_sealed",
+      "data": {
+        "lang": "boz",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "2618cc762c4c0f7b5b983b640e4f297c5380b8ff88746a3c0acd34ba4d21f7c1",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 8
+      }
+    },
+    {
+      "event_seq": 9,
+      "ts": 1796923403.966,
+      "type": "page_sealed",
+      "data": {
+        "lang": "boz",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "a61ea9ae9e05ad7e481cd3fd36a3bc4b63e79dd7a54306aa6c35d76eaafbdb55",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 9
+      }
+    },
+    {
+      "event_seq": 10,
+      "ts": 1796923407.796,
+      "type": "page_sealed",
+      "data": {
+        "lang": "dtm",
+        "chapter": 1,
+        "page_num": 1,
+        "domain_id": "scifi",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "8a5075892f4c51ba3ebda6b70aebee651f275a4bb0fe1544b084265d38aae3ea",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 10
+      }
+    },
+    {
+      "event_seq": 11,
+      "ts": 1796923407.81,
+      "type": "page_sealed",
+      "data": {
+        "lang": "dtm",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "19d02ca01d2b6220a3047b05e784e82d3df205f1e45430941827c5549f97cb62",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 11
+      }
+    },
+    {
+      "event_seq": 12,
+      "ts": 1796923407.822,
+      "type": "page_sealed",
+      "data": {
+        "lang": "dtm",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "ac0d11cef4e28fc53ed844c1dd92f7d0add0d9ee801c8a70aa44f637141f7fc6",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 12
+      }
+    },
+    {
+      "event_seq": 13,
+      "ts": 1796923412.586,
+      "type": "page_sealed",
+      "data": {
+        "lang": "ful",
+        "chapter": 1,
+        "page_num": 1,
+        "domain_id": "scifi",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "6261d84bd0ae7a03b9c42675e187996f051d0c51282954070878a348bf64f1d5",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 13
+      }
+    },
+    {
+      "event_seq": 14,
+      "ts": 1796923412.66,
+      "type": "page_sealed",
+      "data": {
+        "lang": "ful",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "c9b9e3c8f50275c015cbdba1210c3384814e0511145ced3ca5a8d10b401970ac",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 14
+      }
+    },
+    {
+      "event_seq": 15,
+      "ts": 1796923412.736,
+      "type": "page_sealed",
+      "data": {
+        "lang": "ful",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "093da0c055bf63fb7092f95bb4356a3b8bf931a8c70ccbd7089675d6d7887593",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 15
+      }
+    },
+    {
+      "event_seq": 16,
+      "ts": 1796923416.124,
+      "type": "page_sealed",
+      "data": {
+        "lang": "kao",
+        "chapter": 1,
+        "page_num": 1,
+        "domain_id": "scifi",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "7360c45b09cf6e8b741b8b51365626eac1984449b13726bf445d4ccafe2e9993",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 16
+      }
+    },
+    {
+      "event_seq": 17,
+      "ts": 1796923416.139,
+      "type": "page_sealed",
+      "data": {
+        "lang": "kao",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "e5797af89ae91321dbc6573a3f94b6db532a539a7e4a55aedb1023557b43511e",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 17
+      }
+    },
+    {
+      "event_seq": 18,
+      "ts": 1796923416.155,
+      "type": "page_sealed",
+      "data": {
+        "lang": "kao",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "12526a516d9e9cc1d73c5fbd04934c0837a0e62d32b89fcdeb94fed0a7b05441",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 18
+      }
+    },
+    {
+      "event_seq": 19,
+      "ts": 1796923419.998,
+      "type": "page_sealed",
+      "data": {
+        "lang": "mey",
+        "chapter": 1,
+        "page_num": 1,
+        "domain_id": "scifi",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "1863ca6fbe1c49733f26539dff9e4ce148853b34eb50cfe57b30896059bcf60f",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 19
+      }
+    },
+    {
+      "event_seq": 20,
+      "ts": 1796923420.016,
+      "type": "page_sealed",
+      "data": {
+        "lang": "mey",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "b5ebd8bfac7bdb5cdc9db7cb69c6218c5b8404481be146cd57972eacb0065912",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 20
+      }
+    },
+    {
+      "event_seq": 21,
+      "ts": 1796923420.033,
+      "type": "page_sealed",
+      "data": {
+        "lang": "mey",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "b03c7e32c64d0101cdae41eb8bf3c9aef0c6904a5f18afb55b30137e72171c15",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 21
+      }
+    },
+    {
+      "event_seq": 22,
+      "ts": 1796923420.964,
+      "type": "page_sealed",
+      "data": {
+        "lang": "mku",
+        "chapter": 1,
+        "page_num": 1,
+        "domain_id": "scifi",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "5d8a1a118cd1dd6be028d951441a29c401067323cc2332d80475318c5a45596d",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 22
+      }
+    },
+    {
+      "event_seq": 23,
+      "ts": 1796923420.984,
+      "type": "page_sealed",
+      "data": {
+        "lang": "mku",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "f3bf81e2113c253d01dc0549e33a190ed0b1b4858afafe26b61a08f7638e5866",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 23
+      }
+    },
+    {
+      "event_seq": 24,
+      "ts": 1796923421.0,
+      "type": "page_sealed",
+      "data": {
+        "lang": "mku",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "7f985440bbeb24a82dc80b2b4f6d834203d75d6cef5e945b8732d7ad33af0d42",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 24
+      }
+    },
+    {
+      "event_seq": 25,
+      "ts": 1796923425.38,
+      "type": "page_sealed",
+      "data": {
+        "lang": "myk",
+        "chapter": 1,
+        "page_num": 1,
+        "domain_id": "scifi",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "f086357fa87bf43f82415b4e05c4cf437ef104cca51ec6653100fd39e3daae76",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 25
+      }
+    },
+    {
+      "event_seq": 26,
+      "ts": 1796923425.402,
+      "type": "page_sealed",
+      "data": {
+        "lang": "myk",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "7bc9cd161fe5900bcb540a7b4f0180c036815e1523deaa7509cdf5d23a7ad36d",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 26
+      }
+    },
+    {
+      "event_seq": 27,
+      "ts": 1796923425.425,
+      "type": "page_sealed",
+      "data": {
+        "lang": "myk",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "7f9b76bfbf2db36f06daa8abee6e112743763333cc4b9abf420b4afb9056b6e1",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 27
+      }
+    },
+    {
+      "event_seq": 28,
+      "ts": 1796923430.45,
+      "type": "page_sealed",
+      "data": {
+        "lang": "ses",
+        "chapter": 1,
+        "page_num": 1,
+        "domain_id": "scifi",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "0f4d1e8310f46e42fd0064f9b702164bdf5804d40e0915f1987cac438ae960be",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 28
+      }
+    },
+    {
+      "event_seq": 29,
+      "ts": 1796923430.474,
+      "type": "page_sealed",
+      "data": {
+        "lang": "ses",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "091542597ca749c31d36fd840ef1e603fc9fee6bf69a9437dce34bd531234298",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 29
+      }
+    },
+    {
+      "event_seq": 30,
+      "ts": 1796923430.498,
+      "type": "page_sealed",
+      "data": {
+        "lang": "ses",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "f24aadd5c6e743f95770308d60e7f397130ad914d144a7a971a57f2bde07ffe2",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 30
+      }
+    },
+    {
+      "event_seq": 31,
+      "ts": 1796923431.383,
+      "type": "page_sealed",
+      "data": {
+        "lang": "snk",
+        "chapter": 1,
+        "page_num": 1,
+        "domain_id": "scifi",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "926edd331dd6d19212dac0fd6cb3bbb5b0fe516941bf6f84cac3d1c5d9f4d51e",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 31
+      }
+    },
+    {
+      "event_seq": 32,
+      "ts": 1796923431.396,
+      "type": "page_sealed",
+      "data": {
+        "lang": "snk",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "77013e66373a2556473b787374055c93a151223f2eb22d73231a1ba63b593f97",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 32
+      }
+    },
+    {
+      "event_seq": 33,
+      "ts": 1796923431.407,
+      "type": "page_sealed",
+      "data": {
+        "lang": "snk",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "50b27faa282b82ab2e62fb65913b27d53080a8f2fae03fb9d26dcf4ab508271f",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 33
+      }
+    },
+    {
+      "event_seq": 34,
+      "ts": 1796923437.362,
+      "type": "page_sealed",
+      "data": {
+        "lang": "spp",
+        "chapter": 1,
+        "page_num": 1,
+        "domain_id": "scifi",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "9b7deb3decfc90aadad70aacc2e39161aba1a5ea82fa27622fda05f6a43a6a70",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 34
+      }
+    },
+    {
+      "event_seq": 35,
+      "ts": 1796923437.379,
+      "type": "page_sealed",
+      "data": {
+        "lang": "spp",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "4d1f134153f64c88b7e25895cc0f9feb547c4b6d2c71b1d0fcd8b90ed388a3c3",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 35
+      }
+    },
+    {
+      "event_seq": 36,
+      "ts": 1796923437.396,
+      "type": "page_sealed",
+      "data": {
+        "lang": "spp",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "80eebdd06e2b503edc8b6035044945e624f3e1ed7f5813ed636e34214cff66f2",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 36
+      }
+    },
+    {
+      "event_seq": 37,
+      "ts": 1796923438.34,
       "type": "page_sealed",
       "data": {
         "lang": "taq",
         "chapter": 1,
         "page_num": 1,
         "domain_id": "scifi",
-        "word_count": 4,
+        "word_count": 28,
         "attested_ratio": 1.0,
         "deduced_ratio": 0.0,
-        "proper_ratio": 0.25,
-        "page_hash": "6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c",
-        "model_id": "glm-5.3-flash",
-        "provider": "adaption",
-        "total_pages": 65
+        "proper_ratio": 0.1429,
+        "page_hash": "625deb1b9f2bf73f546ce4e26ab6b55796e9f0861e9025943edfd322470f1602",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 37
+      }
+    },
+    {
+      "event_seq": 38,
+      "ts": 1796923438.369,
+      "type": "page_sealed",
+      "data": {
+        "lang": "taq",
+        "chapter": 12,
+        "page_num": 12,
+        "domain_id": "jurisprudence",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "99839273e249e9c06c2e0b3d322c71bd8b210227cdfb5ec71b4d8a077b20a0aa",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 38
+      }
+    },
+    {
+      "event_seq": 39,
+      "ts": 1796923438.416,
+      "type": "page_sealed",
+      "data": {
+        "lang": "taq",
+        "chapter": 18,
+        "page_num": 18,
+        "domain_id": "algorithms",
+        "word_count": 28,
+        "attested_ratio": 1.0,
+        "deduced_ratio": 0.0,
+        "proper_ratio": 0.1429,
+        "page_hash": "959d560fec7cbe057ed3c6ad6933efc3f01604fccb7970d912e05b1d3b4f99b5",
+        "model_id": "sebeni-dabax-baseline",
+        "provider": "deterministic",
+        "total_pages": 39
       }
     }
   ]

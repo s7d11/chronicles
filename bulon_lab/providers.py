@@ -19,11 +19,12 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import time
 import weakref
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Dict, Optional, Sequence, Tuple
+from typing import Any, Dict, Mapping, Optional, Sequence, Tuple
 
 import httpx
 
@@ -31,6 +32,12 @@ from bulon_lab.config import ChapterSpec, get_language_spec
 
 ADAPTION_BASE_URL: str = "https://api.prod.adaptionlabs.ai/api/v1"
 NVIDIA_BASE_URL: str = "https://integrate.api.nvidia.com/v1"
+
+_THINK_TAG_RE = re.compile(r"<think>.*?</think>", flags=re.S | re.I)
+
+
+def _clean_model_text(raw: str) -> str:
+    return _THINK_TAG_RE.sub("", raw or "").strip()
 
 
 class SwarmRole(str, Enum):
@@ -42,34 +49,39 @@ class SwarmRole(str, Enum):
 
 
 ADAPTION_ROLE_MODELS: Dict[SwarmRole, Tuple[str, ...]] = {
-    SwarmRole.DOMAIN_SCRIBE: ("glm-5.3-flash", "gemma-4-31b-it"),
-    SwarmRole.REPAIR_SCRIBE: ("glm-5.3-flash", "qwen3.8-27b"),
-    SwarmRole.MASTER_GRIOT: ("nemotron-SEA-LION-v4.8-120b-a12b", "glm-5.2"),
+    SwarmRole.DOMAIN_SCRIBE: (
+        "gemma-4-31b-it",
+        "nemotron-SEA-LION-v4.8-120b-a12b",
+        "gemma-4-26b-a4b-it",
+    ),
+    SwarmRole.REPAIR_SCRIBE: ("gemma-4-26b-a4b-it", "gemma-4-31b-it"),
+    SwarmRole.MASTER_GRIOT: ("nemotron-SEA-LION-v4.8-120b-a12b", "gemma-4-31b-it"),
 }
 
 NVIDIA_ROLE_MODELS: Dict[SwarmRole, Tuple[str, ...]] = {
     SwarmRole.DOMAIN_SCRIBE: (
-        "nvidia/nemotron-3-ultra-550b-a55b",
         "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "nvidia/nemotron-3-ultra-550b-a55b",
     ),
     SwarmRole.REPAIR_SCRIBE: (
         "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "nvidia/nemotron-3.5-lightning-30b-a3b",
     ),
     SwarmRole.MASTER_GRIOT: (
-        "nvidia/nemotron-3-ultra-550b-a55b",
         "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "nvidia/nemotron-3-ultra-550b-a55b",
     ),
 }
 
-# Loop-safe global token-bucket pacing state
+# Loop-safe global token-bucket pacing state (kept separate from HTTP 429 cooldowns!)
 _ADAPTION_LOCKS: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Lock]" = (
     weakref.WeakKeyDictionary()
 )
 _NVIDIA_LOCKS: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Lock]" = (
     weakref.WeakKeyDictionary()
 )
-_ADAPTION_NEXT_TS: float = 0.0
+_ADAPTION_PACE_TS: float = 0.0
+_ADAPTION_429_UNTIL_TS: float = 0.0
 _NVIDIA_NEXT_TS: float = 0.0
 
 
@@ -84,35 +96,36 @@ def _get_loop_lock(
     return lock
 
 
-async def pace_adaption_request(min_interval_s: float = 4.0) -> None:
+async def pace_adaption_request(min_interval_s: float = 2.2) -> None:
     """Global token-bucket pacing for Adaption Labs."""
-    global _ADAPTION_NEXT_TS
+    global _ADAPTION_PACE_TS
     async with _get_loop_lock(_ADAPTION_LOCKS):
         now = time.monotonic()
-        if now < _ADAPTION_NEXT_TS:
-            await asyncio.sleep(_ADAPTION_NEXT_TS - now)
-        _ADAPTION_NEXT_TS = max(time.monotonic(), _ADAPTION_NEXT_TS) + max(0.0, min_interval_s)
+        target = max(_ADAPTION_PACE_TS, _ADAPTION_429_UNTIL_TS)
+        if now < target:
+            await asyncio.sleep(target - now)
+        _ADAPTION_PACE_TS = max(time.monotonic(), target) + max(0.0, min_interval_s)
 
 
 async def push_back_adaption_reset(reset_epoch: Optional[str]) -> float:
     """Back off Adaption Labs global gate on HTTP 429 using `x-ratelimit-reset`."""
-    global _ADAPTION_NEXT_TS
-    sleep_s = 15.0
+    global _ADAPTION_429_UNTIL_TS
+    sleep_s = 12.0
     if reset_epoch:
         try:
             delta = float(reset_epoch) - time.time() + 1.0
-            sleep_s = max(3.0, min(90.0, delta))
+            sleep_s = max(2.0, min(60.0, delta))
         except ValueError:
             pass
     async with _get_loop_lock(_ADAPTION_LOCKS):
-        _ADAPTION_NEXT_TS = max(_ADAPTION_NEXT_TS, time.monotonic() + sleep_s)
+        _ADAPTION_429_UNTIL_TS = max(_ADAPTION_429_UNTIL_TS, time.monotonic() + sleep_s)
     return sleep_s
 
 
-async def push_back_nvidia_reset(cooldown_s: float = 15.0) -> float:
+async def push_back_nvidia_reset(cooldown_s: float = 12.0) -> float:
     """Apply bounded cooldown to NVIDIA Build NIM gate on HTTP 429/5xx."""
     global _NVIDIA_NEXT_TS
-    bounded = max(3.0, min(90.0, float(cooldown_s)))
+    bounded = max(2.0, min(60.0, float(cooldown_s)))
     async with _get_loop_lock(_NVIDIA_LOCKS):
         _NVIDIA_NEXT_TS = max(_NVIDIA_NEXT_TS, time.monotonic() + bounded)
     return bounded
@@ -120,8 +133,9 @@ async def push_back_nvidia_reset(cooldown_s: float = 15.0) -> float:
 
 def reset_provider_cooldowns() -> None:
     """Reset global pacing timestamps (intended for isolated unit tests)."""
-    global _ADAPTION_NEXT_TS, _NVIDIA_NEXT_TS
-    _ADAPTION_NEXT_TS = 0.0
+    global _ADAPTION_PACE_TS, _ADAPTION_429_UNTIL_TS, _NVIDIA_NEXT_TS
+    _ADAPTION_PACE_TS = 0.0
+    _ADAPTION_429_UNTIL_TS = 0.0
     _NVIDIA_NEXT_TS = 0.0
 
 
@@ -161,7 +175,7 @@ class BulonProviderRouter:
         adaption_key: Optional[str] = None,
         nvidia_key: Optional[str] = None,
         min_interval_s: Optional[float] = None,
-        timeout_s: float = 45.0,
+        timeout_s: float = 65.0,
         transport: Optional[httpx.AsyncBaseTransport] = None,
     ) -> None:
         self._adaption_key = (
@@ -177,7 +191,7 @@ class BulonProviderRouter:
         self.min_interval_s = (
             float(min_interval_s)
             if min_interval_s is not None
-            else float(os.environ.get("BULON_LLM_MIN_INTERVAL_SEC", "4.0"))
+            else float(os.environ.get("BULON_LLM_MIN_INTERVAL_SEC", "2.2"))
         )
         self.timeout_s = max(5.0, float(timeout_s))
         self._transport = transport
@@ -251,11 +265,11 @@ class BulonProviderRouter:
             choices = data.get("choices") or []
             if not choices:
                 return None, 200, None, 0, 0
-            content = (choices[0].get("message") or {}).get("content") or ""
+            content = _clean_model_text(str((choices[0].get("message") or {}).get("content") or ""))
             usage = data.get("usage") or {}
             p_tok = int(usage.get("prompt_tokens") or 0)
             c_tok = int(usage.get("completion_tokens") or 0)
-            return str(content).strip(), 200, None, p_tok, c_tok
+            return content, 200, None, p_tok, c_tok
 
     async def generate(
         self,
@@ -264,15 +278,29 @@ class BulonProviderRouter:
         user_prompt: str,
         *,
         temperature: float = 0.4,
-        max_tokens: int = 1200,
+        max_tokens: int = 2400,
         skip_pacing: bool = False,
     ) -> GenerationResponse:
-        """Route one generation request: Adaption Labs -> NVIDIA Build NIM."""
+        """Route one generation request: Adaption Labs -> NVIDIA Build NIM (awaiting transient cooldowns)."""
         t0 = time.monotonic()
         fallback_reason: Optional[str] = None
 
-        # 1. Primary: Adaption Labs
-        if self._adaption_key and time.monotonic() >= _ADAPTION_NEXT_TS - 0.25:
+        # If both configured providers are simultaneously in 429 cooldown, await earliest ready window
+        now = time.monotonic()
+        adaption_blocked = (not self._adaption_key) or (now < _ADAPTION_429_UNTIL_TS)
+        nvidia_blocked = (not self._nvidia_key) or (now < _NVIDIA_NEXT_TS)
+        if adaption_blocked and nvidia_blocked and (self._adaption_key or self._nvidia_key) and not skip_pacing:
+            candidates_ts = []
+            if self._adaption_key:
+                candidates_ts.append(_ADAPTION_429_UNTIL_TS)
+            if self._nvidia_key:
+                candidates_ts.append(_NVIDIA_NEXT_TS)
+            wait_s = max(0.0, min(18.0, min(candidates_ts) - now))
+            if wait_s > 0.0:
+                await asyncio.sleep(wait_s)
+
+        # 1. Primary: Adaption Labs (normal pacing is awaited, not skipped!)
+        if self._adaption_key and time.monotonic() >= _ADAPTION_429_UNTIL_TS:
             model = self._next_model(role, "adaption")
             try:
                 if not skip_pacing:
@@ -311,7 +339,7 @@ class BulonProviderRouter:
         elif not self._adaption_key:
             fallback_reason = "no_adaption_key"
         else:
-            fallback_reason = "adaption_cooling_down"
+            fallback_reason = "adaption_429_cooldown"
 
         # 2. Fallback: NVIDIA Build NIM
         if self._nvidia_key and time.monotonic() >= _NVIDIA_NEXT_TS:
@@ -376,28 +404,28 @@ class BulonProviderRouter:
         rulebook_text: str = "",
         skip_pacing: bool = False,
     ) -> GenerationResponse:
-        """Use Master Griot role to generate 10 page-level beats for a chapter."""
+        """Use Master Griot role to generate concise narrative beats for a chapter."""
         spec = get_language_spec(lang)
         system_prompt = (
             f"You are the Master Griot and Continuity Chronicler for {spec.name} ({spec.code}). "
-            "Produce a concise 10-page chapter beat sheet grounded in Sahelian culture, "
-            "DNAFLA NFC orthography, and strict narrative continuity."
+            "Produce a concise 4-beat chapter plan grounded in Sahelian culture, "
+            "DNAFLA NFC orthography, and strict narrative continuity. Keep internal reasoning brief."
         )
         user_prompt = (
             f"Language: {spec.name} ({spec.code})\n"
             f"Chapter {chapter_spec.chapter_num}: {chapter_spec.title} "
-            f"(Pages {chapter_spec.start_page}-{chapter_spec.end_page}, domain={chapter_spec.domain_id})\n"
+            f"(Page {chapter_spec.start_page}/20, domain={chapter_spec.domain_id})\n"
             f"Core beat: {chapter_spec.summary_beat}\n"
             f"Previous chapter summary: {prev_chapter_summary or 'Opening chapter.'}\n"
             f"Grounding notes: {rulebook_text or spec.typology}\n"
-            "Return 10 concise numbered page beats (1 per line)."
+            "Return 4 concise numbered narrative beats (1 per line)."
         )
         return await self.generate(
             SwarmRole.MASTER_GRIOT,
             system_prompt,
             user_prompt,
             temperature=0.35,
-            max_tokens=700,
+            max_tokens=2000,
             skip_pacing=skip_pacing,
         )
 
@@ -411,33 +439,47 @@ class BulonProviderRouter:
         outline_beat: str = "",
         rulebook_text: str = "",
         proper_nouns: Sequence[str] = (),
+        lexicon_bank: Optional[Mapping[str, Sequence[str]]] = None,
         skip_pacing: bool = False,
     ) -> GenerationResponse:
-        """Use Domain Scribe role to draft ~16 sentences (~260 words) for one page."""
+        """Use Domain Scribe role to draft ~12-14 attested sentences (~180 words) for one page."""
         spec = get_language_spec(lang)
         system_prompt = (
             f"You are a Domain Scribe writing strictly in {spec.name} ({spec.code}) "
             "using canonical DNAFLA NFC orthography. Every sentence is audited by a "
-            "deterministic DabaX FST: >=90% of words must be attested vocabulary, "
-            "<10% may be valid morphological compounds/affixations, and 0% may be "
-            "English, French, or ungrounded hallucinations. Output one sentence per line."
+            "deterministic DabaX FST: >=90% of words MUST come from attested vocabulary, "
+            "<10% may be valid hyphenated two-stem compounds or productive affixations, and 0% may be "
+            "English, French, or ungrounded words. Keep internal reasoning brief (<100 words) and "
+            "output ONLY 14 distinct sentences (8 to 14 words each), one sentence per line, "
+            "with varied sentence openings and zero repeated lines."
         )
         prev_block = "\n".join(prev_sentences[-3:]) if prev_sentences else "(opening page)"
-        proper_block = ", ".join(proper_nouns[:20]) if proper_nouns else "Bamako, Mopti, Joliba, Bulon"
+        proper_block = ", ".join(proper_nouns[:24]) if proper_nouns else "Bamako, Mopti, Joliba, Bulon"
+        lex_lines = ""
+        if lexicon_bank:
+            fn_w = ", ".join(list(lexicon_bank.get("function_words") or ())[:28])
+            ct_w = ", ".join(list(lexicon_bank.get("content_stems") or ())[:72])
+            sfx_w = ", ".join(list(lexicon_bank.get("suffixes") or ())[:8])
+            lex_lines = (
+                f"Verified {spec.name} function/core words (strictly attested in DabaX): {fn_w}\n"
+                f"Verified {spec.name} chapter content stems (strictly attested in DabaX — build your sentences primarily from these + Story-Bible names!): {ct_w}\n"
+                f"Productive affixes (optional, strictly <10% of words): {sfx_w}\n"
+            )
         user_prompt = (
-            f"Language: {spec.name} ({spec.code}) | Chapter {chapter_spec.chapter_num}: {chapter_spec.title} | Page {page_num}/200\n"
+            f"Language: {spec.name} ({spec.code}) | Chapter {chapter_spec.chapter_num}/20: {chapter_spec.title} | Page {page_num}/20\n"
             f"Domain: {chapter_spec.domain_id} | Beat: {outline_beat or chapter_spec.summary_beat}\n"
             f"Grounding rules: {rulebook_text or spec.typology}\n"
             f"Allowed Story-Bible proper nouns: {proper_block}\n"
-            f"Previous 3 admitted sentences (maintain lexical continuity, no repetition):\n{prev_block}\n"
-            f"Write 16 clean {spec.name} sentences (~{chapter_spec.target_words_per_page} words total), one sentence per line:"
+            f"{lex_lines}"
+            f"Previous 3 admitted sentences (maintain continuity, NEVER repeat wording):\n{prev_block}\n"
+            f"Write 15 distinct, grammatically natural {spec.name} sentences (8 to 13 words per sentence, drawing DIFFERENT stems from across the entire verified lexicon bank on each line so no two sentences share >2 words), one sentence per line:"
         )
         return await self.generate(
             SwarmRole.DOMAIN_SCRIBE,
             system_prompt,
             user_prompt,
             temperature=0.45,
-            max_tokens=1400,
+            max_tokens=3200,
             skip_pacing=skip_pacing,
         )
 
@@ -449,22 +491,32 @@ class BulonProviderRouter:
         prev_sentences: Sequence[str],
         *,
         rulebook_text: str = "",
+        lexicon_bank: Optional[Mapping[str, Sequence[str]]] = None,
         skip_pacing: bool = False,
     ) -> GenerationResponse:
         """Use Repair Scribe role to fix a single sentence given deterministic DabaX traces."""
         spec = get_language_spec(lang)
         system_prompt = (
             f"You are a Repair Scribe for {spec.name} ({spec.code}). "
-            "Rewrite ONLY the single failing sentence so every token passes strict DabaX "
-            "morphology and DNAFLA NFC orthography. Replace ungrounded words using the "
-            "provided attested lexicon hints. Return ONLY the repaired sentence, nothing else."
+            "Rewrite ONLY the single failing sentence so 100% of words pass strict DabaX "
+            "morphology and DNAFLA NFC orthography. Replace every rejected token with one of "
+            "the provided `lexicon_hints` or verified lexicon bank words. Keep internal reasoning "
+            "brief (<80 words) and return ONLY the single repaired sentence, nothing else."
         )
         trace_json = json.dumps(list(failure_traces), ensure_ascii=False)
         prev_block = "\n".join(prev_sentences[-3:]) if prev_sentences else "(none)"
+        bank_hint = ""
+        if lexicon_bank:
+            sample_w = ", ".join(
+                (list(lexicon_bank.get("function_words") or ())[:12])
+                + (list(lexicon_bank.get("content_stems") or ())[:28])
+            )
+            bank_hint = f"Additional verified {spec.name} words: {sample_w}\n"
         user_prompt = (
             f"Language: {spec.name} ({spec.code})\n"
             f"Grounding rules: {rulebook_text or spec.typology}\n"
-            f"Previous sentences:\n{prev_block}\n"
+            f"{bank_hint}"
+            f"Previous sentences (avoid >55% overlap):\n{prev_block}\n"
             f"Failing sentence: {failing_sentence}\n"
             f"Deterministic Sebeni failure traces: {trace_json}\n"
             "Repaired single sentence:"
@@ -474,6 +526,6 @@ class BulonProviderRouter:
             system_prompt,
             user_prompt,
             temperature=0.2,
-            max_tokens=220,
+            max_tokens=1600,
             skip_pacing=skip_pacing,
         )

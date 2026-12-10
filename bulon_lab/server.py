@@ -240,6 +240,9 @@ def create_app(
         for code in langs:
             if code not in LANGUAGE_SPECS:
                 raise HTTPException(status_code=400, detail=f"Unsupported language: {code!r}")
+        if not req.resume:
+            store.reset_campaign()
+            broadcaster.reset()
         orchestrator.start_background(
             languages=langs,
             target_pages_per_book=req.target_pages_per_book,

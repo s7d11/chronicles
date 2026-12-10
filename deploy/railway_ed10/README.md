@@ -1,6 +1,6 @@
 # Edition No. 10 — The Great Bùlon Scriptorium (Railway Deployment)
 
-Uninterruptible, read-only public FastAPI + SSE service for **Vol. I · Edition No. 10 (Closing Finale): The Great Bùlon Scriptorium**, authoring **13 separate 200-page books (2,600 verified pages across MALI13)** under the 6-gate deterministic `sebeni` harness and archiving continuously to Hugging Face Hub (`s7d11/chronicles-edition10-library`).
+Uninterruptible, read-only public FastAPI + SSE service for **Vol. I · Edition No. 10 (Closing Finale): The Great Bùlon Scriptorium**, authoring **13 separate 20-page books (260 verified pages across MALI13, 1 full page per chapter across 20 chapters)** under the 6-gate deterministic `sebeni` harness and archiving continuously to Hugging Face Hub (`s7d11/chronicles-edition10-library`).
 
 ## 1. Persistent Volume
 
@@ -20,7 +20,7 @@ All append-only per-language JSONL books (`books/<lang>.pages.jsonl`), assembled
 ## 3. Public Read-Only Surface (Zero Public Interrupt Controls)
 
 - `GET /api/ed10/health` — uptime, active desks, disk usage, HF sync receipt, provider stats.
-- `GET /api/ed10/state` — global progress (`X / 2,600`), 13 language desks (`X / 200`), 5-domain breakdown, harness pass/repair/deduced telemetry.
+- `GET /api/ed10/state` — global progress (`X / 260`), 13 language desks (`X / 20`), 5-domain breakdown, harness pass/repair/deduced telemetry.
 - `GET /api/ed10/stream` — Server-Sent Events (SSE) live stream (`Last-Event-ID` & `?since_seq=` resync).
 - `GET /api/ed10/books/{lang}?page=1&limit=10` — paginated read-only manuscript viewer.
 
@@ -48,8 +48,8 @@ curl -X POST https://<your-railway-domain>/api/ed10/admin/stop \
 
 ## 5. Post-HF-Seal Shutdown Guide (Zero Data Loss)
 
-Once all 13 books reach `200 / 200` pages (`2,600 / 2,600` total):
-1. Verify `GET /api/ed10/state` reports `"status": "sealed_on_hf"` and `"total_pages": 2600`, with a non-empty `hf_sync.last_sealed_at` timestamp.
+Once all 13 books reach `20 / 20` pages (`260 / 260` total):
+1. Verify `GET /api/ed10/state` reports `"status": "sealed_on_hf"` and `"total_pages": 260`, with a non-empty `hf_sync.last_sealed_at` timestamp.
 2. Confirm `https://huggingface.co/datasets/s7d11/chronicles-edition10-library` contains:
    - `README.md` (with Dataset Viewer `configs:`)
    - `books/<lang>.md` and `books/<lang>.pages.jsonl` for all 13 MALI13 languages

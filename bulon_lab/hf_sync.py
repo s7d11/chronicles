@@ -87,14 +87,14 @@ configs:
 
 ## About This Corpus
 
-**Vol. I · Edition No. 10 (Closing Finale)** authors **13 separate 200-page multi-domain books** (`2,600` verified pages across all 13 Malian national languages, `MALI13`: `bam`, `bmq`, `boz`, `dtm`, `ful`, `kao`, `mey`, `mku`, `myk`, `ses`, `snk`, `spp`, `taq`).
+**Vol. I · Edition No. 10 (Closing Finale)** authors **13 separate 20-page multi-domain books** (`260` verified pages across all 13 Malian national languages, `MALI13`: `bam`, `bmq`, `boz`, `dtm`, `ful`, `kao`, `mey`, `mku`, `myk`, `ses`, `snk`, `spp`, `taq`; 1 full page for every chapter across all 20 chapters).
 
-Every book follows a locked **5-Domain Blueprint**:
-- **Part I — Sahelian Speculative Sci-Fi (40% · 80 pages · Chapters 1–8):** *The Iron Meridian of the Niger*
-- **Part II — Ecology, Hydrology & Agronomic Engineering (15% · 30 pages · Chapters 9–11)**
-- **Part III — Civic Jurisprudence & Oral Governance (15% · 30 pages · Chapters 12–14)**
-- **Part IV — Community Medicine & Public Health (15% · 30 pages · Chapters 15–17)**
-- **Part V — Algorithmic Thinking & Applied Crafts (15% · 30 pages · Chapters 18–20)**
+Every book follows a locked **5-Domain Blueprint (`8 / 3 / 3 / 3 / 3` chapters)**:
+- **Part I — Sahelian Speculative Sci-Fi (40% · 8 pages · Chapters 1–8):** *The Iron Meridian of the Niger*
+- **Part II — Ecology, Hydrology & Agronomic Engineering (15% · 3 pages · Chapters 9–11)**
+- **Part III — Civic Jurisprudence & Oral Governance (15% · 3 pages · Chapters 12–14)**
+- **Part IV — Community Medicine & Public Health (15% · 3 pages · Chapters 15–17)**
+- **Part V — Algorithmic Thinking & Applied Crafts (15% · 3 pages · Chapters 18–20)**
 
 Every sentence passes a **6-Gate Deterministic `sebeni` Harness**:
 1. **DNAFLA NFC & Homoglyph Hygiene**
@@ -110,7 +110,7 @@ Every sentence passes a **6-Gate Deterministic `sebeni` Harness**:
 | --- | ---: | --- |
 | `books_pages` *(default)* | {counts['books_pages']} | Sealed page-level texts across all 13 MALI13 books with SHA-256 chain hashes, ratios, and model provenance. |
 | `sentence_telemetry` | {counts['sentence_telemetry']} | Sentence-level `DabaX` audit metrics, `[DEDUCED]` derivations, `MER`/`MCS`/`UWEC` deltas, and byte efficiency. |
-| `language_progress` | {counts['language_progress']} | Per-language book progress across all 13 MALI13 languages (`X / 200` pages). |
+| `language_progress` | {counts['language_progress']} | Per-language book progress across all 13 MALI13 languages (`X / 20` pages). |
 | `empirical_summary` | {counts['empirical_summary']} | Per-language empirical linguistic efficiency, MTLD/MATTR, anti-drift $D_{{JS}}$, and Ed. 5 byte metrics. |
 
 ## Standalone Markdown Books
@@ -129,7 +129,7 @@ Assembled human-readable Markdown manuscripts are archived under `books/<lang>.m
 ```bibtex
 @misc{{s7d11_sebeni_chronicle_vol1_ed10_2026,
   author       = {{s7d11}},
-  title        = {{The Sebeni Chronicle, Vol. I · Edition No. 10 (Closing Finale): The Great Bùlon Scriptorium — 13 Zero-Hallucination 200-Page Books Across MALI13}},
+  title        = {{The Sebeni Chronicle, Vol. I · Edition No. 10 (Closing Finale): The Great Bùlon Scriptorium — 13 Zero-Hallucination 20-Page Books Across MALI13}},
   year         = {{2026}},
   howpublished = {{\\url{{{chronicle_url}editions/vol-01-no-10/}}}},
   note         = {{Dataset: \\url{{https://huggingface.co/datasets/{repo_id}}}}}

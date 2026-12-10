@@ -162,6 +162,16 @@ class EventBroadcaster:
     def recent(self, limit: int = 40) -> List[Dict[str, Any]]:
         return list(self._recent[-limit:])
 
+    def reset(self) -> None:
+        """Clear in-memory recent events and reset sequence counter for a fresh campaign."""
+        self._seq = 0
+        self._recent.clear()
+        if self.events_path is not None and self.events_path.exists():
+            try:
+                self.events_path.unlink()
+            except OSError:
+                pass
+
     def publish(self, event_type: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         """Assign monotonic event_seq, persist to bounded JSONL, and fan out."""
         self._seq += 1
@@ -275,6 +285,24 @@ class BulonStore:
             "last_error": None,
         }
 
+    def reset_campaign(self) -> Dict[str, Any]:
+        """Wipe partial book files, events log, and reset checkpoint for a clean fresh run."""
+        if self.books_dir.is_dir():
+            for child in self.books_dir.iterdir():
+                if child.is_file():
+                    try:
+                        child.unlink()
+                    except OSError:
+                        pass
+        if self.events_path.exists():
+            try:
+                self.events_path.unlink()
+            except OSError:
+                pass
+        fresh = self.default_checkpoint()
+        self.save_checkpoint(fresh)
+        return fresh
+
     def append_page(self, lang: str, page_record: Dict[str, Any]) -> Path:
         """Append one verified page record to `<lang>.pages.jsonl` and update `<lang>.md`."""
         spec = get_language_spec(lang)
@@ -301,7 +329,7 @@ class BulonStore:
             )
             lines.append("")
             lines.append(
-                f"> Vol. I · Edition No. 10 (Closing Finale) · 200-Page Zero-Hallucination "
+                f"> Vol. I · Edition No. 10 (Closing Finale) · 20-Page Zero-Hallucination "
                 f"Multi-Domain Book verified under `DabaX(strict_parse=True)` "
                 f"(`>=90%` attested, `<10%` `[DEDUCED]`, `0%` ungrounded)."
             )

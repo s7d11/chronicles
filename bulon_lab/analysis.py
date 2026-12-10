@@ -534,7 +534,7 @@ def run_empirical_analysis(
         or (
             "Pre-Campaign DabaX-Verified Baseline · Live Railway-Ready"
             if mode == "verified_baseline"
-            else "Sealed 2,600-Page MALI13 Campaign"
+            else "Sealed 260-Page MALI13 Campaign"
         ),
         "generated_at": utc_now_iso(),
         "hf_repo": ED10_HF_REPO,
@@ -597,7 +597,7 @@ def render_empirical_markdown(report: Dict[str, Any]) -> str:
         "",
         "| Metric | Value | Contract |",
         "| --- | ---: | --- |",
-        f"| Verified Pages | {tot['total_pages']} / {tot['target_pages']} | 13 × 200-page MALI13 books |",
+        f"| Verified Pages | {tot['total_pages']} / {tot['target_pages']} | 13 × 20-page MALI13 books (1 page/chapter) |",
         f"| Verified Words | {tot['total_words']:,} | Strict `DabaX(strict_parse=True)` |",
         f"| Verified Sentences | {tot['total_sentences']:,} | 6-Gate deterministic Sebeni harness |",
         f"| Mean Attested Lexicon Ratio | {tot['mean_attested_ratio']*100:.2f}% | `>= 90.0%` floor |",
@@ -696,7 +696,7 @@ def generate_verified_baseline(
     from bulon_lab.store import EventBroadcaster
 
     # Representative page numbers spanning all 5 domains when pages_per_lang >= 5
-    sample_page_nums = [1, 81, 111, 141, 171][: max(1, pages_per_lang)]
+    sample_page_nums = [p.start_page for p in DOMAIN_PARTS][: max(1, pages_per_lang)]
     if pages_per_lang > len(sample_page_nums):
         for p in range(2, PAGES_PER_BOOK + 1):
             if p not in sample_page_nums:

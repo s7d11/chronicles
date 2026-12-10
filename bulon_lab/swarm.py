@@ -7,7 +7,7 @@ Coordinates 13 language desks (`MALI13_LANGS`) inside The Great Bùlon Scriptori
   4. Repair Scribe (`<=3` retries)   — targeted repair with `DabaX` traces & lexicon hints
 
 Supports crash-safe checkpoint resume, periodic Hugging Face Hub sync, and clean
-stop-on-seal (`2,600 / 2,600` pages -> `"sealed_on_hf"`).
+stop-on-seal (`260 / 260` pages -> `"sealed_on_hf"`).
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ from bulon_lab.config import (
     CONTINUITY_WINDOW_K,
     ED10_HF_REPO,
     MALI13_LANGS,
+    MIN_SENTENCES_PER_PAGE,
     PAGES_PER_BOOK,
     REPO_ROOT,
     SITE_DATA_DIR,
@@ -69,9 +70,9 @@ class BulonSwarmOrchestrator:
         router: Optional[BulonProviderRouter] = None,
         hf_sync_every_pages: Optional[int] = None,
         hf_api: Optional[Any] = None,
-        max_repair_retries: int = 3,
+        max_repair_retries: int = 1,
         sentences_per_page: int = TARGET_SENTENCES_PER_PAGE,
-        min_sentences_per_page: int = 1,
+        min_sentences_per_page: int = MIN_SENTENCES_PER_PAGE,
         skip_pacing: bool = False,
         on_hf_sync: Optional[Callable[..., Dict[str, Any]]] = None,
     ) -> None:
@@ -82,7 +83,7 @@ class BulonSwarmOrchestrator:
         self.hf_sync_every_pages = (
             int(hf_sync_every_pages)
             if hf_sync_every_pages is not None
-            else int(os.environ.get("BULON_HF_SYNC_EVERY_PAGES", "25"))
+            else int(os.environ.get("BULON_HF_SYNC_EVERY_PAGES", "13"))
         )
         self._hf_api = hf_api
         self.max_repair_retries = max(0, int(max_repair_retries))
@@ -159,7 +160,7 @@ class BulonSwarmOrchestrator:
         rulebook_summary: str,
     ) -> List[str]:
         ch_spec = get_chapter_for_page(page_num)
-        key = f"{lang}:{chapter_num}"
+        key = f"{lang}:part{ch_spec.part_num}"
         outlines = ckpt.setdefault("chapter_outlines", {})
         if key in outlines and isinstance(outlines[key], list) and outlines[key]:
             return list(outlines[key])
@@ -199,16 +200,19 @@ class BulonSwarmOrchestrator:
         tail_sentences: List[str],
         book_budget: BookTokenBudget,
         *,
-        max_page_attempts: int = 2,
+        max_page_attempts: int = 3,
     ) -> Optional[Tuple[Dict[str, Any], PageAuditResult]]:
-        """Run Domain Scribe -> Sebeni Auditor -> Repair Scribe (`<=3`) for one page."""
+        """Run Domain Scribe -> Sebeni Auditor -> Repair Scribe (`<=2` + hint safety net) for one page."""
         ch_spec = get_chapter_for_page(page_num)
         rulebook = load_ed6_rulebook(lang)
+        lexicon_bank = self.harness.sample_chapter_lexicon_bank(
+            lang, ch_spec.chapter_num, count=96
+        )
         beats = await self._ensure_chapter_beats(
             ckpt, lang, ch_spec.chapter_num, page_num, rulebook.rules_summary
         )
-        beat_idx = (page_num - ch_spec.start_page) % max(1, len(beats))
-        beat = beats[beat_idx]
+        part_beat = beats[(ch_spec.chapter_num - 1) % max(1, len(beats))]
+        beat = f"{ch_spec.summary_beat} ({part_beat})"
         anchors = tuple(ch_spec.title.split())
 
         admitted_sentences: List[SentenceAuditResult] = []
@@ -229,6 +233,9 @@ class BulonSwarmOrchestrator:
             if self._stop_requested:
                 return None
 
+            lexicon_bank = self.harness.sample_chapter_lexicon_bank(
+                lang, ch_spec.chapter_num + _attempt * 23, count=96
+            )
             self._update_desk_status(
                 ckpt,
                 lang,
@@ -245,6 +252,7 @@ class BulonSwarmOrchestrator:
                 outline_beat=beat,
                 rulebook_text=rulebook.rules_summary,
                 proper_nouns=CANONICAL_PROPER_NOUNS,
+                lexicon_bank=lexicon_bank,
                 skip_pacing=self.skip_pacing,
             )
             if not draft_resp.ok or not draft_resp.text:
@@ -281,8 +289,8 @@ class BulonSwarmOrchestrator:
 
                 if audit.admitted:
                     first_pass_count += 1
-                else:
-                    # Targeted repair loop (<= max_repair_retries)
+                elif audit.rejected_count > 0:
+                    # Targeted repair loop strictly for ungrounded/non-DabaX tokens (skip pure duplicate lines in 0ms)
                     current_cand = cand
                     current_audit = audit
                     for retry_num in range(1, self.max_repair_retries + 1):
@@ -305,6 +313,7 @@ class BulonSwarmOrchestrator:
                             traces,
                             working_tail,
                             rulebook_text=rulebook.rules_summary,
+                            lexicon_bank=lexicon_bank,
                             skip_pacing=self.skip_pacing,
                         )
                         retries_used = retry_num
@@ -350,6 +359,22 @@ class BulonSwarmOrchestrator:
                             audit = current_audit
                             break
                     else:
+                        # Final deterministic DabaX hint substitution on LLM-authored syntax if only ungrounded tokens remain
+                        hint_cand = self.harness.apply_hint_substitution(
+                            lang, current_cand, current_audit
+                        )
+                        if hint_cand is not None:
+                            hint_audit = self.harness.verify_sentence(
+                                lang,
+                                hint_cand,
+                                prev_sentences=working_tail,
+                                chapter_anchors=anchors,
+                                book_budget=shadow_budget,
+                                draft0_text=draft0,
+                            )
+                            if hint_audit.admitted:
+                                current_audit = hint_audit
+                                repairs_count += 1
                         audit = current_audit
 
                 if audit.admitted:
@@ -502,7 +527,7 @@ class BulonSwarmOrchestrator:
         target_pages_per_book: int = PAGES_PER_BOOK,
         export_static_dir: Optional[Path] = SITE_DATA_DIR,
     ) -> Dict[str, Any]:
-        """Round-robin across all 13 language desks until sealed (`2,600/2,600`) or stopped."""
+        """Round-robin across all 13 language desks until sealed (`260/260`) or stopped."""
         ckpt = self.store.load_checkpoint()
         ckpt["status"] = "running"
         if not ckpt.get("started_at"):
@@ -514,6 +539,7 @@ class BulonSwarmOrchestrator:
         cursors: Dict[str, Tuple[int, str, List[str], BookTokenBudget]] = {
             lang: self.store.get_resume_cursor(lang) for lang in target_langs
         }
+        consecutive_stalls = 0
 
         try:
             while not self._stop_requested:
@@ -623,9 +649,13 @@ class BulonSwarmOrchestrator:
                     )
                     return ckpt
 
-                if not made_progress:
-                    # Avoid tight spin if providers are temporarily unavailable
-                    break
+                if made_progress:
+                    consecutive_stalls = 0
+                else:
+                    consecutive_stalls += 1
+                    if self.skip_pacing or consecutive_stalls >= 10:
+                        break
+                    await asyncio.sleep(min(45.0, 8.0 * consecutive_stalls))
 
             ckpt = self.store.load_checkpoint()
             if ckpt.get("status") != "sealed_on_hf":

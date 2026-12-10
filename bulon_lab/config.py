@@ -1,9 +1,9 @@
-"""Configuration, MALI13 metadata, 200-page book blueprint, and canon for Edition No. 10.
+"""Configuration, MALI13 metadata, 20-page book blueprint, and canon for Edition No. 10.
 
 Vol. I · Edition No. 10 (Closing Finale): The Great Bùlon Scriptorium.
 Defines:
   - All 13 MALI13 languages with DNAFLA character inventories and immutable `sebeni` baselines.
-  - The 200-page / 20-chapter 5-domain book blueprint per language (2,600 total pages).
+  - The 20-page / 20-chapter 5-domain book blueprint per language (260 total pages; 1 page/chapter).
   - The versioned, SHA-256 hashed Story-Bible `[PROPER]` proper-noun whitelist.
   - Optional Edition No. 6 Forward Linguistic Grounding rulebook loader.
 """
@@ -30,12 +30,13 @@ SITE_DATA_DIR: Path = REPO_ROOT / "site" / "data"
 ED10_HF_REPO: str = "s7d11/chronicles-edition10-library"
 ED6_HF_REPO: str = "s7d11/chronicles-vol1-ed6-rules"
 
-PAGES_PER_BOOK: int = 200
+PAGES_PER_BOOK: int = 20
 CHAPTERS_PER_BOOK: int = 20
-PAGES_PER_CHAPTER: int = 10
-TOTAL_TARGET_PAGES: int = 2600  # 13 languages * 200 pages
-TARGET_WORDS_PER_PAGE: int = 260
-TARGET_SENTENCES_PER_PAGE: int = 16
+PAGES_PER_CHAPTER: int = 1
+TOTAL_TARGET_PAGES: int = 260  # 13 languages * 20 pages (1 full page per chapter)
+TARGET_WORDS_PER_PAGE: int = 180
+TARGET_SENTENCES_PER_PAGE: int = 12
+MIN_SENTENCES_PER_PAGE: int = 8
 
 MAX_DEDUCED_RATIO: float = 0.10   # Strictly < 10% pattern-deduced coinage
 MIN_ATTESTED_RATIO: float = 0.90  # >= 90% strictly attested DabaX lexicon
@@ -172,12 +173,12 @@ def get_language_spec(lang: str) -> LanguageSpec:
 
 
 # ---------------------------------------------------------------------------
-# 200-Page / 20-Chapter Multi-Domain Book Blueprint
+# 20-Page / 20-Chapter Multi-Domain Book Blueprint (1 Full Page per Chapter)
 # ---------------------------------------------------------------------------
 
 @dataclass(frozen=True)
 class DomainPart:
-    """One of the 5 thematic parts in each 200-page book."""
+    """One of the 5 thematic parts in each 20-page book."""
 
     part_num: int
     domain_id: str
@@ -194,7 +195,7 @@ class DomainPart:
 
 @dataclass(frozen=True)
 class ChapterSpec:
-    """Blueprint specification for one 10-page chapter inside a 200-page book."""
+    """Blueprint specification for one 1-page chapter inside a 20-page book."""
 
     chapter_num: int
     part_num: int
@@ -213,11 +214,11 @@ DOMAIN_PARTS: Tuple[DomainPart, ...] = (
         title="Part I — Sahelian Speculative Sci-Fi: The Iron Meridian of the Niger",
         ratio=0.40,
         chapters=8,
-        pages=80,
+        pages=8,
         start_chapter=1,
         end_chapter=8,
         start_page=1,
-        end_page=80,
+        end_page=8,
         editorial_focus=(
             "Orbital solar reflectors over the Inner Niger Delta, ancient/future linguistic "
             "relays keyed to Mali's 13 grammars, dust-storm navigation, and polyglot archivists."
@@ -229,11 +230,11 @@ DOMAIN_PARTS: Tuple[DomainPart, ...] = (
         title="Part II — Ecology, Hydrology & Agronomic Engineering",
         ratio=0.15,
         chapters=3,
-        pages=30,
+        pages=3,
         start_chapter=9,
         end_chapter=11,
-        start_page=81,
-        end_page=110,
+        start_page=9,
+        end_page=11,
         editorial_focus=(
             "Flood-recession farming along the Niger and Bani, solar micro-grids, "
             "soil restoration, and millet/sorghum drought resilience."
@@ -245,11 +246,11 @@ DOMAIN_PARTS: Tuple[DomainPart, ...] = (
         title="Part III — Civic Jurisprudence & Oral Governance",
         ratio=0.15,
         chapters=3,
-        pages=30,
+        pages=3,
         start_chapter=12,
         end_chapter=14,
-        start_page=111,
-        end_page=140,
+        start_page=12,
+        end_page=14,
         editorial_focus=(
             "Sanankuya mediation, transhumance and water-rights treaties, "
             "village council deliberation, and sovereign AI governance."
@@ -261,11 +262,11 @@ DOMAIN_PARTS: Tuple[DomainPart, ...] = (
         title="Part IV — Community Medicine & Public Health",
         ratio=0.15,
         chapters=3,
-        pages=30,
+        pages=3,
         start_chapter=15,
         end_chapter=17,
-        start_page=141,
-        end_page=170,
+        start_page=15,
+        end_page=17,
         editorial_focus=(
             "Seasonal epidemiology, maternal and neonatal care, oral rehydration, "
             "heat resilience, and local Sahelian botanical pharmacology."
@@ -277,11 +278,11 @@ DOMAIN_PARTS: Tuple[DomainPart, ...] = (
         title="Part V — Algorithmic Thinking & Applied Crafts",
         ratio=0.15,
         chapters=3,
-        pages=30,
+        pages=3,
         start_chapter=18,
         end_chapter=20,
-        start_page=171,
-        end_page=200,
+        start_page=18,
+        end_page=20,
         editorial_focus=(
             "Weaving and bògòlan combinatorics, indigenous numeration systems, "
             "deterministic state machines, and computing fundamentals."
@@ -362,7 +363,7 @@ CHAPTER_SPECS: Tuple[ChapterSpec, ...] = _build_chapter_specs()
 
 
 def get_chapter_for_page(page_num: int) -> ChapterSpec:
-    """Return the ChapterSpec governing 1-based page number (1..200)."""
+    """Return the ChapterSpec governing 1-based page number (1..20)."""
     if page_num < 1 or page_num > PAGES_PER_BOOK:
         raise ValueError(f"page_num must be in 1..{PAGES_PER_BOOK}, got {page_num}")
     idx = (page_num - 1) // PAGES_PER_CHAPTER
@@ -370,7 +371,7 @@ def get_chapter_for_page(page_num: int) -> ChapterSpec:
 
 
 def get_domain_for_page(page_num: int) -> DomainPart:
-    """Return the DomainPart governing 1-based page number (1..200)."""
+    """Return the DomainPart governing 1-based page number (1..20)."""
     ch = get_chapter_for_page(page_num)
     return DOMAIN_BY_ID[ch.domain_id]
 

@@ -111,19 +111,19 @@ def _find_deduced_compound(harness: SebeniHarness, lang: str, stems: List[str]) 
 def test_config_mali13_blueprint_and_whitelist() -> None:
     assert len(MALI13_LANGS) == 13
     assert set(LANGUAGE_SPECS.keys()) == set(MALI13_LANGS)
-    assert PAGES_PER_BOOK == 200
-    assert TOTAL_TARGET_PAGES == 2600
+    assert PAGES_PER_BOOK == 20
+    assert TOTAL_TARGET_PAGES == 260
     assert len(CHAPTER_SPECS) == 20
     assert len(DOMAIN_PARTS) == 5
     assert round(sum(p.ratio for p in DOMAIN_PARTS), 6) == 1.0
-    assert sum(p.pages for p in DOMAIN_PARTS) == 200
+    assert sum(p.pages for p in DOMAIN_PARTS) == 20
     assert get_domain_for_page(1).domain_id == "scifi"
-    assert get_domain_for_page(80).domain_id == "scifi"
-    assert get_domain_for_page(81).domain_id == "ecology"
-    assert get_domain_for_page(111).domain_id == "jurisprudence"
-    assert get_domain_for_page(141).domain_id == "medicine"
-    assert get_domain_for_page(171).domain_id == "algorithms"
-    assert get_chapter_for_page(200).chapter_num == 20
+    assert get_domain_for_page(8).domain_id == "scifi"
+    assert get_domain_for_page(9).domain_id == "ecology"
+    assert get_domain_for_page(12).domain_id == "jurisprudence"
+    assert get_domain_for_page(15).domain_id == "medicine"
+    assert get_domain_for_page(18).domain_id == "algorithms"
+    assert get_chapter_for_page(20).chapter_num == 20
 
     assert PROPER_NOUN_WHITELIST_VERSION == "1.0.0"
     assert len(PROPER_NOUN_WHITELIST_SHA256) == 64
@@ -172,11 +172,18 @@ def test_harness_all_13_languages_admit_attested_and_reject_ungrounded(
     assert res_good.proper_count >= 1
     assert res_good.rejected_count == 0
 
-    bad_sent = " ".join(stems[:3]) + " quantum orbital computer."
+    bank = harness.sample_chapter_lexicon_bank(lang, chapter_num=1, count=48)
+    assert len(bank["content_stems"]) >= 8
+
+    bad_sent = " ".join(stems[:4]) + " quantum orbital."
     res_bad = harness.verify_sentence(lang, bad_sent)
     assert res_bad.admitted is False
     assert res_bad.rejected_count >= 1
-    assert any(f.gate == "gate2_dabax" for f in res_bad.failures)
+    assert any(f.gate == "gate2_dabax" and len(f.lexicon_hints) >= 1 for f in res_bad.failures)
+
+    hint_fixed = harness.apply_hint_substitution(lang, bad_sent, res_bad)
+    assert hint_fixed is not None
+    assert harness.verify_sentence(lang, hint_fixed).admitted is True
 
 
 def test_harness_strict_deduced_cap_under_10pct_and_rejection_at_or_above_10pct(
@@ -282,6 +289,33 @@ def test_provider_router_no_vertex_and_nvidia_fallback() -> None:
     assert router.stats["nvidia_ok"] == 1
     assert any("adaptionlabs" in h for h in seen_hosts)
     assert any("nvidia" in h for h in seen_hosts)
+    reset_provider_cooldowns()
+
+    # Regression: sequential paced calls must NOT skip Adaption, and <think> tags must be stripped
+    def ok_think_handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": "<think>brief</think>\nBamako kɛnɛ."}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 8},
+            },
+        )
+
+    paced_router = BulonProviderRouter(
+        adaption_key="test-adaption",
+        nvidia_key="test-nvidia",
+        min_interval_s=0.02,
+        transport=httpx.MockTransport(ok_think_handler),
+    )
+
+    async def _two_sequential_calls() -> Tuple[GenerationResponse, GenerationResponse]:
+        r_a = await paced_router.generate(SwarmRole.REPAIR_SCRIBE, "s", "u", skip_pacing=False)
+        r_b = await paced_router.generate(SwarmRole.REPAIR_SCRIBE, "s", "u", skip_pacing=False)
+        return r_a, r_b
+
+    ra, rb = asyncio.run(_two_sequential_calls())
+    assert ra.provider == "adaption" and rb.provider == "adaption"
+    assert ra.text == "Bamako kɛnɛ." and "<think>" not in rb.text
     reset_provider_cooldowns()
 
 
@@ -492,6 +526,12 @@ def test_server_read_only_surface_admin_gate_and_sse(
         assert r_stop.status_code == 200
         assert r_stop.json()["status"] == "stop_requested"
 
+        # Store reset_campaign cleanly wipes partial book JSONL/MD and resets checkpoint
+        app.state.store.append_page("bam", {"page_num": 1, "text": "Bamako.", "page_hash": "a" * 64})
+        assert app.state.store.count_pages("bam") == 1
+        app.state.store.reset_campaign()
+        assert app.state.store.count_pages("bam") == 0
+
         # SSE stream emits valid event envelopes and exits cleanly when bounded via max_events
         app.state.broadcaster.publish("page_sealed", {"lang": "bam", "page_num": 1, "total_pages": 1})
         app.state.broadcaster.publish("hf_synced", {"repo_id": ED10_HF_REPO, "total_pages": 1, "final_seal": False})
@@ -533,14 +573,17 @@ def test_empirical_analysis_and_static_json_contracts(tmp_path: Path) -> None:
     assert len(rep["per_domain"]) == 5
     assert out_json.is_file() and out_md.is_file()
 
-    # Verify committed static-first JSON files parse cleanly & obey schema
+    # Verify committed static-first JSON files parse cleanly & obey 13x20=260 schema
     snap = json.loads((SITE_DATA_DIR / "edition10_snapshot.json").read_text(encoding="utf-8"))
     emp = json.loads((SITE_DATA_DIR / "edition10_empirical.json").read_text(encoding="utf-8"))
     assert snap["schema"] == "edition10_bulon_v1"
+    assert snap["targets"]["pages_per_book"] == 20
+    assert snap["targets"]["total_pages"] == 260
     assert len(snap["desks"]) == 13
     assert len(snap["domains"]) == 5
     assert snap["progress"]["ungrounded_hallucination_rate"] == 0.0
     assert emp["schema"] == "edition10_empirical_v1"
+    assert emp["corpus_totals"]["target_pages"] == 260
     assert len(emp["per_language"]) == 13
     assert len(emp["per_domain"]) == 5
     assert emp["corpus_totals"]["ungrounded_hallucination_rate"] == 0.0

@@ -26,15 +26,15 @@ const MALI13_DESKS = [
 ];
 
 const DOMAINS = [
-  { key: "scifi", label: "Part I · Sahelian Sci-Fi", pct: 40, pagesPerBook: 80, totalTarget: 1040, color: "#24577a", hex: 0x24577a },
-  { key: "ecology", label: "Part II · Ecology & Hydrology", pct: 15, pagesPerBook: 30, totalTarget: 390, color: "#266b47", hex: 0x266b47 },
-  { key: "jurisprudence", label: "Part III · Civic Jurisprudence", pct: 15, pagesPerBook: 30, totalTarget: 390, color: "#8a560f", hex: 0x8a560f },
-  { key: "medicine", label: "Part IV · Community Medicine", pct: 15, pagesPerBook: 30, totalTarget: 390, color: "#9c2b35", hex: 0x9c2b35 },
-  { key: "algorithms", label: "Part V · Algorithmic Crafts", pct: 15, pagesPerBook: 30, totalTarget: 390, color: "#564187", hex: 0x564187 },
+  { key: "scifi", label: "Part I · Sahelian Sci-Fi", pct: 40, pagesPerBook: 8, totalTarget: 104, color: "#24577a", hex: 0x24577a },
+  { key: "ecology", label: "Part II · Ecology & Hydrology", pct: 15, pagesPerBook: 3, totalTarget: 39, color: "#266b47", hex: 0x266b47 },
+  { key: "jurisprudence", label: "Part III · Civic Jurisprudence", pct: 15, pagesPerBook: 3, totalTarget: 39, color: "#8a560f", hex: 0x8a560f },
+  { key: "medicine", label: "Part IV · Community Medicine", pct: 15, pagesPerBook: 3, totalTarget: 39, color: "#9c2b35", hex: 0x9c2b35 },
+  { key: "algorithms", label: "Part V · Algorithmic Crafts", pct: 15, pagesPerBook: 3, totalTarget: 39, color: "#564187", hex: 0x564187 },
 ];
 
-const PAGES_PER_BOOK = 200;
-const TOTAL_TARGET_PAGES = PAGES_PER_BOOK * MALI13_DESKS.length; // 2,600
+const PAGES_PER_BOOK = 20;
+const TOTAL_TARGET_PAGES = PAGES_PER_BOOK * MALI13_DESKS.length; // 260
 const R_DESK = 10.6;
 const R_SHELF = 17.2;
 const R_PILLAR = 20.6;
@@ -310,7 +310,7 @@ class GreatBulonObservatory {
         <div class="bh-progress-box">
           <div class="bh-progress-head">
             <span>GREAT B&Ugrave;LON LIBRARY &bull; 13 MALI13 BOOKS</span>
-            <span id="bhGlobalPages">0 / 2,600 pages (0.0%)</span>
+            <span id="bhGlobalPages">0 / 260 pages (0.0%)</span>
           </div>
           <div class="bh-progress-track">
             <div class="bh-progress-fill" id="bhGlobalFill" style="width:0%"></div>
@@ -336,7 +336,7 @@ class GreatBulonObservatory {
         <div class="bh-stat-card">
           <div class="bh-stat-lbl">Active Desks</div>
           <div class="bh-stat-val" id="bhStatDesks">13 / 13</div>
-          <div class="bh-stat-note">200 pages / book</div>
+          <div class="bh-stat-note">20 pages / book (1/ch)</div>
         </div>
 
         <div class="bh-stat-card">
@@ -803,7 +803,7 @@ class GreatBulonObservatory {
         shelfGroup.add(plank);
       }
 
-      // Container for dynamically stacked codex volumes (up to 20 volumes = 200 pages)
+      // Container for dynamically stacked codex volumes (up to 20 volumes = 20 chapter pages)
       const volumesGroup = new THREE.Group();
       shelfGroup.add(volumesGroup);
       shelfGroup.userData = { lang: desk.code, volumesGroup, renderedCount: -1 };
@@ -826,7 +826,7 @@ class GreatBulonObservatory {
     if (!this.THREE) return;
     const THREE = this.THREE;
 
-    // 20 chapters = 20 physical bound volumes per shelf (10 pages per volume = 200 pages)
+    // 20 chapters = 20 physical bound volumes per shelf (1 full page per chapter volume = 20 pages)
     // Chapters 1..8 Sci-Fi, 9..11 Ecology, 12..14 Jurisprudence, 15..17 Medicine, 18..20 Algorithms
     const chapterDomainHex = (chIdx) => {
       if (chIdx < 8) return DOMAINS[0].hex;
@@ -1622,7 +1622,7 @@ class GreatBulonObservatory {
             No cached sample pages for <strong>${esc(langInfo.name)}</strong> in this static snapshot yet.
             Connect to the live read-only Railway stream or visit the Hugging Face archive
             (<a href="https://huggingface.co/datasets/${esc(this.hfRepo)}" target="_blank" rel="noopener">${esc(this.hfRepo)}</a>)
-            to inspect full 200-page books.
+            to inspect full 20-page books.
           </p>
         </div>
       `;
@@ -1699,14 +1699,14 @@ class GreatBulonObservatory {
 
     this.$tabBody.innerHTML = `
       <div class="bh-info-box">
-        <h4>5-Domain Library Ratio (2,600 Pages)</h4>
+        <h4>5-Domain Library Ratio (260 Pages)</h4>
         ${domRows}
       </div>
 
       <div class="bh-info-box">
         <h4>Permanent Hugging Face Hub Archive</h4>
         <p style="margin:0 0 6px;font-size:0.8rem">
-          All 13 verified 200-page books, sentence-level <code>DabaX</code> telemetry, and SHA-256 page chains
+          All 13 verified 20-page books (1 page per chapter across 20 chapters), sentence-level <code>DabaX</code> telemetry, and SHA-256 page chains
           checkpoint continuously to Hugging Face Hub so the Railway swarm service can be cleanly stopped upon seal.
         </p>
         <a href="https://huggingface.co/datasets/${esc(this.hfRepo)}" target="_blank" rel="noopener">
