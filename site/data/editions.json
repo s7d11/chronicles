@@ -1,5 +1,61 @@
 [
   {
+    "id": "vol-02-no-04",
+    "short_title": "Vol. II · No. 4",
+    "issue_num": 14,
+    "is_edition": true,
+    "parent_edition": null,
+    "vol_issue": "VOL. II · NO. 4",
+    "date": "2026-12-14",
+    "title": "Vol. II, No. 4: The Credit-Invisible Ledger — Agentic Zero-History Credit Underwriting & Revolving Card Architecture for Mali",
+    "summary": "Institutional credit-underwriting and revolving-card model for Mali's >95% credit-invisible majority under BCEAO Decision No. 19 (14.0% Bank TEG / 24.0% SFD TEG, effective June 1, 2026). Benchmarks 15,000 synthetic Malian applicants (10,000 train + 5,000 held-out consensus benchmark), a Two-Tier SFD-to-Bank graduation ladder via positive BIC-UEMOA reporting, a 6-agent Neuro-Symbolic Credit Committee (Adaption Labs + NVIDIA Build, +45.74% RAROC, 0.00% fraud/usury leakage), 8 Lean 4.36.0 proofs, and zero-local-disk archival to s7d11/chronicles-vol2-ed4-credit-mali.",
+    "url": "editions/vol-02-no-04/index.html",
+    "kind": "Vol. II Lead",
+    "tagCls": "api",
+    "builds_on": [
+      {
+        "id": "vol-02-no-03",
+        "note": "Extends Vol. II, No. 3's Mali dual-labor/informality baselines, zero-local-disk Hugging Face streaming, Cooke-weighted multi-provider panel discipline, and Lean 4.36.0 verification into retail financial inclusion and revolving credit underwriting."
+      },
+      {
+        "id": "vol-02-no-02",
+        "note": "Advances Vol. II, No. 2's multi-provider Adaption Labs + NVIDIA Build civic deliberation into a regulated Neuro-Symbolic 6-Agent Credit Committee."
+      },
+      {
+        "id": "vol-02-no-01",
+        "note": "Incorporates Vol. II, No. 1's cercle-level Sahelian stress and quantitative walk-forward calibration discipline into regional credit stress testing."
+      },
+      {
+        "id": "vol-01-no-10",
+        "note": "Maintains Edition No. 10's strict layered software craftsmanship and zero-Vertex/zero-Gemini multi-agent verification standards."
+      },
+      {
+        "id": "vol-01-no-03",
+        "note": "Expands Edition No. 3's Lean 4.36.0 formal verification harness with 8 machine-checked underwriting safety theorems (non-compensatory KYC/fraud veto, BCEAO 14%/24% TEG cap, stressed DSTI, PD monotonicity, RAROC solvency, Bayesian contraction, bounded graduation, revolving EAD)."
+      }
+    ]
+  },
+  {
+    "id": "vol2-ed4-observatory",
+    "short_title": "Credit Underwriter Lab",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-02-no-04",
+    "vol_issue": "CREDIT UNDERWRITER LAB",
+    "date": "2026-12-14",
+    "title": "Vol. II, No. 4 Fullscreen Interactive Credit Underwriter, Applicant Chat & Forecast Studio, 5k Consensus Lab & Lean 4.36.0 Workbench",
+    "summary": "Fullscreen Light Newsprint / Evening Edition interactive observatory featuring an English/French Applicant Chat & 12-Month Graduation Forecast Studio (with opt-in live LLM narration), real-time deterministic underwriting sliders, 5,000-dossier consensus efficiency explorer, live 6-agent Credit Committee inspector, WAEMU 14% vs. 24% TEG unit-economics matrix, and 8 compiled Lean 4.36.0 proofs.",
+    "url": "editions/vol-02-no-04/observatory.html",
+    "kind": "Credit Workbench",
+    "tagCls": "sebeni",
+    "builds_on": [
+      {
+        "id": "vol-02-no-04",
+        "note": "Fullscreen interactive applicant chat/forecast studio, deterministic underwriter, 5k consensus explorer, and Lean 4.36.0 companion to Vol. II · Edition No. 4."
+      }
+    ]
+  },
+  {
     "id": "vol-02-no-03",
     "short_title": "Vol. II · No. 3",
     "issue_num": 13,

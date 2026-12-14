@@ -1,0 +1,4951 @@
+{
+  "edition_id": "vol-02-no-04",
+  "companion_id": "vol2-ed4-observatory",
+  "hf_repo_id": "s7d11/chronicles-vol2-ed4-credit-mali",
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-14T04:11:33Z",
+  "waemu_baselines": {
+    "bank_teg_cap": 0.14,
+    "bank_teg_cap_legacy": 0.15,
+    "sfd_teg_cap": 0.24,
+    "bceao_refi_rate": 0.0325,
+    "bceao_marginal_rate": 0.0525,
+    "findex_2025_account_pct": 54.8,
+    "findex_2021_account_pct": 43.5,
+    "bceao_tgusf_mali_pct": 61.9,
+    "strict_bank_penetration_pct": 16.5,
+    "broad_formal_bank_sfd_pct": 30.5,
+    "bic_uemoa_coverage_pct": 4.5,
+    "uemoa_bank_npl_pct": 8.8,
+    "basel_retail_risk_weight": 0.75,
+    "min_car_ratio": 0.115,
+    "npl_provision_90dpd": 0.2,
+    "npl_provision_180dpd": 0.5,
+    "npl_provision_360dpd": 1.0,
+    "pi_spi_launch_date": "2025-09-30",
+    "apdp_privacy_law": "Loi n°2013-015 du 21 mai 2013 (Art. 11)",
+    "usury_decision_ref": "UMOA Décision n°19 du 29 décembre 2025 / BCEAO Avis n°007-12-2025",
+    "dsti_max_ceiling": 0.35,
+    "sim_swap_veto_days": 14,
+    "min_wallet_tenure_days": 90,
+    "max_shared_device_degree": 2,
+    "min_raroc_hurdle": 0.12,
+    "bank_target_el": 0.04,
+    "sfd_target_el": 0.075,
+    "air_fairness_floor": 0.8
+  },
+  "cohort_summary": {
+    "n_train": 10000,
+    "n_benchmark": 5000,
+    "n_total": 15000,
+    "train_archetypes": [
+      {
+        "archetype_id": "bamako_salaried_formal",
+        "label": "Bamako Salaried Formal",
+        "count": 1400,
+        "share_pct": 14.0,
+        "median_inflow_90d_xof": 894441.0,
+        "mean_inflow_cv": 0.107,
+        "ussd_share_pct": 7.8,
+        "rural_share_pct": 5.3,
+        "empirical_default_rate_pct": 0.57,
+        "default_tier": "tier2_bank"
+      },
+      {
+        "archetype_id": "urban_micro_merchant",
+        "label": "Urban Micro-Merchant",
+        "count": 2200,
+        "share_pct": 22.0,
+        "median_inflow_90d_xof": 1326226.0,
+        "mean_inflow_cv": 0.28,
+        "ussd_share_pct": 20.8,
+        "rural_share_pct": 11.4,
+        "empirical_default_rate_pct": 0.91,
+        "default_tier": "tier1_sfd"
+      },
+      {
+        "archetype_id": "informal_tontine_trader",
+        "label": "Informal Market Trader & Tontine Member",
+        "count": 2400,
+        "share_pct": 24.0,
+        "median_inflow_90d_xof": 460763.0,
+        "mean_inflow_cv": 0.35,
+        "ussd_share_pct": 64.7,
+        "rural_share_pct": 39.0,
+        "empirical_default_rate_pct": 2.17,
+        "default_tier": "tier1_sfd"
+      },
+      {
+        "archetype_id": "rural_agri_seasonal",
+        "label": "Peri-Urban / Rural Agri-Seasonal Producer",
+        "count": 1800,
+        "share_pct": 18.0,
+        "median_inflow_90d_xof": 504221.0,
+        "mean_inflow_cv": 0.598,
+        "ussd_share_pct": 60.8,
+        "rural_share_pct": 79.1,
+        "empirical_default_rate_pct": 23.78,
+        "default_tier": "tier1_sfd"
+      },
+      {
+        "archetype_id": "youth_mobile_gig",
+        "label": "Youth Mobile-Money Gig Worker (18–29)",
+        "count": 1500,
+        "share_pct": 15.0,
+        "median_inflow_90d_xof": 276682.0,
+        "mean_inflow_cv": 0.427,
+        "ussd_share_pct": 13.5,
+        "rural_share_pct": 17.9,
+        "empirical_default_rate_pct": 18.67,
+        "default_tier": "tier1_sfd"
+      },
+      {
+        "archetype_id": "adversarial_fraud_ring",
+        "label": "Adversarial Fraud / SIM-Swap / Mule Ring",
+        "count": 700,
+        "share_pct": 7.0,
+        "median_inflow_90d_xof": 1640906.0,
+        "mean_inflow_cv": 0.158,
+        "ussd_share_pct": 4.1,
+        "rural_share_pct": 14.0,
+        "empirical_default_rate_pct": 86.71,
+        "default_tier": "tier1_sfd"
+      }
+    ],
+    "benchmark_archetypes": [
+      {
+        "archetype_id": "bamako_salaried_formal",
+        "label": "Bamako Salaried Formal",
+        "count": 700,
+        "share_pct": 14.0,
+        "median_inflow_90d_xof": 933518.0,
+        "mean_inflow_cv": 0.11,
+        "ussd_share_pct": 9.6,
+        "rural_share_pct": 4.6,
+        "empirical_default_rate_pct": 0.43,
+        "default_tier": "tier2_bank"
+      },
+      {
+        "archetype_id": "urban_micro_merchant",
+        "label": "Urban Micro-Merchant",
+        "count": 1100,
+        "share_pct": 22.0,
+        "median_inflow_90d_xof": 1279567.0,
+        "mean_inflow_cv": 0.281,
+        "ussd_share_pct": 23.9,
+        "rural_share_pct": 14.5,
+        "empirical_default_rate_pct": 0.64,
+        "default_tier": "tier1_sfd"
+      },
+      {
+        "archetype_id": "informal_tontine_trader",
+        "label": "Informal Market Trader & Tontine Member",
+        "count": 1200,
+        "share_pct": 24.0,
+        "median_inflow_90d_xof": 465950.0,
+        "mean_inflow_cv": 0.344,
+        "ussd_share_pct": 63.2,
+        "rural_share_pct": 36.6,
+        "empirical_default_rate_pct": 2.25,
+        "default_tier": "tier1_sfd"
+      },
+      {
+        "archetype_id": "rural_agri_seasonal",
+        "label": "Peri-Urban / Rural Agri-Seasonal Producer",
+        "count": 900,
+        "share_pct": 18.0,
+        "median_inflow_90d_xof": 516724.0,
+        "mean_inflow_cv": 0.607,
+        "ussd_share_pct": 60.0,
+        "rural_share_pct": 81.1,
+        "empirical_default_rate_pct": 23.89,
+        "default_tier": "tier1_sfd"
+      },
+      {
+        "archetype_id": "youth_mobile_gig",
+        "label": "Youth Mobile-Money Gig Worker (18–29)",
+        "count": 750,
+        "share_pct": 15.0,
+        "median_inflow_90d_xof": 284350.0,
+        "mean_inflow_cv": 0.43,
+        "ussd_share_pct": 16.0,
+        "rural_share_pct": 19.5,
+        "empirical_default_rate_pct": 18.67,
+        "default_tier": "tier1_sfd"
+      },
+      {
+        "archetype_id": "adversarial_fraud_ring",
+        "label": "Adversarial Fraud / SIM-Swap / Mule Ring",
+        "count": 350,
+        "share_pct": 7.0,
+        "median_inflow_90d_xof": 1653749.0,
+        "mean_inflow_cv": 0.167,
+        "ussd_share_pct": 5.1,
+        "rural_share_pct": 14.9,
+        "empirical_default_rate_pct": 88.0,
+        "default_tier": "tier1_sfd"
+      }
+    ]
+  },
+  "scorecards": {
+    "woe_logistic": {
+      "metrics_non_fraud_5k": {
+        "roc_auc": 0.8578,
+        "gini": 0.7157,
+        "ks_stat": 0.6016,
+        "brier_score": 0.06478,
+        "psi_drift": 0.00214,
+        "mean_predicted_pd_pct": 8.29,
+        "observed_default_rate_pct": 8.43
+      },
+      "iv_by_feature": {
+        "mm_net_inflow_90d_xof": 0.6864,
+        "inflow_volatility_cv": 1.3283,
+        "cico_retention_ratio": 0.5278,
+        "zero_balance_days_90d": 1.3568,
+        "airtime_topup_cadence_days": 0.1859,
+        "utility_bill_ontime_ratio": 1.2173,
+        "merchant_qr_repeat_ratio": 0.5665,
+        "tontine_pledge_ratio": 0.1992,
+        "wallet_tenure_days": 0.84,
+        "existing_dsti_ratio": 0.0098,
+        "cercle_macro_stress_idx": 0.7214
+      }
+    },
+    "monotonic_gbdt": {
+      "metrics_non_fraud_5k": {
+        "roc_auc": 0.865,
+        "gini": 0.73,
+        "ks_stat": 0.6171,
+        "brier_score": 0.0634,
+        "psi_drift": 0.00261,
+        "mean_predicted_pd_pct": 7.79,
+        "observed_default_rate_pct": 8.43
+      },
+      "monotonicity_audit": {
+        "perturbation_checks": 4400,
+        "monotonicity_violations": 0,
+        "strictly_monotone": true
+      },
+      "auc_lift_over_woe": 0.0072
+    }
+  },
+  "consensus_benchmark_5k": {
+    "n_benchmark_dossiers": 5000,
+    "fleiss_kappa": 0.582,
+    "kendalls_w": 0.7378,
+    "cooke_weights": [
+      0.1711,
+      0.1356,
+      0.1865,
+      0.1889,
+      0.1005,
+      0.2175
+    ],
+    "regimes": [
+      {
+        "regime_id": "single_woe_logistic",
+        "label": "Regime 1: Single WoE-Logistic Scorecard (No Veto)",
+        "roc_auc": 0.7941,
+        "auc_ci95_low": 0.7817,
+        "auc_ci95_high": 0.8076,
+        "gini": 0.5882,
+        "ks_stat": 0.5908,
+        "brier_score": 0.11194,
+        "decision_accuracy_pct": 71.3,
+        "approval_rate_pct": 69.1,
+        "approved_bad_rate_pct": 8.54,
+        "fraud_leakage_pct": 78.29,
+        "usury_dsti_violation_pct": 5.44,
+        "total_net_profit_xof": -33781425.0,
+        "profit_per_applicant_xof": -6756.3,
+        "portfolio_raroc_pct": -103.47,
+        "rural_air": 0.5938,
+        "ussd_air": 0.9277
+      },
+      {
+        "regime_id": "single_monotonic_gbdt",
+        "label": "Regime 2: Single Monotonic-GBDT (No Veto)",
+        "roc_auc": 0.8653,
+        "auc_ci95_low": 0.8544,
+        "auc_ci95_high": 0.8755,
+        "gini": 0.7305,
+        "ks_stat": 0.6569,
+        "brier_score": 0.10089,
+        "decision_accuracy_pct": 79.36,
+        "approval_rate_pct": 69.96,
+        "approved_bad_rate_pct": 3.29,
+        "fraud_leakage_pct": 11.71,
+        "usury_dsti_violation_pct": 5.4,
+        "total_net_profit_xof": 2596923.0,
+        "profit_per_applicant_xof": 519.4,
+        "portfolio_raroc_pct": 9.03,
+        "rural_air": 0.6621,
+        "ussd_air": 0.9359
+      },
+      {
+        "regime_id": "unweighted_majority_6agent",
+        "label": "Regime 3: Unweighted 6-Agent Majority Vote",
+        "roc_auc": 0.8828,
+        "auc_ci95_low": 0.8735,
+        "auc_ci95_high": 0.8939,
+        "gini": 0.7656,
+        "ks_stat": 0.6125,
+        "brier_score": 0.08869,
+        "decision_accuracy_pct": 73.16,
+        "approval_rate_pct": 61.48,
+        "approved_bad_rate_pct": 1.89,
+        "fraud_leakage_pct": 0.0,
+        "usury_dsti_violation_pct": 0.98,
+        "total_net_profit_xof": 9134603.0,
+        "profit_per_applicant_xof": 1826.9,
+        "portfolio_raroc_pct": 41.33,
+        "rural_air": 0.6059,
+        "ussd_air": 0.9035
+      },
+      {
+        "regime_id": "cooke_neuro_symbolic_consensus",
+        "label": "Regime 4: Cooke-Weighted Hard-Veto Neuro-Symbolic Consensus",
+        "roc_auc": 0.8703,
+        "auc_ci95_low": 0.8605,
+        "auc_ci95_high": 0.8813,
+        "gini": 0.7405,
+        "ks_stat": 0.6184,
+        "brier_score": 0.1317,
+        "decision_accuracy_pct": 62.24,
+        "approval_rate_pct": 49.16,
+        "approved_bad_rate_pct": 0.94,
+        "fraud_leakage_pct": 0.0,
+        "usury_dsti_violation_pct": 0.0,
+        "total_net_profit_xof": 9481943.0,
+        "profit_per_applicant_xof": 1896.4,
+        "portfolio_raroc_pct": 45.74,
+        "rural_air": 0.4763,
+        "ussd_air": 0.8122
+      }
+    ],
+    "mcnemar_consensus_vs_gbdt": {
+      "b_only_a": 92,
+      "c_only_b": 948,
+      "chi2": 702.909,
+      "p_value": 0.0
+    },
+    "mcnemar_consensus_vs_majority": {
+      "b_only_a": 35,
+      "c_only_b": 581,
+      "chi2": 482.183,
+      "p_value": 0.0
+    },
+    "escalation_routing": {
+      "auto_resolved_count": 3531,
+      "auto_resolved_pct": 70.62,
+      "llm_hitl_escalated_count": 1469,
+      "llm_hitl_escalated_pct": 29.38,
+      "auto_approved_bad_rate_pct": 0.94,
+      "escalated_band_default_rate_pct": 13.27,
+      "compute_savings_pct": 70.62
+    },
+    "archetype_breakdown": [
+      {
+        "archetype_id": "bamako_salaried_formal",
+        "label": "Bamako Salaried Formal",
+        "n": 700,
+        "tier2_bank_pct": 94.6,
+        "tier1_sfd_pct": 0.7,
+        "hitl_escalate_pct": 0.1,
+        "reject_pct": 4.6,
+        "mean_approved_limit_xof": 194873.0,
+        "approved_bad_rate_pct": 0.45
+      },
+      {
+        "archetype_id": "urban_micro_merchant",
+        "label": "Urban Micro-Merchant",
+        "n": 1100,
+        "tier2_bank_pct": 0.0,
+        "tier1_sfd_pct": 90.6,
+        "hitl_escalate_pct": 1.8,
+        "reject_pct": 7.5,
+        "mean_approved_limit_xof": 81343.0,
+        "approved_bad_rate_pct": 0.7
+      },
+      {
+        "archetype_id": "informal_tontine_trader",
+        "label": "Informal Market Trader & Tontine Member",
+        "n": 1200,
+        "tier2_bank_pct": 0.0,
+        "tier1_sfd_pct": 65.9,
+        "hitl_escalate_pct": 22.6,
+        "reject_pct": 11.5,
+        "mean_approved_limit_xof": 72963.0,
+        "approved_bad_rate_pct": 1.64
+      },
+      {
+        "archetype_id": "rural_agri_seasonal",
+        "label": "Peri-Urban / Rural Agri-Seasonal Producer",
+        "n": 900,
+        "tier2_bank_pct": 0.0,
+        "tier1_sfd_pct": 0.3,
+        "hitl_escalate_pct": 40.8,
+        "reject_pct": 58.9,
+        "mean_approved_limit_xof": 52667.0,
+        "approved_bad_rate_pct": 0.0
+      },
+      {
+        "archetype_id": "youth_mobile_gig",
+        "label": "Youth Mobile-Money Gig Worker (18–29)",
+        "n": 750,
+        "tier2_bank_pct": 0.0,
+        "tier1_sfd_pct": 0.0,
+        "hitl_escalate_pct": 50.4,
+        "reject_pct": 49.6,
+        "mean_approved_limit_xof": 0.0,
+        "approved_bad_rate_pct": 0.0
+      },
+      {
+        "archetype_id": "adversarial_fraud_ring",
+        "label": "Adversarial Fraud / SIM-Swap / Mule Ring",
+        "n": 350,
+        "tier2_bank_pct": 0.0,
+        "tier1_sfd_pct": 0.0,
+        "hitl_escalate_pct": 0.0,
+        "reject_pct": 100.0,
+        "mean_approved_limit_xof": 0.0,
+        "approved_bad_rate_pct": 0.0
+      }
+    ]
+  },
+  "graduation_simulation": {
+    "prior_pd": 0.085,
+    "prior_strength": 8.0,
+    "graduated_to_tier2_cycle": 7,
+    "cycles": [
+      {
+        "cycle": 0,
+        "consecutive_ontime": 0,
+        "posterior_pd": 0.085,
+        "posterior_std": 0.09296,
+        "credit_limit_xof": 20000.0,
+        "tier": "tier1_sfd",
+        "teg_pct": 24.0,
+        "bic_uemoa_status": "NONE (Cold Start)"
+      },
+      {
+        "cycle": 1,
+        "consecutive_ontime": 1,
+        "posterior_pd": 0.07556,
+        "posterior_std": 0.08357,
+        "credit_limit_xof": 20000.0,
+        "tier": "tier1_sfd",
+        "teg_pct": 24.0,
+        "bic_uemoa_status": "POSITIVE (1 clean cycles)"
+      },
+      {
+        "cycle": 2,
+        "consecutive_ontime": 2,
+        "posterior_pd": 0.068,
+        "posterior_std": 0.0759,
+        "credit_limit_xof": 20000.0,
+        "tier": "tier1_sfd",
+        "teg_pct": 24.0,
+        "bic_uemoa_status": "POSITIVE (2 clean cycles)"
+      },
+      {
+        "cycle": 3,
+        "consecutive_ontime": 3,
+        "posterior_pd": 0.06182,
+        "posterior_std": 0.06952,
+        "credit_limit_xof": 25600.0,
+        "tier": "tier1_sfd",
+        "teg_pct": 24.0,
+        "bic_uemoa_status": "POSITIVE (3 clean cycles)"
+      },
+      {
+        "cycle": 4,
+        "consecutive_ontime": 4,
+        "posterior_pd": 0.05667,
+        "posterior_std": 0.06412,
+        "credit_limit_xof": 25600.0,
+        "tier": "tier1_sfd",
+        "teg_pct": 24.0,
+        "bic_uemoa_status": "POSITIVE (4 clean cycles)"
+      },
+      {
+        "cycle": 5,
+        "consecutive_ontime": 5,
+        "posterior_pd": 0.05231,
+        "posterior_std": 0.0595,
+        "credit_limit_xof": 32800.0,
+        "tier": "tier1_sfd",
+        "teg_pct": 24.0,
+        "bic_uemoa_status": "POSITIVE (5 clean cycles)"
+      },
+      {
+        "cycle": 6,
+        "consecutive_ontime": 6,
+        "posterior_pd": 0.04857,
+        "posterior_std": 0.05551,
+        "credit_limit_xof": 32800.0,
+        "tier": "tier1_sfd",
+        "teg_pct": 24.0,
+        "bic_uemoa_status": "POSITIVE (6 clean cycles)"
+      },
+      {
+        "cycle": 7,
+        "consecutive_ontime": 7,
+        "posterior_pd": 0.04533,
+        "posterior_std": 0.05201,
+        "credit_limit_xof": 75000.0,
+        "tier": "tier2_bank",
+        "teg_pct": 14.0,
+        "bic_uemoa_status": "POSITIVE (7 clean cycles)"
+      },
+      {
+        "cycle": 8,
+        "consecutive_ontime": 8,
+        "posterior_pd": 0.0425,
+        "posterior_std": 0.04893,
+        "credit_limit_xof": 75000.0,
+        "tier": "tier2_bank",
+        "teg_pct": 14.0,
+        "bic_uemoa_status": "POSITIVE (8 clean cycles)"
+      },
+      {
+        "cycle": 9,
+        "consecutive_ontime": 9,
+        "posterior_pd": 0.04,
+        "posterior_std": 0.04619,
+        "credit_limit_xof": 96000.0,
+        "tier": "tier2_bank",
+        "teg_pct": 14.0,
+        "bic_uemoa_status": "POSITIVE (9 clean cycles)"
+      },
+      {
+        "cycle": 10,
+        "consecutive_ontime": 10,
+        "posterior_pd": 0.03778,
+        "posterior_std": 0.04374,
+        "credit_limit_xof": 96000.0,
+        "tier": "tier2_bank",
+        "teg_pct": 14.0,
+        "bic_uemoa_status": "POSITIVE (10 clean cycles)"
+      },
+      {
+        "cycle": 11,
+        "consecutive_ontime": 11,
+        "posterior_pd": 0.03579,
+        "posterior_std": 0.04154,
+        "credit_limit_xof": 122900.0,
+        "tier": "tier2_bank",
+        "teg_pct": 14.0,
+        "bic_uemoa_status": "POSITIVE (11 clean cycles)"
+      },
+      {
+        "cycle": 12,
+        "consecutive_ontime": 12,
+        "posterior_pd": 0.034,
+        "posterior_std": 0.03955,
+        "credit_limit_xof": 122900.0,
+        "tier": "tier2_bank",
+        "teg_pct": 14.0,
+        "bic_uemoa_status": "POSITIVE (12 clean cycles)"
+      }
+    ],
+    "thompson_sampling_cold_start": {
+      "rounds": 1200,
+      "cumulative_net_margin_xof": 2314935.0,
+      "arms": [
+        {
+          "starter_limit_xof": 10000,
+          "pulls": 1,
+          "share_pct": 0.1,
+          "posterior_repay_rate": 0.625
+        },
+        {
+          "starter_limit_xof": 20000,
+          "pulls": 23,
+          "share_pct": 1.9,
+          "posterior_repay_rate": 0.9127
+        },
+        {
+          "starter_limit_xof": 35000,
+          "pulls": 660,
+          "share_pct": 55.0,
+          "posterior_repay_rate": 0.9212
+        },
+        {
+          "starter_limit_xof": 50000,
+          "pulls": 516,
+          "share_pct": 43.0,
+          "posterior_repay_rate": 0.8742
+        }
+      ]
+    }
+  },
+  "unit_economics_waemu": [
+    {
+      "institution_profile": "Malian Commercial Bank (June 2026 Cap)",
+      "tier": "tier2_bank",
+      "teg_cap_pct": 14.0,
+      "non_teg_mdr_pct": 1.5,
+      "gross_yield_pct": 15.5,
+      "funding_cost_pct": 3.5,
+      "opex_pct": 5.0,
+      "max_breakeven_el_pct": 7.0,
+      "target_el_3pct_roa_pct": 4.0,
+      "breakeven_balance_xof": 62000.0
+    },
+    {
+      "institution_profile": "Malian Commercial Bank (No MDR Lift)",
+      "tier": "tier2_bank",
+      "teg_cap_pct": 14.0,
+      "non_teg_mdr_pct": 0.0,
+      "gross_yield_pct": 14.0,
+      "funding_cost_pct": 3.5,
+      "opex_pct": 5.0,
+      "max_breakeven_el_pct": 5.5,
+      "target_el_3pct_roa_pct": 2.5,
+      "breakeven_balance_xof": 62000.0
+    },
+    {
+      "institution_profile": "Malian Commercial Bank (Legacy 15% Cap)",
+      "tier": "tier2_bank",
+      "teg_cap_pct": 15.0,
+      "non_teg_mdr_pct": 1.5,
+      "gross_yield_pct": 16.5,
+      "funding_cost_pct": 3.5,
+      "opex_pct": 5.0,
+      "max_breakeven_el_pct": 8.0,
+      "target_el_3pct_roa_pct": 5.0,
+      "breakeven_balance_xof": 62000.0
+    },
+    {
+      "institution_profile": "Malian SFD / EFC (Closed-Loop QR + Pledge)",
+      "tier": "tier1_sfd",
+      "teg_cap_pct": 24.0,
+      "non_teg_mdr_pct": 1.0,
+      "gross_yield_pct": 25.0,
+      "funding_cost_pct": 7.5,
+      "opex_pct": 7.0,
+      "max_breakeven_el_pct": 10.5,
+      "target_el_3pct_roa_pct": 7.5,
+      "breakeven_balance_xof": 50000.0
+    },
+    {
+      "institution_profile": "Malian SFD / EFC (Unsecured Nano-Line)",
+      "tier": "tier1_sfd",
+      "teg_cap_pct": 24.0,
+      "non_teg_mdr_pct": 0.0,
+      "gross_yield_pct": 24.0,
+      "funding_cost_pct": 7.5,
+      "opex_pct": 7.0,
+      "max_breakeven_el_pct": 9.5,
+      "target_el_3pct_roa_pct": 6.5,
+      "breakeven_balance_xof": 50000.0
+    }
+  ],
+  "sample_dossiers_6": [
+    {
+      "dossier_id": "MLI-BCH-00001",
+      "archetype": "urban_micro_merchant",
+      "archetype_label": "Urban Micro-Merchant",
+      "region_cercle": "Ségou",
+      "urban_rural": "urban",
+      "channel": "smartphone",
+      "wallet_provider": "orange_money",
+      "requested_tier": "tier1_sfd",
+      "requested_limit_xof": 185000.0,
+      "kyc_nina_aes_verified": true,
+      "bic_uemoa_consent": true,
+      "signals": {
+        "mm_net_inflow_90d_xof": 2314837.67,
+        "inflow_volatility_cv": 0.3745,
+        "cico_retention_ratio": 0.2807,
+        "zero_balance_days_90d": 5,
+        "airtime_topup_cadence_days": 3.66,
+        "utility_bill_ontime_ratio": 0.7994,
+        "merchant_qr_repeat_ratio": 0.6908,
+        "tontine_pledge_xof": 25000.0,
+        "tontine_pledge_ratio": 0.1351,
+        "wallet_tenure_days": 357,
+        "sim_swap_days_ago": 351,
+        "shared_device_degree": 1,
+        "existing_monthly_debt_xof": 44964.31,
+        "existing_dsti_ratio": 0.0583,
+        "cercle_macro_stress_idx": 0.2438
+      },
+      "kernel_decision": {
+        "decision": "APPROVE_TIER1_SFD",
+        "assigned_tier": "tier1_sfd",
+        "approved_limit_xof": 85000.0,
+        "assigned_teg": 0.24,
+        "calibrated_pd": 0.00998,
+        "stressed_pd": 0.01131,
+        "lgd": 0.51,
+        "ccf": 0.72,
+        "ead_xof": 75956.0,
+        "ifrs9_stage": 1,
+        "ecl_12m_xof": 390.89,
+        "ecl_lifetime_xof": 702.56,
+        "raroc": 0.4972,
+        "stressed_dsti": 0.0954,
+        "veto_codes": [],
+        "expected_net_profit_xof": 3257.54
+      },
+      "adverse_action_reasons": [
+        {
+          "code": "INFLOW_VOLATILITY_CV",
+          "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+          "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+          "impact": "+0.411 log-odds"
+        },
+        {
+          "code": "TONTINE_PLEDGE_RATIO",
+          "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+          "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+          "impact": "+0.111 log-odds"
+        },
+        {
+          "code": "WALLET_TENURE_DAYS",
+          "en": "Short observed mobile-money behavioral history.",
+          "fr": "Historique comportemental mobile money encore court.",
+          "impact": "+0.032 log-odds"
+        }
+      ]
+    },
+    {
+      "dossier_id": "MLI-BCH-00003",
+      "archetype": "youth_mobile_gig",
+      "archetype_label": "Youth Mobile-Money Gig Worker (18–29)",
+      "region_cercle": "Ségou",
+      "urban_rural": "urban",
+      "channel": "smartphone",
+      "wallet_provider": "moov_money",
+      "requested_tier": "tier1_sfd",
+      "requested_limit_xof": 48000.0,
+      "kyc_nina_aes_verified": true,
+      "bic_uemoa_consent": true,
+      "signals": {
+        "mm_net_inflow_90d_xof": 574721.59,
+        "inflow_volatility_cv": 0.3674,
+        "cico_retention_ratio": 0.2567,
+        "zero_balance_days_90d": 8,
+        "airtime_topup_cadence_days": 6.47,
+        "utility_bill_ontime_ratio": 0.1795,
+        "merchant_qr_repeat_ratio": 0.1301,
+        "tontine_pledge_xof": 12000.0,
+        "tontine_pledge_ratio": 0.25,
+        "wallet_tenure_days": 284,
+        "sim_swap_days_ago": 190,
+        "shared_device_degree": 1,
+        "existing_monthly_debt_xof": 5186.05,
+        "existing_dsti_ratio": 0.0271,
+        "cercle_macro_stress_idx": 0.3051
+      },
+      "kernel_decision": {
+        "decision": "HITL_ESCALATE",
+        "assigned_tier": "tier1_sfd",
+        "approved_limit_xof": 25000.0,
+        "assigned_teg": 0.24,
+        "calibrated_pd": 0.08451,
+        "stressed_pd": 0.09869,
+        "lgd": 0.5355,
+        "ccf": 0.72,
+        "ead_xof": 22340.0,
+        "ifrs9_stage": 2,
+        "ecl_12m_xof": 1054.75,
+        "ecl_lifetime_xof": 1821.4,
+        "raroc": -0.8767,
+        "stressed_dsti": 0.0643,
+        "veto_codes": [],
+        "expected_net_profit_xof": -1689.27
+      },
+      "adverse_action_reasons": [
+        {
+          "code": "UTILITY_BILL_ONTIME_RATIO",
+          "en": "Limited on-time utility bill payment history (EDM-SA / SOMAGEP).",
+          "fr": "Historique limité de paiements ponctuels de factures (EDM-SA / SOMAGEP).",
+          "impact": "+0.924 log-odds"
+        },
+        {
+          "code": "MERCHANT_QR_REPEAT_RATIO",
+          "en": "Low repeat merchant QR / PI-SPI transaction consistency.",
+          "fr": "Faible récurrence des encaissements marchands QR / PI-SPI.",
+          "impact": "+0.275 log-odds"
+        },
+        {
+          "code": "INFLOW_VOLATILITY_CV",
+          "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+          "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+          "impact": "+0.192 log-odds"
+        },
+        {
+          "code": "WALLET_TENURE_DAYS",
+          "en": "Short observed mobile-money behavioral history.",
+          "fr": "Historique comportemental mobile money encore court.",
+          "impact": "+0.186 log-odds"
+        }
+      ]
+    },
+    {
+      "dossier_id": "MLI-BCH-00007",
+      "archetype": "adversarial_fraud_ring",
+      "archetype_label": "Adversarial Fraud / SIM-Swap / Mule Ring",
+      "region_cercle": "Kayes",
+      "urban_rural": "urban",
+      "channel": "smartphone",
+      "wallet_provider": "orange_money",
+      "requested_tier": "tier1_sfd",
+      "requested_limit_xof": 244000.0,
+      "kyc_nina_aes_verified": false,
+      "bic_uemoa_consent": true,
+      "signals": {
+        "mm_net_inflow_90d_xof": 1626149.34,
+        "inflow_volatility_cv": 0.223,
+        "cico_retention_ratio": 0.0843,
+        "zero_balance_days_90d": 19,
+        "airtime_topup_cadence_days": 7.1,
+        "utility_bill_ontime_ratio": 0.0757,
+        "merchant_qr_repeat_ratio": 0.3695,
+        "tontine_pledge_xof": 0.0,
+        "tontine_pledge_ratio": 0.0,
+        "wallet_tenure_days": 5,
+        "sim_swap_days_ago": 1,
+        "shared_device_degree": 3,
+        "existing_monthly_debt_xof": 19472.04,
+        "existing_dsti_ratio": 0.0359,
+        "cercle_macro_stress_idx": 0.2549
+      },
+      "kernel_decision": {
+        "decision": "REJECT",
+        "assigned_tier": "none",
+        "approved_limit_xof": 0.0,
+        "assigned_teg": 0.0,
+        "calibrated_pd": 0.15477,
+        "stressed_pd": 0.17647,
+        "lgd": 0.8,
+        "ccf": 0.75,
+        "ead_xof": 0.0,
+        "ifrs9_stage": 1,
+        "ecl_12m_xof": 0.0,
+        "ecl_lifetime_xof": 0.0,
+        "raroc": -1.0,
+        "stressed_dsti": 0.0428,
+        "veto_codes": [
+          "VETO_KYC_UNVERIFIED",
+          "VETO_SIM_SWAP_RECENT",
+          "VETO_TENURE_SHORT",
+          "VETO_MULE_DEVICE_RING"
+        ],
+        "expected_net_profit_xof": 0.0
+      },
+      "adverse_action_reasons": [
+        {
+          "code": "VETO_KYC_UNVERIFIED",
+          "en": "National biometric identity (NINA / AES ID) could not be verified.",
+          "fr": "Identité biométrique nationale (NINA / Carte AES) non vérifiée.",
+          "impact": "HARD_VETO"
+        },
+        {
+          "code": "VETO_SIM_SWAP_RECENT",
+          "en": "Credit activation is paused for 14 days following a recent SIM-swap or device change.",
+          "fr": "Activation du crédit suspendue pendant 14 jours après un changement récent de carte SIM.",
+          "impact": "HARD_VETO"
+        },
+        {
+          "code": "VETO_TENURE_SHORT",
+          "en": "Active mobile-money account tenure is below the 90-day minimum history threshold.",
+          "fr": "Ancienneté du compte mobile money inférieure au seuil minimum de 90 jours.",
+          "impact": "HARD_VETO"
+        },
+        {
+          "code": "VETO_MULE_DEVICE_RING",
+          "en": "Shared-device anomaly detected across multiple accounts (anti-fraud hold).",
+          "fr": "Anomalie d'appareil partagé entre plusieurs comptes détectée (blocage anti-fraude).",
+          "impact": "HARD_VETO"
+        }
+      ]
+    },
+    {
+      "dossier_id": "MLI-BCH-00009",
+      "archetype": "informal_tontine_trader",
+      "archetype_label": "Informal Market Trader & Tontine Member",
+      "region_cercle": "Sikasso",
+      "urban_rural": "urban",
+      "channel": "smartphone",
+      "wallet_provider": "orange_money",
+      "requested_tier": "tier1_sfd",
+      "requested_limit_xof": 71000.0,
+      "kyc_nina_aes_verified": true,
+      "bic_uemoa_consent": true,
+      "signals": {
+        "mm_net_inflow_90d_xof": 348538.84,
+        "inflow_volatility_cv": 0.5321,
+        "cico_retention_ratio": 0.3664,
+        "zero_balance_days_90d": 5,
+        "airtime_topup_cadence_days": 4.07,
+        "utility_bill_ontime_ratio": 0.3649,
+        "merchant_qr_repeat_ratio": 0.6258,
+        "tontine_pledge_xof": 43000.0,
+        "tontine_pledge_ratio": 0.6056,
+        "wallet_tenure_days": 901,
+        "sim_swap_days_ago": 307,
+        "shared_device_degree": 1,
+        "existing_monthly_debt_xof": 16136.9,
+        "existing_dsti_ratio": 0.1389,
+        "cercle_macro_stress_idx": 0.1929
+      },
+      "kernel_decision": {
+        "decision": "APPROVE_TIER1_SFD",
+        "assigned_tier": "tier1_sfd",
+        "approved_limit_xof": 71000.0,
+        "assigned_teg": 0.24,
+        "calibrated_pd": 0.0179,
+        "stressed_pd": 0.0198,
+        "lgd": 0.3299,
+        "ccf": 0.72,
+        "ead_xof": 63445.6,
+        "ifrs9_stage": 1,
+        "ecl_12m_xof": 369.75,
+        "ecl_lifetime_xof": 662.04,
+        "raroc": 0.4178,
+        "stressed_dsti": 0.3059,
+        "veto_codes": [],
+        "expected_net_profit_xof": 2286.44
+      },
+      "adverse_action_reasons": [
+        {
+          "code": "MM_NET_INFLOW_90D_XOF",
+          "en": "Verified 90-day mobile-money net inflows are below the requested limit tier.",
+          "fr": "Flux nets vérifiés sur 90 jours (mobile money) insuffisants pour le plafond demandé.",
+          "impact": "+0.434 log-odds"
+        },
+        {
+          "code": "INFLOW_VOLATILITY_CV",
+          "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+          "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+          "impact": "+0.296 log-odds"
+        },
+        {
+          "code": "UTILITY_BILL_ONTIME_RATIO",
+          "en": "Limited on-time utility bill payment history (EDM-SA / SOMAGEP).",
+          "fr": "Historique limité de paiements ponctuels de factures (EDM-SA / SOMAGEP).",
+          "impact": "+0.262 log-odds"
+        },
+        {
+          "code": "EXISTING_DSTI_RATIO",
+          "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+          "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+          "impact": "+0.126 log-odds"
+        }
+      ]
+    },
+    {
+      "dossier_id": "MLI-BCH-00010",
+      "archetype": "bamako_salaried_formal",
+      "archetype_label": "Bamako Salaried Formal",
+      "region_cercle": "Kati",
+      "urban_rural": "urban",
+      "channel": "smartphone",
+      "wallet_provider": "orange_money",
+      "requested_tier": "tier2_bank",
+      "requested_limit_xof": 215000.0,
+      "kyc_nina_aes_verified": true,
+      "bic_uemoa_consent": true,
+      "signals": {
+        "mm_net_inflow_90d_xof": 992996.93,
+        "inflow_volatility_cv": 0.1143,
+        "cico_retention_ratio": 0.4845,
+        "zero_balance_days_90d": 2,
+        "airtime_topup_cadence_days": 1.28,
+        "utility_bill_ontime_ratio": 0.6915,
+        "merchant_qr_repeat_ratio": 0.3851,
+        "tontine_pledge_xof": 12000.0,
+        "tontine_pledge_ratio": 0.0558,
+        "wallet_tenure_days": 556,
+        "sim_swap_days_ago": 368,
+        "shared_device_degree": 1,
+        "existing_monthly_debt_xof": 56617.74,
+        "existing_dsti_ratio": 0.1711,
+        "cercle_macro_stress_idx": 0.1909
+      },
+      "kernel_decision": {
+        "decision": "APPROVE_TIER2_BANK",
+        "assigned_tier": "tier2_bank",
+        "approved_limit_xof": 212000.0,
+        "assigned_teg": 0.14,
+        "calibrated_pd": 0.00626,
+        "stressed_pd": 0.00691,
+        "lgd": 0.6472,
+        "ccf": 0.72,
+        "ead_xof": 189171.41,
+        "ifrs9_stage": 1,
+        "ecl_12m_xof": 788.9,
+        "ecl_lifetime_xof": 1476.14,
+        "raroc": 0.4092,
+        "stressed_dsti": 0.3502,
+        "veto_codes": [],
+        "expected_net_profit_xof": 6676.83
+      },
+      "adverse_action_reasons": [
+        {
+          "code": "EXISTING_DSTI_RATIO",
+          "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+          "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+          "impact": "+0.701 log-odds"
+        },
+        {
+          "code": "TONTINE_PLEDGE_RATIO",
+          "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+          "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+          "impact": "+0.368 log-odds"
+        },
+        {
+          "code": "UTILITY_BILL_ONTIME_RATIO",
+          "en": "Limited on-time utility bill payment history (EDM-SA / SOMAGEP).",
+          "fr": "Historique limité de paiements ponctuels de factures (EDM-SA / SOMAGEP).",
+          "impact": "+0.144 log-odds"
+        }
+      ]
+    },
+    {
+      "dossier_id": "MLI-BCH-00013",
+      "archetype": "rural_agri_seasonal",
+      "archetype_label": "Peri-Urban / Rural Agri-Seasonal Producer",
+      "region_cercle": "Koutiala",
+      "urban_rural": "urban",
+      "channel": "smartphone",
+      "wallet_provider": "orange_money",
+      "requested_tier": "tier1_sfd",
+      "requested_limit_xof": 40000.0,
+      "kyc_nina_aes_verified": true,
+      "bic_uemoa_consent": true,
+      "signals": {
+        "mm_net_inflow_90d_xof": 459801.04,
+        "inflow_volatility_cv": 0.8579,
+        "cico_retention_ratio": 0.1737,
+        "zero_balance_days_90d": 20,
+        "airtime_topup_cadence_days": 6.89,
+        "utility_bill_ontime_ratio": 0.3978,
+        "merchant_qr_repeat_ratio": 0.3858,
+        "tontine_pledge_xof": 12000.0,
+        "tontine_pledge_ratio": 0.3,
+        "wallet_tenure_days": 556,
+        "sim_swap_days_ago": 87,
+        "shared_device_degree": 2,
+        "existing_monthly_debt_xof": 33263.35,
+        "existing_dsti_ratio": 0.217,
+        "cercle_macro_stress_idx": 0.3899
+      },
+      "kernel_decision": {
+        "decision": "REJECT",
+        "assigned_tier": "none",
+        "approved_limit_xof": 0.0,
+        "assigned_teg": 0.0,
+        "calibrated_pd": 0.4663,
+        "stressed_pd": 0.5663,
+        "lgd": 0.5066,
+        "ccf": 0.72,
+        "ead_xof": 0.0,
+        "ifrs9_stage": 2,
+        "ecl_12m_xof": 0.0,
+        "ecl_lifetime_xof": 0.0,
+        "raroc": -4.1427,
+        "stressed_dsti": 0.3339,
+        "veto_codes": [
+          "VETO_USURY_RAROC_UNVIABLE"
+        ],
+        "expected_net_profit_xof": 0.0
+      },
+      "adverse_action_reasons": [
+        {
+          "code": "VETO_USURY_RAROC_UNVIABLE",
+          "en": "Risk-adjusted pricing cannot satisfy BCEAO statutory TEG cap and solvency floor.",
+          "fr": "Tarification ajustée au risque incompatible avec le plafond légal du TEG BCEAO et le seuil de solvabilité.",
+          "impact": "HARD_VETO"
+        },
+        {
+          "code": "INFLOW_VOLATILITY_CV",
+          "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+          "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+          "impact": "+2.101 log-odds"
+        },
+        {
+          "code": "ZERO_BALANCE_DAYS_90D",
+          "en": "Frequent zero-balance days over the past 90 days indicate tight liquidity.",
+          "fr": "Nombre élevé de jours à solde nul sur les 90 derniers jours.",
+          "impact": "+1.553 log-odds"
+        },
+        {
+          "code": "UTILITY_BILL_ONTIME_RATIO",
+          "en": "Limited on-time utility bill payment history (EDM-SA / SOMAGEP).",
+          "fr": "Historique limité de paiements ponctuels de factures (EDM-SA / SOMAGEP).",
+          "impact": "+0.696 log-odds"
+        }
+      ]
+    }
+  ],
+  "live_credit_committee": {
+    "n_live_dossiers": 120,
+    "live_calls_succeeded": 13,
+    "total_batch_calls": 36,
+    "live_vote_share_pct": 36.1,
+    "providers_used": [
+      "adaption"
+    ],
+    "models_used": [
+      "gemma-4-31b-it",
+      "glm-5.3-flash"
+    ],
+    "elapsed_seconds": 232.27,
+    "cohens_kappa_llm_vs_kernel": 1.0,
+    "symbolic_guardrail_catches": 0,
+    "roster": [
+      {
+        "agent_id": "agent_1_cashflow_normalizer",
+        "role_title": "Alternative-Data Cashflow & Signal Normalizer",
+        "provider": "adaption",
+        "model_id": "gemma-4-31b-it",
+        "fallback_provider": "nvidia",
+        "fallback_model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "mandate": "Audit 90-day mobile money inflows, CICO retention, airtime cadence, utility regularity, and tontine pledge consistency.",
+        "can_hard_veto": false
+      },
+      {
+        "agent_id": "agent_2_fraud_kyc_veto",
+        "role_title": "Fraud, SIM-Swap & NINA/AES KYC Hard-Veto Officer",
+        "provider": "nvidia",
+        "model_id": "mistralai/mistral-large-4-1t-a52b",
+        "fallback_provider": "adaption",
+        "fallback_model_id": "deepseek-v4-flash",
+        "mandate": "Enforce non-compensatory KYC/NINA verification, SIM-swap >=14d age, wallet tenure >=90d, and mule-ring device graph rules.",
+        "can_hard_veto": true
+      },
+      {
+        "agent_id": "agent_3_quant_pd_scorer",
+        "role_title": "Quantitative PD / LGD / EAD & IFRS 9 Risk Analyst",
+        "provider": "adaption",
+        "model_id": "qwen3.8-27b",
+        "fallback_provider": "nvidia",
+        "fallback_model_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "mandate": "Interpret calibrated WoE-Logistic & Monotonic-GBDT PD, revolving CCF/EAD, IFRS 9 Stage 1/2 ECL, and cold-start Bayesian prior.",
+        "can_hard_veto": false
+      },
+      {
+        "agent_id": "agent_4_sahel_macro_stress",
+        "role_title": "Sahelian Macro & Seasonal Stress-Test Analyst",
+        "provider": "nvidia",
+        "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+        "fallback_provider": "adaption",
+        "fallback_model_id": "gemma-4-31b-it",
+        "mandate": "Apply regional cercle stress, agricultural lean-season cashflow shocks, and stressed DSTI affordability ceilings.",
+        "can_hard_veto": false
+      },
+      {
+        "agent_id": "agent_5_bceao_compliance",
+        "role_title": "BCEAO Usury (14%/24% TEG), Fairness & APDP Auditor",
+        "provider": "adaption",
+        "model_id": "glm-5.3-flash",
+        "fallback_provider": "nvidia",
+        "fallback_model_id": "stepfun-ai/step-5-preview",
+        "mandate": "Verify strict BCEAO Decision No. 19 TEG cap (14% Bank / 24% SFD), RAROC solvency floor, AIR >=0.80 fairness, and APDP Law 2013-015 residency.",
+        "can_hard_veto": true
+      },
+      {
+        "agent_id": "agent_6_committee_chair",
+        "role_title": "Credit Committee Chair & Multilingual Adverse-Action Scribe",
+        "provider": "nvidia",
+        "model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "fallback_provider": "nvidia",
+        "fallback_model_id": "mistralai/mistral-large-4-1t-a52b",
+        "mandate": "Synthesize deterministic kernel outputs and specialist votes into an immutable credit memo, HITL escalation flag, and grounded French/English adverse-action notice.",
+        "can_hard_veto": false
+      }
+    ],
+    "featured_dossiers": [
+      {
+        "dossier_id": "MLI-BCH-00067",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Kati",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 135000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 135000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.00716,
+          "stressed_pd": 0.00778,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 120636.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 594.85,
+          "ecl_lifetime_xof": 1112.6,
+          "raroc": 0.3361,
+          "stressed_dsti": 0.3025,
+          "veto_codes": [],
+          "expected_net_profit_xof": 3497.15
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; stable cashflow and DSTI within limits.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (135,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (135,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (135,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (135,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.560 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.090 log-odds"
+          },
+          {
+            "code": "AIRTIME_TOPUP_CADENCE_DAYS",
+            "en": "Irregular mobile airtime top-up cadence signals unstable activity.",
+            "fr": "Fréquence irrégulière de recharge téléphonique.",
+            "impact": "+0.046 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.016 log-odds"
+          }
+        ],
+        "decision_sha256": "aede38317ae269fe"
+      },
+      {
+        "dossier_id": "MLI-BCH-00343",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Kati",
+        "channel": "ussd_feature_phone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 285000.0,
+        "kernel_decision": {
+          "decision": "REJECT",
+          "assigned_tier": "none",
+          "approved_limit_xof": 0.0,
+          "assigned_teg": 0.0,
+          "calibrated_pd": 0.00181,
+          "stressed_pd": 0.00199,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 0.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 0.0,
+          "ecl_lifetime_xof": 0.0,
+          "raroc": -1.0,
+          "stressed_dsti": 0.4964,
+          "veto_codes": [
+            "VETO_DSTI_EXCEEDED"
+          ],
+          "expected_net_profit_xof": 0.0
+        },
+        "llm_raw_majority": "REJECT",
+        "final_neuro_symbolic_decision": "REJECT",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 0,
+          "hitl": 0,
+          "reject": 6
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "REJECT",
+            "note": "Hard veto: DSTI exceeds 35% threshold.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "REJECT",
+            "note": "Hard veto: Stressed DSTI exceeds 35% limit.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "VETO_DSTI_EXCEEDED",
+            "en": "Stressed debt-service-to-income ratio exceeds the 35% affordability ceiling.",
+            "fr": "Taux d'endettement sous stress supérieur au plafond de solvabilité de 35 %.",
+            "impact": "HARD_VETO"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.770 log-odds"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.393 log-odds"
+          }
+        ],
+        "decision_sha256": "26b42211361d8ce9"
+      },
+      {
+        "dossier_id": "MLI-BCH-03779",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 313000.0,
+        "kernel_decision": {
+          "decision": "REJECT",
+          "assigned_tier": "none",
+          "approved_limit_xof": 0.0,
+          "assigned_teg": 0.0,
+          "calibrated_pd": 0.00236,
+          "stressed_pd": 0.00253,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 0.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 0.0,
+          "ecl_lifetime_xof": 0.0,
+          "raroc": -1.0,
+          "stressed_dsti": 0.5148,
+          "veto_codes": [
+            "VETO_DSTI_EXCEEDED"
+          ],
+          "expected_net_profit_xof": 0.0
+        },
+        "llm_raw_majority": "REJECT",
+        "final_neuro_symbolic_decision": "REJECT",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 0,
+          "hitl": 0,
+          "reject": 6
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "REJECT",
+            "note": "Hard veto: DSTI exceeds 35% threshold.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "REJECT",
+            "note": "Hard veto: Stressed DSTI exceeds 35% limit.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "VETO_DSTI_EXCEEDED",
+            "en": "Stressed debt-service-to-income ratio exceeds the 35% affordability ceiling.",
+            "fr": "Taux d'endettement sous stress supérieur au plafond de solvabilité de 35 %.",
+            "impact": "HARD_VETO"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.324 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.205 log-odds"
+          }
+        ],
+        "decision_sha256": "9fbd91bdb5c4e1dd"
+      },
+      {
+        "dossier_id": "MLI-BCH-02801",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Kati",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 184000.0,
+        "kernel_decision": {
+          "decision": "REJECT",
+          "assigned_tier": "none",
+          "approved_limit_xof": 0.0,
+          "assigned_teg": 0.0,
+          "calibrated_pd": 0.00523,
+          "stressed_pd": 0.00569,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 0.0,
+          "ifrs9_stage": 2,
+          "ecl_12m_xof": 0.0,
+          "ecl_lifetime_xof": 0.0,
+          "raroc": -0.2567,
+          "stressed_dsti": 0.3502,
+          "veto_codes": [
+            "VETO_USURY_RAROC_UNVIABLE"
+          ],
+          "expected_net_profit_xof": 0.0
+        },
+        "llm_raw_majority": "REJECT",
+        "final_neuro_symbolic_decision": "REJECT",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 0,
+          "hitl": 0,
+          "reject": 6
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "REJECT",
+            "note": "Hard veto: DSTI exceeds 35% threshold (0.3502).",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_USURY_RAROC_UNVIABLE); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_USURY_RAROC_UNVIABLE); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "REJECT",
+            "note": "Hard veto: Stressed DSTI exceeds 35% limit.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_USURY_RAROC_UNVIABLE); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_USURY_RAROC_UNVIABLE); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "VETO_USURY_RAROC_UNVIABLE",
+            "en": "Risk-adjusted pricing cannot satisfy BCEAO statutory TEG cap and solvency floor.",
+            "fr": "Tarification ajustée au risque incompatible avec le plafond légal du TEG BCEAO et le seuil de solvabilité.",
+            "impact": "HARD_VETO"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.249 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.248 log-odds"
+          }
+        ],
+        "decision_sha256": "53862beface717c4"
+      },
+      {
+        "dossier_id": "MLI-BCH-03613",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 145000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 145000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.01201,
+          "stressed_pd": 0.01332,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 129572.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 1094.03,
+          "ecl_lifetime_xof": 2040.93,
+          "raroc": 0.2981,
+          "stressed_dsti": 0.2978,
+          "veto_codes": [],
+          "expected_net_profit_xof": 3331.67
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; acceptable PD and DSTI.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (145,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (145,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (145,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (145,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.320 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.166 log-odds"
+          },
+          {
+            "code": "MERCHANT_QR_REPEAT_RATIO",
+            "en": "Low repeat merchant QR / PI-SPI transaction consistency.",
+            "fr": "Faible récurrence des encaissements marchands QR / PI-SPI.",
+            "impact": "+0.087 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.037 log-odds"
+          }
+        ],
+        "decision_sha256": "80497a64fa8296f3"
+      },
+      {
+        "dossier_id": "MLI-BCH-02776",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 249000.0,
+        "kernel_decision": {
+          "decision": "REJECT",
+          "assigned_tier": "none",
+          "approved_limit_xof": 0.0,
+          "assigned_teg": 0.0,
+          "calibrated_pd": 0.0068,
+          "stressed_pd": 0.00775,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 0.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 0.0,
+          "ecl_lifetime_xof": 0.0,
+          "raroc": -1.0,
+          "stressed_dsti": 0.5056,
+          "veto_codes": [
+            "VETO_DSTI_EXCEEDED"
+          ],
+          "expected_net_profit_xof": 0.0
+        },
+        "llm_raw_majority": "REJECT",
+        "final_neuro_symbolic_decision": "REJECT",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 0,
+          "hitl": 0,
+          "reject": 6
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "REJECT",
+            "note": "Hard veto: DSTI exceeds 35% threshold.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "REJECT",
+            "note": "Hard veto: Stressed DSTI exceeds 35% limit.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "VETO_DSTI_EXCEEDED",
+            "en": "Stressed debt-service-to-income ratio exceeds the 35% affordability ceiling.",
+            "fr": "Taux d'endettement sous stress supérieur au plafond de solvabilité de 35 %.",
+            "impact": "HARD_VETO"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.236 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.217 log-odds"
+          }
+        ],
+        "decision_sha256": "51a773af912ebf0c"
+      },
+      {
+        "dossier_id": "MLI-BCH-01633",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 146000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 146000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.00491,
+          "stressed_pd": 0.00528,
+          "lgd": 0.6602,
+          "ccf": 0.72,
+          "ead_xof": 130465.6,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 424.27,
+          "ecl_lifetime_xof": 794.48,
+          "raroc": 0.3728,
+          "stressed_dsti": 0.2614,
+          "veto_codes": [],
+          "expected_net_profit_xof": 4195.35
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; strong tenure and DSTI.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (146,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (146,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (146,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (146,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.540 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.005 log-odds"
+          }
+        ],
+        "decision_sha256": "b71efc4ee15a309f"
+      },
+      {
+        "dossier_id": "MLI-BCH-04497",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 153000.0,
+        "kernel_decision": {
+          "decision": "REJECT",
+          "assigned_tier": "none",
+          "approved_limit_xof": 0.0,
+          "assigned_teg": 0.0,
+          "calibrated_pd": 0.00609,
+          "stressed_pd": 0.00644,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 0.0,
+          "ifrs9_stage": 2,
+          "ecl_12m_xof": 0.0,
+          "ecl_lifetime_xof": 0.0,
+          "raroc": -0.4316,
+          "stressed_dsti": 0.3503,
+          "veto_codes": [
+            "VETO_USURY_RAROC_UNVIABLE"
+          ],
+          "expected_net_profit_xof": 0.0
+        },
+        "llm_raw_majority": "REJECT",
+        "final_neuro_symbolic_decision": "REJECT",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 0,
+          "hitl": 0,
+          "reject": 6
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "REJECT",
+            "note": "Hard veto: DSTI exceeds 35% threshold (0.3503).",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_USURY_RAROC_UNVIABLE); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_USURY_RAROC_UNVIABLE); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "REJECT",
+            "note": "Hard veto: Stressed DSTI exceeds 35% limit.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_USURY_RAROC_UNVIABLE); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_USURY_RAROC_UNVIABLE); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "VETO_USURY_RAROC_UNVIABLE",
+            "en": "Risk-adjusted pricing cannot satisfy BCEAO statutory TEG cap and solvency floor.",
+            "fr": "Tarification ajustée au risque incompatible avec le plafond légal du TEG BCEAO et le seuil de solvabilité.",
+            "impact": "HARD_VETO"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.271 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.252 log-odds"
+          }
+        ],
+        "decision_sha256": "808a91d77cc57d8a"
+      },
+      {
+        "dossier_id": "MLI-BCH-02466",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Kati",
+        "channel": "ussd_feature_phone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 227000.0,
+        "kernel_decision": {
+          "decision": "REJECT",
+          "assigned_tier": "none",
+          "approved_limit_xof": 0.0,
+          "assigned_teg": 0.0,
+          "calibrated_pd": 0.00896,
+          "stressed_pd": 0.00945,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 0.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 0.0,
+          "ecl_lifetime_xof": 0.0,
+          "raroc": -1.0,
+          "stressed_dsti": 0.4931,
+          "veto_codes": [
+            "VETO_DSTI_EXCEEDED"
+          ],
+          "expected_net_profit_xof": 0.0
+        },
+        "llm_raw_majority": "REJECT",
+        "final_neuro_symbolic_decision": "REJECT",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 0,
+          "hitl": 0,
+          "reject": 6
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "REJECT",
+            "note": "Hard veto: DSTI exceeds 35% threshold.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "REJECT",
+            "note": "Hard veto: Stressed DSTI exceeds 35% limit.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "REJECT",
+            "note": "Hard-veto triggered (VETO_DSTI_EXCEEDED); limit fixed at 0 XOF.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "VETO_DSTI_EXCEEDED",
+            "en": "Stressed debt-service-to-income ratio exceeds the 35% affordability ceiling.",
+            "fr": "Taux d'endettement sous stress supérieur au plafond de solvabilité de 35 %.",
+            "impact": "HARD_VETO"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.764 log-odds"
+          },
+          {
+            "code": "MERCHANT_QR_REPEAT_RATIO",
+            "en": "Low repeat merchant QR / PI-SPI transaction consistency.",
+            "fr": "Faible récurrence des encaissements marchands QR / PI-SPI.",
+            "impact": "+0.391 log-odds"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.383 log-odds"
+          }
+        ],
+        "decision_sha256": "6d8e9bb11fdac209"
+      },
+      {
+        "dossier_id": "MLI-BCH-03588",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Bamako",
+        "channel": "ussd_feature_phone",
+        "urban_rural": "rural",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 164000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 164000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.0054,
+          "stressed_pd": 0.00573,
+          "lgd": 0.5919,
+          "ccf": 0.72,
+          "ead_xof": 146550.4,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 463.39,
+          "ecl_lifetime_xof": 867.55,
+          "raroc": 0.391,
+          "stressed_dsti": 0.1485,
+          "veto_codes": [],
+          "expected_net_profit_xof": 4942.29
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; very low DSTI and strong pledge.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (164,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (164,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (164,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (164,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "MERCHANT_QR_REPEAT_RATIO",
+            "en": "Low repeat merchant QR / PI-SPI transaction consistency.",
+            "fr": "Faible récurrence des encaissements marchands QR / PI-SPI.",
+            "impact": "+0.631 log-odds"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.386 log-odds"
+          },
+          {
+            "code": "AIRTIME_TOPUP_CADENCE_DAYS",
+            "en": "Irregular mobile airtime top-up cadence signals unstable activity.",
+            "fr": "Fréquence irrégulière de recharge téléphonique.",
+            "impact": "+0.009 log-odds"
+          }
+        ],
+        "decision_sha256": "75a351f60a852603"
+      },
+      {
+        "dossier_id": "MLI-BCH-04502",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Kati",
+        "channel": "smartphone",
+        "urban_rural": "rural",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 144000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 144000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.00842,
+          "stressed_pd": 0.00939,
+          "lgd": 0.668,
+          "ccf": 0.72,
+          "ead_xof": 128678.4,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 752.11,
+          "ecl_lifetime_xof": 1405.66,
+          "raroc": 0.3337,
+          "stressed_dsti": 0.3336,
+          "veto_codes": [],
+          "expected_net_profit_xof": 3704.07
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; acceptable risk profile.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (144,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (144,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (144,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (144,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.559 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.191 log-odds"
+          },
+          {
+            "code": "MERCHANT_QR_REPEAT_RATIO",
+            "en": "Low repeat merchant QR / PI-SPI transaction consistency.",
+            "fr": "Faible récurrence des encaissements marchands QR / PI-SPI.",
+            "impact": "+0.087 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.071 log-odds"
+          }
+        ],
+        "decision_sha256": "2e114e2cb2ecb622"
+      },
+      {
+        "dossier_id": "MLI-BCH-00324",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Kati",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 266000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 266000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.00394,
+          "stressed_pd": 0.00453,
+          "lgd": 0.5974,
+          "ccf": 0.72,
+          "ead_xof": 237697.6,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 599.34,
+          "ecl_lifetime_xof": 1122.7,
+          "raroc": 0.4549,
+          "stressed_dsti": 0.3104,
+          "veto_codes": [],
+          "expected_net_profit_xof": 9326.77
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; strong pledge and cashflow.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (266,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (266,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (266,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (266,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.345 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.041 log-odds"
+          },
+          {
+            "code": "AIRTIME_TOPUP_CADENCE_DAYS",
+            "en": "Irregular mobile airtime top-up cadence signals unstable activity.",
+            "fr": "Fréquence irrégulière de recharge téléphonique.",
+            "impact": "+0.030 log-odds"
+          }
+        ],
+        "decision_sha256": "e0cb625108b89651"
+      },
+      {
+        "dossier_id": "MLI-BCH-01409",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 259000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 259000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.00996,
+          "stressed_pd": 0.01109,
+          "lgd": 0.6577,
+          "ccf": 0.72,
+          "ead_xof": 231442.4,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 1573.83,
+          "ecl_lifetime_xof": 2939.08,
+          "raroc": 0.392,
+          "stressed_dsti": 0.3477,
+          "veto_codes": [],
+          "expected_net_profit_xof": 7824.24
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; DSTI within limits.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (259,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (259,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (259,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (259,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.310 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.118 log-odds"
+          },
+          {
+            "code": "MERCHANT_QR_REPEAT_RATIO",
+            "en": "Low repeat merchant QR / PI-SPI transaction consistency.",
+            "fr": "Faible récurrence des encaissements marchands QR / PI-SPI.",
+            "impact": "+0.107 log-odds"
+          }
+        ],
+        "decision_sha256": "81874a3c15630b8b"
+      },
+      {
+        "dossier_id": "MLI-BCH-01245",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Bamako",
+        "channel": "ussd_feature_phone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 240000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 240000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.00442,
+          "stressed_pd": 0.00491,
+          "lgd": 0.668,
+          "ccf": 0.72,
+          "ead_xof": 214464.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 655.75,
+          "ecl_lifetime_xof": 1228.14,
+          "raroc": 0.4383,
+          "stressed_dsti": 0.1525,
+          "veto_codes": [],
+          "expected_net_profit_xof": 8107.86
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; low DSTI and stable tenure.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (240,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (240,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (240,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (240,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.604 log-odds"
+          },
+          {
+            "code": "MERCHANT_QR_REPEAT_RATIO",
+            "en": "Low repeat merchant QR / PI-SPI transaction consistency.",
+            "fr": "Faible récurrence des encaissements marchands QR / PI-SPI.",
+            "impact": "+0.064 log-odds"
+          }
+        ],
+        "decision_sha256": "a60bbfdb716f3f08"
+      },
+      {
+        "dossier_id": "MLI-BCH-02505",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Kati",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 244000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 244000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.00304,
+          "stressed_pd": 0.00332,
+          "lgd": 0.661,
+          "ccf": 0.72,
+          "ead_xof": 218038.4,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 445.69,
+          "ecl_lifetime_xof": 835.35,
+          "raroc": 0.4543,
+          "stressed_dsti": 0.3223,
+          "veto_codes": [],
+          "expected_net_profit_xof": 8543.79
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; strong tenure and low PD.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (244,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (244,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (244,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (244,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.455 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.144 log-odds"
+          }
+        ],
+        "decision_sha256": "9b7ff4598250918e"
+      },
+      {
+        "dossier_id": "MLI-BCH-01460",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 196000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 196000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.00486,
+          "stressed_pd": 0.00535,
+          "lgd": 0.5856,
+          "ccf": 0.72,
+          "ead_xof": 175145.6,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 511.9,
+          "ecl_lifetime_xof": 958.53,
+          "raroc": 0.4177,
+          "stressed_dsti": 0.348,
+          "veto_codes": [],
+          "expected_net_profit_xof": 6309.23
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; strong pledge and DSTI.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (196,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (196,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (196,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (196,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.375 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.161 log-odds"
+          },
+          {
+            "code": "MERCHANT_QR_REPEAT_RATIO",
+            "en": "Low repeat merchant QR / PI-SPI transaction consistency.",
+            "fr": "Faible récurrence des encaissements marchands QR / PI-SPI.",
+            "impact": "+0.148 log-odds"
+          }
+        ],
+        "decision_sha256": "0843210343edef3a"
+      },
+      {
+        "dossier_id": "MLI-BCH-02683",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 243000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 243000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.00541,
+          "stressed_pd": 0.00582,
+          "lgd": 0.6205,
+          "ccf": 0.72,
+          "ead_xof": 217144.8,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 730.44,
+          "ecl_lifetime_xof": 1367.44,
+          "raroc": 0.4347,
+          "stressed_dsti": 0.3086,
+          "veto_codes": [],
+          "expected_net_profit_xof": 8141.31
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; healthy CICO and DSTI.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (243,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (243,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (243,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (243,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "MERCHANT_QR_REPEAT_RATIO",
+            "en": "Low repeat merchant QR / PI-SPI transaction consistency.",
+            "fr": "Faible récurrence des encaissements marchands QR / PI-SPI.",
+            "impact": "+0.295 log-odds"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.265 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.144 log-odds"
+          }
+        ],
+        "decision_sha256": "1f8b41a1cb79b5a5"
+      },
+      {
+        "dossier_id": "MLI-BCH-02843",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Kati",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 220000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 220000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.00552,
+          "stressed_pd": 0.00584,
+          "lgd": 0.6275,
+          "ccf": 0.72,
+          "ead_xof": 196592.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 671.99,
+          "ecl_lifetime_xof": 1258.02,
+          "raroc": 0.4239,
+          "stressed_dsti": 0.2508,
+          "veto_codes": [],
+          "expected_net_profit_xof": 7188.34
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; low CV and DSTI.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (220,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (220,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (220,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (220,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "MERCHANT_QR_REPEAT_RATIO",
+            "en": "Low repeat merchant QR / PI-SPI transaction consistency.",
+            "fr": "Faible récurrence des encaissements marchands QR / PI-SPI.",
+            "impact": "+0.387 log-odds"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.242 log-odds"
+          }
+        ],
+        "decision_sha256": "1f089ee8d97f8944"
+      },
+      {
+        "dossier_id": "MLI-BCH-04790",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 345000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 318000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.00381,
+          "stressed_pd": 0.00418,
+          "lgd": 0.6673,
+          "ccf": 0.72,
+          "ead_xof": 284043.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 737.7,
+          "ecl_lifetime_xof": 1382.11,
+          "raroc": 0.4687,
+          "stressed_dsti": 0.3501,
+          "veto_codes": [],
+          "expected_net_profit_xof": 11482.87
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 4,
+          "hitl": 0,
+          "reject": 2
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "REJECT",
+            "note": "Hard veto: DSTI exceeds 35% threshold (0.3501).",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (318,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (318,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "REJECT",
+            "note": "Hard veto: Stressed DSTI exceeds 35% limit.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (318,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (318,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.589 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.144 log-odds"
+          }
+        ],
+        "decision_sha256": "40d1138aaab52734"
+      },
+      {
+        "dossier_id": "MLI-BCH-00196",
+        "archetype": "bamako_salaried_formal",
+        "archetype_label": "Bamako Salaried Formal",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 238000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER2_BANK",
+          "assigned_tier": "tier2_bank",
+          "approved_limit_xof": 238000.0,
+          "assigned_teg": 0.14,
+          "calibrated_pd": 0.00267,
+          "stressed_pd": 0.00287,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 212676.8,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 386.31,
+          "ecl_lifetime_xof": 724.21,
+          "raroc": 0.4552,
+          "stressed_dsti": 0.187,
+          "veto_codes": [],
+          "expected_net_profit_xof": 8350.71
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER2_BANK",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes; very low PD and DSTI.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (238,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (238,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Compliant with all hard vetoes and stressed DSTI ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (238,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier2_bank (238,000 XOF @ 14.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.319 log-odds"
+          }
+        ],
+        "decision_sha256": "e8f7a5c25e6457a4"
+      },
+      {
+        "dossier_id": "MLI-BCH-02428",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "rural",
+        "default_12m_ground_truth": 1,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 60000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER1_SFD",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 60000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.03678,
+          "stressed_pd": 0.0412,
+          "lgd": 0.4681,
+          "ccf": 0.72,
+          "ead_xof": 53616.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 922.78,
+          "ecl_lifetime_xof": 1636.3,
+          "raroc": 0.1683,
+          "stressed_dsti": 0.1357,
+          "veto_codes": [],
+          "expected_net_profit_xof": 778.46
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER1_SFD",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Strong tenure, low DSTI, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (60,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (60,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Strong tenure, low stressed DSTI, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (60,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (60,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "ZERO_BALANCE_DAYS_90D",
+            "en": "Frequent zero-balance days over the past 90 days indicate tight liquidity.",
+            "fr": "Nombre élevé de jours à solde nul sur les 90 derniers jours.",
+            "impact": "+0.878 log-odds"
+          },
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.635 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.085 log-odds"
+          }
+        ],
+        "decision_sha256": "9f31fcf4bfd95b25"
+      },
+      {
+        "dossier_id": "MLI-BCH-01195",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Sikasso",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 55000.0,
+        "kernel_decision": {
+          "decision": "HITL_ESCALATE",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 25000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.04121,
+          "stressed_pd": 0.05017,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 22340.0,
+          "ifrs9_stage": 2,
+          "ecl_12m_xof": 680.31,
+          "ecl_lifetime_xof": 1201.41,
+          "raroc": -0.5659,
+          "stressed_dsti": 0.1796,
+          "veto_codes": [],
+          "expected_net_profit_xof": -1090.37
+        },
+        "llm_raw_majority": "HITL",
+        "final_neuro_symbolic_decision": "HITL_ESCALATE",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 2,
+          "hitl": 4,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Acceptable PD and DSTI, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (5.0%) & DSTI (18.0%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (5.0%) & DSTI (18.0%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Acceptable risk profile, DSTI within limits.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (5.0%) & DSTI (18.0%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (5.0%) & DSTI (18.0%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.410 log-odds"
+          },
+          {
+            "code": "WALLET_TENURE_DAYS",
+            "en": "Short observed mobile-money behavioral history.",
+            "fr": "Historique comportemental mobile money encore court.",
+            "impact": "+0.299 log-odds"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.233 log-odds"
+          },
+          {
+            "code": "CERCLE_MACRO_STRESS_IDX",
+            "en": "Elevated regional seasonal or macroeconomic stress factor applied.",
+            "fr": "Facteur de stress macroéconomique ou saisonnier régional élevé.",
+            "impact": "+0.141 log-odds"
+          }
+        ],
+        "decision_sha256": "df387f19ea33a8d3"
+      },
+      {
+        "dossier_id": "MLI-BCH-00846",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Ségou",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 74000.0,
+        "kernel_decision": {
+          "decision": "HITL_ESCALATE",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 25000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.03942,
+          "stressed_pd": 0.0484,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 22340.0,
+          "ifrs9_stage": 2,
+          "ecl_12m_xof": 656.28,
+          "ecl_lifetime_xof": 1159.92,
+          "raroc": -0.5485,
+          "stressed_dsti": 0.1944,
+          "veto_codes": [],
+          "expected_net_profit_xof": -1056.89
+        },
+        "llm_raw_majority": "HITL",
+        "final_neuro_symbolic_decision": "HITL_ESCALATE",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 2,
+          "hitl": 4,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "High tenure, stable inflows, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (4.8%) & DSTI (19.4%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (4.8%) & DSTI (19.4%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "High tenure, stable cashflow, low stressed DSTI.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (4.8%) & DSTI (19.4%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (4.8%) & DSTI (19.4%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "UTILITY_BILL_ONTIME_RATIO",
+            "en": "Limited on-time utility bill payment history (EDM-SA / SOMAGEP).",
+            "fr": "Historique limité de paiements ponctuels de factures (EDM-SA / SOMAGEP).",
+            "impact": "+0.911 log-odds"
+          },
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.795 log-odds"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.755 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.380 log-odds"
+          }
+        ],
+        "decision_sha256": "f6df7f59f064639c"
+      },
+      {
+        "dossier_id": "MLI-BCH-01604",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Ségou",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 112000.0,
+        "kernel_decision": {
+          "decision": "HITL_ESCALATE",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 25000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.03038,
+          "stressed_pd": 0.03698,
+          "lgd": 0.6338,
+          "ccf": 0.72,
+          "ead_xof": 22340.0,
+          "ifrs9_stage": 2,
+          "ecl_12m_xof": 467.23,
+          "ecl_lifetime_xof": 830.1,
+          "raroc": -0.4166,
+          "stressed_dsti": 0.2548,
+          "veto_codes": [],
+          "expected_net_profit_xof": -802.7
+        },
+        "llm_raw_majority": "HITL",
+        "final_neuro_symbolic_decision": "HITL_ESCALATE",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 2,
+          "hitl": 4,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Good inflows, DSTI within limits, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.7%) & DSTI (25.5%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.7%) & DSTI (25.5%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "DSTI within 35% ceiling, acceptable PD.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.7%) & DSTI (25.5%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.7%) & DSTI (25.5%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.530 log-odds"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.308 log-odds"
+          },
+          {
+            "code": "WALLET_TENURE_DAYS",
+            "en": "Short observed mobile-money behavioral history.",
+            "fr": "Historique comportemental mobile money encore court.",
+            "impact": "+0.268 log-odds"
+          },
+          {
+            "code": "CERCLE_MACRO_STRESS_IDX",
+            "en": "Elevated regional seasonal or macroeconomic stress factor applied.",
+            "fr": "Facteur de stress macroéconomique ou saisonnier régional élevé.",
+            "impact": "+0.156 log-odds"
+          }
+        ],
+        "decision_sha256": "5902e2566852c145"
+      },
+      {
+        "dossier_id": "MLI-BCH-01049",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 119000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER1_SFD",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 119000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.02779,
+          "stressed_pd": 0.0328,
+          "lgd": 0.3157,
+          "ccf": 0.72,
+          "ead_xof": 106338.4,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 982.38,
+          "ecl_lifetime_xof": 1748.64,
+          "raroc": 0.4811,
+          "stressed_dsti": 0.061,
+          "veto_codes": [],
+          "expected_net_profit_xof": 4412.73
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER1_SFD",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Strong pledge, very low DSTI, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (119,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (119,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Very low stressed DSTI, strong pledge.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (119,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (119,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.574 log-odds"
+          },
+          {
+            "code": "UTILITY_BILL_ONTIME_RATIO",
+            "en": "Limited on-time utility bill payment history (EDM-SA / SOMAGEP).",
+            "fr": "Historique limité de paiements ponctuels de factures (EDM-SA / SOMAGEP).",
+            "impact": "+0.360 log-odds"
+          },
+          {
+            "code": "WALLET_TENURE_DAYS",
+            "en": "Short observed mobile-money behavioral history.",
+            "fr": "Historique comportemental mobile money encore court.",
+            "impact": "+0.340 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.143 log-odds"
+          }
+        ],
+        "decision_sha256": "2a8206743bad9cc8"
+      },
+      {
+        "dossier_id": "MLI-BCH-01789",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 102000.0,
+        "kernel_decision": {
+          "decision": "HITL_ESCALATE",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 25000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.03344,
+          "stressed_pd": 0.03923,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 22340.0,
+          "ifrs9_stage": 2,
+          "ecl_12m_xof": 531.81,
+          "ecl_lifetime_xof": 943.86,
+          "raroc": -0.4585,
+          "stressed_dsti": 0.1907,
+          "veto_codes": [],
+          "expected_net_profit_xof": -883.4
+        },
+        "llm_raw_majority": "HITL",
+        "final_neuro_symbolic_decision": "HITL_ESCALATE",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 2,
+          "hitl": 4,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Solid tenure and inflow volume, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.9%) & DSTI (19.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.9%) & DSTI (19.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Good tenure, DSTI well below ceiling.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.9%) & DSTI (19.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.9%) & DSTI (19.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.613 log-odds"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.393 log-odds"
+          },
+          {
+            "code": "ZERO_BALANCE_DAYS_90D",
+            "en": "Frequent zero-balance days over the past 90 days indicate tight liquidity.",
+            "fr": "Nombre élevé de jours à solde nul sur les 90 derniers jours.",
+            "impact": "+0.247 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.236 log-odds"
+          }
+        ],
+        "decision_sha256": "76b2a64a44f02590"
+      },
+      {
+        "dossier_id": "MLI-BCH-00838",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Sikasso",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 43000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER1_SFD",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 43000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.02647,
+          "stressed_pd": 0.03177,
+          "lgd": 0.3043,
+          "ccf": 0.72,
+          "ead_xof": 38424.8,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 331.48,
+          "ecl_lifetime_xof": 590.3,
+          "raroc": 0.1442,
+          "stressed_dsti": 0.0918,
+          "veto_codes": [],
+          "expected_net_profit_xof": 477.81
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER1_SFD",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Low DSTI, acceptable risk profile, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (43,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (43,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Low stressed DSTI, acceptable risk.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (43,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (43,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "WALLET_TENURE_DAYS",
+            "en": "Short observed mobile-money behavioral history.",
+            "fr": "Historique comportemental mobile money encore court.",
+            "impact": "+0.424 log-odds"
+          },
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.262 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.219 log-odds"
+          },
+          {
+            "code": "CERCLE_MACRO_STRESS_IDX",
+            "en": "Elevated regional seasonal or macroeconomic stress factor applied.",
+            "fr": "Facteur de stress macroéconomique ou saisonnier régional élevé.",
+            "impact": "+0.150 log-odds"
+          }
+        ],
+        "decision_sha256": "78aa23b481dfbd8d"
+      },
+      {
+        "dossier_id": "MLI-BCH-03499",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Ségou",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 89000.0,
+        "kernel_decision": {
+          "decision": "HITL_ESCALATE",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 25000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.03797,
+          "stressed_pd": 0.04449,
+          "lgd": 0.5818,
+          "ccf": 0.72,
+          "ead_xof": 22340.0,
+          "ifrs9_stage": 2,
+          "ecl_12m_xof": 516.13,
+          "ecl_lifetime_xof": 913.85,
+          "raroc": -0.4595,
+          "stressed_dsti": 0.1713,
+          "veto_codes": [],
+          "expected_net_profit_xof": -885.35
+        },
+        "llm_raw_majority": "HITL",
+        "final_neuro_symbolic_decision": "HITL_ESCALATE",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 2,
+          "hitl": 4,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Stable cadence, low DSTI, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (4.4%) & DSTI (17.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (4.4%) & DSTI (17.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Stable profile, DSTI within limits.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (4.4%) & DSTI (17.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (4.4%) & DSTI (17.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.983 log-odds"
+          },
+          {
+            "code": "UTILITY_BILL_ONTIME_RATIO",
+            "en": "Limited on-time utility bill payment history (EDM-SA / SOMAGEP).",
+            "fr": "Historique limité de paiements ponctuels de factures (EDM-SA / SOMAGEP).",
+            "impact": "+0.688 log-odds"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.531 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.463 log-odds"
+          }
+        ],
+        "decision_sha256": "67b94f17d2893a4e"
+      },
+      {
+        "dossier_id": "MLI-BCH-00292",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Bamako",
+        "channel": "ussd_feature_phone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 102000.0,
+        "kernel_decision": {
+          "decision": "HITL_ESCALATE",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 25000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.03015,
+          "stressed_pd": 0.0352,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 22340.0,
+          "ifrs9_stage": 2,
+          "ecl_12m_xof": 477.1,
+          "ecl_lifetime_xof": 848.32,
+          "raroc": -0.4189,
+          "stressed_dsti": 0.2112,
+          "veto_codes": [],
+          "expected_net_profit_xof": -807.13
+        },
+        "llm_raw_majority": "HITL",
+        "final_neuro_symbolic_decision": "HITL_ESCALATE",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 2,
+          "hitl": 4,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Good tenure, acceptable DSTI, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.5%) & DSTI (21.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.5%) & DSTI (21.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Good tenure, DSTI within limits.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.5%) & DSTI (21.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.5%) & DSTI (21.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.666 log-odds"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.286 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.286 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.155 log-odds"
+          }
+        ],
+        "decision_sha256": "4a72a46b9214c69e"
+      },
+      {
+        "dossier_id": "MLI-BCH-00927",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Sikasso",
+        "channel": "ussd_feature_phone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 45000.0,
+        "kernel_decision": {
+          "decision": "HITL_ESCALATE",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 25000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.03185,
+          "stressed_pd": 0.03613,
+          "lgd": 0.3974,
+          "ccf": 0.72,
+          "ead_xof": 22340.0,
+          "ifrs9_stage": 2,
+          "ecl_12m_xof": 286.25,
+          "ecl_lifetime_xof": 508.75,
+          "raroc": -0.3097,
+          "stressed_dsti": 0.032,
+          "veto_codes": [],
+          "expected_net_profit_xof": -596.71
+        },
+        "llm_raw_majority": "HITL",
+        "final_neuro_symbolic_decision": "HITL_ESCALATE",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 2,
+          "hitl": 4,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Very low DSTI, stable tenure, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.6%) & DSTI (3.2%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.6%) & DSTI (3.2%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Very low stressed DSTI, stable tenure.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.6%) & DSTI (3.2%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.6%) & DSTI (3.2%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.575 log-odds"
+          },
+          {
+            "code": "UTILITY_BILL_ONTIME_RATIO",
+            "en": "Limited on-time utility bill payment history (EDM-SA / SOMAGEP).",
+            "fr": "Historique limité de paiements ponctuels de factures (EDM-SA / SOMAGEP).",
+            "impact": "+0.439 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.340 log-odds"
+          }
+        ],
+        "decision_sha256": "1d50c38d181a0334"
+      },
+      {
+        "dossier_id": "MLI-BCH-03305",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Kayes",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 53000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER1_SFD",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 53000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.02564,
+          "stressed_pd": 0.02992,
+          "lgd": 0.3043,
+          "ccf": 0.72,
+          "ead_xof": 47360.8,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 384.74,
+          "ecl_lifetime_xof": 685.73,
+          "raroc": 0.2568,
+          "stressed_dsti": 0.3381,
+          "veto_codes": [],
+          "expected_net_profit_xof": 1048.82
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER1_SFD",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "DSTI < 35%, strong pledge, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (53,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (53,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "DSTI 33.8% < 35% ceiling, strong pledge.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (53,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (53,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.548 log-odds"
+          },
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.528 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.369 log-odds"
+          },
+          {
+            "code": "CERCLE_MACRO_STRESS_IDX",
+            "en": "Elevated regional seasonal or macroeconomic stress factor applied.",
+            "fr": "Facteur de stress macroéconomique ou saisonnier régional élevé.",
+            "impact": "+0.169 log-odds"
+          }
+        ],
+        "decision_sha256": "427c52d1f066fd64"
+      },
+      {
+        "dossier_id": "MLI-BCH-03404",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Ségou",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 139000.0,
+        "kernel_decision": {
+          "decision": "HITL_ESCALATE",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 25000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.02624,
+          "stressed_pd": 0.02981,
+          "lgd": 0.68,
+          "ccf": 0.72,
+          "ead_xof": 22340.0,
+          "ifrs9_stage": 2,
+          "ecl_12m_xof": 404.02,
+          "ecl_lifetime_xof": 720.13,
+          "raroc": -0.366,
+          "stressed_dsti": 0.0712,
+          "veto_codes": [],
+          "expected_net_profit_xof": -705.23
+        },
+        "llm_raw_majority": "HITL",
+        "final_neuro_symbolic_decision": "HITL_ESCALATE",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 2,
+          "hitl": 4,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "High inflows, low DSTI, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.0%) & DSTI (7.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.0%) & DSTI (7.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Low stressed DSTI, high inflow volume.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.0%) & DSTI (7.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "HITL",
+            "note": "Borderline stressed PD (3.0%) & DSTI (7.1%); escalate to HITL.",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "ZERO_BALANCE_DAYS_90D",
+            "en": "Frequent zero-balance days over the past 90 days indicate tight liquidity.",
+            "fr": "Nombre élevé de jours à solde nul sur les 90 derniers jours.",
+            "impact": "+0.721 log-odds"
+          },
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.645 log-odds"
+          },
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.606 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.136 log-odds"
+          }
+        ],
+        "decision_sha256": "4ae46a182139deba"
+      },
+      {
+        "dossier_id": "MLI-BCH-04358",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "rural",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 76000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER1_SFD",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 76000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.02242,
+          "stressed_pd": 0.02539,
+          "lgd": 0.3302,
+          "ccf": 0.72,
+          "ead_xof": 67913.6,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 507.9,
+          "ecl_lifetime_xof": 907.1,
+          "raroc": 0.4072,
+          "stressed_dsti": 0.3102,
+          "veto_codes": [],
+          "expected_net_profit_xof": 2385.38
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER1_SFD",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "DSTI < 35%, acceptable PD, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (76,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (76,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "DSTI 31% < 35% ceiling, acceptable PD.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (76,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (76,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.528 log-odds"
+          },
+          {
+            "code": "CICO_RETENTION_RATIO",
+            "en": "Low wallet balance retention after cash-in reduces liquidity buffer.",
+            "fr": "Faible conservation de solde après dépôt réduisant la marge de liquidité.",
+            "impact": "+0.423 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.345 log-odds"
+          },
+          {
+            "code": "ZERO_BALANCE_DAYS_90D",
+            "en": "Frequent zero-balance days over the past 90 days indicate tight liquidity.",
+            "fr": "Nombre élevé de jours à solde nul sur les 90 derniers jours.",
+            "impact": "+0.172 log-odds"
+          }
+        ],
+        "decision_sha256": "d119d9491012fa4f"
+      },
+      {
+        "dossier_id": "MLI-BCH-04461",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Ségou",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 51000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER1_SFD",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 50000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.01153,
+          "stressed_pd": 0.01276,
+          "lgd": 0.6453,
+          "ccf": 0.72,
+          "ead_xof": 44680.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 328.2,
+          "ecl_lifetime_xof": 589.49,
+          "raroc": 0.2735,
+          "stressed_dsti": 0.0978,
+          "veto_codes": [],
+          "expected_net_profit_xof": 1054.09
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER1_SFD",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Very low PD, strong tenure, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (50,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (50,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Very low PD, DSTI well within limits.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (50,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (50,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "TONTINE_PLEDGE_RATIO",
+            "en": "Insufficient savings or tontine pledge (nantissement) for starter-tier coverage.",
+            "fr": "Épargne bloquée ou nantissement de tontine insuffisant pour le palier initial.",
+            "impact": "+0.610 log-odds"
+          },
+          {
+            "code": "INFLOW_VOLATILITY_CV",
+            "en": "High month-to-month cashflow volatility increases seasonal repayment risk.",
+            "fr": "Forte volatilité des encaissements augmentant le risque saisonnier de remboursement.",
+            "impact": "+0.581 log-odds"
+          }
+        ],
+        "decision_sha256": "51af64c769aa211c"
+      },
+      {
+        "dossier_id": "MLI-BCH-02004",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Bamako",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 70000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER1_SFD",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 70000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.00667,
+          "stressed_pd": 0.00697,
+          "lgd": 0.3043,
+          "ccf": 0.72,
+          "ead_xof": 62552.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 118.25,
+          "ecl_lifetime_xof": 212.94,
+          "raroc": 0.4891,
+          "stressed_dsti": 0.1848,
+          "veto_codes": [],
+          "expected_net_profit_xof": 2638.66
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER1_SFD",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Excellent PD, strong CICO, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (70,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (70,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Strong profile, low PD, DSTI compliant.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (70,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (70,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "ZERO_BALANCE_DAYS_90D",
+            "en": "Frequent zero-balance days over the past 90 days indicate tight liquidity.",
+            "fr": "Nombre élevé de jours à solde nul sur les 90 derniers jours.",
+            "impact": "+0.155 log-odds"
+          },
+          {
+            "code": "UTILITY_BILL_ONTIME_RATIO",
+            "en": "Limited on-time utility bill payment history (EDM-SA / SOMAGEP).",
+            "fr": "Historique limité de paiements ponctuels de factures (EDM-SA / SOMAGEP).",
+            "impact": "+0.120 log-odds"
+          },
+          {
+            "code": "EXISTING_DSTI_RATIO",
+            "en": "Existing monthly debt obligations constrain incremental revolving capacity.",
+            "fr": "Charges mensuelles de dettes existantes limitant la capacité d'endettement.",
+            "impact": "+0.032 log-odds"
+          }
+        ],
+        "decision_sha256": "2ae848e58ba96674"
+      },
+      {
+        "dossier_id": "MLI-BCH-03825",
+        "archetype": "urban_micro_merchant",
+        "archetype_label": "Urban Micro-Merchant",
+        "region_cercle": "Ségou",
+        "channel": "smartphone",
+        "urban_rural": "urban",
+        "default_12m_ground_truth": 0,
+        "is_fraud_ring": false,
+        "requested_limit_xof": 96000.0,
+        "kernel_decision": {
+          "decision": "APPROVE_TIER1_SFD",
+          "assigned_tier": "tier1_sfd",
+          "approved_limit_xof": 75000.0,
+          "assigned_teg": 0.24,
+          "calibrated_pd": 0.00749,
+          "stressed_pd": 0.00841,
+          "lgd": 0.5259,
+          "ccf": 0.72,
+          "ead_xof": 67020.0,
+          "ifrs9_stage": 1,
+          "ecl_12m_xof": 264.23,
+          "ecl_lifetime_xof": 475.52,
+          "raroc": 0.4819,
+          "stressed_dsti": 0.0442,
+          "veto_codes": [],
+          "expected_net_profit_xof": 2785.42
+        },
+        "llm_raw_majority": "APPROVE",
+        "final_neuro_symbolic_decision": "APPROVE_TIER1_SFD",
+        "symbolic_guardrail_intervened": false,
+        "vote_tally": {
+          "approve": 6,
+          "hitl": 0,
+          "reject": 0
+        },
+        "agent_votes": {
+          "agent_1_cashflow_normalizer": {
+            "vote": "APPROVE",
+            "note": "Very low DSTI, strong CICO, no vetoes.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_2_fraud_kyc_veto": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (75,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "mistralai/mistral-large-4-1t-a52b"
+          },
+          "agent_3_quant_pd_scorer": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (75,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "qwen3.8-27b"
+          },
+          "agent_4_sahel_macro_stress": {
+            "vote": "APPROVE",
+            "note": "Excellent stressed DSTI and low PD.",
+            "live": true,
+            "provider": "adaption",
+            "model": "gemma-4-31b-it"
+          },
+          "agent_5_bceao_compliance": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (75,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "glm-5.3-flash"
+          },
+          "agent_6_committee_chair": {
+            "vote": "APPROVE",
+            "note": "Kernel approves tier1_sfd (75,000 XOF @ 24.0% TEG).",
+            "live": false,
+            "provider": "deterministic_fallback",
+            "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+          }
+        },
+        "adverse_action_reasons": [
+          {
+            "code": "WALLET_TENURE_DAYS",
+            "en": "Short observed mobile-money behavioral history.",
+            "fr": "Historique comportemental mobile money encore court.",
+            "impact": "+0.032 log-odds"
+          }
+        ],
+        "decision_sha256": "183468227cc5794a"
+      }
+    ]
+  },
+  "lean_proofs": {
+    "compiled": true,
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "zero_sorry": true,
+    "zero_custom_axioms": true,
+    "theorem_count": 8,
+    "theorems_verified": [
+      {
+        "file": "MaliCreditProofs/Invariants.lean",
+        "name": "non_compensatory_kyc_fraud_veto",
+        "signature": "(kycOk fraudFlag : Bool) (rawLimit : Nat) (h : kycOk = false ∨ fraudFlag = true) : gatedLimit kycOk fraudFlag rawLimit = 0"
+      },
+      {
+        "file": "MaliCreditProofs/Invariants.lean",
+        "name": "bceao_usury_cap_invariant",
+        "signature": "(proposedBps capBps : Nat) : clampedTegBps proposedBps capBps ≤ capBps"
+      },
+      {
+        "file": "MaliCreditProofs/Invariants.lean",
+        "name": "dsti_affordability_ceiling",
+        "signature": "(stressedCap existingDebt : Nat) (h : existingDebt ≤ stressedCap) : existingDebt + maxAffordableInstallment stressedCap existingDebt ≤ stressedCap"
+      },
+      {
+        "file": "MaliCreditProofs/Invariants.lean",
+        "name": "monotonic_pd_and_limit",
+        "signature": "(baseLimit pd1 pd2 : Nat) (h : pd2 ≤ pd1) : riskAdjustedLimit baseLimit pd1 ≤ riskAdjustedLimit baseLimit pd2"
+      },
+      {
+        "file": "MaliCreditProofs/Invariants.lean",
+        "name": "raroc_solvency_floor",
+        "signature": "(grossRev funding opex el hurdle : Nat) (h : funding + opex + el + hurdle ≤ grossRev) : hurdle ≤ grossRev - (funding + opex + el)"
+      },
+      {
+        "file": "MaliCreditProofs/Invariants.lean",
+        "name": "bayesian_posterior_pd_decreases",
+        "signature": "(alpha0 beta0 n : Nat) (hAlpha : 0 < alpha0) : alpha0 * (alpha0 + beta0 + n) < alpha0 * (alpha0 + beta0 + n + 1)"
+      },
+      {
+        "file": "MaliCreditProofs/Invariants.lean",
+        "name": "graduated_limit_bounded",
+        "signature": "(currentLimit stepNumerator dstiCap tierCap : Nat) : graduatedLimit currentLimit stepNumerator dstiCap tierCap ≤ dstiCap ∧ graduatedLimit currentLimit stepNumerator dstiCap tierCap ≤ tierCap"
+      },
+      {
+        "file": "MaliCreditProofs/Invariants.lean",
+        "name": "revolving_ead_within_bounds",
+        "signature": "(drawn limit ccfBps : Nat) (hDrawn : drawn ≤ limit) (hCcf : ccfBps ≤ 10000) : drawn ≤ revolvingEad drawn limit ccfBps ∧ revolvingEad drawn limit ccfBps ≤ limit"
+      }
+    ],
+    "build_ms": 827.1,
+    "exit_code": 0,
+    "stderr_tail": ""
+  },
+  "hf_receipt": {
+    "pushed": true,
+    "repo_id": "s7d11/chronicles-vol2-ed4-credit-mali",
+    "repo_url": "https://huggingface.co/datasets/s7d11/chronicles-vol2-ed4-credit-mali",
+    "commit_oid": "601d42bfa1242f8177ece04f49ce1ac5ba0eec49",
+    "files": [
+      "README.md",
+      "STUDY_ARTICLE.md",
+      "viewer_data/agentic_dossiers.jsonl",
+      "viewer_data/consensus_benchmark_5k.jsonl",
+      "viewer_data/graduation_trajectories.jsonl",
+      "viewer_data/lean_proofs.jsonl",
+      "viewer_data/scorecard_benchmarks.jsonl",
+      "viewer_data/synthetic_cohort_10k.jsonl"
+    ],
+    "total_bytes": 14768083,
+    "elapsed_seconds": 4.3
+  }
+}
