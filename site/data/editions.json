@@ -36,6 +36,26 @@
     ]
   },
   {
+    "id": "vol2-ed4-fr",
+    "short_title": "Vol. II · N° 4 (FR)",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-02-no-04",
+    "vol_issue": "VOL. II · N° 4 (FR)",
+    "date": "2026-12-14",
+    "title": "Vol. II, N° 4 (Français) : Le Grand Livre des Invisibles du Crédit — Souscription Agentique sans Historique et Carte Renouvelable pour le Mali",
+    "summary": "Édition française complète et prête à imprimer du Vol. II, N° 4 : modèle institutionnel en deux paliers (SFD 24 % → Banque 14 % TEG BCEAO), benchmark hors-échantillon de 5 000 dossiers (+45,74 % RAROC, 0,00 % fraude/usure), Comité de Crédit Neuro-Symbolique à 6 agents et 8 preuves formelles Lean 4.36.0.",
+    "url": "editions/vol-02-no-04/fr.html",
+    "kind": "Édition Française",
+    "tagCls": "api",
+    "builds_on": [
+      {
+        "id": "vol-02-no-04",
+        "note": "Version française complète (web & impression PDF) du Vol. II, N° 4 générée directement depuis les résultats scellés."
+      }
+    ]
+  },
+  {
     "id": "vol2-ed4-observatory",
     "short_title": "Credit Underwriter Lab",
     "issue_num": null,

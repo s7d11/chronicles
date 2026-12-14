@@ -437,7 +437,9 @@ def publish_vol2_ed4_bundle(
     """Write sealed static JSON bundle, auto-generate print-ready article + MD, and stream to HF."""
     from credit_lab.application.article_generator import (
         render_broadsheet_html,
+        render_broadsheet_html_fr,
         render_study_markdown,
+        render_study_markdown_fr,
     )
 
     generated_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -469,16 +471,24 @@ def publish_vol2_ed4_bundle(
     data_path.parent.mkdir(parents=True, exist_ok=True)
     data_path.write_text(json.dumps(static_payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Auto-generate comprehensive print-ready study article (HTML broadsheet + Markdown monograph)
+    # Auto-generate comprehensive print-ready study articles (EN + FR HTML broadsheets & Markdown monographs)
     article_md = render_study_markdown(static_payload)
     md_path = repo_root / "docs" / "vol-02-no-04-credit-study.md"
     md_path.parent.mkdir(parents=True, exist_ok=True)
     md_path.write_text(article_md, encoding="utf-8")
 
+    article_md_fr = render_study_markdown_fr(static_payload)
+    md_fr_path = repo_root / "docs" / "vol-02-no-04-credit-study-fr.md"
+    md_fr_path.write_text(article_md_fr, encoding="utf-8")
+
     broadsheet_html = render_broadsheet_html(static_payload)
     html_path = repo_root / "site" / "editions" / "vol-02-no-04" / "index.html"
     html_path.parent.mkdir(parents=True, exist_ok=True)
     html_path.write_text(broadsheet_html, encoding="utf-8")
+
+    broadsheet_html_fr = render_broadsheet_html_fr(static_payload)
+    html_fr_path = repo_root / "site" / "editions" / "vol-02-no-04" / "fr.html"
+    html_fr_path.write_text(broadsheet_html_fr, encoding="utf-8")
 
     # Stream all 6 splits + README.md + STUDY_ARTICLE.md directly from RAM to Hugging Face
     hf_receipt: Dict[str, object] = {"pushed": False, "reason": "skipped_by_flag"}
@@ -495,6 +505,7 @@ def publish_vol2_ed4_bundle(
         shards = {
             "README.md": build_hf_dataset_card_markdown(summary_stats),
             "STUDY_ARTICLE.md": article_md.encode("utf-8"),
+            "STUDY_ARTICLE_FR.md": article_md_fr.encode("utf-8"),
             "viewer_data/synthetic_cohort_10k.jsonl": encode_jsonl_bytes(study["train_records"]),  # type: ignore[arg-type]
             "viewer_data/consensus_benchmark_5k.jsonl": encode_jsonl_bytes(study["bench_records"]),  # type: ignore[arg-type]
             "viewer_data/scorecard_benchmarks.jsonl": encode_jsonl_bytes(study["consensus_benchmark_5k"]["regimes"]),  # type: ignore[index,arg-type]

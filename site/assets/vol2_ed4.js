@@ -9,8 +9,10 @@
   if (!mount) return;
 
   const prefix = mount.getAttribute("data-prefix") || "../../data";
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
   let STATE = {
     data: null,
+    lang: urlLang === "fr" ? "fr" : "en",
     tab: "chat",
     archFilter: "ALL",
     liveChatConfig: {
@@ -438,21 +440,22 @@
       )
       .join("");
 
+    const isFr = STATE.lang === "fr";
     return `
       <div class="chat-shell">
         <div class="obs-panel">
-          <h3 style="margin-top:0">Interactive Applicant Chat &amp; Prediction Engine</h3>
+          <h3 style="margin-top:0">${isFr ? "Chat Emprunteur &amp; Moteur de Pr&eacute;vision 12 Mois" : "Interactive Applicant Chat &amp; Prediction Engine"}</h3>
           <div id="chatLogBox" class="chat-log">${msgsHtml}</div>
           <div class="chat-chips">
-            <button type="button" class="chat-chip" data-prompt="I am a boutique merchant in Sikasso earning 450,000 XOF/month, 18 months wallet tenure, 40,000 XOF tontine pledge, requesting 100,000 XOF card">Sikasso Merchant</button>
-            <button type="button" class="chat-chip" data-prompt="Je suis salarié à Bamako, revenu 350,000 FCFA par mois, KYC NINA verified, je veux une carte de 200,000 FCFA">Bamako Salaried (FR)</button>
-            <button type="button" class="chat-chip" data-prompt="I am a cotton farmer in Koutiala with 180,000 XOF/month and harvest shock 55%">Koutiala Farmer Shock</button>
-            <button type="button" class="chat-chip" data-prompt="What if I had a SIM swap 4 days ago?">Test SIM-Swap Veto</button>
-            <button type="button" class="chat-chip" data-prompt="Reset fraud telemetry and add 60,000 XOF tontine savings pledge">Reset + Add 60k Pledge</button>
+            <button type="button" class="chat-chip" data-prompt="I am a boutique merchant in Sikasso earning 450,000 XOF/month, 18 months wallet tenure, 40,000 XOF tontine pledge, requesting 100,000 XOF card">${isFr ? "Commer&ccedil;ant Sikasso" : "Sikasso Merchant"}</button>
+            <button type="button" class="chat-chip" data-prompt="Je suis salarié à Bamako, revenu 350,000 FCFA par mois, KYC NINA verified, je veux une carte de 200,000 FCFA">${isFr ? "Salari&eacute; Bamako (FR)" : "Bamako Salaried (FR)"}</button>
+            <button type="button" class="chat-chip" data-prompt="I am a cotton farmer in Koutiala with 180,000 XOF/month and harvest shock 55%">${isFr ? "Choc agricole Koutiala" : "Koutiala Farmer Shock"}</button>
+            <button type="button" class="chat-chip" data-prompt="What if I had a SIM swap 4 days ago?">${isFr ? "Tester Veto SIM-Swap" : "Test SIM-Swap Veto"}</button>
+            <button type="button" class="chat-chip" data-prompt="Reset fraud telemetry and add 60,000 XOF tontine savings pledge">${isFr ? "R&eacute;initialiser + Nantissement 60k" : "Reset + Add 60k Pledge"}</button>
           </div>
           <form id="chatForm" class="chat-form">
-            <input id="chatInput" type="text" placeholder="Describe borrower income (XOF), region, pledge, tenure, or what-if shock..." autocomplete="off" />
-            <button type="submit" class="btn-link btn-primary">Predict &amp; Forecast</button>
+            <input id="chatInput" type="text" placeholder="${isFr ? "D&eacute;crivez le revenu (FCFA), r&eacute;gion, nantissement, anciennet&eacute; ou choc..." : "Describe borrower income (XOF), region, pledge, tenure, or what-if shock..."}" autocomplete="off" />
+            <button type="submit" class="btn-link btn-primary">${isFr ? "Pr&eacute;dire &amp; Pr&eacute;voir" : "Predict &amp; Forecast"}</button>
           </form>
           <details style="margin-top:0.7rem;font-size:0.8rem">
             <summary style="cursor:pointer;font-weight:600">Opt-In Live LLM Narration (0 automatic calls on load)</summary>
@@ -778,15 +781,33 @@
 
   function render() {
     if (!STATE.data) return;
-    const tabs = [
-      ["chat", "1. Chat & Forecast Studio"],
-      ["underwriter", "2. Deterministic Underwriter"],
-      ["consensus", "3. 5,000-Dossier Consensus Lab"],
-      ["graduation", "4. 12-Cycle Graduation"],
-      ["committee", "5. Live 6-Agent Committee"],
-      ["unitecon", "6. WAEMU Unit Economics"],
-      ["lean", "7. Lean 4.36.0 Proof Ledger"],
-    ];
+    const tabs = STATE.lang === "fr"
+      ? [
+          ["chat", "1. Chat & Prévision 12 Mois"],
+          ["underwriter", "2. Noyau Déterministe"],
+          ["consensus", "3. Consensus (5 000 Dossiers)"],
+          ["graduation", "4. Graduation 12 Cycles"],
+          ["committee", "5. Comité 6 Agents (Direct)"],
+          ["unitecon", "6. Économie Unitaire UEMOA"],
+          ["lean", "7. Preuves Lean 4.36.0"],
+        ]
+      : [
+          ["chat", "1. Chat & Forecast Studio"],
+          ["underwriter", "2. Deterministic Underwriter"],
+          ["consensus", "3. 5,000-Dossier Consensus Lab"],
+          ["graduation", "4. 12-Cycle Graduation"],
+          ["committee", "5. Live 6-Agent Committee"],
+          ["unitecon", "6. WAEMU Unit Economics"],
+          ["lean", "7. Lean 4.36.0 Proof Ledger"],
+        ];
+    const langBtn = document.getElementById("langToggleBtn");
+    if (langBtn) {
+      langBtn.textContent = STATE.lang === "fr" ? "English (EN)" : "Français (FR)";
+      langBtn.onclick = () => {
+        STATE.lang = STATE.lang === "fr" ? "en" : "fr";
+        render();
+      };
+    }
     const tabHtml = tabs
       .map(
         ([id, label]) =>

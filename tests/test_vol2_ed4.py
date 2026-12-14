@@ -11,7 +11,12 @@ import numpy as np
 import pytest
 
 from credit_lab import EDITION_ID, HF_REPO_ID, SCHEMA_VERSION
-from credit_lab.application.article_generator import render_broadsheet_html, render_study_markdown
+from credit_lab.application.article_generator import (
+    render_broadsheet_html,
+    render_broadsheet_html_fr,
+    render_study_markdown,
+    render_study_markdown_fr,
+)
 from credit_lab.application.pipeline import (
     run_live_credit_committee,
     run_quantitative_and_consensus_study,
@@ -200,9 +205,14 @@ def test_live_committee_pipeline_with_mock_transport_and_article_gen() -> None:
     }
     md = render_study_markdown(payload)
     html = render_broadsheet_html(payload)
+    md_fr = render_study_markdown_fr(payload)
+    html_fr = render_broadsheet_html_fr(payload)
     assert "The Credit-Invisible Ledger" in md
     assert 'data-page-id="vol-02-no-04"' in html
     assert "window.print()" in html
+    assert "Le Grand Livre des Invisibles du Crédit" in md_fr
+    assert 'data-page-id="vol2-ed4-fr"' in html_fr
+    assert 'lang="fr"' in html_fr
 
 
 def test_lean_proof_package_hygiene() -> None:
