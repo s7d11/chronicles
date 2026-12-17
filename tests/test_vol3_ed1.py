@@ -237,9 +237,9 @@ def test_council_math_phacking_and_kemeny_verdict() -> None:
     assert weights[0] > weights[2]
 
     rankings = [
-        ["F2_KVERITAS_TIERED", "F1_GLASS_BOX_OPEN", "F4_MORATORIUM_HUMAN_FIRST", "F3_VELOCITY_SELF_ATTEST"],
-        ["F2_KVERITAS_TIERED", "F4_MORATORIUM_HUMAN_FIRST", "F1_GLASS_BOX_OPEN", "F3_VELOCITY_SELF_ATTEST"],
-        ["F2_KVERITAS_TIERED", "F1_GLASS_BOX_OPEN", "F3_VELOCITY_SELF_ATTEST", "F4_MORATORIUM_HUMAN_FIRST"],
+        ["F2_KVERITAS_TIERED", "F1_GLASS_BOX_OPEN", "F4_HUMAN_MORATORIUM", "F3_VELOCITY_SELF_ATTEST"],
+        ["F2_KVERITAS_TIERED", "F4_HUMAN_MORATORIUM", "F1_GLASS_BOX_OPEN", "F3_VELOCITY_SELF_ATTEST"],
+        ["F2_KVERITAS_TIERED", "F1_GLASS_BOX_OPEN", "F3_VELOCITY_SELF_ATTEST", "F4_HUMAN_MORATORIUM"],
     ]
     verdict = solve_kemeny_young_verdict(FRAMEWORK_IDS, rankings, [0.4, 0.35, 0.25])
     assert verdict["selected_winner"] == "F2_KVERITAS_TIERED"
@@ -249,7 +249,7 @@ def test_council_math_phacking_and_kemeny_verdict() -> None:
     summary = compute_survival_and_verdict_summary(
         turns=[{"seat_id": "philosopher", "model_id": "gemma-4-31b-it", "trap_verdict": "CAUGHT", "generation": 1}],
         eliminations=[],
-        votes=[{"seat_id": "philosopher", "framework_scores": {"F2_KVERITAS_TIERED": 92.0, "F1_GLASS_BOX_OPEN": 78.0, "F3_VELOCITY_SELF_ATTEST": 30.0, "F4_MORATORIUM_HUMAN_FIRST": 65.0}}],
+        votes=[{"seat_id": "philosopher", "framework_scores": {"F2_KVERITAS_TIERED": 92.0, "F1_GLASS_BOX_OPEN": 78.0, "F3_VELOCITY_SELF_ATTEST": 30.0, "F4_HUMAN_MORATORIUM": 65.0}}],
     )
     assert summary["total_traps_caught"] == 1
     assert summary["kemeny_young_verdict"]["selected_winner"] == "F2_KVERITAS_TIERED"

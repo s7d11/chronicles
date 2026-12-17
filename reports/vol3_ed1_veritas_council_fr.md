@@ -23,7 +23,7 @@ Après avoir délibéré sur **2 / 10** dossiers réels d'intégrité scientifiq
 |---:|---|---:|
 | 1 | **Cadre II : Non-répudiation cryptographique K-Veritas à niveaux et provenance respectueuse de la confidentialité** (`F2_KVERITAS_TIERED`) | 88.40 |
 | 2 | **Cadre I : Ouverture intégrale en boîte de verre (prompts, poids, code et données brutes)** (`F1_GLASS_BOX_OPEN`) | 67.80 |
-| 3 | **F4_HUMAN_MORATORIUM** (`F4_HUMAN_MORATORIUM`) | 55.00 |
+| 3 | **Cadre IV : Précaution morale stricte, moratoire sur la découverte autonome et apprentissage humain protégé** (`F4_HUMAN_MORATORIUM`) | 55.00 |
 | 4 | **Cadre III : Auto-attestation légère orientée vélocité et secrets industriels** (`F3_VELOCITY_SELF_ATTEST`) | 19.50 |
 
 ---

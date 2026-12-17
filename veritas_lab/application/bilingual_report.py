@@ -16,7 +16,7 @@ _FW_TITLES_FR = {
     "F1_GLASS_BOX_OPEN": "Cadre I : Ouverture intégrale en boîte de verre (prompts, poids, code et données brutes)",
     "F2_KVERITAS_TIERED": "Cadre II : Non-répudiation cryptographique K-Veritas à niveaux et provenance respectueuse de la confidentialité",
     "F3_VELOCITY_SELF_ATTEST": "Cadre III : Auto-attestation légère orientée vélocité et secrets industriels",
-    "F4_MORATORIUM_HUMAN_FIRST": "Cadre IV : Précaution morale stricte, moratoire sur la rédaction autonome et apprentissage humain protégé",
+    "F4_HUMAN_MORATORIUM": "Cadre IV : Précaution morale stricte, moratoire sur la découverte autonome et apprentissage humain protégé",
 }
 
 _SEAT_FR = {

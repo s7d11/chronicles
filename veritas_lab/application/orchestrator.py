@@ -142,7 +142,7 @@ class VeritasCouncilOrchestrator:
             '    "F1_GLASS_BOX_OPEN": 0-100,\n'
             '    "F2_KVERITAS_TIERED": 0-100,\n'
             '    "F3_VELOCITY_SELF_ATTEST": 0-100,\n'
-            '    "F4_MORATORIUM_HUMAN_FIRST": 0-100\n'
+            '    "F4_HUMAN_MORATORIUM": 0-100\n'
             "  }\n"
             "}"
         )
