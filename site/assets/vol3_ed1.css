@@ -1,0 +1,475 @@
+/* Volume III, Edition No. 1 — The Veritas Council
+ * Harmonized with Chronicle Light Newsprint / Evening Edition and gemini-frontend-design standards.
+ * Strict 2-font system (Newsreader + Plus Jakarta Sans, tabular-nums), 3-step body scale (>= 14px),
+ * crisp hairline editorial borders, zero nested card cages, explicit brisk transitions.
+ */
+
+:root {
+  --v3-border: var(--rule, #d8d0c0);
+  --v3-surface: var(--paper-alt, #f4efe4);
+  --v3-ink: var(--ink, #1b1917);
+  --v3-muted: var(--ink-muted, #57524b);
+  --v3-accent: #1d4e68;
+  --v3-accent-soft: rgba(29, 78, 104, 0.1);
+  --v3-ok: #1e6241;
+  --v3-warn: #8f4f0e;
+  --v3-danger: #9f2626;
+  --v3-fs-heading: clamp(1.25rem, 2vw, 1.55rem);
+  --v3-fs-body: 1rem;
+  --v3-fs-sm: 0.875rem;
+}
+
+[data-theme="evening"] {
+  --v3-accent: #7ab3cf;
+  --v3-accent-soft: rgba(122, 179, 207, 0.14);
+  --v3-ok: #68c191;
+  --v3-warn: #e0a958;
+  --v3-danger: #e47d7d;
+}
+
+.v3-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial lead & wide stage opener */
+.v3-hero {
+  border-bottom: 1px solid var(--v3-border);
+  padding: 1.5rem 0 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.v3-hero h2 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.85rem;
+  max-width: 28ch;
+}
+
+.v3-hero-deck {
+  font-size: var(--v3-fs-body);
+  line-height: 1.62;
+  color: var(--v3-muted);
+  max-width: 66ch;
+  margin: 0 0 1.25rem;
+}
+
+.v3-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.v3-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: var(--v3-fs-sm);
+  font-weight: 600;
+  color: var(--v3-ink);
+  background: transparent;
+  border: 1px solid var(--v3-border);
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.v3-btn:hover {
+  border-color: var(--v3-ink);
+  background: var(--v3-surface);
+}
+
+.v3-btn-primary {
+  background: var(--v3-accent);
+  border-color: var(--v3-accent);
+  color: #fbf8f1;
+}
+
+[data-theme="evening"] .v3-btn-primary {
+  color: #161412;
+}
+
+.v3-btn-primary:hover {
+  opacity: 0.92;
+  background: var(--v3-accent);
+  border-color: var(--v3-accent);
+}
+
+.v3-btn[aria-pressed="true"] {
+  background: var(--v3-accent-soft);
+  border-color: var(--v3-accent);
+  color: var(--v3-accent);
+}
+
+/* Ledger strip (flat hairline grid, no nested boxes) */
+.v3-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  border-top: 1px solid var(--v3-border);
+  border-bottom: 1px solid var(--v3-border);
+  margin: 1.5rem 0 2rem;
+}
+
+.v3-metric {
+  padding: 0.95rem 1rem;
+  border-right: 1px solid var(--v3-border);
+}
+
+.v3-metric:last-child {
+  border-right: none;
+}
+
+.v3-metric-label {
+  font-size: var(--v3-fs-sm);
+  color: var(--v3-muted);
+  margin-bottom: 0.25rem;
+}
+
+.v3-metric-val {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: var(--v3-fs-heading);
+  font-weight: 600;
+  color: var(--v3-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Broadsheet sections */
+.v3-section {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--v3-border);
+}
+
+.v3-section:last-of-type {
+  border-bottom: none;
+}
+
+.v3-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.v3-section h3 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: var(--v3-fs-heading);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.v3-prose {
+  font-size: var(--v3-fs-body);
+  line-height: 1.65;
+  max-width: 65ch;
+  margin: 0 0 1rem;
+}
+
+.v3-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Data tables */
+.v3-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.v3-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--v3-fs-sm);
+}
+
+.v3-table th,
+.v3-table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--v3-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.v3-table th {
+  font-weight: 600;
+  color: var(--v3-muted);
+  border-bottom: 2px solid var(--v3-border);
+}
+
+.v3-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Semantic status text (no decorative pill chrome) */
+.v3-status-ok {
+  color: var(--v3-ok);
+  font-weight: 600;
+}
+
+.v3-status-warn {
+  color: var(--v3-warn);
+  font-weight: 600;
+}
+
+.v3-status-danger {
+  color: var(--v3-danger);
+  font-weight: 600;
+}
+
+/* Framework bar rows */
+.v3-bar-row {
+  margin-bottom: 0.85rem;
+}
+
+.v3-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--v3-fs-sm);
+  margin-bottom: 0.3rem;
+}
+
+.v3-bar-track {
+  height: 8px;
+  background: var(--v3-surface);
+  border: 1px solid var(--v3-border);
+  overflow: hidden;
+}
+
+.v3-bar-fill {
+  height: 100%;
+  background: var(--v3-accent);
+  transition: width 220ms ease;
+}
+
+/* Interactive p-hacking calculator & K-Veritas receipt verifier */
+.v3-workbench {
+  border-top: 1px solid var(--v3-border);
+  border-bottom: 1px solid var(--v3-border);
+  padding: 1.1rem 0;
+  margin-top: 0.75rem;
+}
+
+.v3-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+  font-size: var(--v3-fs-sm);
+}
+
+.v3-control-row input[type="range"] {
+  width: 180px;
+  accent-color: var(--v3-accent);
+}
+
+.v3-hash-box {
+  font-size: var(--v3-fs-sm);
+  line-height: 1.5;
+  padding: 0.85rem 1rem;
+  background: var(--v3-surface);
+  border: 1px solid var(--v3-border);
+  word-break: break-all;
+}
+
+/* 3D Council Stage Page (`council.html`) */
+.v3-stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--v3-border);
+}
+
+.v3-clock-readout {
+  font-size: var(--v3-fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--v3-ink);
+}
+
+.v3-chamber-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+  gap: 1.25rem;
+  margin-top: 1rem;
+  align-items: start;
+}
+
+.v3-canvas-frame {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  border: 1px solid var(--v3-border);
+  background: var(--v3-surface);
+  overflow: hidden;
+}
+
+.v3-canvas-mount {
+  width: 100%;
+  height: 100%;
+}
+
+.v3-stage-overlay-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--v3-border);
+  font-size: var(--v3-fs-sm);
+}
+
+.v3-roster-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--v3-border);
+  border-bottom: 1px solid var(--v3-border);
+  margin: 0.9rem 0;
+}
+
+.v3-seat-cell {
+  padding: 0.7rem 0.75rem;
+  border-right: 1px solid var(--v3-border);
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.v3-seat-cell:last-child {
+  border-right: none;
+}
+
+.v3-seat-cell:hover,
+.v3-seat-cell.is-speaking {
+  background: var(--v3-accent-soft);
+}
+
+.v3-seat-role {
+  font-size: var(--v3-fs-sm);
+  color: var(--v3-muted);
+}
+
+.v3-seat-name {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: var(--v3-fs-body);
+  font-weight: 600;
+  margin: 0.15rem 0;
+}
+
+.v3-seat-meta {
+  font-size: var(--v3-fs-sm);
+  color: var(--v3-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Right-hand transcript & inspection column */
+.v3-console {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.v3-turn-spotlight {
+  padding: 0.95rem 1rem;
+  background: var(--v3-surface);
+  border: 1px solid var(--v3-border);
+}
+
+.v3-turn-spotlight h4 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: var(--v3-fs-heading);
+  margin: 0 0 0.35rem;
+}
+
+.v3-turn-speech {
+  font-size: var(--v3-fs-body);
+  line-height: 1.6;
+  margin: 0.6rem 0;
+}
+
+.v3-feed-list {
+  max-height: 290px;
+  overflow-y: auto;
+  border-top: 1px solid var(--v3-border);
+}
+
+.v3-feed-item {
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--v3-border);
+  font-size: var(--v3-fs-sm);
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.v3-feed-item:hover,
+.v3-feed-item.is-selected {
+  background: var(--v3-surface);
+}
+
+/* Swap & custom GLB dialog */
+.v3-modal {
+  border: 1px solid var(--v3-border);
+  background: var(--paper, #fbf8f1);
+  color: var(--v3-ink);
+  padding: 1.25rem;
+  max-width: 480px;
+  width: 92vw;
+}
+
+.v3-modal::backdrop {
+  background: rgba(20, 18, 16, 0.45);
+}
+
+.v3-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.8rem;
+  font-size: var(--v3-fs-sm);
+}
+
+.v3-field input,
+.v3-field select,
+.v3-field textarea {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: var(--v3-fs-sm);
+  padding: 0.48rem 0.6rem;
+  border: 1px solid var(--v3-border);
+  background: var(--v3-surface);
+  color: var(--v3-ink);
+}
+
+@media (max-width: 980px) {
+  .v3-two-col,
+  .v3-chamber-layout {
+    grid-template-columns: 1fr;
+  }
+  .v3-roster-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v3-canvas-frame {
+    height: 400px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-btn,
+  .v3-bar-fill,
+  .v3-seat-cell,
+  .v3-feed-item {
+    transition: none;
+  }
+}

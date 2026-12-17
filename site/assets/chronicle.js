@@ -236,6 +236,9 @@
       if (filter === "vol2") {
         return list.filter((ed) => ed.is_edition && String(ed.id || "").startsWith("vol-02-"));
       }
+      if (filter === "vol3") {
+        return list.filter((ed) => ed.is_edition && String(ed.id || "").startsWith("vol-03-"));
+      }
       if (filter === "observatories") {
         return list.filter((ed) => !ed.is_edition);
       }

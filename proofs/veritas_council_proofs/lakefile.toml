@@ -1,0 +1,6 @@
+name = "veritas_council_proofs"
+version = "0.1.0"
+defaultTargets = ["VeritasProofs"]
+
+[[lean_lib]]
+name = "VeritasProofs"

@@ -1,5 +1,53 @@
 [
   {
+    "id": "vol-03-no-01",
+    "short_title": "Vol. III · No. 1",
+    "issue_num": 15,
+    "is_edition": true,
+    "parent_edition": null,
+    "vol_issue": "VOL. III · NO. 1",
+    "date": "2026-12-17",
+    "title": "Vol. III, No. 1: The Veritas Council — Scientific Merit, Integrity & Experiment Nonrepudiation in the Age of LLMs",
+    "summary": "Five founding constituencies (Philosopher, Politician, Entrepreneur, Clergy, Young Aspiring Student) debate ten real 2024–2026 scientific integrity crises across a 10-hour live council anchored in kveritas.org cryptographic experiment nonrepudiation. Every turn seals prompts, decoding parameters, and runtime metadata into a browser-verifiable SHA-256 chain; out-of-reach hidden integrity puzzles eliminate models that endorse fabricated clauses and spawn unlimited directed replacements; archived to s7d11/chronicles-vol3-ed1-veritas with 6 Lean 4.36.0 proofs and bilingual EN/FR verdict reports.",
+    "url": "editions/vol-03-no-01/index.html",
+    "kind": "Vol. III Lead",
+    "tagCls": "api",
+    "builds_on": [
+      {
+        "id": "vol-02-no-04",
+        "note": "Advances Vol. II, No. 4's multi-provider Adaption Labs + NVIDIA Build committee deliberation, zero-local-disk Hugging Face streaming, and Lean 4.36.0 formal verification into global scientific reproducibility and kveritas.org cryptographic experiment nonrepudiation."
+      },
+      {
+        "id": "vol-02-no-03",
+        "note": "Extends Vol. II, No. 3's Cooke/merit-weighted Kemeny-Young Condorcet rank aggregation and Kendall's W concordance testing into an adversarial hidden-trap survival council."
+      },
+      {
+        "id": "vol-01-no-07",
+        "note": "Evolves Vol. I, No. 7's 10h+ Railway live SSE architecture and Three.js interactive staging into a rigged 3D humanoid Veritas Council Chamber with swappable personas and browser-side Web Crypto SHA-256 verification."
+      }
+    ]
+  },
+  {
+    "id": "vol3-ed1-council",
+    "short_title": "3D Veritas Chamber",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-03-no-01",
+    "vol_issue": "3D VERITAS CHAMBER",
+    "date": "2026-12-17",
+    "title": "Vol. III, No. 1 Interactive 3D Human Council Chamber & Live 10-Hour Stream",
+    "summary": "Three.js architectural council chamber with five seated MIT-licensed rigged 3D humanoid chairs (three-ws/avatars mirrored on Hugging Face), swappable personas, custom local .glb drop-in, static-first replay scrubber, opt-in 10-hour Railway SSE live stream, and client-side Web Crypto SHA-256 receipt verification.",
+    "url": "editions/vol-03-no-01/council.html",
+    "kind": "3D Council",
+    "tagCls": "slm",
+    "builds_on": [
+      {
+        "id": "vol-03-no-01",
+        "note": "Interactive 3D council chamber companion for Vol. III · Edition No. 1."
+      }
+    ]
+  },
+  {
     "id": "vol-02-no-04",
     "short_title": "Vol. II · No. 4",
     "issue_num": 14,
@@ -10,7 +58,7 @@
     "title": "Vol. II, No. 4: The Credit-Invisible Ledger — Agentic Zero-History Credit Underwriting & Revolving Card Architecture for Mali",
     "summary": "Institutional credit-underwriting and revolving-card model for Mali's >95% credit-invisible majority under BCEAO Decision No. 19 (14.0% Bank TEG / 24.0% SFD TEG, effective June 1, 2026). Benchmarks 15,000 synthetic Malian applicants (10,000 train + 5,000 held-out consensus benchmark), a Two-Tier SFD-to-Bank graduation ladder via positive BIC-UEMOA reporting, a 6-agent Neuro-Symbolic Credit Committee (Adaption Labs + NVIDIA Build, +45.74% RAROC, 0.00% fraud/usury leakage), 8 Lean 4.36.0 proofs, and zero-local-disk archival to s7d11/chronicles-vol2-ed4-credit-mali.",
     "url": "editions/vol-02-no-04/index.html",
-    "kind": "Vol. II Lead",
+    "kind": "Vol. II Archive",
     "tagCls": "api",
     "builds_on": [
       {

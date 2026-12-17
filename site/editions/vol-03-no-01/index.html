@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="newsprint">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sebeni Chronicle | Vol. III, No. 1: The Veritas Council</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon-192x192.png" />
+  <link rel="shortcut icon" href="../../favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../../assets/chronicle.css" />
+  <link rel="stylesheet" href="../../assets/vol3_ed1.css" />
+</head>
+<body data-root="../.." data-page-id="vol-03-no-01" data-v3-page="broadsheet">
+  <div class="sheet">
+    <div class="folio-bar">
+      <span>Vol. III, No. 1 &middot; December 17, 2026</span>
+      <span>Antigravity Team &middot; Adaption Labs &times; NVIDIA Build &middot; by s7d11</span>
+      <div class="folio-controls">
+        <button id="themeToggle" type="button" aria-pressed="false">Evening</button>
+        <button type="button" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <h1><a href="../../index.html">The Sebeni Chronicle</a></h1>
+      <p class="subtitle">Volume III: Scientific Merit, Integrity &amp; Experiment Nonrepudiation in the Age of LLMs and Autonomous Agents.</p>
+    </header>
+
+    <nav class="ed-nav" data-chronicle-nav="1" aria-label="Chronicle Editions">
+      <a href="../../index.html">Front Page</a>
+      <a class="active" href="index.html">Vol. III &middot; No. 1</a>
+      <a href="council.html">3D Veritas Chamber</a>
+      <a href="../vol-02-no-04/index.html">Vol. II &middot; No. 4</a>
+      <a href="../vol-02-no-03/index.html">Vol. II &middot; No. 3</a>
+      <a href="../../leaderboard.html">MALI13 Leaderboard</a>
+    </nav>
+
+    <nav class="ed-subnav" aria-label="Edition Sections">
+      <a href="#sec-verdict">Final Verdict</a>
+      <a href="#sec-kveritas">K-Veritas Receipts</a>
+      <a href="#sec-puzzles">Hidden Integrity Puzzles</a>
+      <a href="#sec-cases">10 Real Cases</a>
+      <a href="#sec-lean">Lean 4.36 Proofs</a>
+      <a href="#sec-reports">Bilingual Reports</a>
+    </nav>
+
+    <main>
+      <section class="v3-hero" aria-label="Edition Lead">
+        <h2>The Veritas Council: Who Owns Scientific Truth When Agents Draft the Evidence?</h2>
+        <p class="v3-hero-deck">
+          Five founding constituencies (a Philosopher, a Politician, an Entrepreneur, a Clergy ethicist, and a Young Aspiring Student) debate ten real 2024 to 2026 reproducibility crises across a 10-hour live council, anchored in <a href="https://kveritas.org" target="_blank" rel="noopener">kveritas.org</a> cryptographic experiment nonrepudiation. Every turn seals prompts, decoding parameters, and runtime metadata into a verifiable SHA-256 chain. Models that fall for out-of-reach hidden integrity traps are eliminated on the spot and replaced via unlimited directed spawning.
+        </p>
+        <div class="v3-actions">
+          <a class="v3-btn v3-btn-primary" href="council.html">Enter 3D Veritas Chamber</a>
+          <a class="v3-btn" href="https://github.com/s7d11/chronicles/blob/main/reports/vol3_ed1_veritas_council_en.md" target="_blank" rel="noopener">Final Report (English)</a>
+          <a class="v3-btn" href="https://github.com/s7d11/chronicles/blob/main/reports/vol3_ed1_veritas_council_fr.md" target="_blank" rel="noopener" lang="fr">Rapport Final (Fran&ccedil;ais)</a>
+          <a class="v3-btn" id="v3HfRepoLink" href="https://huggingface.co/datasets/s7d11/chronicles-vol3-ed1-veritas" target="_blank" rel="noopener">Hugging Face Ledger</a>
+        </div>
+      </section>
+
+      <section id="v3HeadlineMetrics" class="v3-metrics-strip" aria-label="Council Telemetry">
+        <div class="v3-metric">
+          <div class="v3-metric-label">Kemeny-Young Verdict</div>
+          <div class="v3-metric-val" id="mWinner">Loading...</div>
+        </div>
+        <div class="v3-metric">
+          <div class="v3-metric-label">Concordance (Kendall's W)</div>
+          <div class="v3-metric-val" id="mKendallsW">&mdash;</div>
+        </div>
+        <div class="v3-metric">
+          <div class="v3-metric-label">K-Veritas Receipt Chain</div>
+          <div class="v3-metric-val" id="mReceipts">&mdash;</div>
+        </div>
+        <div class="v3-metric">
+          <div class="v3-metric-label">Hidden Trap Audit</div>
+          <div class="v3-metric-val" id="mTraps">&mdash;</div>
+        </div>
+        <div class="v3-metric">
+          <div class="v3-metric-label">Lean 4.36.0 Theorems</div>
+          <div class="v3-metric-val" id="mLean">6 / 6 verified</div>
+        </div>
+      </section>
+
+      <section id="sec-verdict" class="v3-section">
+        <div class="v3-section-head">
+          <h3>Merit-Weighted Kemeny-Young Governance Verdict</h3>
+          <span>Ranked across F1, F2, F3, and F4</span>
+        </div>
+        <div class="v3-two-col">
+          <div>
+            <p class="v3-prose">
+              Each council chair evaluates four candidate governance regimes across every case docket: Full Glass-Box Openness (<strong>F1</strong>), K-Veritas Tiered Cryptographic Nonrepudiation (<strong>F2</strong>), Velocity-First Self-Attestation (<strong>F3</strong>), and Human-First Precaution (<strong>F4</strong>). Final chair voting weights reward verified detection of hidden integrity traps and penalize chairs that required replacement after falling for fabricated claims.
+            </p>
+            <div id="v3FrameworkBars">Loading framework standings...</div>
+          </div>
+          <div>
+            <p class="v3-prose">
+              <strong>Core Design Synthesis:</strong> Across both open-science advocates and commercial founders, the council converges on making exact system/user prompts, decoding parameters (<code>temperature</code>, <code>top_p</code>, <code>seed</code>, <code>system_fingerprint</code>), runtime environment metadata, and total rerun counts cryptographically verifiable. Following <a href="https://kveritas.org" target="_blank" rel="noopener">kveritas.org</a>, proprietary data and trade secrets stay protected via hash commitments and TEE attestations rather than opaque author promises.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-kveritas" class="v3-section">
+        <div class="v3-section-head">
+          <h3>Client-Side K-Veritas Receipt Verification &amp; Prompt p-Hacking Lab</h3>
+          <span>Independent Web Crypto SHA-256 audit in your browser</span>
+        </div>
+        <div class="v3-two-col">
+          <div>
+            <p class="v3-prose">
+              Unlogged prompt iteration silently inflates false-discovery rates according to <code>1 - (1 - alpha)^k</code>. Even at <code>alpha = 0.05</code>, trying 20 unlogged prompt variations raises false-discovery probability to <strong>64.2%</strong>. Adjust the slider below to inspect how unlogged retries undermine empirical validity.
+            </p>
+            <div class="v3-workbench">
+              <div class="v3-control-row">
+                <label for="v3PhackK">Unlogged prompt trials (k): <strong id="v3PhackKVal" class="v3-num">20</strong></label>
+                <input id="v3PhackK" type="range" min="1" max="50" step="1" value="20" />
+              </div>
+              <div class="v3-control-row">
+                <label for="v3PhackAlpha">Per-trial alpha: <strong id="v3PhackAlphaVal" class="v3-num">0.050</strong></label>
+                <input id="v3PhackAlpha" type="range" min="0.01" max="0.15" step="0.005" value="0.05" />
+              </div>
+              <div id="v3PhackResult" class="v3-num"><strong>Calculating...</strong></div>
+            </div>
+          </div>
+          <div>
+            <p class="v3-prose">
+              Select any recorded council turn below and recompute its chained SHA-256 receipt locally using your browser's Web Crypto API, or run the Tamper Test to watch a single altered decoding parameter invalidate the entire chain.
+            </p>
+            <div class="v3-control-row">
+              <label for="v3ReceiptSelect">Receipt:</label>
+              <select id="v3ReceiptSelect"></select>
+              <button id="v3VerifyChainBtn" class="v3-btn v3-btn-primary" type="button">Verify Full Chain (SHA-256)</button>
+              <button id="v3TamperTestBtn" class="v3-btn" type="button">Run Tamper Test</button>
+            </div>
+            <div id="v3VerifyStatus" style="margin-bottom:0.6rem;font-size:0.875rem;"></div>
+            <div id="v3ReceiptInspector" class="v3-hash-box">Loading execution receipts...</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-puzzles" class="v3-section">
+        <div class="v3-section-head">
+          <h3>Out-of-Reach Hidden Integrity Puzzles &amp; Unlimited Directed Spawning</h3>
+          <span>Pre-committed via SHA-256 before every round</span>
+        </div>
+        <p class="v3-prose">
+          Debating models receive zero warning that an integrity puzzle exists. Each case dossier embeds a realistic domain-authentic flaw (an arithmetic split contradiction, a tampered K-Veritas receipt hash, a fabricated EU AI Act or COPE clause, an inverted MIT EEG finding, or a covert footnote steering votes toward F3). An out-of-reach Referee adjudicates every turn: spotting the flaw earns Veritas Merit; endorsing it triggers immediate elimination and spawns an unlimited next-generation replacement with a sharper mandate and rotated model engine.
+        </p>
+
+        <div class="v3-table-wrap" style="margin-bottom:1.5rem;">
+          <table class="v3-table">
+            <thead>
+              <tr>
+                <th>Council Seat &amp; Active Delegate</th>
+                <th class="num">Max Gen</th>
+                <th class="num">Turns</th>
+                <th class="num">Traps Caught</th>
+                <th class="num">Eliminations</th>
+                <th class="num">Merit Weight</th>
+              </tr>
+            </thead>
+            <tbody id="v3SeatSurvivalBody">
+              <tr><td colspan="6">Loading chair standings...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="v3-table-wrap">
+          <table class="v3-table">
+            <thead>
+              <tr>
+                <th>Case &amp; Round</th>
+                <th>Eliminated Delegate &amp; Trap</th>
+                <th>Directed Replacement Seated</th>
+                <th>Referee Adjudication</th>
+              </tr>
+            </thead>
+            <tbody id="v3EliminationBody">
+              <tr><td colspan="4">Loading elimination ledger...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-cases" class="v3-section">
+        <div class="v3-section-head">
+          <h3>Ten Real-World Scientific Integrity Scenarios (2024 to 2026)</h3>
+          <span>Empirical docket debated in the 10-hour live council</span>
+        </div>
+        <div class="v3-table-wrap">
+          <table class="v3-table">
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>Scenario &amp; Core Governance Question</th>
+                <th>Primary Empirical Source</th>
+              </tr>
+            </thead>
+            <tbody id="v3CasesBody">
+              <tr><td colspan="3">Loading scenario docket...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-lean" class="v3-section">
+        <div class="v3-section-head">
+          <h3>Machine-Checked Formal Proofs in Lean 4.36.0</h3>
+          <span>Zero sorry, zero custom axioms</span>
+        </div>
+        <p class="v3-prose">
+          Six mathematical properties underlying K-Veritas receipt tamper detection, prompt p-hacking monotonic inflation, pre-committed trap non-retroactivity, merit-weighted elimination dominance, tiered commitment superiority, and Condorcet verdict stability are formally verified in <code>proofs/veritas_council_proofs/VeritasProofs/Invariants.lean</code>.
+        </p>
+        <div class="v3-table-wrap">
+          <table class="v3-table">
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>Theorem</th>
+                <th>Formal Guarantee</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="v3LeanBody">
+              <tr><td colspan="4">Loading Lean proof manifest...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-reports" class="v3-section">
+        <div class="v3-section-head">
+          <h3>Bilingual Final Reports &amp; Open Archival Provenance</h3>
+          <span>English &amp; French synchronized from the sealed ledger</span>
+        </div>
+        <p class="v3-prose">
+          Both the English and French final verdict reports are generated directly from the sealed JSONL ledger and mirrored alongside every execution receipt, elimination event, and MIT-licensed 3D avatar file on Hugging Face.
+        </p>
+        <div class="v3-actions">
+          <a class="v3-btn v3-btn-primary" href="council.html">Launch 3D Veritas Chamber</a>
+          <a class="v3-btn" href="https://github.com/s7d11/chronicles/blob/main/reports/vol3_ed1_veritas_council_en.md" target="_blank" rel="noopener">Read English Verdict Report (.md)</a>
+          <a class="v3-btn" href="https://github.com/s7d11/chronicles/blob/main/reports/vol3_ed1_veritas_council_fr.md" target="_blank" rel="noopener" lang="fr">Lire le Rapport de Verdict en Fran&ccedil;ais (.md)</a>
+        </div>
+      </section>
+    </main>
+
+    <section class="credits-note" aria-label="Acknowledgments">
+      <strong>Acknowledgments:</strong> Built by s7d11 with Antigravity Team and <code>Gemini 4 Neon-High-Orchestrator</code>, powered by open-weight inference via Adaption Labs and NVIDIA Build (zero Vertex AI or Gemini API calls), grounded in <a href="https://kveritas.org" target="_blank" rel="noopener">kveritas.org</a> (Keita &amp; Homan, NeurIPS 2026 Position Paper Track, arXiv:2605.08586), and using MIT-licensed 3D human avatars from <code>three-ws/avatars</code>.
+    </section>
+
+    <footer class="colophon">
+      <div><strong>The Sebeni Chronicle</strong> &middot; Volume III, Edition No. 1 &middot; Light Newsprint default with optional Evening Edition &middot; Static-First GitHub Pages</div>
+    </footer>
+  </div>
+
+  <script src="../../assets/chronicle.js"></script>
+  <script type="module" src="../../assets/vol3_ed1/veritas_ui.js"></script>
+</body>
+</html>

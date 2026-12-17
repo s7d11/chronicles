@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="newsprint">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Veritas Council 3D Chamber | Vol. III, No. 1</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon-192x192.png" />
+  <link rel="shortcut icon" href="../../favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../../assets/chronicle.css" />
+  <link rel="stylesheet" href="../../assets/vol3_ed1.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body data-root="../.." data-page-id="vol3-ed1-council" data-v3-page="council" data-fullscreen="1">
+  <div class="sheet">
+    <div class="folio-bar">
+      <span>Vol. III, No. 1 &middot; Interactive 3D Veritas Chamber</span>
+      <span>Five Swappable Chairs &middot; Out-of-Reach Integrity Puzzles &middot; K-Veritas Receipts</span>
+      <div class="folio-controls">
+        <button id="themeToggle" type="button" aria-pressed="false">Evening</button>
+      </div>
+    </div>
+
+    <nav class="ed-nav" data-chronicle-nav="1" aria-label="Chronicle Editions">
+      <a href="../../index.html">Front Page</a>
+      <a href="index.html">Vol. III &middot; No. 1</a>
+      <a class="active" href="council.html">3D Veritas Chamber</a>
+      <a href="../vol-02-no-04/index.html">Vol. II &middot; No. 4</a>
+      <a href="../../leaderboard.html">MALI13 Leaderboard</a>
+    </nav>
+
+    <main>
+      <div class="v3-stage-toolbar">
+        <div class="v3-clock-readout" id="v3ClockReadout">Loading Veritas Chamber snapshot...</div>
+        <div class="v3-actions">
+          <button id="v3PlayReplayBtn" class="v3-btn" type="button" aria-pressed="false">Play Replay</button>
+          <button id="v3LoadGlbBtn" class="v3-btn" type="button" aria-pressed="false">Load Rigged 3D Human GLBs</button>
+          <button id="v3ChamberVerifyBtn" class="v3-btn" type="button">Verify SHA-256 Chain</button>
+          <button id="v3ConnectLiveBtn" class="v3-btn v3-btn-primary" type="button" aria-pressed="false">Connect Live 10h Stream</button>
+        </div>
+      </div>
+
+      <div class="v3-stage-overlay-bar">
+        <div class="v3-actions">
+          <span>Camera:</span>
+          <button class="v3-btn" type="button" data-cam-preset="overview">Chamber Overview</button>
+          <button class="v3-btn" type="button" data-cam-preset="speaker">Active Speaker</button>
+          <button class="v3-btn" type="button" data-cam-preset="student">Student POV</button>
+          <button class="v3-btn" type="button" data-cam-preset="overhead">Overhead Table</button>
+        </div>
+        <div id="v3StageStatus" class="v3-seat-meta">Static-first replay ready (0 automatic external requests on load). Click any seated figure to swap persona or drop a custom .glb.</div>
+      </div>
+
+      <section class="v3-chamber-layout" aria-label="3D Council Stage and Live Transcript">
+        <div>
+          <div class="v3-canvas-frame">
+            <div id="v3CanvasMount" class="v3-canvas-mount" aria-label="Three.js 3D Veritas Council Chamber"></div>
+          </div>
+
+          <div id="v3RosterStrip" class="v3-roster-strip" aria-label="Five Seated Council Chairs">
+            <div class="v3-seat-cell">Loading chairs...</div>
+          </div>
+        </div>
+
+        <aside class="v3-console" aria-label="Debate Spotlight and Turn Ledger">
+          <div id="v3TurnSpotlight" class="v3-turn-spotlight">
+            <h4>Initializing Council Chamber...</h4>
+            <p class="v3-turn-speech">Loading sealed interventions and K-Veritas execution receipts.</p>
+          </div>
+
+          <div>
+            <div class="v3-section-head" style="margin-bottom:0.4rem;">
+              <h3>Chamber Interventions</h3>
+              <a class="v3-btn" href="index.html">Read Full Verdict Broadsheet</a>
+            </div>
+            <div id="v3TurnFeed" class="v3-feed-list"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="v3SwapModal" class="v3-modal">
+      <form id="v3SwapForm">
+        <h3 id="v3SwapSeatTitle" style="margin-top:0;font-family:'Newsreader',Georgia,serif;">Swap Persona or 3D Avatar</h3>
+        <p style="font-size:0.875rem;color:var(--v3-muted);margin-top:0;">
+          Customize this chair's delegate identity, attire color, or load any local humanoid <code>.glb</code> model directly onto the seated 3D rig.
+        </p>
+        <div class="v3-field">
+          <label for="v3SwapName">Delegate Name</label>
+          <input id="v3SwapName" type="text" required />
+        </div>
+        <div class="v3-field">
+          <label for="v3SwapTitle">Title &amp; Specialty</label>
+          <input id="v3SwapTitle" type="text" required />
+        </div>
+        <div class="v3-field">
+          <label for="v3SwapColor">Attire Accent Color</label>
+          <input id="v3SwapColor" type="color" value="#2b4257" />
+        </div>
+        <div class="v3-field">
+          <label for="v3SwapGlbFile">Optional Custom Rigged Humanoid (.glb)</label>
+          <input id="v3SwapGlbFile" type="file" accept=".glb" />
+        </div>
+        <div class="v3-actions" style="justify-content:flex-end;margin-top:1rem;">
+          <button id="v3CloseSwapBtn" class="v3-btn" type="button">Cancel</button>
+          <button class="v3-btn v3-btn-primary" type="submit">Apply Swap</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="colophon">
+      <div><strong>The Sebeni Chronicle</strong> &middot; 3D Veritas Council Chamber &middot; MIT-licensed 3D avatars from <code>three-ws/avatars</code> mirrored on Hugging Face</div>
+    </footer>
+  </div>
+
+  <script src="../../assets/chronicle.js"></script>
+  <script type="module" src="../../assets/vol3_ed1/veritas_ui.js"></script>
+</body>
+</html>
