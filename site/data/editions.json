@@ -1,5 +1,73 @@
 [
   {
+    "id": "vol-02-no-05",
+    "short_title": "Vol. II · No. 5",
+    "issue_num": 16,
+    "is_edition": true,
+    "parent_edition": null,
+    "vol_issue": "VOL. II · NO. 5",
+    "date": "2026-12-24",
+    "title": "Vol. II, No. 5: The Bamako Terminal — Mali Corporate Intelligence, OHADA Legal-Form Verification & Agentic Citizen Investment Rationality",
+    "summary": "Bloomberg-style Mali Corporate & Market Mini-Terminal and 4-regime Agentic Citizen Investment Rationality Benchmark combining live BRVM equities (BOAM + WAEMU peers), 24 live État du Mali (EOM) sovereign bonds (0% IRVM), 17 live GLEIF LEI Malian corporations, OpenSanctions World Bank debarments, and SHA-256 provenance receipts across Malian institutional portals. Evaluates an Adaption Labs + NVIDIA Build 6-agent Investment Advisory Committee fused with a deterministic OHADA AUSCGIE & BRVM fiduciary kernel across 60 stratified citizen scenarios and 8 adversarial fraud/legal trap cases, archived zero-local-disk to s7d11/chronicles-vol2-ed5-bamako-terminal.",
+    "url": "editions/vol-02-no-05/index.html",
+    "kind": "Vol. II Lead",
+    "tagCls": "api",
+    "builds_on": [
+      {
+        "id": "vol-02-no-04",
+        "note": "Extends Vol. II, No. 4's Neuro-Symbolic 6-agent Adaption Labs + NVIDIA Build committee, WAEMU financial-inclusion baselines, and bilingual EN/FR broadsheet architecture from retail credit underwriting to Mali corporate intelligence and citizen investment protection."
+      },
+      {
+        "id": "vol-02-no-03",
+        "note": "Builds on Vol. II, No. 3's zero-local-disk scraping of official Malian portals (BVG, ITIE, ARMDS, SGG) and sovereign debt telemetry by integrating live BRVM EOM sovereign bond yields and GLEIF LEI corporate registries."
+      },
+      {
+        "id": "vol-02-no-02",
+        "note": "Advances Vol. II, No. 2's multi-provider Sahelian civic deliberation into a fiduciary investment advisory benchmark protecting Malian citizens against unlicensed fraud and OHADA legal-form traps."
+      }
+    ]
+  },
+  {
+    "id": "vol2-ed5-fr",
+    "short_title": "Vol. II · N° 5 (FR)",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-02-no-05",
+    "vol_issue": "VOL. II · N° 5 (FR)",
+    "date": "2026-12-24",
+    "title": "Vol. II, N° 5 (Français) : Le Terminal de Bamako — Intelligence Corporate Malienne, Vérification OHADA et Rationalité d'Investissement Agentique",
+    "summary": "Édition française complète et prête à imprimer du Vol. II, N° 5 : collecte en direct BRVM (BOAM + 24 obligations souveraines EOM État du Mali à 0 % IRVM), 17 sociétés maliennes GLEIF LEI, garde-fous juridiques OHADA AUSCGIE, benchmark de rationalité en 4 régimes (Adaption Labs + NVIDIA Build) et audit des 8 pièges adversariaux.",
+    "url": "editions/vol-02-no-05/fr.html",
+    "kind": "Édition Française",
+    "tagCls": "api",
+    "builds_on": [
+      {
+        "id": "vol-02-no-05",
+        "note": "Version française complète (web & impression PDF) du Vol. II, N° 5 générée directement depuis les résultats scellés."
+      }
+    ]
+  },
+  {
+    "id": "vol2-ed5-terminal",
+    "short_title": "Bamako Terminal",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-02-no-05",
+    "vol_issue": "BAMAKO TERMINAL",
+    "date": "2026-12-24",
+    "title": "Vol. II, No. 5 Fullscreen Bloomberg-Style Bamako Mini-Terminal & Citizen Investment Advisor",
+    "summary": "Fullscreen Light Newsprint / Evening Edition Bloomberg-style Mali corporate and market terminal featuring a clickable BRVM & EOM ticker tape, keyboard <GO> command bar (BOAM, EOM, OHADA SA/SAS/SARL/GIE, TRAPS, ADVISOR, BENCH, SOURCES), OHADA AUSCGIE statutory tear-sheets, interactive Citizen Investment Advisor with IRVM & SGI fee math, 4-regime rationality scoreboard, and 17-portal SHA-256 provenance ledger.",
+    "url": "editions/vol-02-no-05/terminal.html",
+    "kind": "Market Terminal",
+    "tagCls": "sebeni",
+    "builds_on": [
+      {
+        "id": "vol-02-no-05",
+        "note": "Fullscreen interactive Bloomberg-style Mali corporate intelligence terminal and citizen advisor companion for Vol. II · Edition No. 5."
+      }
+    ]
+  },
+  {
     "id": "vol-03-no-01",
     "short_title": "Vol. III · No. 1",
     "issue_num": 15,
