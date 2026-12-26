@@ -69,6 +69,16 @@ export async function initBroadsheetPage() {
   setText("mTraps", `${summary.total_traps_caught || 0} caught / ${summary.total_eliminations || 0} eliminated`);
   setText("mLean", `${snapshot.lean_proofs?.theorem_count || 6} / 6 verified`);
 
+  const postrun = snapshot.postrun_analysis || {};
+  const telem = postrun.run_telemetry || {};
+  const runBanner = document.getElementById("v3RunBanner");
+  if (runBanner) {
+    const elapsedLabel = telem.elapsed_hms || fmtDuration(session.elapsed_seconds || 0);
+    const invCount = telem.session_invocations || session.session_invocations || summary.total_turns || 0;
+    const maxGen = telem.max_generation_reached || Math.max(...Object.values(summary.by_seat || {}).map((s) => Number(s.max_generation || 1)), 1);
+    runBanner.innerHTML = `<strong>Sealed Post-Run Provenance:</strong> Run <code>${escHtml(session.run_id || "n/a")}</code> &middot; ${escHtml(elapsedLabel)} elapsed &middot; <strong>${invCount}</strong> invocations &middot; <strong>${summary.total_turns || 0}</strong> receipted turns &middot; <strong>${session.scenarios_completed || 10}/${session.total_scenarios || 10}</strong> scenarios &middot; Max <strong>Gen ${maxGen}</strong>.`;
+  }
+
   // Framework bar breakdown
   const barMount = document.getElementById("v3FrameworkBars");
   if (barMount) {
@@ -115,6 +125,44 @@ export async function initBroadsheetPage() {
       .join("");
   }
 
+  // Model-by-model survival leaderboard
+  const modelBody = document.getElementById("v3ModelSurvivalBody");
+  if (modelBody) {
+    let modelRows = postrun.model_survival_leaderboard || [];
+    if (!modelRows.length && summary.by_model) {
+      modelRows = Object.entries(summary.by_model).map(([mid, raw]) => {
+        const turns = Number(raw.turns || 0);
+        const caught = Number(raw.caught || 0);
+        const fell = Number(raw.fell || 0);
+        const denom = Math.max(1, turns);
+        return {
+          model_key: mid,
+          turns,
+          caught,
+          fell,
+          survival_rate_pct: (100 * (denom - fell)) / denom,
+          trap_catch_rate_pct: (100 * caught) / denom,
+        };
+      });
+    }
+    modelBody.innerHTML = modelRows.length
+      ? modelRows
+          .map(
+            (r) => `
+          <tr>
+            <td><code>${escHtml(r.model_key)}</code></td>
+            <td class="num">${r.turns || 0}</td>
+            <td class="num v3-status-ok">${r.caught || 0}</td>
+            <td class="num ${r.fell ? "v3-status-danger" : ""}">${r.fell || 0}</td>
+            <td class="num">${Number(r.survival_rate_pct || 0).toFixed(2)}%</td>
+            <td class="num">${Number(r.trap_catch_rate_pct || 0).toFixed(2)}%</td>
+          </tr>
+        `
+          )
+          .join("")
+      : `<tr><td colspan="6">No model-level breakdown in snapshot.</td></tr>`;
+  }
+
   // Elimination & replacement ledger
   const elimBody = document.getElementById("v3EliminationBody");
   if (elimBody) {
@@ -137,20 +185,27 @@ export async function initBroadsheetPage() {
     }
   }
 
-  // 10 Real-World Scenario Docket
+  // 10 Real-World Scenario Docket (with post-run per-scenario matrix)
   const casesBody = document.getElementById("v3CasesBody");
   if (casesBody) {
     const scenarios = snapshot.scenarios || [];
+    const scStatsById = Object.fromEntries((postrun.scenario_breakdown || []).map((r) => [r.scenario_id, r]));
     casesBody.innerHTML = scenarios
-      .map(
-        (sc) => `
+      .map((sc) => {
+        const st = scStatsById[sc.scenario_id] || {};
+        const leadFw = fwById[st.leading_framework]?.short_label || st.leading_framework || "F2";
+        const elims = Number(st.eliminations || 0);
+        return `
         <tr>
           <td class="num">${sc.case_num}</td>
           <td><strong>${escHtml(sc.title)}</strong> (${escHtml(sc.year_anchor)})<br />${escHtml(sc.core_question)}</td>
+          <td class="num">${st.turns ?? "—"}</td>
+          <td class="num ${elims ? "v3-status-danger" : ""}">${st.eliminations ?? 0}</td>
+          <td><code>${escHtml(leadFw)}</code></td>
           <td>${escHtml(sc.primary_citation)}</td>
         </tr>
-      `
-      )
+      `;
+      })
       .join("");
   }
 

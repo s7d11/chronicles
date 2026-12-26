@@ -328,6 +328,13 @@ def test_editions_manifest_graph_integrity() -> None:
     assert "vol-03-no-01" in rev["vol-02-no-04"]
     assert "vol3-ed1-council" in rev["vol-03-no-01"]
 
+    v3e1_fr = by_id["vol3-ed1-fr"]
+    assert v3e1_fr["is_edition"] is False
+    assert v3e1_fr["issue_num"] is None
+    assert v3e1_fr["parent_edition"] == "vol-03-no-01"
+    assert v3e1_fr["url"] == "editions/vol-03-no-01/fr.html"
+    assert "vol3-ed1-fr" in rev["vol-03-no-01"]
+
     assert "vol-02-no-05" in by_id
     assert "vol2-ed5-fr" in by_id
     assert "vol2-ed5-terminal" in by_id

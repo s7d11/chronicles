@@ -76,7 +76,7 @@
     "vol_issue": "VOL. III · NO. 1",
     "date": "2026-12-17",
     "title": "Vol. III, No. 1: The Veritas Council — Scientific Merit, Integrity & Experiment Nonrepudiation in the Age of LLMs",
-    "summary": "Five founding constituencies (Philosopher, Politician, Entrepreneur, Clergy, Young Aspiring Student) debate ten real 2024–2026 scientific integrity crises across a 10-hour live council anchored in kveritas.org cryptographic experiment nonrepudiation. Every turn seals prompts, decoding parameters, and runtime metadata into a browser-verifiable SHA-256 chain; out-of-reach hidden integrity puzzles eliminate models that endorse fabricated clauses and spawn unlimited directed replacements; archived to s7d11/chronicles-vol3-ed1-veritas with 6 Lean 4.36.0 proofs and bilingual EN/FR verdict reports.",
+    "summary": "Completed 10-hour live council (10h 00m 50s, 1,549 invocations, 716 SHA-256 receipted turns, 360 votes across 10 real 2024–2026 scientific integrity crises) anchored in kveritas.org cryptographic experiment nonrepudiation. Out-of-reach hidden integrity puzzles caught 678 traps and triggered 18 eliminations with directed replacements (up to Gen 9; Clergy survived untouched at Gen 1), converging on Strict Condorcet Winner F2_KVERITAS_TIERED (76.53/100, Kendall's W = 0.8080), archived to s7d11/chronicles-vol3-ed1-veritas with 6 Lean 4.36.0 proofs and bilingual EN/FR reports.",
     "url": "editions/vol-03-no-01/index.html",
     "kind": "Vol. III Lead",
     "tagCls": "api",
@@ -92,6 +92,26 @@
       {
         "id": "vol-01-no-07",
         "note": "Evolves Vol. I, No. 7's 10h+ Railway live SSE architecture and Three.js interactive staging into a rigged 3D humanoid Veritas Council Chamber with swappable personas and browser-side Web Crypto SHA-256 verification."
+      }
+    ]
+  },
+  {
+    "id": "vol3-ed1-fr",
+    "short_title": "Vol. III · N° 1 (FR)",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-03-no-01",
+    "vol_issue": "VOL. III · N° 1 (FR)",
+    "date": "2026-12-17",
+    "title": "Vol. III, N° 1 (Français) : Le Conseil Veritas — Rapport Final Post-Exécution (10h, 716 tours, 18 éliminations)",
+    "summary": "Édition française complète et prête à imprimer du Vol. III, N° 1 compilée depuis l'archive scellée sur Hugging Face : 716 interventions signées SHA-256, 678 pièges déjoués, 18 éliminations (jusqu'à Gén. 9), classement de survie par modèle, matrice des 10 dossiers et 6 preuves formelles Lean 4.36.0.",
+    "url": "editions/vol-03-no-01/fr.html",
+    "kind": "Édition Française",
+    "tagCls": "api",
+    "builds_on": [
+      {
+        "id": "vol-03-no-01",
+        "note": "Version française complète (web & impression PDF) du Vol. III, N° 1 compilée depuis les résultats post-exécution scellés sur Hugging Face."
       }
     ]
   },

@@ -11,6 +11,7 @@ from typing import Any, Dict
 
 from veritas_lab.application.bilingual_report import render_bilingual_reports
 from veritas_lab.application.orchestrator import VeritasCouncilOrchestrator
+from veritas_lab.application.postrun_compiler import compile_postrun_bundle
 from veritas_lab.domain.catalog import SCENARIO_DOCKET
 from veritas_lab.infrastructure.hf_repository import DEFAULT_HF_REPO_ID, VeritasHFRepository
 from veritas_lab.infrastructure.lean_verifier import verify_lean_proofs
@@ -91,6 +92,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="The Veritas Council (Vol. III, Edition No. 1) CLI")
     parser.add_argument("--mirror-avatars", action="store_true", help="Mirror MIT .glb avatars in memory to HF dataset")
     parser.add_argument("--calibration-smoke", action="store_true", help="Run live calibration debate and export site JSON + EN/FR reports")
+    parser.add_argument("--compile-postrun", action="store_true", help="Pull sealed HF 10h ledger and compile site JSON, EN/FR Markdown reports, and FR broadsheet HTML")
+    parser.add_argument("--push-reports-hf", action="store_true", help="When used with --compile-postrun, also push enriched STUDY_REPORT_{EN,FR}.md back to HF")
     parser.add_argument("--verify-lean", action="store_true", help="Run Lean 4.36.0 proof verification and print manifest")
     parser.add_argument("--hf-repo", default=DEFAULT_HF_REPO_ID)
     parser.add_argument("--data-dir", default="data/vol3_ed1_calibration")
@@ -119,6 +122,18 @@ def main() -> None:
 
     if args.calibration_smoke:
         asyncio.run(_run_calibration(args))
+        return
+
+    if args.compile_postrun:
+        repo_root = Path(__file__).resolve().parents[1]
+        res = compile_postrun_bundle(
+            repo_root=repo_root,
+            hf_repo_id=args.hf_repo,
+            site_json_path=Path(args.site_json),
+            reports_dir=Path(args.reports_dir),
+            push_reports_hf=bool(args.push_reports_hf),
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
         return
 
     parser.print_help()

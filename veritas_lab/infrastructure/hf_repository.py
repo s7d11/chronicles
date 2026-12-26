@@ -250,3 +250,47 @@ class VeritasHFRepository:
             "commit_url": str(getattr(info, "commit_url", "")),
             "files_pushed": len(ops),
         }
+
+    def push_compiled_reports(
+        self,
+        *,
+        en_md: str,
+        fr_md: str,
+        snapshot: Mapping[str, Any],
+        commit_message: str = "Update compiled post-run Veritas Council reports",
+    ) -> Dict[str, Any]:
+        """Push compiled EN/FR Markdown reports and enriched state_snapshot.json via BytesIO."""
+        self.ensure_repo()
+        api = self._api()
+        ops: List[CommitOperationAdd] = [
+            CommitOperationAdd(
+                path_in_repo="STUDY_REPORT_EN.md",
+                path_or_fileobj=io.BytesIO(en_md.encode("utf-8")),
+            ),
+            CommitOperationAdd(
+                path_in_repo="STUDY_REPORT_FR.md",
+                path_or_fileobj=io.BytesIO(fr_md.encode("utf-8")),
+            ),
+            CommitOperationAdd(
+                path_in_repo="state_snapshot.json",
+                path_or_fileobj=io.BytesIO(
+                    json.dumps(dict(snapshot), indent=2, ensure_ascii=False).encode("utf-8")
+                ),
+            ),
+            CommitOperationAdd(
+                path_in_repo="README.md",
+                path_or_fileobj=io.BytesIO(_dataset_card_markdown(self.repo_id, snapshot).encode("utf-8")),
+            ),
+        ]
+        info = api.create_commit(
+            repo_id=self.repo_id,
+            repo_type="dataset",
+            operations=ops,
+            commit_message=commit_message,
+        )
+        return {
+            "repo_id": self.repo_id,
+            "synced_utc": utc_now_iso(),
+            "commit_url": str(getattr(info, "commit_url", "")),
+            "files_pushed": len(ops),
+        }

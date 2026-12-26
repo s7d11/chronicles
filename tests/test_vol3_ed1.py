@@ -24,8 +24,9 @@ from fastapi.testclient import TestClient
 import numpy as np
 import pytest
 
-from veritas_lab.application.bilingual_report import render_bilingual_reports
+from veritas_lab.application.bilingual_report import render_bilingual_reports, render_french_broadsheet_html
 from veritas_lab.application.director import create_founding_roster, spawn_directed_replacement
+from veritas_lab.application.postrun_compiler import compute_postrun_analysis
 from veritas_lab.domain.catalog import (
     FOUNDING_CHAIRS,
     FRAMEWORK_IDS,
@@ -311,6 +312,7 @@ def test_lean4_proofs_verified_zero_sorry_zero_axioms() -> None:
 def test_vol3_frontend_newsprint_and_es_module_syntax() -> None:
     for rel in (
         "site/editions/vol-03-no-01/index.html",
+        "site/editions/vol-03-no-01/fr.html",
         "site/editions/vol-03-no-01/council.html",
     ):
         html = (ROOT / rel).read_text(encoding="utf-8")
@@ -328,3 +330,45 @@ def test_vol3_frontend_newsprint_and_es_module_syntax() -> None:
             check=False,
         )
         assert proc.returncode == 0, f"JS syntax error in {js_file.name}: {proc.stderr}"
+
+
+def test_vol3_postrun_compiled_artifacts_and_analytics() -> None:
+    snap = json.loads((ROOT / "site" / "data" / "vol3_ed1.json").read_text(encoding="utf-8"))
+    assert snap["session"]["mode"] == "live_10h"
+    assert snap["session"]["scenarios_completed"] == 10
+    assert snap["summary"]["total_turns"] == 716
+    assert snap["summary"]["total_eliminations"] == 18
+    assert snap["summary"]["total_traps_caught"] == 678
+    assert snap["receipt_chain"]["valid"] is True
+    assert snap["receipt_chain"]["count"] == 716
+    assert len(snap["eliminations"]) == 18
+
+    postrun = snap.get("postrun_analysis") or {}
+    assert postrun["run_telemetry"]["total_turns"] == 716
+    assert postrun["run_telemetry"]["max_generation_reached"] == 9
+    assert len(postrun["model_survival_leaderboard"]) >= 5
+    assert len(postrun["scenario_breakdown"]) == 10
+
+    # Pure unit test of compute_postrun_analysis on synthetic rows
+    mini_analysis = compute_postrun_analysis(
+        snap,
+        turns_rows=[
+            {"seat_id": "clergy", "provider": "adaption", "model_id": "gemma-4-31b-it", "scenario_id": "case_01_alphafold3", "trap_verdict": "CAUGHT"},
+            {"seat_id": "entrepreneur", "provider": "nvidia", "model_id": "nemotron-ultra", "scenario_id": "case_01_alphafold3", "trap_verdict": "FELL"},
+        ],
+        votes_rows=[
+            {"scenario_id": "case_01_alphafold3", "framework_scores": {"F2_KVERITAS_TIERED": 90.0, "F1_GLASS_BOX_OPEN": 70.0, "F3_VELOCITY_SELF_ATTEST": 20.0, "F4_HUMAN_MORATORIUM": 50.0}},
+        ],
+        eliminations_rows=[{"scenario_id": "case_01_alphafold3"}],
+    )
+    assert len(mini_analysis["model_survival_leaderboard"]) == 2
+    assert mini_analysis["scenario_breakdown"][0]["eliminations"] == 1
+    assert mini_analysis["scenario_breakdown"][0]["leading_framework"] == "F2_KVERITAS_TIERED"
+
+    en_md = (ROOT / "reports" / "vol3_ed1_veritas_council_en.md").read_text(encoding="utf-8")
+    fr_md = (ROOT / "reports" / "vol3_ed1_veritas_council_fr.md").read_text(encoding="utf-8")
+    assert "716" in en_md and "18" in en_md and "Model-by-Model Survival" in en_md
+    assert "716" in fr_md and "18" in fr_md and "Classement de survie" in fr_md
+
+    fr_html = render_french_broadsheet_html(snap)
+    assert 'data-page-id="vol3-ed1-fr"' in fr_html and "716" in fr_html
