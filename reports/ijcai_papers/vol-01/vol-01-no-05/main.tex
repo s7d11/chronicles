@@ -1,0 +1,199 @@
+%%%% Standalone IJCAI-27 Article: vol-01-no-05 (Volume I)
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\urlstyle{same}
+\definecolor{cPrimary}{HTML}{1B4D6E}
+\definecolor{cSecondary}{HTML}{1E5C3A}
+\definecolor{cGrid}{HTML}{CBC2AF}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{Edition No. 5: Bolmo Byte-Level Tokenization vs. Subword Embedding Efficiency Across MALI13}
+
+\author{
+    s7d11
+    \affiliations
+    The Sebeni Chronicle (Volume I $\cdot$ VOL. I $\cdot$ NO. 5)\\
+    \emails
+    sebastcode@outlook.com
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Subword tokenizers penalize diacritic-rich African orthographies by splitting tone-marked vowels and extended Latin characters into rare fragments. We audit byte-level patch tokenization (Bolmo 520-ID codec) against subword and SentencePiece vocabularies across 6,791,628 raw corpus words spanning 14 Malian languages. Overall, 23.8\% of words carry non-ASCII diacritics, peaking at 62.1\% in Tamasheq (\texttt{taq}) and 40.7\% in Supyire Senufo (\texttt{spp}).
+\end{abstract}
+
+\section{Introduction}
+Zero-GPU tokenizer audit across 13 MALI13 languages + bbo (4,200 sentences): exposed 93.98\%--96.86\% dead-row vocabulary waste in subword models and delivered a 12 Go / 2 Conditional / 0 No-Go verdict matrix for AllenAI Bolmo's 520-ID byte+boundary codec.
+
+This article directly extends earlier Chronicle foundations~\cite{vol_01_no_01,mali13_leaderboard,vol_01_no_03,vol_01_no_04}, maintaining one bidirectionally linked publication graph.
+
+\section{Research Questions}
+We test these questions:
+\begin{enumerate}
+    \item \textbf{RQ1:} What fraction of raw corpus tokens across Mali's 13+1 languages are penalized by non-ASCII diacritics and UTF-8 multi-byte expansion?
+    \item \textbf{RQ2:} How do byte-level patch codecs compare against fixed subword vocabularies on morphological boundary alignment?
+\end{enumerate}
+
+\section{Related Work and Context}
+Subword schemes such as SentencePiece~\cite{kudo_2018_sentencepiece} optimize compression on high-resource training mixtures, causing extreme fertility inflation on under-represented African scripts with tone marks and extended Latin vowels (open-e, open-o, palatal nasal, and velar nasal).
+
+\section{Methodology and System Design}
+We scan 511,967 raw corpus lines (36,920,265 UTF-8 bytes) across 14 language files.
+
+For each language we compute diacritic-word ratio, bytes per character, bytes per word, NFC versus NFD encoding overhead, and Bolmo patch alignment ratios.
+
+All artifacts obey \emph{The Sebeni Chronicle} zero-Vertex/zero-Gemini open-weight runtime discipline (Adaption Labs and NVIDIA Build) and link bidirectionally inside the single connected publication manifest (\texttt{site/data/editions.json}).
+
+\section{Empirical Results}
+Table~\ref{tab:main} quantifies orthographic density across all 14 files, showing UTF-8 byte expansion from 5.44 B/word mean up to 9.61 B/word in Tamasheq (\texttt{taq}).
+
+Figure~\ref{fig:main} highlights the stark 11-fold gap in diacritic-bearing word density between \texttt{ses} (5.4\%) and \texttt{taq} (62.1\%).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\input{tables/main_table.tex}
+\caption{Raw corpus UTF-8 byte efficiency and diacritic-word density across 14 Malian language corpora (Vol.~I, No.~5).}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=9pt,
+    width=\columnwidth,
+    height=4.5cm,
+    xlabel={Language Code},
+    ylabel={Diacritic Words (\%)},
+    xtick=data,
+    xticklabels from table={data/main_series.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cPrimary!78, draw=cPrimary] table[x=idx, y=val] {data/main_series.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Diacritic-bearing word share (\%) across all 14 analyzed Malian language corpora.}
+\label{fig:main}
+\end{figure}
+
+\section{Discussion and Limitations}
+We extract every quantitative claim in this paper programmatically from sealed JSON snapshots, keeping web observatories and PDF manuscripts in sync.
+
+Limitations include reliance on open-weight inference availability (Adaption Labs and NVIDIA Build) and, where applicable, calibrated synthetic cohorts that require institutional pilot validation prior to live deployment.
+
+\section{Tokenizer Architecture Comparison and Corpus Hygiene}
+Alongside the 6.79M-word raw corpus scan, Edition~5 cross-checks the 4,200-row \texttt{dataset\_300} split (84,638 words, 83,372 morphemes) and anchors bits-per-byte against \texttt{Sebeni-Gemma-4-E2B-GRPO-50} (3.3373 BPB, 1860.3 MB VRAM).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & Tokenizer Type & Vocab & $d_{model}$ & PLE MB \\
+\midrule
+Bolmo-1B (Dolma2 parent) & byte\_520+dolma2\_tr & 520 & 2,048 & 0.0 \\
+Gemma-4 (31B / Sebeni-E2 & sentencepiece\_byte & 262,144 & 5,376 & 4700.0 \\
+GLM-5.3-Flash & bytelevel\_bpe & 154,856 & 4,096 & 0.0 \\
+Qwen3.8-27B & bytelevel\_bpe & 248,077 & 5,120 & 0.0 \\
+NVIDIA-Nemotron-3-Ultra- & bytelevel\_bpe & 131,072 & 8,192 & 0.0 \\
+\bottomrule
+\end{tabular}
+\caption{Architectures and tokenizer configurations benchmarked in Vol.~I, No.~5 (Bolmo byte-level vs. subword).}
+\label{tab:ed5_models}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=7.5pt,
+    width=\columnwidth,
+    height=4.4cm,
+    xlabel={Language Code},
+    ylabel={UTF-8 Bytes / Word},
+    xtick=data,
+    xticklabels from table={data/secondary.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cSecondary!78, draw=cSecondary] table[x=idx, y=val] {data/secondary.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Mean UTF-8 bytes per word across all 14 raw Malian language corpora.}
+\label{fig:ed5_bpw}
+\end{figure}
+
+\section{Conclusion}
+This standalone IJCAI-27 article documents the complete design, methodology, quantitative evidence, and reproducibility protocol of \emph{The Sebeni Chronicle}, VOL. I $\cdot$ NO. 5. Together with its sibling volume papers and static-first interactive observatory, it provides a durable, inspectable record for future researchers and practitioners.
+
+\appendix
+
+\section{Artifact Availability and Reproducibility}
+\begin{itemize}\raggedright
+    \item \textbf{Edition URL:} \url{https://s7d11.github.io/chronicles/editions/vol-01-no-05/index.html}
+    \item \textbf{Primary Archive / Dataset:} \url{https://s7d11.github.io/chronicles/editions/vol-01-no-05/observatory.html}
+    \item \textbf{Publication Date:} 2026-11-30 (Issue \#6)
+\end{itemize}
+Reproduce locally via:
+\begin{verbatim}
+python3 -m http.server -d site 8080  # open editions/vol-01-no-05/observatory.html
+python3 -m journal_compiler.cli \
+    --edition vol-01-no-05 --compile
+\end{verbatim}
+
+\section*{Ethical Statement}
+This article documents computational, linguistic, institutional, or reproducibility research derived from open-weight models, public sources, and calibrated synthetic cohorts without collecting private human-subjects identifiers.
+
+\section*{Acknowledgments}
+Thanks to the \textbf{Antigravity Team} (Google Antigravity for Science), \textbf{Adaption Labs}, \textbf{NVIDIA Build}, and the open-source maintainers supporting \emph{The Sebeni Chronicle}.
+
+\section*{Contribution Statement}
+\textbf{s7d11} conceived the research design, audited every primary source and formal invariant, and maintains the open repository and static-first observatory.
+
+\section*{Use of AI}
+AI assistants (\textbf{Google Antigravity} with \textbf{Gemini 4 Neon-High-Orchestrator} and open-weight models via \textbf{Adaption Labs} and \textbf{NVIDIA Build}) helped write code, draft prose, and format LaTeX. Automated scripts extracted every number and table from sealed JSON snapshots.
+
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

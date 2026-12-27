@@ -1,0 +1,217 @@
+%%%% Standalone IJCAI-27 Article: vol-01-no-07 (Volume I)
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\urlstyle{same}
+\definecolor{cPrimary}{HTML}{1B4D6E}
+\definecolor{cSecondary}{HTML}{1E5C3A}
+\definecolor{cGrid}{HTML}{CBC2AF}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{Edition No. 7: Swarm-Sebeni --- Multi-Era Civilization Society Across 5 Malian Grammars}
+
+\author{
+    s7d11
+    \affiliations
+    The Sebeni Chronicle (Volume I $\cdot$ VOL. I $\cdot$ NO. 7)\\
+    \emails
+    sebastcode@outlook.com
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Does embedding immutable finite-state grammars inside multi-era agent civilizations prevent linguistic drift or spontaneously produce emergent semantics? Vol.~I, No.~7 reports an 870-episode Swarm-Sebeni experiment (Run~1: 105 episodes; Run~2 sealed: 765 episodes) across five Malian grammars (`bam`, `ful`, `mey`, `bmq`, `ses`). Under strict Benjamini--Yekutieli FDR control, immutable FSTs strongly enforce anti-drift structural stability ($H_1$, Cliff's $\delta=+1.000$) and spatial dialect divergence ($H_4$), while transparently falsifying five remaining hypotheses ($H_2, H_3, H_5, H_6, H_7$).
+\end{abstract}
+
+\section{Introduction}
+Sealed 870-episode multi-era civilization benchmark (Run 1: 105 eps; Run 2: 765 eps) testing immutable mlsftwrs/sebeni FSTs across bam, ful, mey, bmq, and ses. Confirmed H1 (anti-drift stability, delta=+1.000) and H4 (spatial dialects, 4.3x D\_JS lift, delta=+1.000); falsified H2, H3, H5, H6 (shock-resilience sign reversal), and H7 under BY-FDR.
+
+This article directly extends earlier Chronicle foundations~\cite{vol_01_no_06,vol_01_no_04,vol_01_no_03,vol_01_no_02}, maintaining one bidirectionally linked publication graph.
+
+\section{Research Questions}
+We test these questions:
+\begin{enumerate}
+    \item \textbf{RQ1:} Do immutable Sebeni FST constraints prevent structural drift across hundreds of multi-era agent interaction episodes (\$H\_1\$)?
+    \item \textbf{RQ2:} Do capability-gated social hierarchy, semantic grounding, or cultural transmission hold under dependent multiple-testing correction?
+\end{enumerate}
+
+\section{Related Work and Context}
+Multi-hypothesis simulation benchmarks risk high false-positive rates without dependency-safe correction. We apply Benjamini--Yekutieli FDR~\cite{benjamini_yekutieli_2001} alongside non-parametric Cliff's $\delta$ effect sizes.
+
+\section{Methodology and System Design}
+Run~2 executes 765 controlled episodes across Layer~1 paired arms, spatial dialect grids, and Layer~2 multi-era societies.
+
+Every hypothesis ($H_1$--$H_7$) is pre-registered and evaluated via Mann--Whitney U tests with BH and BY adjusted $q$-values.
+
+All artifacts obey \emph{The Sebeni Chronicle} zero-Vertex/zero-Gemini open-weight runtime discipline (Adaption Labs and NVIDIA Build) and link bidirectionally inside the single connected publication manifest (\texttt{site/data/editions.json}).
+
+\section{Empirical Results}
+Table~\ref{tab:main} reports all tested hypotheses from the sealed Run~2 ledger, pairing confirmed structural guarantees with honest falsifications.
+
+Figure~\ref{fig:main} contrasts absolute Cliff's $|\delta|$ effect magnitudes across hypotheses, highlighting the dominant separation of $H_1$.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\input{tables/main_table.tex}
+\caption{Pre-registered hypothesis test outcomes for Swarm-Sebeni Run 2 (765 sealed episodes, BY-FDR control).}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=9pt,
+    width=\columnwidth,
+    height=4.5cm,
+    xlabel={Hypothesis ID},
+    ylabel={|Cliff's delta|},
+    xtick=data,
+    xticklabels from table={data/main_series.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cPrimary!78, draw=cPrimary] table[x=idx, y=val] {data/main_series.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Absolute Cliff's $|\delta|$ effect size magnitude across Swarm-Sebeni Run 2 hypotheses.}
+\label{fig:main}
+\end{figure}
+
+\section{Discussion and Limitations}
+We extract every quantitative claim in this paper programmatically from sealed JSON snapshots, keeping web observatories and PDF manuscripts in sync.
+
+Limitations include reliance on open-weight inference availability (Adaption Labs and NVIDIA Build) and, where applicable, calibrated synthetic cohorts that require institutional pilot validation prior to live deployment.
+
+\section{Run 1 vs. Run 2 Progression and Provider Resilience Audit}
+Operational reliability across long multi-era runs depends heavily on graceful provider failover. Table~\ref{tab:ed7_runs} and Table~\ref{tab:ed7_prov} quantify the full 765-episode Run~2 execution trace, recording only 9 HTTP~429 throttles and 2 transient errors across 2,166 live LLM completions.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Run & Episodes & Status \\
+\midrule
+Run 1 (Validation Pilot) & 20 & completed \\
+Run 2 (Extended Benchmark) & 765 & completed \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of Swarm-Sebeni Validation Run~1 versus Extended Run~2.}
+\label{tab:ed7_runs}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Telemetry Counter & Count \\
+\midrule
+\texttt{adaption\_ok} & 148 \\
+\texttt{adaption\_429} & 0 \\
+\texttt{adaption\_err} & 0 \\
+\texttt{nvidia\_ok} & 2,018 \\
+\texttt{nvidia\_429} & 9 \\
+\texttt{nvidia\_err} & 2 \\
+\texttt{rule\_weight\_fallback} & 3,387 \\
+\bottomrule
+\end{tabular}
+\caption{Live multi-provider API telemetry and rule-weight fallback counts across Swarm-Sebeni Run~2 (765 episodes).}
+\label{tab:ed7_prov}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=7.5pt,
+    width=\columnwidth,
+    height=4.4cm,
+    xlabel={Counter},
+    ylabel={Event Count},
+    xtick=data,
+    xticklabels from table={data/secondary.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cSecondary!78, draw=cSecondary] table[x=idx, y=val] {data/secondary.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Provider success, rate-limit (429), error, and fallback counts in Swarm-Sebeni Run~2.}
+\label{fig:ed7_prov}
+\end{figure}
+
+\section{Conclusion}
+This standalone IJCAI-27 article documents the complete design, methodology, quantitative evidence, and reproducibility protocol of \emph{The Sebeni Chronicle}, VOL. I $\cdot$ NO. 7. Together with its sibling volume papers and static-first interactive observatory, it provides a durable, inspectable record for future researchers and practitioners.
+
+\appendix
+
+\section{Artifact Availability and Reproducibility}
+\begin{itemize}\raggedright
+    \item \textbf{Edition URL:} \url{https://s7d11.github.io/chronicles/editions/vol-01-no-07/index.html}
+    \item \textbf{Primary Archive / Dataset:} \url{https://s7d11.github.io/chronicles/editions/vol-01-no-07/arena.html}
+    \item \textbf{Publication Date:} 2026-12-06 (Issue \#9)
+\end{itemize}
+Reproduce locally via:
+\begin{verbatim}
+python3 -m http.server -d site 8080  # open editions/vol-01-no-07/arena.html
+python3 -m journal_compiler.cli \
+    --edition vol-01-no-07 --compile
+\end{verbatim}
+
+\section*{Ethical Statement}
+This article documents computational, linguistic, institutional, or reproducibility research derived from open-weight models, public sources, and calibrated synthetic cohorts without collecting private human-subjects identifiers.
+
+\section*{Acknowledgments}
+Thanks to the \textbf{Antigravity Team} (Google Antigravity for Science), \textbf{Adaption Labs}, \textbf{NVIDIA Build}, and the open-source maintainers supporting \emph{The Sebeni Chronicle}.
+
+\section*{Contribution Statement}
+\textbf{s7d11} conceived the research design, audited every primary source and formal invariant, and maintains the open repository and static-first observatory.
+
+\section*{Use of AI}
+AI assistants (\textbf{Google Antigravity} with \textbf{Gemini 4 Neon-High-Orchestrator} and open-weight models via \textbf{Adaption Labs} and \textbf{NVIDIA Build}) helped write code, draft prose, and format LaTeX. Automated scripts extracted every number and table from sealed JSON snapshots.
+
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

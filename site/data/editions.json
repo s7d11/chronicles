@@ -28,6 +28,38 @@
     ]
   },
   {
+    "id": "ijcai-compendium",
+    "short_title": "IJCAI-27 Journal",
+    "issue_num": null,
+    "is_edition": false,
+    "parent_edition": "vol-02-no-05",
+    "vol_issue": "IJCAI-27 COMPENDIUM",
+    "date": "2026-12-27",
+    "title": "Archival Journal Compendium (IJCAI-27 Author's Kit): Unified Synthesis of Volumes I–III",
+    "summary": "Automated Python-to-LaTeX journal monograph (journal_compiler/) compiling all 16 numbered Chronicle editions, interactive companions, and 34 machine-checked Lean 4 theorems into an official IJCAI-27 two-column PDF (ijcai27.sty + named.bst) with PGFPlots vector figures, booktabs tables, and cryptographic SHA-256 build provenance.",
+    "url": "supplements/ijcai-compendium.html",
+    "kind": "IJCAI-27 Journal",
+    "tagCls": "api",
+    "builds_on": [
+      {
+        "id": "vol-01-no-01",
+        "note": "Anchors Volume I from the founding MALI13 morphological benchmark and leaderboard."
+      },
+      {
+        "id": "vol-01-no-10",
+        "note": "Synthesizes Volume I's closing 13 × 20-page Great Bùlon Scriptorium (260/260 pages, 30,585 words, 100% attested)."
+      },
+      {
+        "id": "vol-02-no-05",
+        "note": "Incorporates Volume II's Mali sovereign, credit, and OHADA/BRVM neuro-symbolic systems."
+      },
+      {
+        "id": "vol-03-no-01",
+        "note": "Incorporates Volume III's sealed 10-hour Veritas Council (716 turns, 18 eliminations, kveritas.org nonrepudiation)."
+      }
+    ]
+  },
+  {
     "id": "vol2-ed5-fr",
     "short_title": "Vol. II · N° 5 (FR)",
     "issue_num": null,

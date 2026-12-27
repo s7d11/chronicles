@@ -1,0 +1,225 @@
+%%%% Standalone IJCAI-27 Article: vol-02-no-02 (Volume II)
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\urlstyle{same}
+\definecolor{cPrimary}{HTML}{1B4D6E}
+\definecolor{cSecondary}{HTML}{1E5C3A}
+\definecolor{cGrid}{HTML}{CBC2AF}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{Vol. II, No. 2: Mali AI Social Impact Village --- 10-Agent Multi-Provider Deliberation on Vercel}
+
+\author{
+    s7d11
+    \affiliations
+    The Sebeni Chronicle (Volume II $\cdot$ VOL. II $\cdot$ NO. 2)\\
+    \emails
+    sebastcode@outlook.com
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Policy debates on AI deployment in low-income regions often exclude local operational perspectives. Vol.~II, No.~2 convenes a 10-agent multi-provider deliberation across a 3D Mali AI Social Impact Village spanning 10 completed episodes across education, healthcare, agriculture, governance, and digital infrastructure hubs. Streaming read-only from live open-weight APIs with permanent Hugging Face archival establishes the Chronicle's multi-provider civic deliberation architecture.
+\end{abstract}
+
+\section{Introduction}
+Completed 10/10-episode deliberation by ten Sahelian agents (NVIDIA Build, Adaption Labs incl. gemma-4-31b-it, OpenRouter :free; zero Vertex/Gemini): overall Mali AI Impact Index 73.2/100 (Conditional Sovereign Adoption --- Economic Agency 78, Linguistic Equity 74, Offline Access 72, Safety 72, Data Sovereignty 70).
+
+This article directly extends earlier Chronicle foundations~\cite{vol_02_no_01,vol_01_no_04,vol_01_no_05}, maintaining one bidirectionally linked publication graph.
+
+\section{Research Questions}
+We test these questions:
+\begin{enumerate}
+    \item \textbf{RQ1:} How do diverse institutional personas weigh equity, compute cost, and human oversight across Mali's core public sectors?
+    \item \textbf{RQ2:} Can multi-provider open-weight orchestration produce auditable episode-by-episode policy logs without relying on proprietary single-vendor endpoints?
+\end{enumerate}
+
+\section{Related Work and Context}
+Structured multi-agent deliberation bridges qualitative stakeholder consultation with formal rank-aggregation tools~\cite{kemeny_1959_axioms}, laying the foundation for Volumes~II (No.~3--5) and III.
+
+\section{Methodology and System Design}
+Ten specialized agents rotate across thematic village hubs over 10 structured episodes with full turn transcripts archived to Hugging Face.
+
+A static-first Three.js village replays every completed deliberation episode smoothly in the browser.
+
+All artifacts obey \emph{The Sebeni Chronicle} zero-Vertex/zero-Gemini open-weight runtime discipline (Adaption Labs and NVIDIA Build) and link bidirectionally inside the single connected publication manifest (\texttt{site/data/editions.json}).
+
+\section{Empirical Results}
+Table~\ref{tab:main} documents the 10-agent deliberative roster spanning Adaption Labs and NVIDIA Build open-weight providers.
+
+Figure~\ref{fig:main} depicts the balanced episode, agent, and civic hub configuration.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\input{tables/main_table.tex}
+\caption{Deliberating agent roster inside the Mali AI Social Impact Village (Vol.~II, No.~2).}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=9pt,
+    width=\columnwidth,
+    height=4.5cm,
+    xlabel={Dimension},
+    ylabel={Count},
+    xtick=data,
+    xticklabels from table={data/main_series.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cPrimary!78, draw=cPrimary] table[x=idx, y=val] {data/main_series.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Structural scale of the Vol.~II, No.~2 Mali AI Social Impact Village experiment.}
+\label{fig:main}
+\end{figure}
+
+\section{Discussion and Limitations}
+We extract every quantitative claim in this paper programmatically from sealed JSON snapshots, keeping web observatories and PDF manuscripts in sync.
+
+Limitations include reliance on open-weight inference availability (Adaption Labs and NVIDIA Build) and, where applicable, calibrated synthetic cohorts that require institutional pilot validation prior to live deployment.
+
+\section{Village Hub Taxonomy and Complete Episode Catalog}
+Multi-provider deliberation across civic hubs captures structured tensions between rapid AI service expansion, local language inclusion, infrastructure reliability, and community accountability.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Hub & Focus Area \\
+\midrule
+bamako\_palaver & civic\_deliberation \\
+griot\_archive & cultural\_memory \\
+market\_sugu & livelihoods \\
+millet\_pastoral & climate\_resilience \\
+radio\_school & offline\_literacy \\
+compute\_forge & sovereign\_infra \\
+toguna\_ethics & governance \\
+\bottomrule
+\end{tabular}
+\caption{Thematic civic hubs structuring the Mali AI Social Impact Village.}
+\label{tab:v2e2_hubs}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Ep & Deliberation Topic \\
+\midrule
+Ep 1 & Linguistic Inclusion \& the MALI13 Byte-Tax \\
+Ep 2 & Oral Knowledge, Griot Consent \& Cultural E \\
+Ep 3 & Informal Sugu Commerce, Mobile Credit \& Al \\
+Ep 4 & Agro-Pastoral Forecasting, Drought Alerts  \\
+Ep 5 & Voice-First FM Radio AI \& Non-Literate Ped \\
+Ep 6 & Solar Micro-Grids, Edge Quantization \& Dep \\
+Ep 7 & Synthetic Rumors, Elections \& Civic Verifi \\
+Ep 8 & Cross-Border Cloud Jurisdiction \& Customar \\
+Ep 9 & Youth Labor Displacement vs. Micro-Enterpr \\
+Ep 10 & The Mali AI Social Compact: 10-Episode Syn \\
+\bottomrule
+\end{tabular}
+\caption{Complete catalog of completed deliberative episodes (Vol.~II, No.~2).}
+\label{tab:v2e2_eps}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=7.5pt,
+    width=\columnwidth,
+    height=4.4cm,
+    xlabel={Component},
+    ylabel={Count},
+    xtick=data,
+    xticklabels from table={data/secondary.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cSecondary!78, draw=cSecondary] table[x=idx, y=val] {data/secondary.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Deliberative architecture scale (hubs, completed episodes, and participating agents).}
+\label{fig:v2e2_sc}
+\end{figure}
+
+\section{Conclusion}
+This standalone IJCAI-27 article documents the complete design, methodology, quantitative evidence, and reproducibility protocol of \emph{The Sebeni Chronicle}, VOL. II $\cdot$ NO. 2. Together with its sibling volume papers and static-first interactive observatory, it provides a durable, inspectable record for future researchers and practitioners.
+
+\appendix
+
+\section{Artifact Availability and Reproducibility}
+\begin{itemize}\raggedright
+    \item \textbf{Edition URL:} \url{https://s7d11.github.io/chronicles/editions/vol-02-no-02/index.html}
+    \item \textbf{Primary Archive / Dataset:} \url{https://huggingface.co/datasets/s7d11/chronicles-vol2-ed2}
+    \item \textbf{Publication Date:} 2026-12-01 (Issue \#7)
+\end{itemize}
+Reproduce locally via:
+\begin{verbatim}
+python3 -m http.server -d site 8080  # open editions/vol-02-no-02/village.html
+python3 -m journal_compiler.cli \
+    --edition vol-02-no-02 --compile
+\end{verbatim}
+
+\section*{Ethical Statement}
+This article documents computational, linguistic, institutional, or reproducibility research derived from open-weight models, public sources, and calibrated synthetic cohorts without collecting private human-subjects identifiers.
+
+\section*{Acknowledgments}
+Thanks to the \textbf{Antigravity Team} (Google Antigravity for Science), \textbf{Adaption Labs}, \textbf{NVIDIA Build}, and the open-source maintainers supporting \emph{The Sebeni Chronicle}.
+
+\section*{Contribution Statement}
+\textbf{s7d11} conceived the research design, audited every primary source and formal invariant, and maintains the open repository and static-first observatory.
+
+\section*{Use of AI}
+AI assistants (\textbf{Google Antigravity} with \textbf{Gemini 4 Neon-High-Orchestrator} and open-weight models via \textbf{Adaption Labs} and \textbf{NVIDIA Build}) helped write code, draft prose, and format LaTeX. Automated scripts extracted every number and table from sealed JSON snapshots.
+
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

@@ -21,6 +21,11 @@
 | **Vol. I · No. 8** · *Mande Karato (Playable Bambara Immersion)* | 2026-12-06 | [`vol-01-no-08/`](https://s7d11.github.io/chronicles/editions/vol-01-no-08/) | [Mande Karato (3D)](https://s7d11.github.io/chronicles/editions/vol-01-no-08/play.html) · [MS-DOS PoP (1989)](https://s7d11.github.io/chronicles/editions/vol-01-no-08/dos.html) · [Karato Story Bible](https://s7d11.github.io/chronicles/editions/vol-01-no-08/bible.html) | 14 `mms-tts-bam` `.ogg` stems · `site/assets/mande_karato/` |
 | **Vol. I · No. 9** · *MALI13-First Narrative Game Engine* | 2026-12-08 | [`vol-01-no-09/`](https://s7d11.github.io/chronicles/editions/vol-01-no-09/) | [Karato Engine Studio](https://s7d11.github.io/chronicles/editions/vol-01-no-09/play.html) · [Architecture Spec](docs/vol-01-no-09-engine-architecture.md) | `site/editions/vol-01-no-09/karato/world.ir.json` |
 | **Vol. I · No. 10 (Finale)** · *The Great Bùlon Scriptorium* | 2026-12-08 | [`vol-01-no-10/`](https://s7d11.github.io/chronicles/editions/vol-01-no-10/) | [Great Bùlon (3D Hall)](https://s7d11.github.io/chronicles/editions/vol-01-no-10/bulon.html) · [Empirical Report](reports/vol1_ed10_empirical_analysis.md) | [`s7d11/chronicles-edition10-library`](https://huggingface.co/datasets/s7d11/chronicles-edition10-library) |
+| **Vol. II · No. 3** · *Sovereign Ledger (Mali Governance & Debt)* | 2026-12-10 | [`vol-02-no-03/`](https://s7d11.github.io/chronicles/editions/vol-02-no-03/) | [Sovereign Observatory](https://s7d11.github.io/chronicles/editions/vol-02-no-03/observatory.html) · [Governance Report](reports/vol2_ed3_mali_governance_report.md) | [`s7d11/chronicles-vol2-ed3-governance`](https://huggingface.co/datasets/s7d11/chronicles-vol2-ed3-governance) · `proofs/mali_gov_proofs/` |
+| **Vol. II · No. 4** · *The Credit-Invisible Ledger* | 2026-12-14 | [`vol-02-no-04/`](https://s7d11.github.io/chronicles/editions/vol-02-no-04/) | [Version FR](https://s7d11.github.io/chronicles/editions/vol-02-no-04/fr.html) · [Credit Underwriter Lab](https://s7d11.github.io/chronicles/editions/vol-02-no-04/observatory.html) | [`s7d11/chronicles-vol2-ed4-credit-mali`](https://huggingface.co/datasets/s7d11/chronicles-vol2-ed4-credit-mali) · `proofs/mali_credit_proofs/` |
+| **Vol. III · No. 1** · *The Veritas Council (10h Live)* | 2026-12-17 | [`vol-03-no-01/`](https://s7d11.github.io/chronicles/editions/vol-03-no-01/) | [Version FR](https://s7d11.github.io/chronicles/editions/vol-03-no-01/fr.html) · [3D Veritas Chamber](https://s7d11.github.io/chronicles/editions/vol-03-no-01/council.html) · [EN Report](reports/vol3_ed1_veritas_council_en.md) · [FR Report](reports/vol3_ed1_veritas_council_fr.md) | [`s7d11/chronicles-vol3-ed1-veritas`](https://huggingface.co/datasets/s7d11/chronicles-vol3-ed1-veritas) · `proofs/veritas_council_proofs/` |
+| **Vol. II · No. 5 (Latest)** · *The Bamako Terminal* | 2026-12-24 | [`vol-02-no-05/`](https://s7d11.github.io/chronicles/editions/vol-02-no-05/) | [Version FR](https://s7d11.github.io/chronicles/editions/vol-02-no-05/fr.html) · [Bamako Terminal](https://s7d11.github.io/chronicles/editions/vol-02-no-05/terminal.html) | [`s7d11/chronicles-vol2-ed5-bamako-terminal`](https://huggingface.co/datasets/s7d11/chronicles-vol2-ed5-bamako-terminal) · `site/data/vol2_ed5_terminal.json` |
+| **IJCAI-27 Journal Compendium** · *Volumes I–III* | 2026-12-27 | [`ijcai-compendium.html`](https://s7d11.github.io/chronicles/supplements/ijcai-compendium.html) | [Complete Bound Journal (54 pp)](https://s7d11.github.io/chronicles/supplements/chronicles_complete_journal.pdf) · [Overview PDF (8 pp)](https://s7d11.github.io/chronicles/supplements/chronicles_ijcai27_compendium.pdf) · [LaTeX Sources](reports/ijcai_papers/) | `journal_compiler/` · `site/data/ijcai_compendium.json` |
 
 ### Recent Editions Summary (Vol. I · No. 6 – No. 10 Finale)
 
@@ -34,7 +39,40 @@
   - **Zero-Dependency Web Engine (`site/editions/vol-01-no-09/engine/`):** `ir-schema.js` (`WorldIR v1.0.0`), `plugin-registry.js` (MALI13 language packs + custom verbs/compilers/renderers), `compiler.js` (`DeterministicMali13Compiler` + opt-in `CodingAgentCompilerAdapter`), `runtime.js` (pure zero-DOM `GameRuntime` with Sundial Rewind & Knotted Memory-Cord), `renderers/` (`newsprint-stage.js`, `canvas-stage.js`), and `adapters/` (`audio.js`, `storage.js`).
   - **Mande Karato Declarative Spec (`site/editions/vol-01-no-09/karato/`):** `mande-karato.mali13.md`, `world.ir.json`, and `lang-packs.json` (`bam`, `ful`, `ses`, `mey`, `bmq`).
   - **Automated Verification:** [`tests/test_ed9_engine.py`](tests/test_ed9_engine.py) (JS syntax, schema invariants, compiler round-trip, full 10-scene playthrough, and `PluginRegistry` extensibility).
-- **Edition No. 10 — Vol. I Closing Finale (`vol-01-no-10`):** *The Great Bùlon Scriptorium* synthesizes Volume I (Editions No. 1–9) into an uninterruptible multi-agent writing swarm (`bulon_lab/`, Adaption Labs primary + NVIDIA Build NIM fallback, zero Vertex/Gemini) authoring 13 standalone 200-page books (2,600 verified pages; 40% Sahelian Speculative Sci-Fi + 4 × 15% non-fiction domains) across all 13 MALI13 languages under a 6-gate deterministic `sebeni` harness (`>=90%` strict `DabaX` attested, `<10%` `[DEDUCED]` pattern coinage cap, `0%` ungrounded hallucinations, SHA-256 page chain), archived permanently to [`s7d11/chronicles-edition10-library`](https://huggingface.co/datasets/s7d11/chronicles-edition10-library) and visualized in the sunlit Three.js [Great Bùlon Hall](https://s7d11.github.io/chronicles/editions/vol-01-no-10/bulon.html).
+- **Edition No. 10 (Vol. I Finale, `vol-01-no-10`):** *The Great Bùlon Scriptorium* produces **`260 / 260` verified pages** across 13 20-page books (**`30,585` words**, 40% Sahelian sci-fi and four 15% non-fiction domains). The 6-gate `DabaX(strict_parse=True)` harness (`bulon_lab/`, Adaption Labs and NVIDIA Build) hits **`100.0%` attestation**, **`0.0%` hallucinations**, and `88.4%` first-pass admission. Archived on [`s7d11/chronicles-edition10-library`](https://huggingface.co/datasets/s7d11/chronicles-edition10-library) with the 3D [Great Bùlon Hall](https://s7d11.github.io/chronicles/editions/vol-01-no-10/bulon.html).
+
+### Recent Editions Summary (Vol. II · No. 3–5 & Vol. III · No. 1)
+
+- **Vol. II · No. 3 (`vol-02-no-03`):** *Sovereign Ledger*. Streams official Malian portals (`BVG`, `SGG`, `ITIE`, `ARMDS`) zero-disk to Hugging Face with a **60-indicator MSGDI** (score `0.4656`) and a live **Sovereign Debt Clock** (`$12.01B` / `7,624.9B` FCFA, `51.73%` of GDP). Reports a **30.12% Youth-NEET** rate (`7.77×` youth unemployment), a 5-model Delphi panel (`W = 0.904`, winner `P1_AUDIT_FIRST_SOVEREIGN_FUND`), and **8 Lean 4.36.0 proofs** (`proofs/mali_gov_proofs/`).
+- **Vol. II · No. 4 (`vol-02-no-04`):** *The Credit-Invisible Ledger*. Models revolving credit for Mali's `>95%` credit-invisible majority under **BCEAO Decision No. 19** (`14.0%` bank / `24.0%` SFD TEG caps, effective June 1, 2026). Tests **15,000** calibrated applicants (`10,000` train + `5,000` held out, Fleiss' `κ = 0.582`, Kendall's `W = 0.7378`). Hard-veto consensus lifts Portfolio RAROC to **`+45.74%`** (vs. `+9.03%` GBDT and `-103.47%` WoE-Logistic) with **`0.00%` fraud leakage** and **`0.00%` usury/DSTI breaches**. Backed by **8 Lean 4.36.0 proofs** (`proofs/mali_credit_proofs/`), a French edition (`fr.html`), and an interactive Credit Underwriter Lab.
+- **Vol. III · No. 1 (`vol-03-no-01`):** *The Veritas Council*. Ran live for **10 hours** (`10h 00m 50s`, `1,549` calls, **`716` SHA-256 receipted turns**, `360` votes across 10 integrity cases from 2024–2026), anchored in [`kveritas.org`](https://kveritas.org). Hidden traps caught **`678` flaws** and triggered **`18` eliminations** with directed replacements up to `Gen 9` (*Clergy* stayed at `Gen 1`). Condorcet winner: **`F2_KVERITAS_TIERED`** (`76.53/100`, Kendall's `W = 0.8080`). Includes **8 Lean 4.36.0 theorems** (`proofs/veritas_council_proofs/`), a 3D council chamber (`council.html`), browser SHA-256 checks, and EN/FR reports.
+- **Vol. II · No. 5 (`vol-02-no-05`, Latest):** *The Bamako Terminal*. Mini-terminal integrating **BRVM** equities, **24 État du Mali (`EOM`) bonds** (`0%` IRVM tax), **17 GLEIF LEI Malian firms**, OpenSanctions debarments, and SHA-256 receipts (`18/19` portals verified). Across **60** scenarios (16 with fraud or legal traps), a deterministic **OHADA AUSCGIE** kernel plus 6-agent committee hits **`100.0/100` rationality** (vs. `63.02` raw LLM), **`100.0%` trap rejection** (vs. `56.25%`), and **`0.0%` sycophancy** (vs. `41.67%`).
+- **IJCAI-27 Archival Journal Compendium (`ijcai-compendium`):** The `journal_compiler/` pipeline builds **16 standalone papers**, the **54-page Complete Bound Journal**, and the **8-page Overview Compendium** (**34 Lean 4 theorems**) using the official **IJCAI-27 Author's Kit**. Hosted at [`site/supplements/ijcai-compendium.html`](site/supplements/ijcai-compendium.html) with [`chronicles_complete_journal.pdf`](site/supplements/chronicles_complete_journal.pdf) and [`chronicles_ijcai27_compendium.pdf`](site/supplements/chronicles_ijcai27_compendium.pdf).
+
+## Compiling the Accompanying IJCAI-27 Journal Publications
+
+The `journal_compiler/` package deterministically extracts live metrics from `site/data/*.json` and `proofs/**/*.lean`, renders PGFPlots coordinate files and `booktabs` tables, and builds both the **unifying IJCAI-27 archival compendium** (`reports/ijcai_compendium/main.pdf` → `site/supplements/chronicles_ijcai27_compendium.pdf`) and **16 standalone per-edition IJCAI-27 articles separated by volume**:
+
+- `reports/ijcai_papers/vol-01/vol-01-no-01/` … `vol-01-no-10/` → `site/supplements/papers/vol-01/*.pdf` (10 papers)
+- `reports/ijcai_papers/vol-02/vol-02-no-01/` … `vol-02-no-05/` → `site/supplements/papers/vol-02/*.pdf` (5 papers)
+- `reports/ijcai_papers/vol-03/vol-03-no-01/` → `site/supplements/papers/vol-03/vol-03-no-01.pdf` (1 paper)
+
+Each standalone paper carries its own `main.tex`, `references.bib`, `tables/main_table.tex`, and `data/main_series.dat`.
+
+```bash
+# Build all 16 standalone per-edition IJCAI-27 papers AND bind into one complete paginated Journal PDF
+python3 -m journal_compiler.cli --all-editions --compile --bind-journal --sync-site
+
+# Re-bind only the complete Journal PDF from existing standalone PDFs
+python3 -m journal_compiler.cli --bind-journal --sync-site
+
+# Build one volume or one edition
+python3 -m journal_compiler.cli --volume vol-03 --compile --sync-site
+python3 -m journal_compiler.cli --edition vol-02-no-05 --compile --sync-site
+
+# Build the unifying cross-volume overview compendium PDF
+python3 -m journal_compiler.cli --compile --sync-site
+```
 
 ## Local Preview
 
@@ -46,7 +84,7 @@ Then open `http://localhost:8080/`.
 
 ## Running the MALI13 Benchmark (`dev-mini`)
 
-The `bench/` harness imports the installed `sebeni` (`beni` / `DabaX`) package to build anti-leakage frozen evaluation splits and score models across all 13 national languages of Mali (`MULTI13`).
+The `bench/` harness imports the installed `sebeni` (`beni` / `DabaX`) package to build frozen splits and score models across 13 national languages of Mali (`MULTI13`).
 
 ```bash
 # 1. Build or verify frozen dev-mini splits (728 samples + SHA-256 manifest)
@@ -165,16 +203,56 @@ If you use *The Sebeni Chronicle* benchmarks, swarm dispatches, or `SebeniProofs
 
 @misc{s7d11_sebeni_chronicle_ed10_2026,
   author       = {s7d11},
-  title        = {The Sebeni Chronicle, Edition No. 10 (Vol. I Closing Finale): The Great Bùlon Scriptorium — 13 × 200-Page Multi-Domain Books Under a Deterministic Sebeni Harness},
+  title        = {The Sebeni Chronicle, Edition No. 10 (Vol. I Closing Finale): The Great Bùlon Scriptorium — 13 × 20-Page Multi-Domain Books Under a Deterministic Sebeni Harness},
   year         = {2026},
   howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-01-no-10/}},
   note         = {3D Great Bùlon Hall: \url{https://s7d11.github.io/chronicles/editions/vol-01-no-10/bulon.html}; Dataset: \url{https://huggingface.co/datasets/s7d11/chronicles-edition10-library}}
+}
+
+@misc{s7d11_sebeni_chronicle_vol2_no3_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle, Vol. II, No. 3: Sovereign Ledger — Proper Governance, Live Public Debt, Labor, and Delphi Synthesis for Mali},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-02-no-03/}},
+  note         = {Sovereign Observatory: \url{https://s7d11.github.io/chronicles/editions/vol-02-no-03/observatory.html}; Dataset: \url{https://huggingface.co/datasets/s7d11/chronicles-vol2-ed3-governance}}
+}
+
+@misc{s7d11_sebeni_chronicle_vol2_no4_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle, Vol. II, No. 4: The Credit-Invisible Ledger — Agentic Zero-History Credit Underwriting for Mali},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-02-no-04/}},
+  note         = {Credit Underwriter Lab: \url{https://s7d11.github.io/chronicles/editions/vol-02-no-04/observatory.html}; Dataset: \url{https://huggingface.co/datasets/s7d11/chronicles-vol2-ed4-credit-mali}}
+}
+
+@misc{s7d11_sebeni_chronicle_vol3_no1_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle, Vol. III, No. 1: The Veritas Council — Scientific Merit, Integrity, and Experiment Nonrepudiation},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-03-no-01/}},
+  note         = {3D Veritas Chamber: \url{https://s7d11.github.io/chronicles/editions/vol-03-no-01/council.html}; Dataset: \url{https://huggingface.co/datasets/s7d11/chronicles-vol3-ed1-veritas}}
+}
+
+@misc{s7d11_sebeni_chronicle_vol2_no5_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle, Vol. II, No. 5: The Bamako Terminal — Mali Corporate Intelligence, OHADA Verification, and Investment Rationality},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/editions/vol-02-no-05/}},
+  note         = {Bamako Terminal: \url{https://s7d11.github.io/chronicles/editions/vol-02-no-05/terminal.html}; Dataset: \url{https://huggingface.co/datasets/s7d11/chronicles-vol2-ed5-bamako-terminal}}
+}
+
+@misc{s7d11_sebeni_chronicle_ijcai27_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle: Autonomous Multi-Agent Scientific Discovery, Low-Resource Morphological Grounding, and Cryptographic Experiment Nonrepudiation Across Sixteen Living Publications},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/supplements/ijcai-compendium.html}},
+  note         = {IJCAI-27 Author's Kit archival PDF: \url{https://s7d11.github.io/chronicles/supplements/chronicles_ijcai27_compendium.pdf}}
 }
 ```
 
 ## Acknowledgments & Generation
 
-- **Generation Models:** Recent editions (**Vol. II · No. 2**, **Vol. I · No. 5**) were generated and verified with **`Gemini 4 Hydrogen (High)`** inside Antigravity (earlier **Vol. I · No. 1–4** and **Vol. II · No. 1** with **`Gemini 4 Neon-High-Orchestrator`**).
+- **Generation Models:** **`Gemini 4 Hydrogen (High)`** generated and verified **Vol. II · No. 2** and **Vol. I · No. 5** inside Antigravity. **`Gemini 4 Neon-High-Orchestrator`** built earlier editions (**Vol. I · No. 1–4** and **Vol. II · No. 1**).
 - **Antigravity Team** ([Google Antigravity for Science](https://antigravity.google/use-cases/science/))
 - **Adaption Labs** ([docs.adaptionlabs.ai](https://docs.adaptionlabs.ai/))
 - **NVIDIA Build** ([build.nvidia.com](https://build.nvidia.com/))
@@ -190,4 +268,4 @@ If you use *The Sebeni Chronicle* benchmarks, swarm dispatches, or `SebeniProofs
 2. Create `site/editions/vol-01-no-XX/index.html` using the shared Newsprint shell (`data-theme="newsprint"`, `data-root="../.."`, `data-page-id="vol-01-no-XX"`, `.sheet`, `.folio-bar`, `<header class="masthead">`, `<nav class="ed-nav" data-chronicle-nav="1">`, `<footer class="colophon">`, and `../../assets/chronicle.js`).
 3. Register the new page in `site/data/editions.json` with `id`, `short_title`, `issue_num`, `is_edition`, `parent_edition`, and `builds_on` links back to earlier work (`chronicle.js` automatically builds forward references on all older editions and backward links on the new one).
 4. Promote the newest numbered edition on `site/index.html` (Front Page lead) while preserving previous issues in the Archive.
-5. Validate locally (`python3 scripts/check_chronicle.py` and `pytest -q tests/`), commit with author `s7d11 <sebastcode@outlook.com>`, and push to `main`; `.github/workflows/pages.yml` validates the publication graph and deploys `site/` to GitHub Pages.
+5. Validate locally (`python3 scripts/check_chronicle.py` and `pytest -q tests/`), commit as `s7d11 <sebastcode@outlook.com>`, and push to `main`. `.github/workflows/pages.yml` checks the publication graph and deploys `site/` to GitHub Pages.

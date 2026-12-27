@@ -1,0 +1,207 @@
+%%%% Standalone IJCAI-27 Article: vol-01-no-02 (Volume I)
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\urlstyle{same}
+\definecolor{cPrimary}{HTML}{1B4D6E}
+\definecolor{cSecondary}{HTML}{1E5C3A}
+\definecolor{cGrid}{HTML}{CBC2AF}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{Edition No. 2: Self-Organizing Polyglot Swarms Across All 13 Malian Languages}
+
+\author{
+    s7d11
+    \affiliations
+    The Sebeni Chronicle (Volume I $\cdot$ VOL. I $\cdot$ NO. 2)\\
+    \emails
+    sebastcode@outlook.com
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Single-model prompting struggles to maintain morphological accuracy consistently across 13 typologically diverse Malian languages. Vol.~I, No.~2 investigates self-organizing polyglot agent swarms combining a coordinator model with specialized generators and finite-state validators. Results archived in a public Hugging Face ledger demonstrate how iterative peer critique surfaces orthography drift early while exposing sharp resource-tier gaps across Niger-Congo, Songhay, and Afroasiatic families.
+\end{abstract}
+
+\section{Introduction}
+Coordinated by nvidia/nemotron-3-ultra-550b-a55b across 9 self-organized Adaption Labs clusters (117 sessions, 1,831 events, +96 verified Shadow DabaX entries across all 13 MULTI13 languages) plus randomized prompt\_native.csv directives and Newsprint Three.js replay.
+
+This article directly extends earlier Chronicle foundations~\cite{vol_01_no_01,morphotactics_supplement,mali13_leaderboard}, maintaining one bidirectionally linked publication graph.
+
+\section{Research Questions}
+We test these questions:
+\begin{enumerate}
+    \item \textbf{RQ1:} Can role-specialized multi-agent swarms outperform isolated single-turn decoding on strict MALI13 morphological checks?
+    \item \textbf{RQ2:} Which language families exhibit the steepest coordination overhead under shared finite-state validation?
+\end{enumerate}
+
+\section{Related Work and Context}
+Whereas classical multilingual evaluation treats each language independently, multi-agent linguistic orchestration couples generation, critique, and deterministic FST feedback~\cite{sebeni_repo} inside a unified replayable event stream.
+
+\section{Methodology and System Design}
+We deploy a coordinator (open-weight coordinator) and polyglot worker desks across 13 languages.
+
+Every swarm dialogue turn is logged to an immutable JSONL timeline and replayed visually inside the Three.js Swarm Theater.
+
+All artifacts obey \emph{The Sebeni Chronicle} zero-Vertex/zero-Gemini open-weight runtime discipline (Adaption Labs and NVIDIA Build) and link bidirectionally inside the single connected publication manifest (\texttt{site/data/editions.json}).
+
+\section{Empirical Results}
+Swarm feedback narrows orthography drift on higher-resource Mande languages while highlighting systematic lexicon gaps in under-documented varieties.
+
+Table~\ref{tab:main} and Figure~\ref{fig:main} summarize the per-language swarm outcomes extracted from \texttt{site/data/edition2.json}.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\input{tables/main_table.tex}
+\caption{Per-language Swarm Linguistics Lab summary across MALI13 (Vol.~I, No.~2).}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=9pt,
+    width=\columnwidth,
+    height=4.5cm,
+    xlabel={Language Code},
+    ylabel={Validation Score (\%)},
+    xtick=data,
+    xticklabels from table={data/main_series.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cPrimary!78, draw=cPrimary] table[x=idx, y=val] {data/main_series.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Distribution of language-level swarm validation performance across MALI13 desks.}
+\label{fig:main}
+\end{figure}
+
+\section{Discussion and Limitations}
+We extract every quantitative claim in this paper programmatically from sealed JSON snapshots, keeping web observatories and PDF manuscripts in sync.
+
+Limitations include reliance on open-weight inference availability (Adaption Labs and NVIDIA Build) and, where applicable, calibrated synthetic cohorts that require institutional pilot validation prior to live deployment.
+
+\section{Event-Stream Re-Analysis and Swarm Telemetry}
+Auditing the 1,831-event replay log in \texttt{site/data/edition2\_events.json} shows how coordination load spreads across 13 Malian language desks. Languages experiencing deeper morphological disagreement trigger substantially more critique and repair events before reaching consensus.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Lang & Events & Dominant Type & Event Types \\
+\midrule
+\texttt{bam} & 135 & consensus\_vote & 11 \\
+\texttt{bmq} & 132 & consensus\_vote & 11 \\
+\texttt{boz} & 141 & consensus\_vote & 11 \\
+\texttt{dtm} & 144 & consensus\_vote & 11 \\
+\texttt{ful} & 141 & consensus\_vote & 11 \\
+\texttt{kao} & 136 & consensus\_vote & 11 \\
+\texttt{mey} & 146 & consensus\_vote & 11 \\
+\texttt{mku} & 135 & consensus\_vote & 11 \\
+\texttt{myk} & 138 & consensus\_vote & 11 \\
+\texttt{ses} & 152 & consensus\_vote & 11 \\
+\texttt{snk} & 140 & consensus\_vote & 11 \\
+\texttt{spp} & 143 & consensus\_vote & 11 \\
+\texttt{taq} & 148 & consensus\_vote & 11 \\
+\bottomrule
+\end{tabular}
+\caption{Re-analyzed event-stream volume from \texttt{edition2\_events.json} (1,831 total logged swarm events across 13 languages).}
+\label{tab:ed2_events}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=7.5pt,
+    width=\columnwidth,
+    height=4.4cm,
+    xlabel={Language Code},
+    ylabel={Logged Events},
+    xtick=data,
+    xticklabels from table={data/secondary.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cSecondary!78, draw=cSecondary] table[x=idx, y=val] {data/secondary.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Total logged swarm dialogue and validation events per MALI13 language.}
+\label{fig:ed2_ev}
+\end{figure}
+
+\section{Conclusion}
+This standalone IJCAI-27 article documents the complete design, methodology, quantitative evidence, and reproducibility protocol of \emph{The Sebeni Chronicle}, VOL. I $\cdot$ NO. 2. Together with its sibling volume papers and static-first interactive observatory, it provides a durable, inspectable record for future researchers and practitioners.
+
+\appendix
+
+\section{Artifact Availability and Reproducibility}
+\begin{itemize}\raggedright
+    \item \textbf{Edition URL:} \url{https://s7d11.github.io/chronicles/editions/vol-01-no-02/index.html}
+    \item \textbf{Primary Archive / Dataset:} \url{https://huggingface.co/datasets/s7d11/chronicles-edition2-state}
+    \item \textbf{Publication Date:} 2026-11-25 (Issue \#2)
+\end{itemize}
+Reproduce locally via:
+\begin{verbatim}
+python3 -m http.server -d site 8080  # open editions/vol-01-no-02/theater.html
+python3 -m journal_compiler.cli \
+    --edition vol-01-no-02 --compile
+\end{verbatim}
+
+\section*{Ethical Statement}
+This article documents computational, linguistic, institutional, or reproducibility research derived from open-weight models, public sources, and calibrated synthetic cohorts without collecting private human-subjects identifiers.
+
+\section*{Acknowledgments}
+Thanks to the \textbf{Antigravity Team} (Google Antigravity for Science), \textbf{Adaption Labs}, \textbf{NVIDIA Build}, and the open-source maintainers supporting \emph{The Sebeni Chronicle}.
+
+\section*{Contribution Statement}
+\textbf{s7d11} conceived the research design, audited every primary source and formal invariant, and maintains the open repository and static-first observatory.
+
+\section*{Use of AI}
+AI assistants (\textbf{Google Antigravity} with \textbf{Gemini 4 Neon-High-Orchestrator} and open-weight models via \textbf{Adaption Labs} and \textbf{NVIDIA Build}) helped write code, draft prose, and format LaTeX. Automated scripts extracted every number and table from sealed JSON snapshots.
+
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

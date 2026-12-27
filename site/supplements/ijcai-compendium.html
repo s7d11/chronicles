@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="newsprint">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IJCAI-27 Archival Journal Compendium | The Sebeni Chronicle</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192x192.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../assets/chronicle.css" />
+  <style>
+    .comp-hero { border-bottom: 1px solid var(--rule, #d8d0c0); padding: 1.4rem 0 1.6rem; margin-bottom: 1.5rem; }
+    .comp-hero h2 { font-family: "Newsreader", Georgia, serif; font-size: clamp(1.8rem, 3.3vw, 2.55rem); line-height: 1.12; margin: 0 0 0.7rem; max-width: 30ch; }
+    .comp-deck { font-size: 1rem; line-height: 1.62; color: var(--ink-muted, #57524b); max-width: 68ch; margin: 0 0 1.15rem; }
+    .comp-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .comp-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); border-top: 1px solid var(--rule, #d8d0c0); border-bottom: 1px solid var(--rule, #d8d0c0); margin: 1.4rem 0 1.8rem; }
+    .comp-metric { padding: 0.9rem 1rem; border-right: 1px solid var(--rule, #d8d0c0); }
+    .comp-metric:last-child { border-right: none; }
+    .comp-metric-label { font-size: 0.85rem; color: var(--ink-muted, #57524b); }
+    .comp-metric-val { font-family: "Newsreader", Georgia, serif; font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 0.2rem; }
+    .comp-pdf-frame { width: 100%; height: 760px; border: 1px solid var(--rule, #d8d0c0); background: var(--paper-alt, #f4efe4); margin: 1rem 0 1.5rem; }
+    .comp-pre { font-size: 0.84rem; line-height: 1.5; padding: 0.9rem 1rem; background: var(--paper-alt, #f4efe4); border: 1px solid var(--rule, #d8d0c0); overflow-x: auto; }
+    .comp-sec { padding: 1.25rem 0; border-bottom: 1px solid var(--rule, #d8d0c0); }
+    .comp-sec:last-of-type { border-bottom: none; }
+    .comp-sec h3 { font-family: "Newsreader", Georgia, serif; font-size: 1.35rem; margin: 0 0 0.6rem; }
+    @media (max-width: 780px) { .comp-pdf-frame { height: 480px; } .comp-metric { border-right: none; border-bottom: 1px solid var(--rule, #d8d0c0); } }
+  </style>
+</head>
+<body data-root=".." data-page-id="ijcai-compendium">
+  <div class="sheet">
+    <div class="folio-bar">
+      <span>Archival Journal Supplement &middot; IJCAI-27 Author&rsquo;s Kit</span>
+      <span>Antigravity Team &middot; Adaption Labs &times; NVIDIA Build &middot; by s7d11</span>
+      <div class="folio-controls">
+        <button id="themeToggle" type="button" aria-pressed="false">Evening</button>
+        <button type="button" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <h1><a href="../index.html">The Sebeni Chronicle</a></h1>
+      <p class="subtitle">Automated IJCAI-27 Archival Journal Compendium synthesizing Volumes I, II, and III.</p>
+    </header>
+
+    <nav class="ed-nav" data-chronicle-nav="1" aria-label="Chronicle Editions">
+      <a href="../index.html">Front Page</a>
+      <a href="../editions/vol-02-no-05/index.html">Vol. II &middot; No. 5</a>
+      <a href="../editions/vol-03-no-01/index.html">Vol. III &middot; No. 1</a>
+      <a class="active" href="ijcai-compendium.html">IJCAI-27 Compendium</a>
+      <a href="../leaderboard.html">MALI13 Leaderboard</a>
+    </nav>
+
+    <main>
+      <section class="comp-hero" aria-label="Compendium Overview">
+        <h2>Autonomous Multi-Agent Scientific Discovery, Low-Resource Morphological Grounding, and Cryptographic Experiment Nonrepudiation</h2>
+        <p class="comp-deck">
+          Generated automatically from The Sebeni Chronicle&rsquo;s sealed JSON snapshots, Hugging Face ledgers, and Lean 4.36.0 proof suites via <code>journal_compiler</code>. Typeset strictly with the official <strong>IJCAI-27 Author&rsquo;s Kit</strong> (<code>ijcai27.sty</code>, <code>times</code>, <code>booktabs</code>, <code>named.bst</code>, US Letter two-column layout, and IJCAI&rsquo;s mandatory <em>Use of AI</em> section).
+        </p>
+        <div class="comp-actions">
+          <a class="btn-link btn-primary" href="chronicles_complete_journal.pdf" target="_blank" rel="noopener">Download Complete Bound Journal (All 16 Papers)</a>
+          <a class="btn-link" href="chronicles_ijcai27_compendium.pdf" target="_blank" rel="noopener">Download Overview Compendium (8 pp)</a>
+          <a class="btn-link" href="https://github.com/s7d11/chronicles/tree/main/reports/ijcai_papers" target="_blank" rel="noopener">Browse LaTeX Sources</a>
+          <a class="btn-link" href="https://github.com/s7d11/chronicles/tree/main/journal_compiler" target="_blank" rel="noopener">View Python Compiler</a>
+        </div>
+      </section>
+
+      <section class="comp-metrics" aria-label="Compendium Build Telemetry">
+        <div class="comp-metric">
+          <div class="comp-metric-label">Numbered Editions</div>
+          <div class="comp-metric-val" id="cEditions">16</div>
+        </div>
+        <div class="comp-metric">
+          <div class="comp-metric-label">Interactive Companions</div>
+          <div class="comp-metric-val" id="cCompanions">23</div>
+        </div>
+        <div class="comp-metric">
+          <div class="comp-metric-label">Lean 4 Theorems</div>
+          <div class="comp-metric-val" id="cLean">34</div>
+        </div>
+        <div class="comp-metric">
+          <div class="comp-metric-label">PDF Pages (Letter)</div>
+          <div class="comp-metric-val" id="cPages">8</div>
+        </div>
+        <div class="comp-metric">
+          <div class="comp-metric-label">Provenance SHA-256</div>
+          <div class="comp-metric-val" id="cHash" style="font-size:1.05rem;">Loading...</div>
+        </div>
+      </section>
+
+      <section class="comp-sec" aria-label="Embedded Complete Bound Journal PDF">
+        <h3>Read the Complete Bound Journal (Volumes I&ndash;III, All 16 Articles)</h3>
+        <object class="comp-pdf-frame" data="chronicles_complete_journal.pdf" type="application/pdf" aria-label="Complete Bound IJCAI-27 Journal PDF">
+          <p>Your browser does not embed PDF previews inline. <a href="chronicles_complete_journal.pdf" target="_blank" rel="noopener">Open or download chronicles_complete_journal.pdf</a>.</p>
+        </object>
+      </section>
+
+      <section class="comp-sec" aria-label="Standalone Papers by Volume">
+        <h3>Standalone IJCAI-27 Papers by Volume (16 Editions)</h3>
+        <p style="font-size:0.95rem;color:var(--ink-muted,#57524b);margin-top:0;">
+          Every numbered edition is also compiled as its own independent two-column IJCAI-27 article with dedicated tables, vector PGFPlots figures, reproducibility appendix, and standalone bibliography.
+        </p>
+        <div id="cPapersByVolume">
+          <p>Loading volume paper library...</p>
+        </div>
+      </section>
+
+      <section class="comp-sec" aria-label="Cross-Volume Coverage">
+        <h3>Compiled Volume Breakdown</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Volume</th>
+                <th class="num">Editions</th>
+                <th class="num">Companions</th>
+                <th>Date Span</th>
+              </tr>
+            </thead>
+            <tbody id="cVolumesBody">
+              <tr><td colspan="4">Loading live volume summary...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="comp-sec" aria-label="BibTeX Citation">
+        <h3>Cite This Compendium (BibTeX)</h3>
+        <pre class="comp-pre" id="cBibtex">@misc{s7d11_sebeni_chronicle_ijcai27_2026,
+  author       = {s7d11},
+  title        = {The Sebeni Chronicle: Autonomous Multi-Agent Scientific Discovery, Low-Resource Morphological Grounding, and Cryptographic Experiment Nonrepudiation Across Sixteen Living Publications},
+  year         = {2026},
+  howpublished = {\url{https://s7d11.github.io/chronicles/supplements/ijcai-compendium.html}},
+  note         = {IJCAI-27 Author's Kit archival PDF: \url{https://s7d11.github.io/chronicles/supplements/chronicles_ijcai27_compendium.pdf}}
+}</pre>
+      </section>
+    </main>
+
+    <section class="credits-note" aria-label="Acknowledgments">
+      <strong>Acknowledgments:</strong> Built by s7d11 with Antigravity Team and <code>Gemini 4 Neon-High-Orchestrator</code>, powered by open-weight inference via Adaption Labs and NVIDIA Build, and formatted with the official IJCAI-27 Author&rsquo;s Kit (<code>ijcai27.sty</code>, <code>named.bst</code>).
+    </section>
+
+    <footer class="colophon">
+      <div><strong>The Sebeni Chronicle</strong> &middot; IJCAI-27 Archival Journal Compendium &middot; Light Newsprint default with optional Evening Edition &middot; Static-First GitHub Pages</div>
+    </footer>
+  </div>
+
+  <script src="../assets/chronicle.js"></script>
+  <script>
+    fetch("../data/ijcai_compendium.json", { cache: "no-cache" })
+      .then((r) => r.json())
+      .then((d) => {
+        const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+        set("cEditions", d.totals?.numbered_editions ?? 16);
+        set("cCompanions", d.totals?.companion_pages ?? 23);
+        set("cLean", d.totals?.total_lean_theorems ?? 34);
+        set("cPages", d.complete_journal?.pages ?? d.pages ?? 38);
+        set("cHash", (d.provenance_sha256 || "").slice(0, 12));
+        const tbody = document.getElementById("cVolumesBody");
+        if (tbody && Array.isArray(d.volumes)) {
+          tbody.innerHTML = d.volumes
+            .map((v) => `<tr><td><strong>${v.volume}</strong></td><td class="num">${v.numbered_count}</td><td class="num">${v.companion_count}</td><td>${v.date_start} to ${v.date_end}</td></tr>`)
+            .join("");
+        }
+        const lib = document.getElementById("cPapersByVolume");
+        if (lib && Array.isArray(d.papers) && d.papers.length > 0) {
+          const groups = {};
+          d.papers.forEach((p) => {
+            const k = p.volume_label || p.volume;
+            (groups[k] = groups[k] || []).push(p);
+          });
+          lib.innerHTML = Object.entries(groups)
+            .map(([label, items]) => {
+              const rows = items
+                .map(
+                  (p) =>
+                    `<tr>
+                      <td class="num">${p.issue_num}</td>
+                      <td><strong>${p.vol_issue}</strong><br />${p.title}</td>
+                      <td class="num">${p.date}</td>
+                      <td class="num">${p.pages || "-"} pp</td>
+                      <td>
+                        <a class="btn-link" href="${p.pdf_url}" target="_blank" rel="noopener">PDF</a>
+                        <a class="btn-link" href="https://github.com/s7d11/chronicles/tree/main/${p.source_dir}" target="_blank" rel="noopener">LaTeX</a>
+                      </td>
+                    </tr>`
+                )
+                .join("");
+              return `
+                <h4 style="font-family:'Newsreader',Georgia,serif;margin:1.25rem 0 0.45rem;font-size:1.15rem;">${label} (${items.length} standalone ${items.length === 1 ? "paper" : "papers"})</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th class="num">#</th><th>Article Title</th><th class="num">Date</th><th class="num">Length</th><th>Artifacts</th></tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                  </table>
+                </div>`;
+            })
+            .join("");
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

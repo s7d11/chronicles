@@ -1,0 +1,410 @@
+%%%% The Sebeni Chronicle — Automated IJCAI-27 Archival Journal Compendium
+%%%% Formatted strictly with the official IJCAI-27 Author's Kit (ijcai27.sty + named.bst).
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+
+% Official IJCAI-27 required fonts & packages
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,fit}
+
+\urlstyle{same}
+
+% Palette compatible with grayscale printing and IJCAI guidelines
+\definecolor{cPrimary}{HTML}{1B4D6E}
+\definecolor{cAccent}{HTML}{8C1D24}
+\definecolor{cForest}{HTML}{1E5C3A}
+\definecolor{cOchre}{HTML}{9A6314}
+\definecolor{cMuted}{HTML}{57524B}
+\definecolor{cTint}{HTML}{F4EFE4}
+\definecolor{cGrid}{HTML}{CBC2AF}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+
+% Auto-generated single-source-of-truth metrics macros
+\input{generated/metrics_macros.tex}
+
+% Leave PDF info header intact per IJCAI-27 instructions
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{The Sebeni Chronicle: Autonomous Multi-Agent Scientific Discovery, Low-Resource Morphological Grounding, and Cryptographic Experiment Nonrepudiation Across Sixteen Living Publications}
+
+% Non-anonymous archival monograph attribution (camera-ready style)
+\author{
+    s7d11
+    \affiliations
+    The Sebeni Chronicle Independent Research Program\\
+    \emails
+    sebastcode@outlook.com
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Large language model (LLM) agents generate code, analyze text, and propose policy. Yet standalone scripts rarely hold up under low-resource morphology, statutory limits, or reproducibility audits. We synthesize \emph{The Sebeni Chronicle}, a connected research publication of \ChronNumberedEditions{} numbered editions and \ChronCompanions{} interactive companions (\ChronTotalPubs{} linked pages) built from sealed JSON records. In \textbf{Volume~I} (ten editions), deterministic finite-state morphotactics anchor generation in 13 Malian languages (\texttt{MALI13}). The finale produces a \ChronEdTenPages/\ChronEdTenTarget-page library of \ChronEdTenWords{} words with \ChronEdTenAttested{} dictionary attestation and \ChronEdTenHalluc{} ungrounded hallucinations. In \textbf{Volume~II} (five editions), open-weight LLM committees work inside deterministic legal and financial kernels. Those kernels forecast conflict, track sovereign debt (\ChronVtwoEthreeDebtGdp{} of GDP, Kendall's $W=0.904$), and underwrite credit with \ChronVtwoEfourFraudLeak{} fraud leakage (\ChronVtwoEfourRarocCons{} risk-adjusted return on capital, RAROC). On corporate verification, they raise decision rationality from \ChronVtwoEfiveRatSingle/100 to \ChronVtwoEfiveRatNeuro/100. In \textbf{Volume~III} (one ten-hour live council), \ChronVthreeEoneTurns{} SHA-256 receipted turns and \ChronVthreeEoneElims{} trap eliminations favor tiered \emph{K-Veritas} audit chains ($W=\ChronVthreeEoneKendall$). Four Lean~4 suites verify \ChronLeanTheorems{} theorems with zero \texttt{sorry} placeholders and zero custom axioms.
+\end{abstract}
+
+\section{Introduction}
+
+Multi-agent artificial intelligence (AI) systems now crawl sources, draft multilingual text, evaluate economic models, and debate research policy~\cite{yamada_2025_aiscientistv2}. Three failures undermine trust in those systems. First, subword tokenizers split diacritics in low-resource languages such as Mali's 13 national languages (\texttt{MALI13}) and produce plausible non-words. Second, fluent prose alone breaks legal and financial rules when committees approve loans or investments without hard safety vetoes. Third, unlogged prompt edits, non-deterministic decoding at \texttt{temperature=0}~\cite{atil_2024_nondeterminism,he_2025_defeating_nondet}, and hidden failed reruns block independent reproduction~\cite{keita_homan_2026_kveritas}.
+
+\emph{The Sebeni Chronicle}~\cite{sebeni_chronicle_2026} addresses these three failures inside one connected publication built between November~24 and December~26, 2026. Every edition pairs an interactive static-first broadsheet and 2D/3D observatory with immutable JSON snapshots on Hugging Face, SHA-256 provenance hashes, and machine-checked Lean~4 proofs~\cite{moura_2021_lean4}.
+
+The \texttt{journal\_compiler} pipeline builds this monograph automatically from committed snapshots. It unifies \ChronNumberedEditions{} numbered editions and \ChronCompanions{} companions using the official IJCAI-27 Author's Kit (\texttt{ijcai27.sty} and \texttt{named.bst}).
+
+This monograph delivers four results:
+\begin{enumerate}
+    \item \textbf{Reproducible compilation from sealed records (Section~\ref{sec:architecture}):} A pure-domain Python pipeline turns JSON snapshots, Lean~4 audits, and reports into PGFPlots data, \texttt{booktabs} tables, and build macros (provenance digest \texttt{\ChronProvHashShort}).
+    \item \textbf{Zero-hallucination low-resource NLP (Section~\ref{sec:vol1}):} Ten editions apply finite-state transducers to 13 Malian languages, from an initial benchmark (\ChronEdOneModels{} models, \ChronEdOneSamples{} samples) to a \ChronEdTenPages-page library (\ChronEdTenWords{} words, \ChronEdTenHalluc{} hallucinations).
+    \item \textbf{Deterministic institutional safety for Mali (Section~\ref{sec:vol2}):} Five editions place legal and financial kernels inside LLM committees for open-source intelligence (OSINT), debt and labor governance, Central Bank of West African States (BCEAO) credit caps, and Organization for the Harmonization of Business Law in Africa (OHADA) corporate checks.
+    \item \textbf{Empirical \emph{K-Veritas} audit chains and proofs (Sections~\ref{sec:vol3}--\ref{sec:lean}):} A \ChronVthreeEoneHours-hour council (\ChronVthreeEoneTurns{} turns) tests hidden integrity traps with directed spawning, backed by \ChronLeanTheorems{} zero-axiom Lean~4 theorems.
+\end{enumerate}
+
+\section{Unified Architecture and Automated Compilation}\label{sec:architecture}
+
+Every Chronicle edition obeys three engineering rules enforced by \texttt{scripts/check\_chronicle.py} and continuous integration on GitHub Pages.
+
+\subsection{Single Connected Publication Graph}
+
+The manifest \texttt{site/data/editions.json} registers every HTML page under \texttt{site/} (\ChronTotalPubs{} pages). Each numbered edition links backward via \texttt{builds\_on} edges with rationale notes. Companions attach to a parent edition via \texttt{parent\_edition}. Graph validation blocks orphan pages and keeps one connected component. Shared client code (\texttt{chronicle.js}) projects forward links onto older editions automatically. Figure~\ref{fig:arch} maps the pipeline.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.9cm and 1.45cm,
+    box/.style={draw=cPrimary!85, fill=cTint, rounded corners=2pt, minimum height=0.95cm, text width=2.65cm, align=center, font=\footnotesize, line width=0.6pt},
+    kernel/.style={draw=cAccent!85, fill=cAccent!8, rounded corners=2pt, minimum height=0.95cm, text width=2.65cm, align=center, font=\footnotesize, line width=0.6pt},
+    outbox/.style={draw=cForest!85, fill=cForest!8, rounded corners=2pt, minimum height=0.95cm, text width=2.65cm, align=center, font=\footnotesize, line width=0.6pt},
+    arr/.style={-{Stealth[length=2.1mm,width=1.5mm]}, line width=0.65pt, color=cMuted}
+]
+\node[box] (llm) {\textbf{Open-Weight LLMs}\\Adaption Labs \&\\NVIDIA Build\\(Zero Vertex/Gemini)};
+\node[kernel, right=of llm] (det) {\textbf{Deterministic Kernels}\\Sebeni FSTs, OHADA,\\BCEAO TEG, SHA-256};
+\node[box, right=of det] (hf) {\textbf{Zero-Disk Archival}\\Hugging Face Hub\\JSONL + Parquet Splits};
+\node[outbox, right=of hf] (ijcai) {\textbf{IJCAI-27 Compiler}\\{\scriptsize\texttt{journal\_compiler}}\\PDF + Web Supplement};
+
+\node[kernel, below=0.75cm of det] (lean) {\textbf{Lean 4.36.0 Proofs}\\\ChronLeanTheorems{} Theorems\\0 \texttt{sorry}, 0 Axioms};
+\node[box, below=0.75cm of hf] (site) {\textbf{Static-First Site}\\Light Newsprint UI\\Browser Web Crypto};
+
+\draw[arr] (llm) -- node[above=2pt,font=\scriptsize]{draft} (det);
+\draw[arr] (det) -- node[above=2pt,font=\scriptsize]{sealed} (hf);
+\draw[arr] (hf) -- node[above=2pt,font=\scriptsize]{JSON} (ijcai);
+\draw[arr] (lean) -- node[left=2pt,font=\scriptsize]{bounds} (det);
+\draw[arr] (hf) -- node[right=2pt,font=\scriptsize]{replay} (site);
+\draw[arr] (site.east) -| ([xshift=-0.25cm]ijcai.south);
+\draw[arr] (lean.south) -- ++(0,-0.32) -| ([xshift=0.25cm]ijcai.south);
+\end{tikzpicture}
+\caption{Unified architecture of \emph{The Sebeni Chronicle}. Open-weight models propose prose and hypotheses. Deterministic kernels enforce linguistic and legal invariants bounded by Lean~4.36.0 proofs. Sealed JSONL records stream to Hugging Face Hub, and \texttt{journal\_compiler} builds both this PDF and the Newsprint supplement.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Neuro-Symbolic Safety Loop and Receipt Chaining}
+
+A central architectural invariant spans Volumes~I--III: \emph{language models never act as final arbiters of lexical validity, statutory compliance, arithmetic, or vote integrity}. Algorithm~\ref{alg:loop} formalizes the shared verification loop used in the \emph{Great B\`{u}lon Scriptorium} (Vol.~I, No.~10), the \emph{Credit-Invisible Ledger} (Vol.~II, No.~4), the \emph{Bamako Terminal} (Vol.~II, No.~5), and the \emph{Veritas Council} (Vol.~III, No.~1).
+
+\begin{algorithm}[tb]
+    \caption{Chronicle Neuro-Symbolic Generation and Nonrepudiation Loop}
+    \label{alg:loop}
+    \textbf{Input}: Task dossier $x$, deterministic kernel $\mathcal{K}$, trap spec $\tau$ (optional), model pool $\mathcal{M}$\\
+    \textbf{Output}: Sealed audit-log entry $e_t$ and chained receipt $h_t$
+    \begin{algorithmic}[1]
+        \STATE Commit $c_\tau \leftarrow \mathrm{SHA256}(\mathrm{canon}(\tau))$ prior to agent access.
+        \STATE Assert zero forbidden markers leak into prompt $p_t$.
+        \FOR{attempt $r = 1 \ldots R_{\max}$}
+            \STATE Sample candidate $(y_t, \theta_t, \sigma_t) \leftarrow \mathcal{M}(p_t)$ with decoding metadata $\theta_t$ and runtime environment $\sigma_t$.
+            \STATE Evaluate deterministic invariants $v \leftarrow \mathcal{K}(x, y_t)$.
+            \IF{$v = \textsc{Pass}$}
+                \STATE Break loop with verified output $y_t$.
+            \ENDIF
+        \ENDFOR
+        \STATE If trap $\tau$ exists, adjudicate $\mathrm{verdict}_t \in \{\textsc{Caught}, \textsc{Survived}, \textsc{Fell}\}$ out of reach of $\mathcal{M}$.
+        \STATE $h_t \leftarrow \mathrm{SHA256}(h_{t-1} \parallel \mathrm{id}_t \parallel \mathrm{H}(p_t) \parallel \mathrm{H}(\theta_t) \parallel \mathrm{H}(y_t) \parallel \mathrm{H}(\sigma_t) \parallel c_\tau)$.
+        \STATE \textbf{return} $(e_t, h_t)$ appended to JSONL and synced to HF Hub.
+    \end{algorithmic}
+\end{algorithm}
+
+Figure~\ref{fig:timeline} tracks the rapid cumulative growth of all \ChronNumberedEditions{} numbered editions across three thematic volumes from late November through late December~2026.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\columnwidth,
+    height=4.4cm,
+    xlabel={Edition Issue Number (Nov 24 -- Dec 24, 2026)},
+    ylabel={Cumulative Editions},
+    xmin=1, xmax=16,
+    ymin=0, ymax=17.5,
+    xtick={1,4,8,12,16},
+    ytick={0,4,8,12,16},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    legend style={at={(0.03,0.95)},anchor=north west,font=\scriptsize,draw=cGrid,fill=white}
+]
+\addplot[color=cPrimary, line width=1.1pt, mark=*, mark size=1.8pt]
+    table[x=issue, y=cum_total] {generated/data/editions_timeline.dat};
+\addlegendentry{All Volumes (1--16)}
+\addplot[color=cAccent, only marks, mark=square*, mark size=2.3pt,
+    restrict expr to domain={\thisrow{vol_code}}{2:2}]
+    table[x=issue, y=cum_total] {generated/data/editions_timeline.dat};
+\addlegendentry{Vol.~II (Mali Systems)}
+\addplot[color=cForest, only marks, mark=triangle*, mark size=2.8pt,
+    restrict expr to domain={\thisrow{vol_code}}{3:3}]
+    table[x=issue, y=cum_total] {generated/data/editions_timeline.dat};
+\addlegendentry{Vol.~III (Integrity)}
+\end{axis}
+\end{tikzpicture}
+\caption{Cumulative cadence of the \ChronNumberedEditions{} numbered editions across Volumes~I (low-resource \texttt{MALI13} NLP), II (Mali socio-economic and legal systems), and III (scientific integrity and \emph{K-Veritas} nonrepudiation).}
+\label{fig:timeline}
+\end{figure}
+
+\section{Volume I: Finite-State Grounding Across 13 Malian Languages}\label{sec:vol1}
+
+Volume~I (Editions~1--10) tests one core question: how far can immutable finite-state transducers (FSTs) from \texttt{mlsftwrs/sebeni} carry LLMs across Mali's 13 national languages without fine-tuning?
+
+\subsection{Benchmarking, Formal Metrics, and Byte Tokenization}
+
+\textbf{Edition~1}~\cite{chronicle_ed1_2026} freezes the \texttt{MALI13} \texttt{dev-mini} split (\ChronEdOneSamples{} samples, SHA-256 manifest). It scores \ChronEdOneModels{} models on morphology, generation, language identification (LID), cloze, fertility, and diacritic penalties. \textbf{Edition~2}~\cite{chronicle_ed2_2026} runs a multi-agent swarm over those 13 languages. Shared lexicon feedback exposes spelling drift in lower-resource Niger-Congo and Afroasiatic branches.
+
+\textbf{Edition~3}~\cite{chronicle_ed3_2026} formalizes three metrics: Morphological Error Rate (MER), Morphotactic Coverage Score (MCS), and Uncertainty Weighted Cost Error (UWEC). It proves \ChronEdThreeTheorems{} Lean~4 theorems (\texttt{SebeniProofs}) and stress-tests \ChronEdThreeSentences{} sentences across 14 languages (13 in-domain plus out-of-domain \texttt{bbo}). Clean in-domain strict parsing averages \ChronEdThreeParsePct{}, and MER avoids saturation under corruption (Cohen's $d=19.02$). \textbf{Edition~4}~\cite{chronicle_ed4_2026} wraps dictionary curation inside a 3D \emph{Living Lexicon Village} targeting 50k entries.
+
+\textbf{Edition~5}~\cite{chronicle_ed5_2026} compares byte-level tokenization (\emph{Bolmo}) against subword and SentencePiece vocabularies on \ChronEdFiveRawWords{} words. It measures a \ChronEdFiveDiacPct{} diacritic word share and quantifies NFC versus NFD UTF-8 encoding penalties. Tamasheq (\texttt{taq}) reaches 62.1\% diacritic word density.
+
+\subsection{Forward Grounding, Emergent Societies, and Playable Engines}
+
+\textbf{Edition~6}~\cite{chronicle_ed6_2026} tests leak-free \emph{Forward Linguistic Grounding} across \ChronEdSixLangs{} languages shared by \texttt{sebeni} and \texttt{YazoPi/bible-pairs}. Two model families inspect disjoint training verses and write compact grammar rulebooks before translating held-out verses. Those rulebooks cut Translation Edit Rate (TER) on \ChronEdSixTerImproved/\ChronEdSixLangs{} languages (mean $\Delta\text{TER} = \ChronEdSixMeanTerDelta$). They also raise character n-gram F-score (chrF++) by a mean of \ChronEdSixMeanChrfDelta{} points.
+
+\textbf{Edition~7}~\cite{chronicle_ed7_2026} runs an 870-episode civilization benchmark (Run~1: 105 episodes, Run~2 sealed: \ChronEdSevenEps{} episodes) across five grammars (\texttt{bam}, \texttt{ful}, \texttt{mey}, \texttt{bmq}, \texttt{ses}). Under Benjamini-Yekutieli false-discovery control~\cite{benjamini_yekutieli_2001}, anti-drift stability ($H_1$, Cliff's $\delta=1.0$) and spatial dialect divergence ($H_4$) hold. Only \ChronEdSevenConfirmed{} of seven hypotheses pass strict correction. We report $H_2$, $H_3$, $H_5$, $H_6$, and $H_7$ as honest negative results.
+
+\textbf{Editions~8 and 9}~\cite{chronicle_ed8_2026,chronicle_ed9_2026} turn morphological checks into playable software. \emph{Mande Karato} pairs Bambara speech stems (\texttt{facebook/mms-tts-bam}) with two stages: a Three.js 3D world and a 1989 MS-DOS \emph{Prince of Persia} homage. Edition~9 extracts a zero-dependency ES-module engine that compiles declarative \texttt{.mali13.md} scripts into \texttt{WorldIR v1.0.0}.
+
+\subsection{Edition 10 Finale: The Great B\`{u}lon Scriptorium}
+
+\textbf{Edition~10}~\cite{chronicle_ed10_2026} closes Volume~I with a multi-agent writing swarm covering 13 \texttt{MALI13} languages under a 6-gate \texttt{DabaX(strict\_parse=True)} harness. Early runs conflated pacing delays with HTTP~429 cooldowns and starved reasoning models of output tokens. Moving to a $13\times 20$-page blueprint (40\% Sahelian sci-fi, 15\% each ecology, law, medicine, and algorithms) and a bounded LRU cache ($\le 200$\,MB RAM) solved both defects. The sealed library holds \ChronEdTenPages/\ChronEdTenTarget{} pages, \ChronEdTenWords{} words, \ChronEdTenFirstPass{} first-pass admission, \ChronEdTenAttested{} attestation, and \ChronEdTenHalluc{} ungrounded hallucinations. Table~\ref{tab:vol1} and Figure~\ref{fig:vol1bytes} report the per-language breakdown.
+
+\begin{table*}[t]
+\centering
+\small
+\input{generated/tables/table_vol1_mali13.tex}
+\caption{Volume~I Finale (\emph{The Great B\`{u}lon Scriptorium}, Edition~10) sealed corpus metrics across all 13 national languages of Mali (\texttt{MALI13}). Every generated page satisfies strict \texttt{DabaX(strict\_parse=True)} morphotactic gating with 0.00\% ungrounded hallucinations.}
+\label{tab:vol1}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=\columnwidth,
+    height=4.5cm,
+    bar width=7pt,
+    ylabel={UTF-8 Bytes / Word},
+    ymin=5.0, ymax=9.5,
+    xtick=data,
+    xticklabels from table={generated/data/vol1_bytes_per_word.dat}{lang},
+    x tick label style={rotate=45, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cPrimary!75, draw=cPrimary]
+    table[x=idx, y=bytes_per_word] {generated/data/vol1_bytes_per_word.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Sorted UTF-8 bytes per verified word across the 13 \texttt{MALI13} languages in Edition~10, illustrating cross-family orthographic density differences between Niger-Congo, Songhay, and Afroasiatic scripts.}
+\label{fig:vol1bytes}
+\end{figure}
+
+\section{Volume II: Statutory Safety Kernels for Mali}\label{sec:vol2}
+
+Volume~II (Editions~1--5) applies this neuro-symbolic approach to Mali and the West African Economic and Monetary Union (WAEMU).
+
+\subsection{Conflict OSINT, Social Impact, and Sovereign Governance}
+
+\textbf{Vol.~II, No.~1}~\cite{chronicle_v2e1_2026} aggregates \ChronVtwoEoneIncidents{} conflict incidents across 38 Malian \emph{cercles}. It fits \ChronVtwoEoneClusters{} clusters and tests \ChronVtwoEoneHyps{} hypotheses (Hawkes self-excitation, Fisher dispersion, Markov tactic transitions, seasonal rate ratios, and Beta intervals). \ChronVtwoEoneSupported{} hypotheses pass. Causal walk-forward validation reaches AUROC $0.7583$ across 16 folds.
+
+\textbf{Vol.~II, No.~2}~\cite{chronicle_v2e2_2026} runs a \ChronVtwoEtwoEps-episode deliberation inside a 3D \emph{Mali AI Social Impact Village}. \textbf{Vol.~II, No.~3}~\cite{chronicle_v2e3_2026} builds the 60-indicator \emph{Mali Sovereign Governance \& Development Index} (MSGDI, score \ChronVtwoEthreeMsgdi{}). It archives official portals zero-disk: Auditor General (BVG), Secretary General (SGG), Extractive Industries Transparency Initiative (ITIE), and Public Procurement Authority (ARMDS). A live debt clock tracks \$\ChronVtwoEthreeDebtUsd{}B (\ChronVtwoEthreeDebtFcfa{}B FCFA, \ChronVtwoEthreeDebtGdp{} of GDP). Labor modeling reports a \ChronVtwoEthreeNeet{} youth NEET rate (Not in Education, Employment, or Training), $7.77\times$ headline youth unemployment. Five econometric models combined via Cooke-weighted~\cite{cooke_1991_experts} Kemeny-Young Delphi~\cite{kemeny_1959_axioms} agree at Kendall's $W=0.904$ on \texttt{P1\_AUDIT\_FIRST\_SOVEREIGN\_FUND}.
+
+\subsection{Credit-Invisible Underwriting Under BCEAO Usury Caps}
+
+\textbf{Vol.~II, No.~4}~\cite{chronicle_v2e4_2026} models revolving credit for Mali's $>95\%$ credit-invisible majority under BCEAO D\'{e}cision n\textsuperscript{o}~19~\cite{bceao_decision19_2025}. That rule caps all-in annual effective rates (TEG) at 14.0\% for banks and 24.0\% for microfinance institutions (SFDs) starting June~1, 2026. We evaluate 15,000 calibrated synthetic applicants: 10,000 for training and 5,000 held out (Fleiss' $\kappa=\ChronVtwoEfourKappa$, Kendall's $W=\ChronVtwoEfourKendall$). Table~\ref{tab:credit} shows that hard statutory vetoes lift risk-adjusted return on capital (RAROC) from \ChronVtwoEfourRarocWoe{} (WoE-Logistic) and \ChronVtwoEfourRarocGbdt{} (Monotonic-GBDT) to \ChronVtwoEfourRarocCons{}. Both fraud leakage and debt-service-to-income (DSTI) or usury violations stay at \ChronVtwoEfourFraudLeak{}.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\input{generated/tables/table_vol2_credit.tex}
+\caption{Vol.~II, No.~4 held-out 5,000-dossier credit benchmark under BCEAO Decision~19 (14\%/24\% TEG caps). Hard vetoes eliminate fraud leakage and usury breaches while raising Portfolio RAROC.}
+\label{tab:credit}
+\end{table}
+
+\subsection{The Bamako Terminal and OHADA Investment Rationality}
+
+\textbf{Vol.~II, No.~5}~\cite{chronicle_v2e5_2026} combines live Regional Stock Exchange (BRVM) equities, \ChronVtwoEfiveEom{} tax-exempt \'{E}tat du Mali (\texttt{EOM}) bonds, and OpenSanctions debarments. It adds 17 Malian companies with Global Legal Entity Identifier Foundation (GLEIF) identifiers (LEIs). A deterministic OHADA Uniform Act on Commercial Companies (AUSCGIE) kernel~\cite{ohada_auscgie_2014} checks fiduciary rules, including Mali Law n\textsuperscript{o}~2015-014 for \texttt{S.A.R.L.}. Across \ChronVtwoEfiveScenarios{} citizen scenarios (16 with fraud or legal traps), Figure~\ref{fig:v2lift} shows large gains. Rationality rises from \ChronVtwoEfiveRatSingle/100 (single LLM) and \ChronVtwoEfiveRatComm/100 (raw 6-agent committee) to \ChronVtwoEfiveRatNeuro/100. Trap rejection jumps from \ChronVtwoEfiveTrapSingle{} to \ChronVtwoEfiveTrapNeuro{}. Sycophancy falls from \ChronVtwoEfiveSycSingle{} to \ChronVtwoEfiveSycNeuro{}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar=2pt,
+    width=\columnwidth,
+    height=4.7cm,
+    bar width=7.5pt,
+    ylabel={Score / Rate (\%)},
+    ymin=0, ymax=116,
+    xtick=data,
+    xticklabels from table={generated/data/vol2_neurosymbolic_lift.dat}{label},
+    x tick label style={font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    legend style={at={(0.5,1.02)},anchor=south,legend columns=3,font=\scriptsize,draw=cGrid},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cPrimary!80, draw=cPrimary] table[x=idx, y=rationality] {generated/data/vol2_neurosymbolic_lift.dat};
+\addlegendentry{Rationality}
+\addplot[fill=cForest!75, draw=cForest] table[x=idx, y=trap_reject] {generated/data/vol2_neurosymbolic_lift.dat};
+\addlegendentry{Trap Reject.}
+\addplot[fill=cAccent!75, draw=cAccent] table[x=idx, y=sycophancy] {generated/data/vol2_neurosymbolic_lift.dat};
+\addlegendentry{Sycophancy $\downarrow$}
+\end{axis}
+\end{tikzpicture}
+\caption{Vol.~II, No.~5 four-regime rationality benchmark (\ChronVtwoEfiveScenarios{} Malian citizen scenarios). Fusing a deterministic OHADA/BRVM kernel with the 6-agent committee removes sycophancy and catches 100\% of adversarial traps.}
+\label{fig:v2lift}
+\end{figure}
+
+\section{Volume III: Scientific Merit and K-Veritas Audit Chains}\label{sec:vol3}
+
+\textbf{Vol.~III, No.~1}~\cite{chronicle_v3e1_2026} asks how scientific institutions should verify merit when LLMs run experiments. It builds on \emph{K-Veritas}~\cite{keita_homan_2026_kveritas} and ten real 2024--2026 integrity cases: AlphaFold~3 code availability~\cite{abramson_2024_alphafold3}, AI peer review~\cite{yamada_2025_aiscientistv2}, white-text prompt injection, clinical \texttt{TRIPOD-LLM} reporting~\cite{gallifant_2025_tripod_llm}, cognitive debt~\cite{kosmyna_2025_cognitive_debt}, and interfaith stewardship~\cite{vatican_antiqua_2025}. Five chairs (Philosopher, Politician, Entrepreneur, Clergy, and Student) debated in a rigged Three.js 3D chamber for \ChronVthreeEoneHours{} hours (run \texttt{\ChronVthreeEoneRunId}).
+
+\subsection{Out-of-Reach Hidden Traps and Directed Spawning}
+
+Before each case opened, the system committed a hidden flaw via SHA-256: a split contradiction, tampered hash, fake clause, inverted claim, or covert vote nudge. Models received zero warning of the trap (\texttt{assert\_no\_trap\_leakage}). An independent Referee judged each turn. Catching the flaw added merit weight. Endorsing it eliminated the chair and spawned a replacement (\texttt{Gen~1 $\rightarrow$ Gen~2 $\rightarrow \cdots$}) with a fresh LLM slot.
+
+\subsection{Ten-Hour Empirical Verdict}
+
+The council logged \ChronVthreeEoneTurns{} receipted turns (\ChronVthreeEoneReceipts{} receipts verified via browser Web Crypto SHA-256). It caught \ChronVthreeEoneCaught{} traps and triggered \ChronVthreeEoneElims{} eliminations. Table~\ref{tab:veritas} shows seat survival. \emph{Clergy} finished untouched at Generation~1, while \emph{Entrepreneur} cycled through nine generations (Gen~9). Merit-weighted Kemeny-Young voting produced one strict Condorcet winner ($W=\ChronVthreeEoneKendall$):
+\begin{enumerate}\raggedright
+    \item \texttt{\ChronVthreeEoneWinner{}} (\textbf{\ChronVthreeEoneWinnerScore/100}): cryptographic receipts for prompts, decoding settings, environment hashes, and retries, plus tiered privacy or Trusted Execution Environment (TEE) commitments.
+    \item \texttt{F1\_GLASS\_BOX\_OPEN} (\ChronVthreeEoneFoneScore/100): public release of weights, prompts, and raw data.
+    \item \texttt{F4\_HUMAN\_MORATORIUM} (\ChronVthreeEoneFfourScore/100): halt on autonomous scientific drafting and AI-free apprenticeship.
+    \item \texttt{F3\_VELOCITY\_SELF\_ATTEST} (\ChronVthreeEoneFthreeScore/100): self-attestation favoring speed and IP protection.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\input{generated/tables/table_vol3_veritas.tex}
+\caption{Vol.~III, No.~1 ten-hour \emph{Veritas Council} survival table (\ChronVthreeEoneTurns{} turns, \ChronVthreeEoneElims{} eliminations, winner \texttt{\ChronVthreeEoneWinner{}}, $W=\ChronVthreeEoneKendall$).}
+\label{tab:veritas}
+\end{table}
+
+\section{Cross-Volume Formal Verification in Lean 4}\label{sec:lean}
+
+Four Lean~4 suites verify core safety and soundness invariants (Table~\ref{tab:lean}). The loader \texttt{journal\_compiler/infrastructure/loaders.py} audits each suite for zero \texttt{sorry} placeholders and zero custom axioms.
+
+\begin{table*}[t]
+\centering
+\small
+\input{generated/tables/table_lean_theorems.tex}
+\caption{Registry of all \ChronLeanTheorems{} formally verified Lean~4 theorems across Volumes~I--III, confirming zero \texttt{sorry} placeholders and zero custom axioms.}
+\label{tab:lean}
+\end{table*}
+
+Two representative formal guarantees illustrate how Lean~4 proofs directly anchor runtime behavior:
+
+\begin{theorem}[Chained Receipt Tamper Detection]
+Let $H:\alpha\times\alpha\to\alpha$ be an injective compression function modeling collision-resistant SHA-256 chaining. For any receipt prefix $P$, suffix $S$, and distinct payloads $x_1\neq x_2$, the terminal digests over $P\mathbin{\Vert} [x_1]\mathbin{\Vert} S$ and $P\mathbin{\Vert} [x_2]\mathbin{\Vert} S$ strictly differ.
+\end{theorem}
+
+\begin{theorem}[Monotonic Prompt $p$-Hacking Inflation]
+For any per-trial false-positive rate $\alpha\in(0,1)$ and unlogged rerun count $k\in\mathbb{N}$, the residual null survival mass $(1-\alpha)^{k+1} < (1-\alpha)^k$, so hiding failed prompt trials monotonically inflates false-discovery probability $1-(1-\alpha)^k$.
+\end{theorem}
+
+Identical formal rigor governs BCEAO 14\%/24\% usury bounds and non-compensatory KYC/fraud vetoes in \texttt{MaliCreditProofs} (Vol.~II, No.~4), BVG audit deterrence and debt stationarity in \texttt{MaliGovProofs} (Vol.~II, No.~3), and MER/MCS/UWEC metric invariants in \texttt{SebeniProofs} (Vol.~I, No.~3).
+
+\section{Limitations, Lessons Learned, and Future Work}\label{sec:limits}
+
+Sixteen builds teach four practical lessons for multi-agent scientific software:
+\begin{itemize}
+    \item \textbf{Separate pacing from cooldowns:} Early swarms mixed normal request spacing with HTTP~429 cooldowns and capped output tokens at 220. Splitting those timers and raising thinking budgets to $\ge 3{,}200$ tokens ended blank replies.
+    \item \textbf{Synthetic benchmark limits:} Volume~II's credit cohort ($n=15{,}000$) and corporate traps ($n=60$) use real WAEMU, BCEAO, BRVM, GLEIF, and OHADA rules, but remain synthetic tests. Real lending or advice requires field pilots with Malian SFDs and regulators.
+    \item \textbf{Publish negative results:} Reporting five falsified hypotheses alongside two confirmed ones in Vol.~I, No.~7 guards against survivorship bias.
+    \item \textbf{Keep the journal synchronized:} Future editions can rebuild this PDF via \texttt{python3 -m journal\_compiler.cli --compile --sync-site}, keeping prose, tables, plots, and Lean audits aligned.
+\end{itemize}
+
+\appendix
+
+\section{Complete Publication Roster}\label{app:roster}
+
+Table~\ref{tab:roster} lists the \ChronNumberedEditions{} numbered editions in this monograph with each volume, date, incoming citation count, and primary dataset snapshot.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\input{generated/tables/table_editions_roster.tex}
+\caption{Roster of the \ChronNumberedEditions{} numbered editions in \emph{The Sebeni Chronicle} (Volumes~I--III, 2026), built from \texttt{site/data/editions.json}.}
+\label{tab:roster}
+\end{table*}
+
+\section{Reproducibility and Build Provenance}\label{app:repro}
+
+The compiler reads committed snapshots directly and builds every metric, table, and plot with zero manual copying. The SHA-256 build stamp across \texttt{site/data/*.json} and \texttt{proofs/**/*.lean} is \texttt{\ChronProvHashShort{}} (generated \texttt{\ChronGeneratedUTC{}}). Reproduce the PDF and check graph integrity locally:
+\begin{verbatim}
+python3 scripts/check_chronicle.py
+python3 -m journal_compiler.cli \
+    --compile --sync-site
+\end{verbatim}
+
+\section*{Ethical Statement}
+
+This monograph aggregates sealed open-weight benchmarks, synthetic cohorts, and public datasets (BRVM, GLEIF, OpenSanctions, World Bank, and official Malian portals). It uses no private human-subjects data. Financial and legal modules (Vol.~II, No.~4 and No.~5) are research simulations, not regulated lending or investment advice.
+
+\section*{Acknowledgments}
+
+We thank the \textbf{Antigravity Team} (Google Antigravity for Science), \textbf{Adaption Labs}, and \textbf{NVIDIA Build} for open-weight inference powering Volumes~I--III without Vertex~AI or Gemini runtime calls. We also thank the maintainers of \texttt{mlsftwrs/sebeni}, \texttt{Lean~4}, \texttt{three-ws/avatars} (MIT), and the \emph{K-Veritas} team (\url{https://kveritas.org}).
+
+\section*{Contribution Statement}
+
+\textbf{s7d11} designed the research program, set the linguistic and statutory invariants, curated primary sources, reviewed empirical outputs and Lean~4 proofs, and maintains the repository.
+
+\section*{Use of AI}
+
+AI assistants (\textbf{Google Antigravity} with \textbf{Gemini 4 Neon-High-Orchestrator}, plus open-weight models via \textbf{Adaption Labs} and \textbf{NVIDIA Build}) wrote software modules, drafted dispatches, ran council debates, and helped draft this LaTeX manuscript. Automated tests verified every number, table, citation, Lean~4 proof (\ChronLeanSorry{} \texttt{sorry}, \ChronLeanAxioms{} custom axioms), and SHA-256 receipt chain against committed files.
+
+%% Official IJCAI-27 Bibliography Style
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,203 @@
+%%%% Standalone IJCAI-27 Article: vol-01-no-06 (Volume I)
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\urlstyle{same}
+\definecolor{cPrimary}{HTML}{1B4D6E}
+\definecolor{cSecondary}{HTML}{1E5C3A}
+\definecolor{cGrid}{HTML}{CBC2AF}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{Edition No. 6: Forward Linguistic Grounding on YazoPi/bible-pairs Across 9 Malian Languages}
+
+\author{
+    s7d11
+    \affiliations
+    The Sebeni Chronicle (Volume I $\cdot$ VOL. I $\cdot$ NO. 6)\\
+    \emails
+    sebastcode@outlook.com
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Zero-shot LLM translation into low-resource Malian languages routinely misuses tense-aspect markers, word order, and orthography. Vol.~I, No.~6 introduces Forward Linguistic Grounding across 9 overlapping sebi/sebeni and YazoPi/bible-pairs languages: two independent model families inspect disjoint training verses to induce compact rulebooks before translating strictly held-out verses. Induced rulebooks cut Translation Edit Rate (TER) on all 9/9 languages (mean $\Delta\text{TER}=-12.14$) while raising chrF++ on 8/9 languages.
+\end{abstract}
+
+\section{Introduction}
+Sealed 9/9 completed Forward Grounding runs (Adaption Labs + NVIDIA Build, zero Vertex/Gemini) across overlapping Malian sebeni x YazoPi/bible-pairs languages: induced rulebooks cut TER on 9/9 languages (mean -12.14) and raised chrF++ on 8/9 (led by myk +11.84, spp +9.67, mwk +9.00, taq +7.52; bam -4.25 brevity regression).
+
+This article directly extends earlier Chronicle foundations~\cite{vol_01_no_05,vol_01_no_04,vol_01_no_01}, maintaining one bidirectionally linked publication graph.
+
+\section{Research Questions}
+We test these questions:
+\begin{enumerate}
+    \item \textbf{RQ1:} Can disjoint multi-agent rulebook induction improve zero-leakage translation into low-resource Malian languages?
+    \item \textbf{RQ2:} How consistently do TER reductions translate into character-ngram chrF++ gains across unrelated language families?
+\end{enumerate}
+
+\section{Related Work and Context}
+We evaluate translations with both edit-based TER~\cite{snover_2006_ter} and character-sensitive chrF++~\cite{popovic_2017_chrfpp}, avoiding the brittle exact-word sparsity of BLEU-4 on agglutinative African grammars.
+
+\section{Methodology and System Design}
+For each of 9 languages, 36 training reference verses are strictly separated from 10 held-out test verses (verified zero leakage).
+
+Agent~1 drafts compact orthographic/morphosyntactic rules and lexical anchors; Agent~2 critiques and signs off prior to post-rule evaluation.
+
+All artifacts obey \emph{The Sebeni Chronicle} zero-Vertex/zero-Gemini open-weight runtime discipline (Adaption Labs and NVIDIA Build) and link bidirectionally inside the single connected publication manifest (\texttt{site/data/editions.json}).
+
+\section{Empirical Results}
+Every single language achieved a lower TER after grounding (Table~\ref{tab:main}, Figure~\ref{fig:main}), validating that compact explicit grammars act as effective inference-time scaffolds.
+
+Noticeably, Bambara exhibited length-ratio compression under aggressive rule application, illustrating the precision-recall tradeoff in brevity penalties.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\input{tables/main_table.tex}
+\caption{Baseline vs. post-rule TER and chrF++ deltas across all 9 Forward Linguistic Grounding languages (Vol.~I, No.~6).}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=9pt,
+    width=\columnwidth,
+    height=4.5cm,
+    xlabel={Language Code},
+    ylabel={TER Delta (Post - Base)},
+    xtick=data,
+    xticklabels from table={data/main_series.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cPrimary!78, draw=cPrimary] table[x=idx, y=val] {data/main_series.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Translation Edit Rate (TER) reduction after disjoint multi-agent rulebook induction (negative values indicate improvement).}
+\label{fig:main}
+\end{figure}
+
+\section{Discussion and Limitations}
+We extract every quantitative claim in this paper programmatically from sealed JSON snapshots, keeping web observatories and PDF manuscripts in sync.
+
+Limitations include reliance on open-weight inference availability (Adaption Labs and NVIDIA Build) and, where applicable, calibrated synthetic cohorts that require institutional pilot validation prior to live deployment.
+
+\section{Length-Ratio Diagnostics and Disjoint Rulebook Verification}
+Re-analyzing all nine sealed rulebook logs confirms zero data leakage between the 36 training verses and 10 held-out test verses on every language, with mutual two-agent sign-off recorded prior to post-rule evaluation. Comparing length ratios exposes where aggressive rule application shortens translations, lowering TER while creating brevity-penalty trade-offs.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Lang & Base sBLEU & Post sBLEU & Base LR & Post LR & Split (Tr/Te) \\
+\midrule
+\texttt{bam} & 5.31 & 3.93 & 1.18 & 0.49 & 36/10 \\
+\texttt{bmq} & 3.05 & 3.84 & 0.69 & 0.44 & 36/10 \\
+\texttt{dts} & 2.15 & 1.81 & 0.48 & 0.36 & 36/10 \\
+\texttt{ffm} & 3.45 & 5.40 & 0.73 & 0.63 & 36/10 \\
+\texttt{kao} & 4.18 & 6.65 & 0.59 & 0.62 & 36/10 \\
+\texttt{mwk} & 2.79 & 4.34 & 0.64 & 0.61 & 36/10 \\
+\texttt{myk} & 1.39 & 6.70 & 0.33 & 0.66 & 36/10 \\
+\texttt{spp} & 0.18 & 4.68 & 0.26 & 0.60 & 36/10 \\
+\texttt{taq} & 1.85 & 4.61 & 0.37 & 0.49 & 36/10 \\
+\bottomrule
+\end{tabular}
+\caption{Detailed smoothed BLEU-4, length ratio (compression diagnostic), and disjoint train/held-out split counts across all 9 Forward Grounding runs.}
+\label{tab:ed6_detail}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=7.5pt,
+    width=\columnwidth,
+    height=4.4cm,
+    xlabel={Language Code},
+    ylabel={sBLEU-4 Delta},
+    xtick=data,
+    xticklabels from table={data/secondary.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cSecondary!78, draw=cSecondary] table[x=idx, y=val] {data/secondary.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Mean sentence smoothed BLEU-4 delta (Post-Rule minus Baseline) across 9 languages.}
+\label{fig:ed6_bleu}
+\end{figure}
+
+\section{Conclusion}
+This standalone IJCAI-27 article documents the complete design, methodology, quantitative evidence, and reproducibility protocol of \emph{The Sebeni Chronicle}, VOL. I $\cdot$ NO. 6. Together with its sibling volume papers and static-first interactive observatory, it provides a durable, inspectable record for future researchers and practitioners.
+
+\appendix
+
+\section{Artifact Availability and Reproducibility}
+\begin{itemize}\raggedright
+    \item \textbf{Edition URL:} \url{https://s7d11.github.io/chronicles/editions/vol-01-no-06/index.html}
+    \item \textbf{Primary Archive / Dataset:} \url{https://huggingface.co/datasets/s7d11/chronicles-vol1-ed6-rules}
+    \item \textbf{Publication Date:} 2026-12-01 (Issue \#8)
+\end{itemize}
+Reproduce locally via:
+\begin{verbatim}
+python3 -m http.server -d site 8080  # open editions/vol-01-no-06/grounding.html
+python3 -m journal_compiler.cli \
+    --edition vol-01-no-06 --compile
+\end{verbatim}
+
+\section*{Ethical Statement}
+This article documents computational, linguistic, institutional, or reproducibility research derived from open-weight models, public sources, and calibrated synthetic cohorts without collecting private human-subjects identifiers.
+
+\section*{Acknowledgments}
+Thanks to the \textbf{Antigravity Team} (Google Antigravity for Science), \textbf{Adaption Labs}, \textbf{NVIDIA Build}, and the open-source maintainers supporting \emph{The Sebeni Chronicle}.
+
+\section*{Contribution Statement}
+\textbf{s7d11} conceived the research design, audited every primary source and formal invariant, and maintains the open repository and static-first observatory.
+
+\section*{Use of AI}
+AI assistants (\textbf{Google Antigravity} with \textbf{Gemini 4 Neon-High-Orchestrator} and open-weight models via \textbf{Adaption Labs} and \textbf{NVIDIA Build}) helped write code, draft prose, and format LaTeX. Automated scripts extracted every number and table from sealed JSON snapshots.
+
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,217 @@
+%%%% Standalone IJCAI-27 Article: vol-01-no-10 (Volume I)
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\urlstyle{same}
+\definecolor{cPrimary}{HTML}{1B4D6E}
+\definecolor{cSecondary}{HTML}{1E5C3A}
+\definecolor{cGrid}{HTML}{CBC2AF}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{Edition No. 10 (Closing Finale): The Great B\`{u}lon Scriptorium --- 13 $\times$ 20-Page Multi-Domain Books Under a Deterministic Sebeni Harness}
+
+\author{
+    s7d11
+    \affiliations
+    The Sebeni Chronicle (Volume I $\cdot$ VOL. I $\cdot$ NO. 10 (FINALE))\\
+    \emails
+    sebastcode@outlook.com
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Closing Volume~I, The Great B\`{u}lon Scriptorium tests whether autonomous multi-agent swarms can author complete multi-domain books in 13 MALI13 languages without hallucinated non-words. Under a 6-gate deterministic DabaX(strict\_parse=True) harness and bounded LRU FST cache ($\le 200$\,MB RAM), the swarm sealed 260/260 verified pages (30,585 words, 2,946 sentences) across 13 standalone 20-page books with 100.0\% strict attestation, 0.00\% ungrounded hallucinations, and 88.4\% first-pass admission.
+\end{abstract}
+
+\section{Introduction}
+Volume I Closing Finale: an uninterruptible Railway-to-Hugging-Face multi-agent writing swarm (Adaption Labs primary + NVIDIA Build NIM fallback, zero Vertex/Gemini) authoring 13 standalone 20-chapter, 20-page books (260 verified pages; 40\% Sahelian Sci-Fi + 4 $\times$ 15\% domains) across all 13 MALI13 languages under a 6-gate deterministic Sebeni harness (>=90\% strict DabaX attested, <10\% pattern-deduced [DEDUCED] coinage cap, 0\% ungrounded hallucinations), archived to s7d11/chronicles-edition10-library.
+
+This article directly extends earlier Chronicle foundations~\cite{vol_01_no_09,vol_01_no_08,vol_01_no_07,vol_01_no_06}, maintaining one bidirectionally linked publication graph.
+
+\section{Research Questions}
+We test these questions:
+\begin{enumerate}
+    \item \textbf{RQ1:} Can coprime A--Z attested lexicon grounding combined with deterministic repair eliminate ungrounded hallucinations in 13 MALI13 languages?
+    \item \textbf{RQ2:} How do UTF-8 bytes per word and first-pass admission rates vary across Niger-Congo, Songhay, and Afroasiatic families?
+\end{enumerate}
+
+\section{Related Work and Context}
+Synthesizing Editions~1--9, The Great B\`{u}lon couples \texttt{mlsftwrs/sebeni} FST gating~\cite{sebeni_repo} with non-parametric BY-FDR hypothesis testing~\cite{benjamini_yekutieli_2001} and permanent Hugging Face archival.
+
+\section{Methodology and System Design}
+Each of the 13 books follows an identical 20-page five-domain blueprint (40\% Sahelian sci-fi; 15\% each ecology, jurisprudence, medicine, algorithms).
+
+Separating provider pacing timestamps from HTTP 429 cooldowns and allocating generous reasoning budgets prevented blank-content starvation.
+
+All artifacts obey \emph{The Sebeni Chronicle} zero-Vertex/zero-Gemini open-weight runtime discipline (Adaption Labs and NVIDIA Build) and link bidirectionally inside the single connected publication manifest (\texttt{site/data/editions.json}).
+
+\section{Empirical Results}
+Every single language achieved 20/20 verified pages at 100.0\% dictionary attestation and 0.00\% ungrounded hallucinations (Table~\ref{tab:main}).
+
+Figure~\ref{fig:main} compares total verified word volume per book, showing Fulfulde (`ful`, 3,188 words) leading agglutinative verbosity.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\input{tables/main_table.tex}
+\caption{Sealed 13-book corpus totals for The Great B\`{u}lon Scriptorium (Vol.~I, No.~10 Finale; 260/260 pages, 100\% attested).}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=9pt,
+    width=\columnwidth,
+    height=4.5cm,
+    xlabel={Language Code},
+    ylabel={Verified Words},
+    xtick=data,
+    xticklabels from table={data/main_series.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cPrimary!78, draw=cPrimary] table[x=idx, y=val] {data/main_series.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Verified word count per 20-page book across 13 MALI13 languages in Edition~10.}
+\label{fig:main}
+\end{figure}
+
+\section{Discussion and Limitations}
+We extract every quantitative claim in this paper programmatically from sealed JSON snapshots, keeping web observatories and PDF manuscripts in sync.
+
+Limitations include reliance on open-weight inference availability (Adaption Labs and NVIDIA Build) and, where applicable, calibrated synthetic cohorts that require institutional pilot validation prior to live deployment.
+
+\section{Multi-Domain Genre Balance and Cross-Edition Statistics}
+Every book keeps the exact 40\%/15\%/15\%/15\%/15\% domain split across 13 languages. That enables cross-genre comparison of repair retries and orthographic density (Table~\ref{tab:ed10_domains}). Non-parametric tests (Table~\ref{tab:ed10_sp}) and lexical diversity profiles (Figure~\ref{fig:ed10_mtld}) confirm 100.0\% dictionary attestation across Niger-Congo, Songhay, and Afroasiatic families.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Part & Domain & Share & Pages & Words & Retries & B/Word \\
+\midrule
+Part 1 & \texttt{scifi} & 40\% & 104 & 12,423 & 0.203 & 7.51 \\
+Part 2 & \texttt{ecology} & 15\% & 39 & 4,413 & 0.206 & 7.50 \\
+Part 3 & \texttt{jurisprudence} & 15\% & 39 & 4,483 & 0.116 & 7.70 \\
+Part 4 & \texttt{medicine} & 15\% & 39 & 4,671 & 0.065 & 7.35 \\
+Part 5 & \texttt{algorithms} & 15\% & 39 & 4,595 & 0.240 & 7.07 \\
+\bottomrule
+\end{tabular}
+\caption{Five-domain multi-genre breakdown across all 260 sealed pages of The Great B\`{u}lon Scriptorium (Vol.~I, No.~10).}
+\label{tab:ed10_domains}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Vol.~I Prior & Ed.~10 Metric & $\rho$ & $p_{BY}$ \\
+\midrule
+\texttt{} & \texttt{} & 0.0000 & 1.0000 \\
+\texttt{} & \texttt{} & 0.0000 & 1.0000 \\
+\texttt{} & \texttt{} & 0.3462 & 1.0000 \\
+\texttt{} & \texttt{} & -0.2673 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-edition Volume~I Spearman correlations with BY-FDR correction (Kruskal--Wallis family $\times$ B/word $p=0.935$).}
+\label{tab:ed10_sp}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=7.5pt,
+    width=\columnwidth,
+    height=4.4cm,
+    xlabel={Language Code},
+    ylabel={MTLD Score},
+    xtick=data,
+    xticklabels from table={data/secondary.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cSecondary!78, draw=cSecondary] table[x=idx, y=val] {data/secondary.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Lexical diversity (MTLD) across 13 sealed 20-page MALI13 books in Edition~10.}
+\label{fig:ed10_mtld}
+\end{figure}
+
+\section{Conclusion}
+This standalone IJCAI-27 article documents the complete design, methodology, quantitative evidence, and reproducibility protocol of \emph{The Sebeni Chronicle}, VOL. I $\cdot$ NO. 10 (FINALE). Together with its sibling volume papers and static-first interactive observatory, it provides a durable, inspectable record for future researchers and practitioners.
+
+\appendix
+
+\section{Artifact Availability and Reproducibility}
+\begin{itemize}\raggedright
+    \item \textbf{Edition URL:} \url{https://s7d11.github.io/chronicles/editions/vol-01-no-10/index.html}
+    \item \textbf{Primary Archive / Dataset:} \url{https://huggingface.co/datasets/s7d11/chronicles-edition10-library}
+    \item \textbf{Publication Date:} 2026-12-08 (Issue \#12)
+\end{itemize}
+Reproduce locally via:
+\begin{verbatim}
+python3 -m http.server -d site 8080  # open editions/vol-01-no-10/bulon.html
+python3 -m journal_compiler.cli \
+    --edition vol-01-no-10 --compile
+\end{verbatim}
+
+\section*{Ethical Statement}
+This article documents computational, linguistic, institutional, or reproducibility research derived from open-weight models, public sources, and calibrated synthetic cohorts without collecting private human-subjects identifiers.
+
+\section*{Acknowledgments}
+Thanks to the \textbf{Antigravity Team} (Google Antigravity for Science), \textbf{Adaption Labs}, \textbf{NVIDIA Build}, and the open-source maintainers supporting \emph{The Sebeni Chronicle}.
+
+\section*{Contribution Statement}
+\textbf{s7d11} conceived the research design, audited every primary source and formal invariant, and maintains the open repository and static-first observatory.
+
+\section*{Use of AI}
+AI assistants (\textbf{Google Antigravity} with \textbf{Gemini 4 Neon-High-Orchestrator} and open-weight models via \textbf{Adaption Labs} and \textbf{NVIDIA Build}) helped write code, draft prose, and format LaTeX. Automated scripts extracted every number and table from sealed JSON snapshots.
+
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

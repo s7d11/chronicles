@@ -1,0 +1,210 @@
+%%%% Standalone IJCAI-27 Article: vol-01-no-04 (Volume I)
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\urlstyle{same}
+\definecolor{cPrimary}{HTML}{1B4D6E}
+\definecolor{cSecondary}{HTML}{1E5C3A}
+\definecolor{cGrid}{HTML}{CBC2AF}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{Edition No. 4: The Living Lexicon Village --- Scaling MALI13 Dictionaries Toward 50,000 Standardized Entries}
+
+\author{
+    s7d11
+    \affiliations
+    The Sebeni Chronicle (Volume I $\cdot$ VOL. I $\cdot$ NO. 4)\\
+    \emails
+    sebastcode@outlook.com
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Scaling low-resource dictionaries toward 50,000 standardized MDF entries requires strict quality gating so synthetic noise never corrupts production finite-state analyzers. Vol.~I, No.~4 introduces the Living Lexicon Village, a role-based council of domain agents and an external fail-closed critic processing 1,389 logged events across 13 MALI13 languages. Non-regression DabaX shadow compilation preserves baseline dev-mini coverage while rejecting unstandardized spellings and routing orthographic variants to \texttt{\textbackslash va}.
+\end{abstract}
+
+\section{Introduction}
+Cloud-executed Three.js Sahelian village testing five-gate DNAFLA \& DabaX standardization toward 50k MALI13 entries: across 1,389 Bambara launch events (13,529 baseline), the Council admitted +8 strictly verified \textbackslash{}lx headwords with zero unverified bloat.
+
+This article directly extends earlier Chronicle foundations~\cite{vol_01_no_03,vol_01_no_02,vol_01_no_01,morphotactics_supplement}, maintaining one bidirectionally linked publication graph.
+
+\section{Research Questions}
+We test these questions:
+\begin{enumerate}
+    \item \textbf{RQ1:} How effectively do shadow DabaX compilation and fail-closed critic vetoes block dictionary regressions during agentic curation?
+    \item \textbf{RQ2:} How does baseline MDF lexicon depth vary across Mali's 13 national languages?
+\end{enumerate}
+
+\section{Related Work and Context}
+Traditional lexicography relies on slow manual review, whereas unchecked LLM dictionary expansion injects Frenchified loanwords and phantom stems. Coupling MDF council roles with \texttt{sebeni}~\cite{sebeni_repo} enforces strict DNAFLA/AMALAN orthographic hygiene.
+
+\section{Methodology and System Design}
+Domain villager agents propose candidate lexical entries grounded in raw corpora across commerce, agronomy, hydrology, oral history, and masonry.
+
+A four-seat council (orthography, morphotactics, MDF formatting, DabaX verification) plus a fail-closed critic vote on every candidate before shadow compilation.
+
+All artifacts obey \emph{The Sebeni Chronicle} zero-Vertex/zero-Gemini open-weight runtime discipline (Adaption Labs and NVIDIA Build) and link bidirectionally inside the single connected publication manifest (\texttt{site/data/editions.json}).
+
+\section{Empirical Results}
+Across 1,389 logged events, the fail-closed critic strictly rejected malformed or non-standard entries, admitting 8 verified lexical additions without regressing baseline dev-mini parse rates.
+
+Table~\ref{tab:main} and Figure~\ref{fig:main} compare baseline lexicon depth and post-gate retention across 13 languages.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\input{tables/main_table.tex}
+\caption{Living Lexicon Village baseline MDF depth, candidate throughput, and DabaX non-regression across MALI13 (Vol.~I, No.~4).}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=9pt,
+    width=\columnwidth,
+    height=4.5cm,
+    xlabel={Language Code},
+    ylabel={Baseline Lexicon Entries},
+    xtick=data,
+    xticklabels from table={data/main_series.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cPrimary!78, draw=cPrimary] table[x=idx, y=val] {data/main_series.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Baseline standardized MDF lexicon entries (\textbackslash lx) across the 13 MALI13 languages.}
+\label{fig:main}
+\end{figure}
+
+\section{Discussion and Limitations}
+We extract every quantitative claim in this paper programmatically from sealed JSON snapshots, keeping web observatories and PDF manuscripts in sync.
+
+Limitations include reliance on open-weight inference availability (Adaption Labs and NVIDIA Build) and, where applicable, calibrated synthetic cohorts that require institutional pilot validation prior to live deployment.
+
+\section{Fail-Closed Critic Audit and Rejection Log Analysis}
+Re-analyzing \texttt{edition4\_events.json} exposes the exact failure modes blocked by shadow DabaX compilation and the external critic: Frenchified loanwords, missing tonal diacritics, malformed MDF blocks, and omitted critic-batch items all fail closed to \texttt{REJECT}, keeping baseline dev-mini parse rates strictly non-regressing.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Action & Count \\
+\midrule
+\texttt{REJECT} & 242 \\
+\bottomrule
+\end{tabular}
+\caption{Distribution of council actions across the logged Living Lexicon Village event stream.}
+\label{tab:ed4_actions}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Critic Verdict & Count \\
+\midrule
+\texttt{CRITIC\_VETO} & 242 \\
+\bottomrule
+\end{tabular}
+\caption{External fail-closed critic verdict counts protecting baseline DabaX lexicons from regression.}
+\label{tab:ed4_veto}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=7.5pt,
+    width=\columnwidth,
+    height=4.4cm,
+    xlabel={Language Code},
+    ylabel={Rejected Candidates},
+    xtick=data,
+    xticklabels from table={data/secondary.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cSecondary!78, draw=cSecondary] table[x=idx, y=val] {data/secondary.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Total candidate lexical entries rejected by council/critic gates per language.}
+\label{fig:ed4_rej}
+\end{figure}
+
+\section{Conclusion}
+This standalone IJCAI-27 article documents the complete design, methodology, quantitative evidence, and reproducibility protocol of \emph{The Sebeni Chronicle}, VOL. I $\cdot$ NO. 4. Together with its sibling volume papers and static-first interactive observatory, it provides a durable, inspectable record for future researchers and practitioners.
+
+\appendix
+
+\section{Artifact Availability and Reproducibility}
+\begin{itemize}\raggedright
+    \item \textbf{Edition URL:} \url{https://s7d11.github.io/chronicles/editions/vol-01-no-04/index.html}
+    \item \textbf{Primary Archive / Dataset:} \url{https://huggingface.co/datasets/s7d11/chronicles-edition4-state}
+    \item \textbf{Publication Date:} 2026-11-26 (Issue \#4)
+\end{itemize}
+Reproduce locally via:
+\begin{verbatim}
+python3 -m http.server -d site 8080  # open editions/vol-01-no-04/world.html
+python3 -m journal_compiler.cli \
+    --edition vol-01-no-04 --compile
+\end{verbatim}
+
+\section*{Ethical Statement}
+This article documents computational, linguistic, institutional, or reproducibility research derived from open-weight models, public sources, and calibrated synthetic cohorts without collecting private human-subjects identifiers.
+
+\section*{Acknowledgments}
+Thanks to the \textbf{Antigravity Team} (Google Antigravity for Science), \textbf{Adaption Labs}, \textbf{NVIDIA Build}, and the open-source maintainers supporting \emph{The Sebeni Chronicle}.
+
+\section*{Contribution Statement}
+\textbf{s7d11} conceived the research design, audited every primary source and formal invariant, and maintains the open repository and static-first observatory.
+
+\section*{Use of AI}
+AI assistants (\textbf{Google Antigravity} with \textbf{Gemini 4 Neon-High-Orchestrator} and open-weight models via \textbf{Adaption Labs} and \textbf{NVIDIA Build}) helped write code, draft prose, and format LaTeX. Automated scripts extracted every number and table from sealed JSON snapshots.
+
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

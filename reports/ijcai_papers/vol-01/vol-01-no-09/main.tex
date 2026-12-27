@@ -1,0 +1,204 @@
+%%%% Standalone IJCAI-27 Article: vol-01-no-09 (Volume I)
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\urlstyle{same}
+\definecolor{cPrimary}{HTML}{1B4D6E}
+\definecolor{cSecondary}{HTML}{1E5C3A}
+\definecolor{cGrid}{HTML}{CBC2AF}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{Edition No. 9: MALI13-First Natural-Language Game Engine --- Re-Developing Mande Karato Declaratively}
+
+\author{
+    s7d11
+    \affiliations
+    The Sebeni Chronicle (Volume I $\cdot$ VOL. I $\cdot$ NO. 9)\\
+    \emails
+    sebastcode@outlook.com
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Most narrative game engines assume English-first scripting DSLs, creating friction for low-resource linguistic communities. Vol.~I, No.~9 extracts a zero-dependency ES-module interactive-narrative engine driven by MALI13-first (Bambara-first) natural-language instructions (\texttt{.mali13.md}) that compile deterministically into validated \texttt{WorldIR v1.0.0} JSON. Cleanly re-implementing Mande Karato across 10 scenes and 5 pluggable language packs (`bam`, `ful`, `ses`, `mey`, `bmq`) proves architectural generality.
+\end{abstract}
+
+\section{Introduction}
+Extracts a lightweight, zero-dependency ES-module interactive-narrative game engine driven by Bambara-first (.mali13.md) natural-language instructions, a deterministic + opt-in Coding-Agent Compiler Core emitting validated WorldIR v1.0.0, a pure zero-DOM GameRuntime with PluginRegistry extensibility (bam, ful, ses, mey, bmq), and a clean 10-scene re-development of Mande Karato reusing all 14 MMS-TTS Bambara audio stems.
+
+This article directly extends earlier Chronicle foundations~\cite{vol_01_no_08,vol_01_no_07,vol_01_no_03}, maintaining one bidirectionally linked publication graph.
+
+\section{Research Questions}
+We test these questions:
+\begin{enumerate}
+    \item \textbf{RQ1:} Can a zero-dependency pure ES-module compiler translate MALI13-first markdown instructions into deterministic WorldIR scenes?
+    \item \textbf{RQ2:} Does isolating runtime state from DOM rendering enable pluggable Newsprint and 2D Canvas renderers without code duplication?
+\end{enumerate}
+
+\section{Related Work and Context}
+Building directly on Edition~8's playable Bambara slice and \texttt{mlsftwrs/sebeni} morphotactic discipline~\cite{sebeni_repo}, Edition~9 abstracts linguistic immersion into a reusable browser-native platform.
+
+\section{Methodology and System Design}
+Six decoupled ES modules separate IR validation, plugin registration, compilation, pure game-state execution, rendering, and browser audio/storage adapters.
+
+Automated Node/pytest checks verify JS syntax, schema invariants, compiler round-trips, and full 10-scene playthrough integrity.
+
+All artifacts obey \emph{The Sebeni Chronicle} zero-Vertex/zero-Gemini open-weight runtime discipline (Adaption Labs and NVIDIA Build) and link bidirectionally inside the single connected publication manifest (\texttt{site/data/editions.json}).
+
+\section{Empirical Results}
+Table~\ref{tab:main} details the engine module boundaries; zero external npm dependencies are required to author, compile, or replay games in any browser.
+
+Figure~\ref{fig:main} highlights the compact modular footprint supporting 5 Malian language packs and 10 full interactive scenes.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\input{tables/main_table.tex}
+\caption{Zero-dependency ES-module architecture of the MALI13-first narrative game engine (Vol.~I, No.~9).}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=9pt,
+    width=\columnwidth,
+    height=4.5cm,
+    xlabel={Engine Metric},
+    ylabel={Count},
+    xtick=data,
+    xticklabels from table={data/main_series.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cPrimary!78, draw=cPrimary] table[x=idx, y=val] {data/main_series.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Compact modular scale of the Edition~9 WorldIR v1.0.0 narrative engine.}
+\label{fig:main}
+\end{figure}
+
+\section{Discussion and Limitations}
+We extract every quantitative claim in this paper programmatically from sealed JSON snapshots, keeping web observatories and PDF manuscripts in sync.
+
+Limitations include reliance on open-weight inference availability (Adaption Labs and NVIDIA Build) and, where applicable, calibrated synthetic cohorts that require institutional pilot validation prior to live deployment.
+
+\section{Compiled WorldIR v1.0.0 Scene Graph Audit}
+Inspecting \texttt{karato/world.ir.json} directly verifies deterministic compilation from Bambara-first \texttt{.mali13.md} narrative instructions into validated zero-DOM runtime states across all scenes and pluggable language packs.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Scene ID & Title & Transitions \\
+\midrule
+\texttt{niarela\_dawn} & Niar\'{e}la Sogoma-Lu (Niar\'{e}la D & 2 \\
+\texttt{mama\_bulon} & M\`{a}ma Koro ka B\`{u}lon (M\`{a}ma Kor & 1 \\
+\texttt{sentry\_vault} & Dugukolo-Jukoro Sira (Subter & 3 \\
+\texttt{sentry\_caught} & Fitine Ye I Ye! (Spotted --- S & 1 \\
+\texttt{first\_bulon} & B\`{u}lon Folo Da (First B\`{u}lon C & 0 \\
+\texttt{cistern\_bridge} & Joliba Ji-Dinga ni Kabaw Sen & 0 \\
+\texttt{gates\_of\_parts} & Grand March\'{e} --- Kuma-Yorow Da & 0 \\
+\texttt{dusu\_duel} & Dusu ka Ntalen-Kele (Grand M & 0 \\
+\texttt{great\_kene\_victory} & K\'{e}ne Ba --- Kuma-Koro Sebagiy & 1 \\
+\texttt{mali13\_courtyard} & MALI13 Kanw K\'{e}ne (MALI13 Po & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Compiled WorldIR v1.0.0 scenes (10 total) and pluggable language packs (schemaVersion, registry, defaultLang, packs).}
+\label{tab:ed9_scenes}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=7.5pt,
+    width=\columnwidth,
+    height=4.4cm,
+    xlabel={Metric},
+    ylabel={Count},
+    xtick=data,
+    xticklabels from table={data/secondary.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cSecondary!78, draw=cSecondary] table[x=idx, y=val] {data/secondary.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Compiled WorldIR scene count, registered language packs, and core zero-dependency engine modules.}
+\label{fig:ed9_ir}
+\end{figure}
+
+\section{Conclusion}
+This standalone IJCAI-27 article documents the complete design, methodology, quantitative evidence, and reproducibility protocol of \emph{The Sebeni Chronicle}, VOL. I $\cdot$ NO. 9. Together with its sibling volume papers and static-first interactive observatory, it provides a durable, inspectable record for future researchers and practitioners.
+
+\appendix
+
+\section{Artifact Availability and Reproducibility}
+\begin{itemize}\raggedright
+    \item \textbf{Edition URL:} \url{https://s7d11.github.io/chronicles/editions/vol-01-no-09/index.html}
+    \item \textbf{Primary Archive / Dataset:} \url{https://s7d11.github.io/chronicles/editions/vol-01-no-09/play.html}
+    \item \textbf{Publication Date:} 2026-12-08 (Issue \#11)
+\end{itemize}
+Reproduce locally via:
+\begin{verbatim}
+python3 -m http.server -d site 8080  # open editions/vol-01-no-09/play.html
+python3 -m journal_compiler.cli \
+    --edition vol-01-no-09 --compile
+\end{verbatim}
+
+\section*{Ethical Statement}
+This article documents computational, linguistic, institutional, or reproducibility research derived from open-weight models, public sources, and calibrated synthetic cohorts without collecting private human-subjects identifiers.
+
+\section*{Acknowledgments}
+Thanks to the \textbf{Antigravity Team} (Google Antigravity for Science), \textbf{Adaption Labs}, \textbf{NVIDIA Build}, and the open-source maintainers supporting \emph{The Sebeni Chronicle}.
+
+\section*{Contribution Statement}
+\textbf{s7d11} conceived the research design, audited every primary source and formal invariant, and maintains the open repository and static-first observatory.
+
+\section*{Use of AI}
+AI assistants (\textbf{Google Antigravity} with \textbf{Gemini 4 Neon-High-Orchestrator} and open-weight models via \textbf{Adaption Labs} and \textbf{NVIDIA Build}) helped write code, draft prose, and format LaTeX. Automated scripts extracted every number and table from sealed JSON snapshots.
+
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

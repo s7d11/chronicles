@@ -1,0 +1,226 @@
+%%%% Standalone IJCAI-27 Article: vol-01-no-03 (Volume I)
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\urlstyle{same}
+\definecolor{cPrimary}{HTML}{1B4D6E}
+\definecolor{cSecondary}{HTML}{1E5C3A}
+\definecolor{cGrid}{HTML}{CBC2AF}
+
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\title{Edition No. 3: Formal Proof \& 4,200-Sentence Stress Audit of MER, MCS \& UWEC}
+
+\author{
+    s7d11
+    \affiliations
+    The Sebeni Chronicle (Volume I $\cdot$ VOL. I $\cdot$ NO. 3)\\
+    \emails
+    sebastcode@outlook.com
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Evaluation metrics for low-resource morphology frequently saturate under heavy corruption or silently reward truncated outputs. We specify and prove 10 Lean~4 invariants for SebeniProofs metrics: MER (Morphological Error Rate), MCS (Morphotactic Coverage Score), and UWEC (Uncertainty Weighted Cost Error). We stress-test them across 4,200 sentences in 14 languages (13 in-domain plus out-of-domain \texttt{bbo}). Clean strict parsing averages 92.59\%, MER prevents saturation on 100\% of tested corruptions (Cohen's $d=19.02$), and out-of-domain \texttt{bbo} cleanly separates at 40.89\%.
+\end{abstract}
+
+\section{Introduction}
+Bridges Lean 4.36.0 machine-checked proofs in SebeniProofs with all 4,200 raw sentences of dataset\_300\_samples.jsonl (13 MALI13 codes + bbo OOD control) and live verbatim deductions from Mistral Large V4, Nemotron-3-Ultra-550B, Minimax M3.1 Flash, and Nemotron-3.5-Super-120B.
+
+This article directly extends earlier Chronicle foundations~\cite{vol_01_no_02,vol_01_no_01,morphotactics_supplement,mali13_leaderboard}, maintaining one bidirectionally linked publication graph.
+
+\section{Research Questions}
+We test these questions:
+\begin{enumerate}
+    \item \textbf{RQ1:} Do MER, MCS, and UWEC preserve monotonic sensitivity under controlled lexical, inflectional, and truncation corruptions?
+    \item \textbf{RQ2:} How reliably do LLM evaluators verify Lean-proven metric properties against raw corpus evidence?
+\end{enumerate}
+
+\section{Related Work and Context}
+Formal verification in Lean~4~\cite{moura_2021_lean4} eliminates ambiguity in metric definitions by guaranteeing mathematical bounds before empirical stress testing on FST analyzers~\cite{sebeni_repo}.
+
+\section{Methodology and System Design}
+We evaluate 4,200 sentences (67,623 tokens) across 14 languages under clean, corrupted, shifted, and truncated perturbations.
+
+Four independent LLM auditors are benchmarked on oracle agreement and effectiveness scoring against the 10 formal SebeniProofs theorems.
+
+All artifacts obey \emph{The Sebeni Chronicle} zero-Vertex/zero-Gemini open-weight runtime discipline (Adaption Labs and NVIDIA Build) and link bidirectionally inside the single connected publication manifest (\texttt{site/data/editions.json}).
+
+\section{Empirical Results}
+Across 13 in-domain languages, clean strict parse accuracy reaches 92.59\% compared to 40.89\% on held-out out-of-domain \texttt{bbo}.
+
+MER prevents saturation on 100.0\% of corruption trials ($d=19.02$), while MCS recovers 29.47\% of shift signal.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\input{tables/main_table.tex}
+\caption{Model auditor leaderboard stress-testing 10 SebeniProofs Lean~4 invariants (Vol.~I, No.~3).}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=9pt,
+    width=\columnwidth,
+    height=4.5cm,
+    xlabel={Auditor Model},
+    ylabel={Effectiveness Score},
+    xtick=data,
+    xticklabels from table={data/main_series.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cPrimary!78, draw=cPrimary] table[x=idx, y=val] {data/main_series.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Mean effectiveness score across independent auditors evaluating SebeniProofs metrics.}
+\label{fig:main}
+\end{figure}
+
+\section{Discussion and Limitations}
+We extract every quantitative claim in this paper programmatically from sealed JSON snapshots, keeping web observatories and PDF manuscripts in sync.
+
+Limitations include reliance on open-weight inference availability (Adaption Labs and NVIDIA Build) and, where applicable, calibrated synthetic cohorts that require institutional pilot validation prior to live deployment.
+
+\section{Formal Theorem Registry and Stress-Test Effect Sizes}
+The complete stress-test ledger (\texttt{edition3.json} and \texttt{edition3\_events.json}, 384 KB serialized event audit) pairs machine-checked Lean~4 proofs with empirical perturbation diagnostics over 67,623 tokens. Table~\ref{tab:ed3_theorems} catalogs every formally proved invariant, while Table~\ref{tab:ed3_perturb} and Figure~\ref{fig:ed3_d} quantify empirical effect sizes.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Theorem Name & Source File & Formal Guarantee \\
+\midrule
+\texttt{stageToPhi\_nonneg\_bound} & Basic.lean & Bounds $\Phi$ within [0, 1] across Manding, MULTI13, BBO\_OUTLIE \\
+\texttt{pfvSandhi\_unique\_licensing} & Morphotactics.lean & Every stem tail class licenses a unique PFV.INTR allomorph \\
+\texttt{phi\_inflation\_without\_fsa\_va} & Morphotactics.lean & Raw $\Phi$ alone can saturate to 1.0 on invalid bare suffixes u \\
+\texttt{mcs\_shift\_collapse\_witness} & Metrics.lean & A single leading insertion collapses index-paired MCS to 0 \\
+\texttt{stageLcs\_resists\_shift\_witne} & Metrics.lean & Order-preserving LCS alignment (aligned\_mcs) recovers 100\% \\
+\texttt{mcs\_corpus\_denom\_asymmetry} & Metrics.lean & Corpus MCS (|pred| denom) over-credits truncated hypothese \\
+\texttt{mer\_overgen\_exceeds\_one\_witn} & Metrics.lean & When |hyp| > 2|ref|, unbounded MER > 1.0 saturates clipped \\
+\texttt{bounded\_mer\_always\_unit\_boun} & Metrics.lean & Symmetric denominator max(|ref|, |hyp|) guarantees bounded \\
+\texttt{uwec\_current\_indicator\_prefe} & Metrics.lean & Baseline I(stage != -1) penalizes analyzed tokens more tha \\
+\texttt{strictOOD\_blocks\_mcs\_regress} & SafetyAndOOD.lean & Blocks distilling grammars that inflate $\Phi$ while regressing \\
+\bottomrule
+\end{tabular}
+\caption{All 10 formally verified Lean~4 theorems from \texttt{SebeniProofs} (Vol.~I, No.~3).}
+\label{tab:ed3_theorems}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Stress-Test Metric & Value \\
+\midrule
+Clean In-Domain Strict Parse & 92.59\% \\
+Out-of-Domain \texttt{bbo} Strict Parse & 40.89\% \\
+MER Corruption Cohen's $d$ & 19.02 \\
+MCS Shift Cohen's $d$ & 3.44 \\
+UWEC OOD Cohen's $d$ & 0.48 \\
+Shift MCS Recovery & 29.47\% \\
+MER Saturation Prevented & 100.0\% \\
+Truncation Denom. Bias & 52.05\% \\
+\bottomrule
+\end{tabular}
+\caption{Global perturbation effect sizes and bias audits across 4,200 sentences and 67,623 tokens.}
+\label{tab:ed3_perturb}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=7.5pt,
+    width=\columnwidth,
+    height=4.4cm,
+    xlabel={Perturbation Test},
+    ylabel={Cohen's d},
+    xtick=data,
+    xticklabels from table={data/secondary.dat}{label},
+    x tick label style={rotate=35, anchor=east, font=\scriptsize},
+    y tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    grid=major,
+    grid style={cGrid, dashed, line width=0.4pt},
+    ymajorgrids=true,
+    xmajorgrids=false
+]
+\addplot[fill=cSecondary!78, draw=cSecondary] table[x=idx, y=val] {data/secondary.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Cohen's $d$ sensitivity across MER corruption, MCS shift, and UWEC out-of-domain tests.}
+\label{fig:ed3_d}
+\end{figure}
+
+\section{Conclusion}
+This standalone IJCAI-27 article documents the complete design, methodology, quantitative evidence, and reproducibility protocol of \emph{The Sebeni Chronicle}, VOL. I $\cdot$ NO. 3. Together with its sibling volume papers and static-first interactive observatory, it provides a durable, inspectable record for future researchers and practitioners.
+
+\appendix
+
+\section{Artifact Availability and Reproducibility}
+\begin{itemize}\raggedright
+    \item \textbf{Edition URL:} \url{https://s7d11.github.io/chronicles/editions/vol-01-no-03/index.html}
+    \item \textbf{Primary Archive / Dataset:} \url{https://huggingface.co/datasets/s7d11/chronicles-edition3-state}
+    \item \textbf{Publication Date:} 2026-11-26 (Issue \#3)
+\end{itemize}
+Reproduce locally via:
+\begin{verbatim}
+python3 -m http.server -d site 8080  # open editions/vol-01-no-03/observatory.html
+python3 -m journal_compiler.cli \
+    --edition vol-01-no-03 --compile
+\end{verbatim}
+
+\section*{Ethical Statement}
+This article documents computational, linguistic, institutional, or reproducibility research derived from open-weight models, public sources, and calibrated synthetic cohorts without collecting private human-subjects identifiers.
+
+\section*{Acknowledgments}
+Thanks to the \textbf{Antigravity Team} (Google Antigravity for Science), \textbf{Adaption Labs}, \textbf{NVIDIA Build}, and the open-source maintainers supporting \emph{The Sebeni Chronicle}.
+
+\section*{Contribution Statement}
+\textbf{s7d11} conceived the research design, audited every primary source and formal invariant, and maintains the open repository and static-first observatory.
+
+\section*{Use of AI}
+AI assistants (\textbf{Google Antigravity} with \textbf{Gemini 4 Neon-High-Orchestrator} and open-weight models via \textbf{Adaption Labs} and \textbf{NVIDIA Build}) helped write code, draft prose, and format LaTeX. Automated scripts extracted every number and table from sealed JSON snapshots.
+
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

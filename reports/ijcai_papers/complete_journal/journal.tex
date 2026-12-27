@@ -1,0 +1,257 @@
+%%%% The Sebeni Chronicle — Complete Living Archival Journal (Progressive Build)
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{geometry}
+\geometry{letterpaper,top=0.75in,bottom=0.75in,left=0.75in,right=0.75in}
+\usepackage{pdfpages}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=false]{hyperref}
+
+\definecolor{cInk}{HTML}{1B1917}
+\definecolor{cRule}{HTML}{1B4D6E}
+\definecolor{cMuted}{HTML}{57524B}
+
+\hypersetup{
+  pdftitle={The Sebeni Chronicle — Complete Archival Journal (Volumes I--III)},
+  pdfauthor={s7d11},
+  pdfsubject={Collected Standalone IJCAI-27 Edition Articles (16 Articles)}
+}
+
+\title{The Sebeni Chronicle: Complete Archival Journal}
+\author{s7d11}
+\date{2026-11-24 -- 2026-12-24}
+
+\begin{document}
+
+% ---------- COVER PAGE ----------
+\begin{titlepage}
+\centering
+\vspace*{0.9in}
+{\large\scshape\color{cMuted} Archival Collected Edition $\cdot$ IJCAI-27 Two-Column Format}\\[1.4em]
+\textcolor{cRule}{\rule{0.85\textwidth}{1.4pt}}\\[1.4em]
+{\Huge\bfseries\color{cInk} The Sebeni Chronicle}\\[0.55em]
+{\LARGE Complete Living Archival Journal}\\[0.5em]
+{\Large Volumes I, II, and III (16 Collected Edition Articles)}\\[1.4em]
+\textcolor{cRule}{\rule{0.85\textwidth}{1.4pt}}\\[2.0em]
+{\large\bfseries s7d11}\\[0.35em]
+{\normalsize The Sebeni Chronicle Independent Research Program}\\[0.2em]
+{\normalsize \texttt{sebastcode@outlook.com}}\\[2.2em]
+
+\begin{minipage}{0.84\textwidth}
+\centering\normalsize
+This bound journal volume aggregates every standalone IJCAI-27 article published in
+\emph{The Sebeni Chronicle} into one continuously paginated, bookmarked archival edition.
+As new editions are published to \texttt{site/data/editions.json}, running
+\texttt{python3 -m journal\_compiler.cli --all-editions --compile --bind-journal --sync-site}
+progressively appends each article while preserving standalone references, tables,
+and vector figures.
+\end{minipage}
+
+\vfill
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Build Property} & \textbf{Value} \\
+\midrule
+Collected Volumes & 3 \\
+Collected Standalone Articles & 16 \\
+Publication Span & 2026-11-24 -- 2026-12-24 \\
+Generated (UTC) & \texttt{2026-12-27T12:33:00Z} \\
+Bundle SHA-256 Prefix & \texttt{1948d4c98af0bf81} \\
+\bottomrule
+\end{tabular}\\[1.2em]
+{\small\color{cMuted} Crediting Antigravity Team, Adaption Labs, NVIDIA Build, and \texttt{Gemini 4 Neon-High-Orchestrator}.}
+\vspace*{0.4in}
+\end{titlepage}
+
+% ---------- TABLE OF CONTENTS ----------
+\pagenumbering{roman}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+
+% ---------- Volume I ----------
+\clearpage
+\thispagestyle{empty}
+\phantomsection
+\addcontentsline{toc}{part}{Volume I: Low-Resource Morphology, Finite-State Grounding, and Zero-Hallucination Generation on MALI13}
+\vspace*{\fill}
+\begin{center}
+{\large\scshape The Sebeni Chronicle}\\[0.75em]
+\rule{0.45\textwidth}{0.6pt}\\[1.1em]
+{\Huge\bfseries Volume I}\\[0.65em]
+{\Large Low-Resource Morphology, Finite-State Grounding, and Zero-Hallucination Generation on MALI13}\\[0.9em]
+{\normalsize 10 Standalone IJCAI-27 Articles}\\[1.1em]
+\rule{0.45\textwidth}{0.6pt}
+\end{center}
+\vspace*{\fill}
+\clearpage
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. I $\cdot$ NO. 1 --- Edition No. 1: From Phantom Parses to Live 13-Language Model Efficiency},sec:vol-01-no-01}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-01/vol-01-no-01.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. I $\cdot$ NO. 2 --- Edition No. 2: Self-Organizing Polyglot Swarms Across All 13 Malian Languages},sec:vol-01-no-02}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-01/vol-01-no-02.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. I $\cdot$ NO. 3 --- Edition No. 3: Formal Proof \& 4,200-Sentence Stress Audit of MER, MCS \& UWEC},sec:vol-01-no-03}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-01/vol-01-no-03.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. I $\cdot$ NO. 4 --- Edition No. 4: The Living Lexicon Village --- Scaling MALI13 Dictionaries Toward 50,000 Standardized Entries},sec:vol-01-no-04}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-01/vol-01-no-04.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. I $\cdot$ NO. 5 --- Edition No. 5: Bolmo Byte-Level Tokenization vs. Subword Embedding Efficiency Across MALI13},sec:vol-01-no-05}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-01/vol-01-no-05.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. I $\cdot$ NO. 6 --- Edition No. 6: Forward Linguistic Grounding on YazoPi/bible-pairs Across 9 Malian Languages},sec:vol-01-no-06}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-01/vol-01-no-06.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. I $\cdot$ NO. 7 --- Edition No. 7: Swarm-Sebeni --- Multi-Era Civilization Society Across 5 Malian Grammars},sec:vol-01-no-07}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-01/vol-01-no-07.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. I $\cdot$ NO. 8 --- Edition No. 8: Mande Karato --- Playable Bambara Immersion via Sebeni Morphotactics \& MMS-TTS Speech},sec:vol-01-no-08}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-01/vol-01-no-08.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. I $\cdot$ NO. 9 --- Edition No. 9: MALI13-First Natural-Language Game Engine --- Re-Developing Mande Karato Declaratively},sec:vol-01-no-09}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-01/vol-01-no-09.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. I $\cdot$ NO. 10 (FINALE) --- Edition No. 10 (Closing Finale): The Great B\`{u}lon Scriptorium --- 13 $\times$ 20-Page Multi-Domain Books Under a Deterministic Sebeni Harness},sec:vol-01-no-10}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-01/vol-01-no-10.pdf}
+
+% ---------- Volume II ----------
+\clearpage
+\thispagestyle{empty}
+\phantomsection
+\addcontentsline{toc}{part}{Volume II: Neuro-Symbolic Socio-Economic, Sovereign Governance, Credit, and Legal Systems for Mali}
+\vspace*{\fill}
+\begin{center}
+{\large\scshape The Sebeni Chronicle}\\[0.75em]
+\rule{0.45\textwidth}{0.6pt}\\[1.1em]
+{\Huge\bfseries Volume II}\\[0.65em]
+{\Large Neuro-Symbolic Socio-Economic, Sovereign Governance, Credit, and Legal Systems for Mali}\\[0.9em]
+{\normalsize 5 Standalone IJCAI-27 Articles}\\[1.1em]
+\rule{0.45\textwidth}{0.6pt}
+\end{center}
+\vspace*{\fill}
+\clearpage
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. II $\cdot$ NO. 1 --- Vol. II, No. 1: Mali Conflict OSINT Observatory \& Live Mathematical Proofs},sec:vol-02-no-01}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-02/vol-02-no-01.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. II $\cdot$ NO. 2 --- Vol. II, No. 2: Mali AI Social Impact Village --- 10-Agent Multi-Provider Deliberation on Vercel},sec:vol-02-no-02}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-02/vol-02-no-02.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. II $\cdot$ NO. 3 --- Vol. II, No. 3: Sovereign Ledger --- Proper Governance, Live Public Debt, Employment, Extractive Resources \& Development in Mali},sec:vol-02-no-03}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-02/vol-02-no-03.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. II $\cdot$ NO. 4 --- Vol. II, No. 4: The Credit-Invisible Ledger --- Agentic Zero-History Credit Underwriting \& Revolving Card Architecture for Mali},sec:vol-02-no-04}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-02/vol-02-no-04.pdf}
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. II $\cdot$ NO. 5 --- Vol. II, No. 5: The Bamako Terminal --- Mali Corporate Intelligence, OHADA Legal-Form Verification \& Agentic Citizen Investment Rationality},sec:vol-02-no-05}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-02/vol-02-no-05.pdf}
+
+% ---------- Volume III ----------
+\clearpage
+\thispagestyle{empty}
+\phantomsection
+\addcontentsline{toc}{part}{Volume III: Scientific Merit, Integrity, and Cryptographic Experiment Nonrepudiation (K-Veritas)}
+\vspace*{\fill}
+\begin{center}
+{\large\scshape The Sebeni Chronicle}\\[0.75em]
+\rule{0.45\textwidth}{0.6pt}\\[1.1em]
+{\Huge\bfseries Volume III}\\[0.65em]
+{\Large Scientific Merit, Integrity, and Cryptographic Experiment Nonrepudiation (K-Veritas)}\\[0.9em]
+{\normalsize 1 Standalone IJCAI-27 Article}\\[1.1em]
+\rule{0.45\textwidth}{0.6pt}
+\end{center}
+\vspace*{\fill}
+\clearpage
+\includepdf[
+  pages=-,
+  fitpaper=false,
+  noautoscale=false,
+  scale=0.96,
+  pagecommand={\thispagestyle{plain}},
+  addtotoc={1,section,1,{VOL. III $\cdot$ NO. 1 --- Vol. III, No. 1: The Veritas Council --- Scientific Merit, Integrity \& Experiment Nonrepudiation in the Age of LLMs},sec:vol-03-no-01}
+]{/home/seb/sebenx/chronicles/site/supplements/papers/vol-03/vol-03-no-01.pdf}
+
+
+\end{document}
